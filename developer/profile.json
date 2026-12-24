@@ -1,0 +1,22 @@
+{
+  "name": "Alvi",
+  "handle": "@alvi_onto",
+  "title": "Lead developer of Biki",
+  "bio": "Hi, I'm Alvi — I made Biki so everyone can listen freely. Thanks for being here.",
+  "avatarUrl": "https://raw.githubusercontent.com/ismailJR388/Biki/main/app/src/main/res/drawable-nodpi/dev_alvi.jpg",
+  "discordUrl": "https://discord.gg/WbRCTPpJR",
+  "githubUrl": "https://github.com/ismailJR388/Biki",
+  "announcement": "",
+  "featuredSongs": [
+    {
+      "title": "Starboy",
+      "artist": "The Weeknd",
+      "query": "The Weeknd Starboy"
+    },
+    {
+      "title": "Die For You",
+      "artist": "The Weeknd",
+      "query": "The Weeknd Die For You"
+    }
+  ]
+}
