@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Download Biki 1.0 for Android — a music player in pure black and white." />
+<link rel="icon" href="data:," />
+<title>Download Biki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #000;
+    color: #f6f6f6;
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  a { color: #fff; }
+  a:hover { color: #ccc; }
+
+  @keyframes float { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+  @keyframes sheen {
+    0% { transform: translateX(-120px) skewX(-20deg); }
+    55%, 100% { transform: translateX(520px) skewX(-20deg); }
+  }
+  @keyframes eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes up { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes point { from { transform: translate(0, 0); } to { transform: translate(6px, -8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  .page {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 100dvh;
+    background: #000;
+  }
+  /* Static radial glows — painted once, no blur filters, no drifting layers. */
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .glow-a {
+    left: -35%; top: -140px; width: 130%; height: 620px;
+    background: radial-gradient(closest-side, rgba(255,255,255,.17), rgba(255,255,255,.06) 55%, rgba(255,255,255,0));
+  }
+  .glow-b {
+    right: -45%; top: 520px; width: 130%; height: 560px;
+    background: radial-gradient(closest-side, rgba(255,255,255,.10), rgba(255,255,255,0));
+  }
+  .wrap { position: relative; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between; height: 76px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand span { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .android-pill {
+    font-size: 13px; font-weight: 600; color: #cfcfcf;
+    border: 1px solid rgba(255,255,255,.18); border-radius: 99px; padding: 7px 14px;
+  }
+
+  .hero {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 28px 0 72px;
+  }
+  .hero-copy {
+    flex: 1 1 320px; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;
+    animation: rise .8s ease-out;
+  }
+  h1 {
+    margin: 0; font-size: clamp(48px, 13vw, 58px); line-height: 1;
+    font-weight: 800; letter-spacing: -0.04em;
+    text-shadow: 0 0 34px rgba(255,255,255,.22);
+  }
+  .hero-copy p { margin: 0; max-width: 320px; font-size: 17px; line-height: 1.5; color: #a8a8a8; }
+
+  .download-btn {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; max-width: 342px; min-height: 64px; padding: 16px 24px;
+    border: 0; border-radius: 99px;
+    background: #fff; color: #000;
+    font-family: inherit; font-size: 18px; font-weight: 800;
+    text-decoration: none; cursor: pointer;
+    box-shadow: 0 0 44px rgba(255,255,255,.28);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease;
+  }
+  .download-btn:hover { color: #000; }
+  .download-btn:active { transform: scale(.975); }
+  .download-btn .sheen {
+    position: absolute; left: 0; top: 0; width: 70px; height: 100%;
+    background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.13), rgba(0,0,0,0));
+    transform: translateX(-120px);
+    animation: sheen 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .download-btn svg { flex: none; }
+  .meta { margin: 0; font-size: 13px; color: #8f8f8f; }
+  .meta.started { color: #fff; }
+
+  .player-zone {
+    flex: 1 1 320px; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 26px;
+  }
+  .player-float {
+    /* Tilt state, driven by the script (gyroscope / pointer) via a spring.
+       Defaults are the resting pose shown before any sensor input. */
+    --rx: 9deg; --ry: -12deg; --rz: 2deg;
+    --px: 0; --py: 0; --gx: 28%; --gy: 18%;
+    position: relative; width: 100%; max-width: 340px;
+    perspective: 900px;
+    animation: float 4s ease-in-out infinite alternate;
+  }
+  .player-card {
+    position: relative;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+    transform-style: preserve-3d;
+    will-change: transform;
+    padding: 20px; border-radius: 34px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: linear-gradient(150deg, rgba(34,34,34,.95), rgba(8,8,8,.95) 55%, rgba(52,52,52,.9));
+    box-shadow: 0 34px 70px rgba(0,0,0,.8), 0 0 60px rgba(255,255,255,.12);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  /* Light that slides across the card as it tilts. */
+  .card-glare {
+    position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none;
+    transform: translateZ(70px);
+    background:
+      radial-gradient(420px circle at var(--gx) var(--gy), rgba(255,255,255,.20), rgba(255,255,255,.05) 42%, rgba(255,255,255,0) 68%),
+      linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.07) 48%, rgba(255,255,255,0) 66%);
+  }
+  /* Inner layers sit at different depths and drift a few px against the tilt. */
+  .cover {
+    width: 100%; border-radius: 20px; display: block;
+    transform: translate3d(calc(var(--px) * 7px), calc(var(--py) * 6px), 34px);
+    box-shadow: 0 18px 34px rgba(0,0,0,.55);
+  }
+  .track-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    transform: translate3d(calc(var(--px) * 4px), calc(var(--py) * 3px), 22px);
+  }
+  .track { display: flex; flex-direction: column; gap: 2px; }
+  .track .title { font-size: 21px; font-weight: 800; }
+  .track .artist { font-size: 15px; color: #a8a8a8; }
+  .eq { display: flex; align-items: center; gap: 3px; height: 24px; }
+  .eq span {
+    width: 3px; background: #fff; border-radius: 2px; transform-origin: center;
+    animation: eq .6s ease-in-out infinite alternate;
+  }
+  .eq span:nth-child(1) { height: 24px; animation-duration: .55s; }
+  .eq span:nth-child(2) { height: 16px; animation-duration: .8s; }
+  .eq span:nth-child(3) { height: 22px; animation-duration: .65s; }
+  .eq span:nth-child(4) { height: 12px; animation-duration: .5s; }
+  .progress {
+    height: 6px; border-radius: 3px; background: rgba(255,255,255,.22);
+    transform: translate3d(calc(var(--px) * 3px), calc(var(--py) * 2px), 16px);
+  }
+  .progress div {
+    width: 66%; height: 6px; border-radius: 3px; background: #fff;
+    box-shadow: 0 0 10px rgba(255,255,255,.6);
+  }
+  .controls {
+    display: flex; align-items: center; justify-content: center; gap: 36px; padding-bottom: 4px;
+    transform: translate3d(calc(var(--px) * 5px), calc(var(--py) * 4px), 26px);
+  }
+  .play {
+    width: 58px; height: 58px; border-radius: 50%; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .liked-badge {
+    position: absolute; right: -6px; bottom: -22px;
+    display: flex; align-items: center; gap: 9px;
+    background: #fff; color: #000; border-radius: 14px; padding: 11px 15px;
+    font-size: 13px; font-weight: 600;
+    box-shadow: 0 16px 40px rgba(0,0,0,.7);
+    /* Floats above the card, drifting opposite the tilt for depth. */
+    transform: translate3d(calc(var(--px) * -11px), calc(var(--py) * -8px), 0);
+    will-change: transform;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 14px; padding-bottom: 72px;
+  }
+  .feature {
+    padding: 26px; border-radius: 28px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .feature h2 { margin: 6px 0 0; font-size: 22px; font-weight: 800; }
+  .feature p { margin: 0; font-size: 15px; line-height: 1.5; color: #a8a8a8; }
+
+  .install {
+    max-width: 560px; margin: 0 auto; padding-bottom: 72px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .install h2 {
+    margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em;
+  }
+  .install ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .install li {
+    display: flex; gap: 18px; padding: 18px 0;
+    border-top: 1px solid rgba(255,255,255,.14);
+    font-size: 16px; line-height: 1.45;
+  }
+  .install .num { font-size: 15px; font-weight: 800; width: 24px; flex: none; }
+  .install .note { margin: 0; font-size: 13px; line-height: 1.5; color: #8f8f8f; }
+
+  .final-cta {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;
+    padding: 56px 24px; border-radius: 36px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: radial-gradient(90% 80% at 50% 0%, rgba(255,255,255,.20), rgba(255,255,255,.02) 70%);
+  }
+  .final-cta h2 {
+    margin: 0; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em;
+  }
+  .final-cta .download-btn { max-width: 300px; min-height: 58px; font-size: 17px; box-shadow: none; }
+  .final-cta .download-btn .sheen { display: none; }
+
+  .links {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  }
+  .links a {
+    display: inline-flex; align-items: center; gap: 9px;
+    min-height: 48px; padding: 12px 22px;
+    border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+    background: rgba(255,255,255,.06);
+    color: #fff; text-decoration: none;
+    font-size: 15px; font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .links a:hover { background: rgba(255,255,255,.13); color: #fff; }
+  .links svg { flex: none; }
+
+  footer {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding: 34px 0 40px; font-size: 13px; color: #8f8f8f;
+  }
+
+  /* ---- Instagram in-app browser help screen ---- */
+  .ig-help { display: none; }
+  body.in-instagram .page { display: none; }
+  body.in-instagram .ig-help {
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 100dvh; overflow: hidden;
+    background: radial-gradient(80% 45% at 80% 0%, rgba(255,255,255,.22), rgba(255,255,255,0)), #000;
+    color: #f6f6f6;
+  }
+  .ig-top {
+    display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 18px;
+  }
+  .ig-arrow { align-self: flex-end; margin-right: 22px; animation: point .8s ease-in-out infinite alternate; }
+  .ig-top .name { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; }
+  .ig-sheet {
+    padding: 14px 24px calc(34px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    border-radius: 36px 36px 0 0;
+    border-top: 1px solid rgba(255,255,255,.2);
+    background: #101010;
+    display: flex; flex-direction: column; gap: 16px;
+    animation: up .6s ease-out;
+  }
+  .ig-sheet .grab {
+    align-self: center; width: 40px; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,.28);
+  }
+  .ig-sheet h1 { margin: 8px 0 0; font-size: 32px; line-height: 1.1; text-shadow: none; }
+  .ig-sheet p { margin: 0; font-size: 16px; line-height: 1.5; color: #b4b4b4; }
+  .ig-sheet ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .ig-sheet li {
+    display: flex; gap: 16px; padding: 15px 0;
+    border-top: 1px solid rgba(255,255,255,.14); font-size: 16px;
+  }
+  .ig-sheet li b.num { width: 16px; flex: none; }
+  .ig-sheet .download-btn { max-width: none; min-height: 60px; font-size: 17px; box-shadow: 0 0 36px rgba(255,255,255,.22); }
+  .ig-sheet .download-btn .sheen { display: none; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="96 105 860 860" fill="#fff" aria-hidden="true"><ellipse cx="420.8" cy="352.7" rx="334.5" ry="222.7" transform="rotate(-23 420.8 352.7)"></ellipse><ellipse cx="539.5" cy="801.2" rx="239.4" ry="159.4" transform="rotate(-2.7 539.5 801.2)"></ellipse><path d="M805,413C815,480 873,527 951,520C882,535 838,595 845,668C833,600 768,551 697,560C767,548 813,488 805,413Z"></path></svg>
+        <span>Biki</span>
+      </div>
+      <span class="android-pill">For Android</span>
+    </header>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Feel every<br />note.</h1>
+        <p>Your music player in pure black and white. Playlists, liked songs and lyrics.</p>
+        <a class="download-btn" href="https://github.com/ismailJR388/Biki/releases/download/v1.0/Biki-1.0.apk">
+          <span class="sheen" aria-hidden="true"></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+          <span class="download-label">Download APK</span>
+        </a>
+        <p class="meta" id="meta" role="status">Version 1.0 · 73 MB · Android</p>
+      </div>
+
+      <div class="player-zone">
+        <div class="player-float" id="playerFloat" aria-hidden="true">
+          <div class="player-card">
+            <svg class="cover" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ececec"></rect><g fill="none" stroke="#0a0a0a"><circle cx="50" cy="50" r="42" stroke-width="3"></circle><circle cx="50" cy="50" r="34" stroke-width="3"></circle><circle cx="50" cy="50" r="26" stroke-width="3"></circle><circle cx="50" cy="50" r="18" stroke-width="3"></circle></g><circle cx="50" cy="50" r="9" fill="#0a0a0a"></circle></svg>
+            <div class="track-row">
+              <div class="track"><span class="title">Midnight Echo</span><span class="artist">The Night Shift</span></div>
+              <div class="eq"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="progress"><div></div></div>
+            <div class="controls">
+              <svg width="30" height="22" viewBox="0 0 30 22" fill="#fff"><path d="M15 2v18L1 11zM29 2v18L15 11z"></path></svg>
+              <div class="play"><svg width="22" height="24" viewBox="0 0 22 24" fill="#000"><path d="M3 1l18 11L3 23z"></path></svg></div>
+              <svg width="30" height="22" viewBox="0 0 30 22" fill="#fff"><path d="M1 2l14 9L1 20zM15 2l14 9-14 9z"></path></svg>
+            </div>
+            <div class="card-glare"></div>
+          </div>
+          <div class="liked-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#000"><path d="M12 21C3 15 1 10.5 3.5 6.5 6 3 10 3.5 12 7c2-3.5 6-4 8.5-.5C23 10.5 21 15 12 21z"></path></svg>
+            <span>Added to Liked Songs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h13M3 12h9M3 18h7M18 18V9l3 2"></path><circle cx="15.5" cy="18" r="2.5"></circle></svg>
+        <h2>Playlists made for you</h2>
+        <p>Your mixes, ready when you are.</p>
+      </div>
+      <div class="feature">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20C4 15 2 10.5 4.5 7 7 4 10.5 4.5 12 8c1.5-3.5 5-4 7.5-1C22 10.5 20 15 12 20z"></path></svg>
+        <h2>Collect what you love</h2>
+        <p>One tap saves a song to Liked Songs.</p>
+      </div>
+      <div class="feature">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 11h11M4 16h14M4 21h7"></path></svg>
+        <h2>Feel every word</h2>
+        <p>Lyrics that move with the song.</p>
+      </div>
+    </div>
+
+    <section class="install" aria-label="How to install">
+      <h2>Install in three steps</h2>
+      <ol>
+        <li><span class="num">1</span><span>Tap <b>Download APK</b> and keep the file.</span></li>
+        <li><span class="num">2</span><span>Open it from your notifications or Downloads.</span></li>
+        <li><span class="num">3</span><span>If Android asks, allow this install, then tap <b>Install</b>.</span></li>
+      </ol>
+      <p class="note">Android asks this for apps from outside the Play Store. You can turn the permission off afterwards.</p>
+    </section>
+
+    <div class="final-cta">
+      <svg width="76" height="76" viewBox="96 105 860 860" fill="#fff" aria-hidden="true"><ellipse cx="420.8" cy="352.7" rx="334.5" ry="222.7" transform="rotate(-23 420.8 352.7)"></ellipse><ellipse cx="539.5" cy="801.2" rx="239.4" ry="159.4" transform="rotate(-2.7 539.5 801.2)"></ellipse><path d="M805,413C815,480 873,527 951,520C882,535 838,595 845,668C833,600 768,551 697,560C767,548 813,488 805,413Z"></path></svg>
+      <h2>Press play.</h2>
+      <a class="download-btn" href="https://github.com/ismailJR388/Biki/releases/download/v1.0/Biki-1.0.apk">
+        <span class="download-label">Download APK</span>
+      </a>
+      <nav class="links" aria-label="More links">
+        <a href="https://github.com/ismailJR388/Biki" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+        <a href="https://discord.gg/WbRCTPpJR" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.37C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.04 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.22 0c.16.13.33.26.5.38-.65.39-1.34.72-2.05.98.37.73.81 1.44 1.3 2.1a19.84 19.84 0 0 0 6.04-3.03c.5-5.18-.84-9.68-3.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
+          Join Discord
+        </a>
+      </nav>
+    </div>
+
+    <footer>
+      <span>Biki for Android</span>
+      <span>Made by Alvi</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Shown only when the page is opened inside Instagram's in-app browser,
+     which may block APK downloads. -->
+<div class="ig-help">
+  <div class="ig-top">
+    <div class="ig-arrow" aria-hidden="true">
+      <svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 44L44 10M20 10h24v24"></path></svg>
+    </div>
+    <svg width="92" height="92" viewBox="96 105 860 860" fill="#fff" aria-hidden="true"><ellipse cx="420.8" cy="352.7" rx="334.5" ry="222.7" transform="rotate(-23 420.8 352.7)"></ellipse><ellipse cx="539.5" cy="801.2" rx="239.4" ry="159.4" transform="rotate(-2.7 539.5 801.2)"></ellipse><path d="M805,413C815,480 873,527 951,520C882,535 838,595 845,668C833,600 768,551 697,560C767,548 813,488 805,413Z"></path></svg>
+    <span class="name">Biki</span>
+  </div>
+  <div class="ig-sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <h1>One more step</h1>
+    <p>Instagram's built-in browser may block app downloads. Open this page in your browser instead.</p>
+    <ol>
+      <li><b class="num">1</b><span>Tap <b>⋯</b> at the top right</span></li>
+      <li><b class="num">2</b><span>Choose <b>Open in external browser</b></span></li>
+      <li><b class="num">3</b><span>Tap <b>Download APK</b></span></li>
+    </ol>
+    <a class="download-btn" href="https://github.com/ismailJR388/Biki/releases/download/v1.0/Biki-1.0.apk">
+      <span class="download-label">Download APK</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    if (/Instagram/i.test(navigator.userAgent || '')) {
+      document.body.classList.add('in-instagram');
+    }
+    var meta = document.getElementById('meta');
+    var labels = document.querySelectorAll('.download-label');
+    var buttons = document.querySelectorAll('.download-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        for (var j = 0; j < labels.length; j++) {
+          labels[j].textContent = 'Download started';
+        }
+        if (meta) {
+          meta.textContent = 'Open the file from your notifications to install.';
+          meta.classList.add('started');
+        }
+      });
+    }
+
+    /* ---- Player card tilt: gyroscope on phones, pointer elsewhere ----
+       Starts automatically on load — no tap needed. Sensor/pointer only
+       set a target; a spring eases the card toward it in a rAF loop that
+       stops once the card settles. Transform-only. */
+    var floatEl = document.getElementById('playerFloat');
+    var reduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (floatEl && !reduced && !document.body.classList.contains('in-instagram')) {
+      var REST = { rx: 9, ry: -12 };       // pose before any input
+      var HOME = { rx: 5, ry: -4 };        // neutral once tilt is live
+      var cur = { rx: REST.rx, ry: REST.ry, rz: 2, px: 0, py: 0 };
+      var vel = { rx: 0, ry: 0, rz: 0, px: 0, py: 0 };
+      var tgt = { rx: REST.rx, ry: REST.ry, rz: 2, px: 0, py: 0 };
+      var running = false, lastT = 0, sensorLive = false;
+
+      function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+      function setTarget(rx, ry) {
+        tgt.rx = rx;
+        tgt.ry = ry;
+        tgt.rz = 2 + ry * 0.06;
+        tgt.px = clamp(ry / 17, -1, 1);
+        tgt.py = clamp(-rx / 13, -1, 1);
+        startLoop();
+      }
+
+      function apply() {
+        var s = floatEl.style;
+        s.setProperty('--rx', cur.rx.toFixed(2) + 'deg');
+        s.setProperty('--ry', cur.ry.toFixed(2) + 'deg');
+        s.setProperty('--rz', cur.rz.toFixed(2) + 'deg');
+        s.setProperty('--px', cur.px.toFixed(3));
+        s.setProperty('--py', cur.py.toFixed(3));
+        s.setProperty('--gx', (50 + cur.px * 38).toFixed(1) + '%');
+        s.setProperty('--gy', (42 + cur.py * 34).toFixed(1) + '%');
+      }
+
+      function frame(t) {
+        var scale = lastT ? clamp((t - lastT) / 16.7, 0.4, 2.4) : 1;
+        lastT = t;
+        var settled = true;
+        for (var k in cur) {
+          vel[k] += (tgt[k] - cur[k]) * 0.055 * scale;
+          vel[k] *= Math.pow(0.78, scale);
+          cur[k] += vel[k] * scale;
+          if (Math.abs(tgt[k] - cur[k]) > 0.02 || Math.abs(vel[k]) > 0.02) {
+            settled = false;
+          }
+        }
+        apply();
+        if (settled || document.hidden) {
+          running = false;
+          lastT = 0;
+          return;
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function startLoop() {
+        if (!running && !document.hidden) {
+          running = true;
+          requestAnimationFrame(frame);
+        }
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) startLoop();
+      });
+
+      /* Tilt sources, all started automatically on load — no tap needed.
+         The first reading from the active source becomes neutral, so
+         however the phone is held when the page opens, the card starts
+         centred and follows left/right and up/down from there. If several
+         sources deliver, the most reliable one wins: Generic Sensor
+         (fused) over deviceorientation over devicemotion gravity. */
+      var baseBeta = null, baseGamma = null;
+      var activePriority = 0;
+      function dead(v) { return Math.abs(v) < 1.4 ? 0 : v - (v > 0 ? 1.4 : -1.4); }
+
+      function feed(priority, beta, gamma, screenRelative) {
+        if (beta === null || gamma === null ||
+            beta === undefined || gamma === undefined ||
+            !isFinite(beta) || !isFinite(gamma)) return;
+        if (priority < activePriority) return;
+        if (priority > activePriority) {
+          activePriority = priority;
+          baseBeta = null;
+          baseGamma = null;
+        }
+        if (baseBeta === null) { baseBeta = beta; baseGamma = gamma; }
+        var dg = dead(gamma - baseGamma);
+        var db = dead(beta - baseBeta);
+        var x = dg, y = db;
+        if (!screenRelative) {
+          var angle = (window.screen && screen.orientation &&
+            screen.orientation.angle) || window.orientation || 0;
+          if (angle === 90) { x = db; y = -dg; }
+          else if (angle === -90 || angle === 270) { x = -db; y = dg; }
+          else if (angle === 180) { x = -dg; y = -db; }
+        }
+        sensorLive = true;
+        setTarget(
+          clamp(HOME.rx + y * 0.45, -15, 17),
+          clamp(HOME.ry + x * 0.58, -21, 21)
+        );
+      }
+
+      function sourceFailed(priority) {
+        if (activePriority === priority) {
+          activePriority = 0;
+          baseBeta = null;
+          baseGamma = null;
+          sensorLive = false;
+        }
+      }
+
+      /* Convert a "down" unit vector in screen coords (x right, y up,
+         z out of screen) to beta/gamma-like angles and feed them in. */
+      function feedGravity(priority, dx, dy, dz, screenRelative) {
+        var gamma = Math.asin(clamp(dx, -1, 1)) * 180 / Math.PI;
+        var beta = Math.atan2(-dy, -dz) * 180 / Math.PI;
+        feed(priority, beta, gamma, screenRelative);
+      }
+
+      /* 1) DeviceOrientation: listen immediately on load. Where the
+         platform exposes requestPermission, ask automatically right away;
+         if it refuses without a gesture (iOS), the pointer fallback below
+         simply stays in charge — no button, no tap flow. */
+      if (typeof DeviceOrientationEvent !== 'undefined') {
+        window.addEventListener('deviceorientation', function (e) {
+          feed(2, e.beta, e.gamma, false);
+        }, { passive: true });
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+          try {
+            var req = DeviceOrientationEvent.requestPermission();
+            if (req && typeof req.catch === 'function') {
+              req.catch(function () { /* silently fall back */ });
+            }
+          } catch (err) { /* silently fall back */ }
+        }
+      }
+
+      /* 2) Generic Sensor API: fused orientation quaternion, also started
+         automatically. Relative first (no magnetometer jitter), Absolute
+         if Relative is unavailable or errors. */
+      function startGenericSensor(Ctor, onFail) {
+        var sensor;
+        try {
+          sensor = new Ctor({ frequency: 60 });
+        } catch (err) { onFail(); return; }
+        sensor.addEventListener('reading', function () {
+          var q = sensor.quaternion;
+          if (!q || q.length < 4) return;
+          var qx = q[0], qy = q[1], qz = q[2], qw = q[3];
+          /* Down vector in screen coords = -(third row of R(q)). The
+             sensor's default reference frame follows the screen, so no
+             extra rotation correction is needed. */
+          feedGravity(3,
+            -2 * (qx * qz - qy * qw),
+            -2 * (qy * qz + qx * qw),
+            -(1 - 2 * (qx * qx + qy * qy)),
+            true);
+        });
+        sensor.addEventListener('error', function () {
+          try { sensor.stop(); } catch (err) {}
+          sourceFailed(3);
+          onFail();
+        });
+        try { sensor.start(); } catch (err) { onFail(); }
+      }
+      if (typeof RelativeOrientationSensor !== 'undefined') {
+        startGenericSensor(RelativeOrientationSensor, function () {
+          if (typeof AbsoluteOrientationSensor !== 'undefined') {
+            startGenericSensor(AbsoluteOrientationSensor, function () {});
+          }
+        });
+      } else if (typeof AbsoluteOrientationSensor !== 'undefined') {
+        startGenericSensor(AbsoluteOrientationSensor, function () {});
+      }
+
+      /* 3) DeviceMotion gravity, as a last automatic source. */
+      if (typeof DeviceMotionEvent !== 'undefined') {
+        window.addEventListener('devicemotion', function (e) {
+          var a = e.accelerationIncludingGravity;
+          if (!a || a.x === null || a.y === null || a.z === null) return;
+          var m = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+          if (!m || m < 1) return;
+          /* Proper acceleration points up; down is its opposite. */
+          feedGravity(1, -a.x / m, -a.y / m, -a.z / m, false);
+        }, { passive: true });
+      }
+
+      /* Pointer fallback (desktop mouse, or touch-drag on the card when a
+         webview blocks the gyroscope). Ignored once the sensor is live. */
+      var rect = null, rectDirty = true;
+      function markDirty() { rectDirty = true; }
+      window.addEventListener('resize', markDirty, { passive: true });
+      window.addEventListener('scroll', markDirty, { passive: true });
+
+      window.addEventListener('pointermove', function (e) {
+        if (sensorLive) return;
+        if (rectDirty || !rect) {
+          rect = floatEl.getBoundingClientRect();
+          rectDirty = false;
+        }
+        if (e.pointerType === 'touch' &&
+            (e.clientX < rect.left || e.clientX > rect.right ||
+             e.clientY < rect.top || e.clientY > rect.bottom)) return;
+        var nx = clamp((e.clientX - (rect.left + rect.width / 2)) /
+          (rect.width * 0.9), -1, 1);
+        var ny = clamp((e.clientY - (rect.top + rect.height / 2)) /
+          (rect.height * 0.9), -1, 1);
+        setTarget(HOME.rx - ny * 11, HOME.ry + nx * 17);
+      }, { passive: true });
+
+      function restPointer() { if (!sensorLive) setTarget(REST.rx, REST.ry); }
+      document.addEventListener('mouseleave', restPointer);
+      window.addEventListener('pointerup', function (e) {
+        if (e.pointerType === 'touch') restPointer();
+      }, { passive: true });
+      window.addEventListener('pointercancel', restPointer, { passive: true });
+    }
+  })();
+</script>
+</body>
+</html>
