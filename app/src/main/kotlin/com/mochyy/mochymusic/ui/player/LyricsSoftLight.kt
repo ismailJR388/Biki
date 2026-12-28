@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -84,8 +86,8 @@ class LyricsBackdropBlend internal constructor(
         val fresh = Brush.verticalGradient(
             0f to Color.Transparent,
             0.004f to Color.Transparent,
-            topFadeEnd to Color.Black,
-            bottomFadeStart to Color.Black,
+            topFadeEnd to BikiPaper,
+            bottomFadeStart to BikiPaper,
             0.996f to Color.Transparent,
             1f to Color.Transparent,
             startY = startY,

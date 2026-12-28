@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.customize
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
@@ -97,7 +101,7 @@ fun PlayerBackgroundPreview(
         )
         return
     }
-    Box(modifier = modifier.background(Color(0xFF1A1A1C))) {
+    Box(modifier = modifier.background(bikiNeutral(Color(0xFF1A1A1C), Color(0xFFE5E5E3)))) {
         CoverGradientBackdrop(
             thumbnailUrl = thumbnailUrl,
             width = width,
@@ -118,7 +122,7 @@ private fun SolidBackground(pureBlack: Boolean, modifier: Modifier = Modifier) {
         androidx.core.graphics.ColorUtils.colorToHSL(seed.toArgb(), hsl)
         Color(androidx.core.graphics.ColorUtils.HSLToColor(floatArrayOf(hsl[0], (hsl[1] * 0.55f).coerceIn(0.08f, 0.34f), 0.14f)))
     }
-    val color by animateColorAsState(if (pureBlack) Color.Black else tint, tween(600), label = "solidBackground")
+    val color by animateColorAsState(if (pureBlack) BikiPaper else tint, tween(600), label = "solidBackground")
     Box(modifier = modifier.background(color))
 }
 
@@ -126,9 +130,9 @@ private fun SolidBackground(pureBlack: Boolean, modifier: Modifier = Modifier) {
 private fun DarkGradientBackground(modifier: Modifier = Modifier) {
     val brush = remember {
         Brush.verticalGradient(
-            0f to Color(0xFF2A2A2E),
-            0.55f to Color(0xFF1A1A1D),
-            1f to Color(0xFF0E0E10),
+            0f to bikiNeutral(Color(0xFF2A2A2E), Color(0xFFD5D5D1)),
+            0.55f to bikiNeutral(Color(0xFF1A1A1D), Color(0xFFE5E5E2)),
+            1f to bikiNeutral(Color(0xFF0E0E10), Color(0xFFF1F1EF)),
         )
     }
     Box(modifier = modifier.background(brush))
@@ -215,13 +219,13 @@ private fun Modifier.drawColorBlobs(
     val radii = FloatArray(colors.size) { index -> size.minDimension * (0.55f + 0.08f * (index % 3)) }
     val masks = List(colors.size) { index ->
         Brush.radialGradient(
-            colors = listOf(Color.White.copy(alpha = 0.55f), Color.Transparent),
+            colors = listOf(BikiInk.copy(alpha = 0.55f), Color.Transparent),
             center = Offset.Zero,
             radius = radii[index],
         )
     }
     val veil = Brush.verticalGradient(
-        listOf(Color.Black.copy(alpha = 0.10f), Color.Black.copy(alpha = 0.45f)),
+        listOf(BikiPaper.copy(alpha = 0.10f), BikiPaper.copy(alpha = 0.45f)),
     )
     onDrawBehind {
         drawRect(base)

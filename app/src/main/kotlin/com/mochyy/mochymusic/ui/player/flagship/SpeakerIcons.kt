@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -108,12 +110,12 @@ internal fun DrawScope.drawQuietSpeaker(body: Path, x: Float, cy: Float, h: Floa
     translate(x, cy - h / 2f) {
         scale(grow, grow, Offset(width / 2f, h / 2f)) {
             // the body steps back a little under the slash so the slash reads
-            drawPath(body, Color.White, alpha = alpha * (1f - 0.45f * mute))
+            drawPath(body, BikiInk, alpha = alpha * (1f - 0.45f * mute))
             if (mute > 0.002f) {
                 val from = Offset(-0.02f * h, -0.06f * h)
                 val to = Offset(0.7f * h, 1.06f * h)
                 drawLine(
-                    color = Color.White,
+                    color = BikiInk,
                     start = from,
                     end = from + (to - from) * mute,
                     strokeWidth = LineWidth * h,
@@ -142,7 +144,7 @@ internal fun DrawScope.drawLoudSpeaker(
     val pop = 1f + 0.12f * sin(PI.toFloat() * (echo / 0.35f).coerceIn(0f, 1f))
     translate(x, cy - h / 2f) {
         scale(grow * pop, grow * pop, Offset(width / 2f, h / 2f)) {
-            drawPath(body, Color.White, alpha = alpha)
+            drawPath(body, BikiInk, alpha = alpha)
             val centre = Offset(WaveCentreX * h, h / 2f)
             var outer = 0
             for (i in WaveRadii.indices) {
@@ -166,7 +168,7 @@ internal fun DrawScope.drawLoudSpeaker(
 private fun DrawScope.wave(centre: Offset, radius: Float, stroke: Stroke, alpha: Float) {
     if (alpha <= 0.002f) return
     drawArc(
-        color = Color.White,
+        color = BikiInk,
         startAngle = -WaveHalfAngle,
         sweepAngle = WaveHalfAngle * 2f,
         useCenter = false,

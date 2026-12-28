@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab.mixer
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -56,7 +59,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val CodeStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 19.sp, color = Color(0xFFE6E6EA))
+private val CodeStyle = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 19.sp, color = bikiNeutral(Color(0xFFE6E6EA), Color(0xFF191915)))
 
 @Composable
 fun LiveprogEditorScreen(
@@ -162,7 +165,7 @@ private fun CodeEditor(text: String, minHeight: Dp, onChange: (String) -> Unit) 
             value = text,
             onValueChange = onChange,
             textStyle = CodeStyle,
-            cursorBrush = SolidColor(Color.White),
+            cursorBrush = SolidColor(BikiInk),
             modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(end = 12.dp),
         )
     }

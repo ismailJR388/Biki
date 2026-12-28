@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -75,7 +77,7 @@ private fun rememberTapTrigger(action: NewAction): () -> Unit {
 /** The actions bring icons tinted for the old grey buttons; this draws them white whatever they ask for. */
 @Composable
 private fun WhiteIcon(size: Dp, icon: @Composable () -> Unit) {
-    val tint = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White
+    val tint = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: BikiInk
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier

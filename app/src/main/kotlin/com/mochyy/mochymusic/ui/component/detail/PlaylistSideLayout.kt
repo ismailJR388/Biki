@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.component.detail
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -173,7 +175,7 @@ private fun SideCover(
                 .drawWithCache {
                     val bg = background.value
                     val top = Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.34f),
+                        0f to BikiPaper.copy(alpha = 0.34f),
                         1f to Color.Transparent,
                         endY = size.height * 0.24f,
                     )

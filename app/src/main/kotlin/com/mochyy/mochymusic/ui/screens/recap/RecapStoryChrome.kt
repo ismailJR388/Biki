@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,14 +50,14 @@ internal fun RecapProgressBar(
                     .height(3.dp)
                     .drawBehind {
                         val r = CornerRadius(size.height / 2f)
-                        drawRoundRect(Color.White.copy(alpha = 0.28f), cornerRadius = r)
+                        drawRoundRect(BikiInk.copy(alpha = 0.28f), cornerRadius = r)
                         val active = activeIndex()
                         val fill = when {
                             i < active -> 1f
                             i > active -> 0f
                             else -> activeProgress().coerceIn(0f, 1f)
                         }
-                        if (fill > 0.002f) drawRoundRect(Color.White, size = Size(size.width * fill, size.height), cornerRadius = r)
+                        if (fill > 0.002f) drawRoundRect(BikiInk, size = Size(size.width * fill, size.height), cornerRadius = r)
                     },
             )
         }
@@ -74,7 +77,7 @@ internal fun RecapPausedPill(alpha: () -> Float, modifier: Modifier = Modifier) 
                 scaleY = sc
             }
             .clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.42f))
+            .background(BikiPaper.copy(alpha = 0.42f))
             .padding(horizontal = 12.dp, vertical = 5.dp),
     ) {
         Text(
@@ -82,7 +85,7 @@ internal fun RecapPausedPill(alpha: () -> Float, modifier: Modifier = Modifier) 
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 11.5.sp,
-            color = Color.White.copy(alpha = 0.92f),
+            color = BikiInk.copy(alpha = 0.92f),
         )
     }
 }
@@ -94,7 +97,7 @@ internal fun RecapHintOverlay(alpha: () -> Float, modifier: Modifier = Modifier)
         contentAlignment = Alignment.Center,
         modifier = modifier
             .graphicsLayer { this.alpha = alpha().coerceIn(0f, 1f) }
-            .background(Color.Black.copy(alpha = 0.68f)),
+            .background(BikiPaper.copy(alpha = 0.68f)),
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -120,7 +123,7 @@ private fun HintRow(label: String) {
         Icon(
             painter = painterResource(R.drawable.touch_hold),
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.72f),
+            tint = BikiInk.copy(alpha = 0.72f),
             modifier = Modifier.size(30.dp),
         )
         Text(
@@ -128,7 +131,7 @@ private fun HintRow(label: String) {
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 15.sp,
-            color = Color.White.copy(alpha = 0.90f),
+            color = BikiInk.copy(alpha = 0.90f),
         )
     }
 }

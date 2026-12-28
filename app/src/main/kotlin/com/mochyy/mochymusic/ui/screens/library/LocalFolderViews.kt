@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import androidx.compose.ui.graphics.Color
+
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -137,7 +141,7 @@ internal fun LocalFolderTreeItem(
     }
 }
 
-private val TreeGuide = androidx.compose.ui.graphics.Color(0xFF26262A)
+private val TreeGuide  get() = bikiNeutral(Color(0xFF26262A), Color(0xFFD9D9D5))
 
 // a folder in the every folder list, with where it sits so two folders called singles tell apart
 @Composable

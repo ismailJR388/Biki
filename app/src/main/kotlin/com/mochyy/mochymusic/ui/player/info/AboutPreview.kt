@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -72,7 +74,7 @@ fun AboutPreviewCard(about: SongAbout, onOpen: () -> Unit) {
                     }
                     shownText != null -> Text(
                         text = shownText,
-                        color = Color.White,
+                        color = BikiInk,
                         fontSize = 14.sp,
                         lineHeight = PreviewLineHeight,
                         fontWeight = FontWeight.SemiBold,

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.devspace
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -48,7 +50,7 @@ import kotlin.math.floor
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.theme.CircleShape
 
-internal val DevBarButtonFill = Color.White.copy(alpha = 0.22f)
+internal val DevBarButtonFill  get() = BikiInk.copy(alpha = 0.22f)
 private val PickerHeight = 36.dp
 
 @Composable
@@ -82,7 +84,7 @@ internal fun DevPersonPicker(
                 val left = lerp(from.left, to.left, t)
                 val right = lerp(from.right, to.right, t)
                 drawRoundRect(
-                    color = Color.White.copy(alpha = 0.14f + 0.2f * openness),
+                    color = BikiInk.copy(alpha = 0.14f + 0.2f * openness),
                     topLeft = Offset(left, from.top),
                     size = Size(right - left, from.height),
                     cornerRadius = CornerRadius(from.height / 2f),
@@ -96,7 +98,7 @@ internal fun DevPersonPicker(
                         .padding(horizontal = 4.dp)
                         .width(1.dp)
                         .height(14.dp)
-                        .background(Color.White.copy(alpha = 0.55f)),
+                        .background(BikiInk.copy(alpha = 0.55f)),
                 )
             }
             Row(
@@ -119,7 +121,7 @@ internal fun DevPersonPicker(
                 ) {
                     Text(
                         person.name,
-                        style = devText(13f, FontWeight.Bold, Color.White, -0.4f),
+                        style = devText(13f, FontWeight.Bold, BikiInk, -0.4f),
                         maxLines = 1,
                         modifier = Modifier.padding(start = 7.dp, end = 11.dp),
                     )

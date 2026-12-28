@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
@@ -59,7 +61,7 @@ fun LabBars(
     spectrum: LabSpectrum,
     hidden: State<Boolean>,
     modifier: Modifier = Modifier,
-    color: Color = Color(0xFF4C4C52),
+    color: Color = bikiNeutral(Color(0xFF4C4C52), Color(0xFFB3B3AD)),
     resolution: Float = 1f,
     depth: Float = 0f,
     /** how much of each bar's slot it fills */

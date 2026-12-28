@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -35,13 +37,13 @@ internal val LabCardBottom = 18.dp
 
 internal val LabCardWidth = 128.dp
 internal val LabCardHeight = 186.dp
-internal val LabCardBars = Color(0xFF5A5A60)
-internal val LabCardInk = Color(0xFF7E7E84)
+internal val LabCardBars  get() = bikiNeutral(Color(0xFF5A5A60), Color(0xFFA5A59F))
+internal val LabCardInk  get() = bikiNeutral(Color(0xFF7E7E84), Color(0xFF81817B))
 
 private val CardShape by squarable { RoundedCornerShape(26.dp) }
-private val CardColor = Color(0xFF1C1C1F)
-private val CardEdge = Color(0xFF36363C)
-private val PanelColor = Color(0xFF141416)
+private val CardColor  get() = bikiNeutral(Color(0xFF1C1C1F), Color(0xFFE3E3E0))
+private val CardEdge  get() = bikiNeutral(Color(0xFF36363C), Color(0xFFC9C9C3))
+private val PanelColor  get() = bikiNeutral(Color(0xFF141416), Color(0xFFEBEBE9))
 
 /** the card itself, before what's on it */
 @Composable
@@ -81,7 +83,7 @@ internal fun LabCardFace(
                 // a long name gets smaller rather than cut, loudness still fits
                 fontSize = (20f * (7f / label.length).coerceAtMost(1f)).coerceAtLeast(13f).sp,
                 letterSpacing = (-0.01).em,
-                color = Color(0xFFA2A2A8),
+                color = bikiNeutral(Color(0xFFA2A2A8), Color(0xFF5D5D57)),
                 maxLines = 1,
                 softWrap = false,
                 modifier = Modifier.padding(horizontal = 4.dp),

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -119,12 +122,12 @@ fun OnDeviceIcon(modifier: Modifier = Modifier, size: Dp = 17.dp) {
         contentAlignment = Alignment.Center,
         modifier = modifier
             .size(size)
-            .background(Color.White.copy(alpha = 0.45f), CircleShape),
+            .background(BikiInk.copy(alpha = 0.45f), CircleShape),
     ) {
         Icon(
             painter = painterResource(R.drawable.arrow_downward),
             contentDescription = stringResource(R.string.pc_on_this_device),
-            tint = Color.Black.copy(alpha = 0.8f),
+            tint = BikiPaper.copy(alpha = 0.8f),
             modifier = Modifier.size(size * 0.7f),
         )
     }

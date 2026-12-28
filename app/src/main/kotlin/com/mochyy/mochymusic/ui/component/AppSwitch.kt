@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -30,7 +33,7 @@ private val TrackWidth = 52.dp
 private val TrackHeight = 32.dp
 private val ThumbSize = 24.dp
 private val ThumbInset = (TrackHeight - ThumbSize) / 2
-private val Grey = Color(0xFF8E8E93)
+private val Grey  get() = bikiNeutral(Color(0xFF8E8E93), Color(0xFF71716C))
 private val SwitchSpec = tween<Float>(150)
 
 @Composable
@@ -60,7 +63,7 @@ fun AppSwitch(
         else -> Grey.copy(alpha = 0.45f * alpha)
     }
     val thumbOff = if (line != null) line.copy(alpha = 0.4f * alpha) else Grey.copy(alpha = alpha)
-    val thumbOn = if (line != null) line.copy(alpha = alpha) else Color.White.copy(alpha = alpha)
+    val thumbOn = if (line != null) line.copy(alpha = alpha) else BikiInk.copy(alpha = alpha)
 
     Box(
         modifier = modifier

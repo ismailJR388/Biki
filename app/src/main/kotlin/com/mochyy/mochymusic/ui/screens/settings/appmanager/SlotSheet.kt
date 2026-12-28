@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.appmanager
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -104,7 +106,7 @@ private fun SlotSheetContent(
             Spacer(Modifier.height(4.dp))
             Text(
                 stringResource(R.string.slot_add),
-                fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White,
+                fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = BikiInk,
                 modifier = Modifier.padding(start = 4.dp),
             )
             view.addable.forEach { row ->

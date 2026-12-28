@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -48,7 +50,7 @@ fun FadeInCover(
             }
         },
         modifier = modifier
-            .then(if (LookTheme.noGrey) Modifier.background(LookTheme.placeholderFill(androidx.compose.ui.graphics.Color.Black)) else Modifier)
+            .then(if (LookTheme.noGrey) Modifier.background(LookTheme.placeholderFill(BikiPaper)) else Modifier)
             .lookCover()
             .then(if (border != null) Modifier.border(border) else Modifier)
             // modulate alpha directly so scrolling covers never allocate dozens of offscreen render targets

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
@@ -127,7 +130,7 @@ fun MorphingSongInfo(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 softWrap = false,
-                color = Color.White,
+                color = BikiInk,
                 // as wide as the header holds once shrunk, so a title too long for it still scrolls
                 modifier = Modifier
                     .width(headerWidth / titleEndScale)
@@ -150,7 +153,7 @@ fun MorphingSongInfo(
                     style = artistStyle,
                     maxLines = 1,
                     softWrap = false,
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = BikiInk.copy(alpha = 0.7f),
                     modifier = Modifier
                         .width(headerWidth / artistEndScale)
                         .graphicsLayer {
@@ -175,7 +178,7 @@ fun MorphingSongInfo(
 /** The fade at the end of the title's window, built again only when the window's width changes. */
 private class TitleWindow {
     private var width = -1f
-    private var brush: Brush = Brush.horizontalGradient(listOf(Color.Black, Color.Black))
+    private var brush: Brush = Brush.horizontalGradient(listOf(BikiPaper, BikiPaper))
 
     private var fade = -1f
 
@@ -184,7 +187,7 @@ private class TitleWindow {
             width = shownWidth
             fade = fadePx
             brush = Brush.horizontalGradient(
-                0f to Color.Black,
+                0f to BikiPaper,
                 1f to Color.Transparent,
                 startX = (shownWidth - fadePx).coerceAtLeast(0f),
                 endX = shownWidth.coerceAtLeast(1f),

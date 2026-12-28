@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -68,7 +72,7 @@ fun ModuleChartScreen(
     // a ranked list of plain rows, numbered, its name the only words above it
     val rows = remember(list) { list.withIndex().toList() }
 
-    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(BikiPaper), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().widthIn(max = ChartMaxWidth),
             contentPadding = PaddingValues(top = statusTop + 24.dp, bottom = 140.dp),
@@ -76,7 +80,7 @@ fun ModuleChartScreen(
             item(key = "head", contentType = "head") {
                 Text(
                     kind?.let { stringResource(R.string.module_store_chart_in, stringResource(chart.label), stringResource(it.storeLabel)) } ?: stringResource(chart.label),
-                    color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-1).sp,
+                    color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-1).sp,
                     modifier = Modifier.padding(horizontal = StorePadding).padding(bottom = 18.dp),
                 )
             }
@@ -116,9 +120,9 @@ private fun RankNumber(place: Int, width: Dp = 38.dp) {
         place.toString(),
         color = when (place) {
             1 -> Color(0xFFF2D14B)
-            2 -> Color(0xFFE3E3E8)
+            2 -> bikiNeutral(Color(0xFFE3E3E8), Color(0xFF1C1C17))
             3 -> Color(0xFFE6A26B)
-            else -> Color.White.copy(alpha = 0.35f)
+            else -> BikiInk.copy(alpha = 0.35f)
         },
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Black,
@@ -167,7 +171,7 @@ internal val StoreChart.blurb: Int
 /** the colour a chart wears on its tile and its page */
 internal val StoreChart.tint: Color
     get() = when (this) {
-        StoreChart.TopPicks -> Color(0xFFFFFFFF)
+        StoreChart.TopPicks -> bikiNeutral(Color(0xFFFFFFFF), Color(0xFF000000))
         StoreChart.Popular -> Color(0xFFFF8AD8)
         StoreChart.MustHave -> Color(0xFF69F0AE)
         StoreChart.HiRes -> Color(0xFF7CB8FF)

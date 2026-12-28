@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,7 +58,7 @@ private fun PassBlockersOfferContent(blockers: Set<PassBlocker>) {
         Text(
             stringResource(R.string.audiopass_offer_title),
             fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 28.sp,
-            letterSpacing = (-0.6).sp, color = Color.White,
+            letterSpacing = (-0.6).sp, color = BikiInk,
         )
         Spacer(Modifier.height(8.dp))
         Text(
@@ -67,11 +69,11 @@ private fun PassBlockersOfferContent(blockers: Set<PassBlocker>) {
         Spacer(Modifier.height(14.dp))
         PassBlocker.entries.filter { it in blockers }.forEach { blocker ->
             Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(6.dp).clip(CircleShape).background(Color.White))
+                Box(Modifier.size(6.dp).clip(CircleShape).background(BikiInk))
                 Spacer(Modifier.width(10.dp))
                 Text(
                     stringResource(blocker.label),
-                    fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White,
+                    fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk,
                 )
             }
         }

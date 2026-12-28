@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -74,7 +76,7 @@ private fun RankedScene(
     progress: () -> Float,
 ) {
     val density = LocalDensity.current
-    val muted = Color.White.copy(alpha = 0.7f)
+    val muted = BikiInk.copy(alpha = 0.7f)
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val m = Mock(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
 

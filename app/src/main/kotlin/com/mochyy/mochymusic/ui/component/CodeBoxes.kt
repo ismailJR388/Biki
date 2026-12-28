@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -62,7 +65,7 @@ fun CodeBoxes(
     length: Int = 6,
     masked: Boolean = false,
     splitAfter: Int = 0,
-    boxColor: Color = Color(0xFF2A2A2E),
+    boxColor: Color = bikiNeutral(Color(0xFF2A2A2E), Color(0xFFD5D5D1)),
     outlined: Boolean = true,
     enabled: Boolean = true,
 ) {
@@ -131,13 +134,13 @@ private fun CodeBox(digit: Char?, active: Boolean, masked: Boolean, color: Color
         label = "codeBoxPop",
     )
     val boxShape = RoundedCornerShape(14.dp)
-    val fill = if (outlined) color else lerp(color, Color.White, 0.09f * ring)
+    val fill = if (outlined) color else lerp(color, BikiInk, 0.09f * ring)
     Box(
         modifier
             .aspectRatio(0.8f)
             .clip(boxShape)
             .background(fill)
-            .then(if (outlined) Modifier.border(1.5.dp, Color.White.copy(alpha = 0.06f + 0.68f * ring), boxShape) else Modifier),
+            .then(if (outlined) Modifier.border(1.5.dp, BikiInk.copy(alpha = 0.06f + 0.68f * ring), boxShape) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         if (digit != null) {
@@ -151,9 +154,9 @@ private fun CodeBox(digit: Char?, active: Boolean, masked: Boolean, color: Color
                 contentAlignment = Alignment.Center,
             ) {
                 if (masked) {
-                    Box(Modifier.size(12.dp).clip(CircleShape).background(Color.White))
+                    Box(Modifier.size(12.dp).clip(CircleShape).background(BikiInk))
                 } else {
-                    Text(digit.toString(), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = Color.White)
+                    Text(digit.toString(), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = BikiInk)
                 }
             }
         }

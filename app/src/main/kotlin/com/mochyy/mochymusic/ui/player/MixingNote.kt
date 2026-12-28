@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -41,11 +44,11 @@ import kotlin.math.min
 internal val NoteTextStyle = TextStyle(fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.Medium)
 
 /** quieter than the artist line (white at 0.7) */
-internal val NoteColor = Color.White.copy(alpha = 0.45f)
+internal val NoteColor  get() = BikiInk.copy(alpha = 0.45f)
 
 /** a faint dark halo behind the like note, so it still reads over a bright cover */
 internal fun noteShadow(density: Density): Shadow = with(density) {
-    Shadow(color = Color.Black.copy(alpha = 0.42f), offset = Offset(0f, 0.5.dp.toPx()), blurRadius = 4.dp.toPx())
+    Shadow(color = BikiPaper.copy(alpha = 0.42f), offset = Offset(0f, 0.5.dp.toPx()), blurRadius = 4.dp.toPx())
 }
 
 /** the mixing note: a soft light drifts through it letter by letter, brightening each one with a bloom like the lyrics' sweep, then rests and goes again; it blurs in and out as it shows and hides */
@@ -59,7 +62,7 @@ internal fun MixingNote(text: String, shown: Float, active: () -> Boolean) {
     val bloom = remember(density) { blurEffectForRadius(with(density) { BloomBlur.toPx() }) }
     val fallbackGlows = remember(density) {
         val blur = with(density) { 4.dp.toPx() }
-        Array(GlowLevels) { Shadow(Color.White.copy(alpha = 0.75f * (it + 1) / GlowLevels), Offset.Zero, blur) }
+        Array(GlowLevels) { Shadow(BikiInk.copy(alpha = 0.75f * (it + 1) / GlowLevels), Offset.Zero, blur) }
     }
     // held while the player isn't open: nobody sees it, and it would draw a frame every few ms for nothing
     val held by remember { derivedStateOf { !active() } }
@@ -95,14 +98,14 @@ internal fun MixingNote(text: String, shown: Float, active: () -> Boolean) {
                     .graphicsLayer { renderEffect = if (head.value < HeadDark) bloom else null },
             ) {
                 drawLetters(layout, head.value) { letter, glow ->
-                    if (glow > 0.02f) drawText(letter.text, color = Color.White, alpha = BloomAlpha * glow)
+                    if (glow > 0.02f) drawText(letter.text, color = BikiInk, alpha = BloomAlpha * glow)
                 }
             }
         }
         Canvas(Modifier.matchParentSize()) {
             drawLetters(layout, head.value) { letter, glow ->
                 val shadow = if (bloom == null && glow > 0.03f) fallbackGlows[(glow * GlowLevels).toInt().coerceIn(0, GlowLevels - 1)] else null
-                drawText(letter.text, color = lerp(NoteColor, Color.White, glow), shadow = shadow)
+                drawText(letter.text, color = lerp(NoteColor, BikiInk, glow), shadow = shadow)
             }
         }
     }

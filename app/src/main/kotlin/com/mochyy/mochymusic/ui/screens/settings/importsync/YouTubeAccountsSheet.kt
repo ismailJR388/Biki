@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -50,7 +53,7 @@ import com.mochyy.mochymusic.ui.screens.setup.onboarding.Onb
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.viewmodels.ImportSyncViewModel
 
-private val RowStrip = Color(0xFF4F4F4F)
+private val RowStrip  get() = bikiNeutral(Color(0xFF4F4F4F), Color(0xFFB0B0B0))
 
 // the channels this youtube login can act as, in the profile sheet's look; a tap switches and the sheet closes
 fun PopupSheetState.showYouTubeAccountsSheet(viewModel: ImportSyncViewModel) {
@@ -74,7 +77,7 @@ private fun ColumnScope.YouTubeAccountsList(viewModel: ImportSyncViewModel, onSw
     ) {
         Text(
             stringResource(R.string.yt_accounts_title),
-            color = Color.White,
+            color = BikiInk,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 2.dp, bottom = 14.dp),
@@ -82,7 +85,7 @@ private fun ColumnScope.YouTubeAccountsList(viewModel: ImportSyncViewModel, onSw
         val list = accounts
         when {
             list == null -> Box(Modifier.fillMaxWidth().height(84.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
+                CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
             }
             list.isEmpty() -> Text(
                 stringResource(R.string.yt_accounts_none),
@@ -128,13 +131,13 @@ private fun AccountRow(account: CatalogAccount, busy: Boolean, onClick: (() -> U
         Spacer(Modifier.width(16.dp))
         Box(contentAlignment = Alignment.Center) {
             AccountCircle(account.thumbnailUrl, account.name, 50.dp)
-            if (busy) CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
+            if (busy) CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(20.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 account.name,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -155,7 +158,7 @@ private fun AccountRow(account: CatalogAccount, busy: Boolean, onClick: (() -> U
             Icon(
                 painterResource(R.drawable.check),
                 contentDescription = stringResource(R.string.yt_accounts_current_cd),
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(12.dp))

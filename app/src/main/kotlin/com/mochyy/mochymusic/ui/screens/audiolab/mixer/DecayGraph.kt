@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab.mixer
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -185,7 +187,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.handle(x: Float, he
     drawLine(color.copy(alpha = 0.45f), Offset(x, 0f), Offset(x, height), strokeWidth = 1.dp.toPx())
     val r = 7.dp.toPx()
     val at = Offset(x.coerceIn(r, size.width - r), r + 2.dp.toPx())
-    drawCircle(Color(0xFF0E0E10), r, at)
+    drawCircle(bikiNeutral(Color(0xFF0E0E10), Color(0xFFF1F1EF)), r, at)
     drawCircle(color, r, at, style = Stroke(2.dp.toPx()))
     if (solid) drawCircle(color, r * 0.45f, at)
 }

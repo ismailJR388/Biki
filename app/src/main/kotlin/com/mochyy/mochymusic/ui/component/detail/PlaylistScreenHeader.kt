@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.component.detail
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -83,7 +86,7 @@ fun PlaylistScreenHeader(
         label = "PlaylistHeaderColor",
     )
 
-    val contentColor = if (animatedColor.luminance() > 0.5f) Color.Black else Color.White
+    val contentColor = if (animatedColor.luminance() > 0.5f) BikiPaper else BikiInk
 
     val headerHeight = (LocalConfiguration.current.screenHeightDp * 0.55f).dp
 
@@ -136,7 +139,7 @@ fun PlaylistScreenHeader(
                 .graphicsLayer { alpha = headerContentAlpha }
                 .background(
                     Brush.verticalGradient(
-                        0.0f to Color.Black.copy(alpha = 0.25f),
+                        0.0f to BikiPaper.copy(alpha = 0.25f),
                         0.2f to Color.Transparent,
                         0.6f to Color.Transparent,
                         0.85f to animatedColor.copy(alpha = 0.7f),

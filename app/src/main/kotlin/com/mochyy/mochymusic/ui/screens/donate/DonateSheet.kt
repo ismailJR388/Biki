@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.donate
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -114,7 +117,7 @@ private fun DonateSheetContent() {
                 lineHeight = 40.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-1.2).sp,
-                color = Color.White,
+                color = BikiInk,
             )
             Spacer(Modifier.height(4.dp))
             Text(
@@ -138,7 +141,7 @@ private fun DonateSheetContent() {
                     subtitle = stringResource(R.string.donate_sociabuzz_desc),
                     icon = R.drawable.link,
                     iconSize = 16.dp,
-                    iconTint = Color.Black,
+                    iconTint = BikiPaper,
                     onClick = { context.openUrl(SocialBuzzUrl) },
                 )
                 DonateLinkRow(
@@ -192,7 +195,7 @@ private fun DonateLinkRow(
                 Modifier
                     .size(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color.White),
+                    .background(BikiInk),
         ) {
             Icon(
                 painter = painterResource(icon),
@@ -208,14 +211,14 @@ private fun DonateLinkRow(
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-0.3).sp,
-                color = Color.White.copy(alpha = 0.88f),
+                color = BikiInk.copy(alpha = 0.88f),
             )
             if (subtitle != null) {
                 Text(
                     text = subtitle,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.White.copy(alpha = 0.45f),
+                    color = BikiInk.copy(alpha = 0.45f),
                 )
             }
         }

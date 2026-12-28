@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab.mixer
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -125,10 +128,10 @@ fun FxKnobControl(
             val sweep = SweepDegrees * abs(fraction - zero)
             if (sweep > 0.5f) drawArc(accent, from, sweep, false, topLeft, arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
             val radius = this.size.minDimension / 2 - inset - stroke * 2.2f
-            drawCircle(Color(0xFF2A2A2F), radius)
+            drawCircle(bikiNeutral(Color(0xFF2A2A2F), Color(0xFFD5D5D0)), radius)
             val angle = Math.toRadians((StartDegrees + SweepDegrees * fraction).toDouble())
             val tip = Offset(center.x + cos(angle).toFloat() * radius * 0.78f, center.y + sin(angle).toFloat() * radius * 0.78f)
-            drawLine(Color.White, center + (tip - center) * 0.35f, tip, strokeWidth = 2.6.dp.toPx(), cap = StrokeCap.Round)
+            drawLine(BikiInk, center + (tip - center) * 0.35f, tip, strokeWidth = 2.6.dp.toPx(), cap = StrokeCap.Round)
         }
         Spacer(Modifier.height(6.dp))
         Text(

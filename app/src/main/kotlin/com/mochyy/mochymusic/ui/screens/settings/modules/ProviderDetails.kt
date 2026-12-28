@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -43,7 +46,7 @@ internal fun ProviderDetails(entry: ModuleEntry) {
         val prefs = remember(context) { context.getSharedPreferences("web_updates", android.content.Context.MODE_PRIVATE) }
         var enabled by remember(entry.id) { mutableStateOf(prefs.getBoolean(entry.id, false)) }
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.module_auto_web), color = Color.White, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.module_auto_web), color = BikiInk, modifier = Modifier.weight(1f))
             androidx.compose.material3.Switch(checked = enabled, onCheckedChange = {
                 enabled = it
                 prefs.edit().putBoolean(entry.id, it).apply()
@@ -52,9 +55,9 @@ internal fun ProviderDetails(entry: ModuleEntry) {
     }
     if (support != null) {
         Text(stringResource(R.string.module_support_title, entry.module.info.name),
-            color = Color.White, fontWeight = FontWeight.SemiBold,
+            color = BikiInk, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(top = 10.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp))
-                .background(Color.White.copy(alpha = 0.1f)).clickable { ModuleSupport.open(entry.module) }.padding(18.dp))
+                .background(BikiInk.copy(alpha = 0.1f)).clickable { ModuleSupport.open(entry.module) }.padding(18.dp))
     }
     var expanded by remember(entry.module) { mutableStateOf(false) }
     val overlay = com.mochyy.mochymusic.ui.component.LocalZoomOutOverlayState.current
@@ -68,7 +71,7 @@ internal fun ProviderDetails(entry: ModuleEntry) {
                 Spacer(Modifier.height(20.dp))
                 Text(
                     stringResource(R.string.module_allow_host_detail, entry.module.info.name, host),
-                    color = Color.White.copy(alpha = 0.88f), fontSize = 14.sp, lineHeight = 20.sp,
+                    color = BikiInk.copy(alpha = 0.88f), fontSize = 14.sp, lineHeight = 20.sp,
                     textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(24.dp))
@@ -84,25 +87,25 @@ internal fun ProviderDetails(entry: ModuleEntry) {
         }
     }
     Column(Modifier.padding(vertical = 10.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp))
-        .background(Color.White.copy(alpha = 0.08f)).clickable {
+        .background(BikiInk.copy(alpha = 0.08f)).clickable {
             expanded = !expanded
             permissions = ModuleTraffic.hosts(entry.id)
         }.padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.module_traffic), fontWeight = FontWeight.SemiBold, color = Color.White,
+            Text(stringResource(R.string.module_traffic), fontWeight = FontWeight.SemiBold, color = BikiInk,
                 modifier = Modifier.weight(1f))
-            Text(if (expanded) "−" else "+", fontSize = 21.sp, color = Color.White)
+            Text(if (expanded) "−" else "+", fontSize = 21.sp, color = BikiInk)
         }
         val hosts = ModuleTraffic.recent(entry.id)
         Text(if (hosts.isEmpty()) stringResource(R.string.module_traffic_empty)
             else hosts.take(if (expanded) 8 else 1).joinToString("\n"),
-            fontSize = 13.sp, color = Color.White.copy(alpha = 0.7f))
+            fontSize = 13.sp, color = BikiInk.copy(alpha = 0.7f))
         if (expanded && permissions.isNotEmpty()) {
-            Text(stringResource(R.string.module_network_permissions), color = Color.White,
+            Text(stringResource(R.string.module_network_permissions), color = BikiInk,
                 fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 16.dp))
             permissions.forEach { (host, allowed) ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(host, modifier = Modifier.weight(1f), color = Color.White, fontSize = 14.sp)
+                    Text(host, modifier = Modifier.weight(1f), color = BikiInk, fontSize = 14.sp)
                     androidx.compose.material3.Switch(checked = allowed, onCheckedChange = { on ->
                         if (on) askToAllow(host) else {
                             ModuleTraffic.setAllowed(entry.id, host, false, policyKey)
@@ -151,17 +154,17 @@ internal fun ProviderSupportPrompt(busy: Boolean) {
             if (icon != null) coil3.compose.AsyncImage(model = icon, contentDescription = null,
                 modifier = Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)))
             else ModuleLogo(module.info.id, module.info.name, size = 64)
-            Text(stringResource(R.string.module_support_title, module.info.name), color = Color.White,
+            Text(stringResource(R.string.module_support_title, module.info.name), color = BikiInk,
                 fontWeight = FontWeight.Bold, fontSize = 20.sp, textAlign = TextAlign.Center)
-            config.message?.take(320)?.let { Text(it, color = Color.White, textAlign = TextAlign.Center) }
+            config.message?.take(320)?.let { Text(it, color = BikiInk, textAlign = TextAlign.Center) }
             Text(config.label?.take(48).orEmpty().ifBlank { stringResource(R.string.module_support_visit, destination.host) },
-                fontWeight = FontWeight.Bold, color = Color.Black, textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color.White).clickable {
+                fontWeight = FontWeight.Bold, color = BikiPaper, textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(BikiInk).clickable {
                     shown = null
                     uri.safeOpenUri(context, destination.toString())
                 }.padding(16.dp))
             Text(destination.host, color = Color.LightGray, fontSize = 13.sp)
-            Text(stringResource(R.string.module_support_later), color = Color.White,
+            Text(stringResource(R.string.module_support_later), color = BikiInk,
                 modifier = Modifier.clickable { shown = null }.padding(10.dp))
             if (!request.manual) Text(stringResource(R.string.module_support_mute), color = Color.LightGray,
                 modifier = Modifier.clickable {

@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -151,7 +154,7 @@ private fun StyleOverlayPage(
                 },
         ) {
             if (hideHeader || LookTheme.noCoverTint || LookTheme.noGrey) {
-                Box(Modifier.fillMaxSize().background(LookTheme.background ?: Color.Black))
+                Box(Modifier.fillMaxSize().background(LookTheme.background ?: BikiPaper))
             } else {
                 com.mochyy.mochymusic.ui.player.customize.PlayerBackgroundPreview(
                     style = backgroundStyle,
@@ -193,7 +196,7 @@ private fun StyleOverlayPage(
                         modifier = Modifier
                             .size(LyricsHeaderArtSize)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(LookTheme.placeholderFill(Color.White.copy(alpha = 0.08f))),
+                            .background(LookTheme.placeholderFill(BikiInk.copy(alpha = 0.08f))),
                     )
                     androidx.compose.foundation.layout.Spacer(Modifier.size(18.dp))
                     Column(Modifier.weight(1f)) {
@@ -201,14 +204,14 @@ private fun StyleOverlayPage(
                             track.title,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 19.sp, letterSpacing = (-0.03).em, color = LookTheme.ink ?: Color.White),
+                            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 19.sp, letterSpacing = (-0.03).em, color = LookTheme.ink ?: BikiInk),
                         )
                         if (track.artist.isNotBlank()) {
                             Text(
                                 track.artist,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, letterSpacing = (-0.02).em, color = LookTheme.muted ?: Color.White.copy(alpha = 0.6f)),
+                                style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, letterSpacing = (-0.02).em, color = LookTheme.muted ?: BikiInk.copy(alpha = 0.6f)),
                             )
                         }
                     }

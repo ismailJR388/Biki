@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -59,7 +62,7 @@ internal fun ModuleAppBackground(currentRoute: String?, modifier: Modifier = Mod
             }
         }
         if (active.background.dim > 0f) {
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = active.background.dim)))
+            Box(Modifier.fillMaxSize().background(BikiPaper.copy(alpha = active.background.dim)))
         }
     }
 }
@@ -92,7 +95,7 @@ internal fun PageBackgroundLayer(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )
-            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = background.dim)))
+            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(BikiPaper.copy(alpha = background.dim)))
         }
         is PageBackground.SubjectCover -> {
             val url = subjectCover ?: return
@@ -106,7 +109,7 @@ internal fun PageBackgroundLayer(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
             )
-            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = background.dim)))
+            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(BikiPaper.copy(alpha = background.dim)))
         }
         is PageBackground.PlayingCover -> {
             val connection = LocalPlayerConnection.current
@@ -124,9 +127,9 @@ internal fun PageBackgroundLayer(
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
-                Box(Modifier.fillMaxSize().background(Color.Black))
+                Box(Modifier.fillMaxSize().background(BikiPaper))
             }
-            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = background.dim)))
+            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(BikiPaper.copy(alpha = background.dim)))
         }
         is PageBackground.Ambient -> {
             val art = LocalArtworkColor.current
@@ -136,12 +139,12 @@ internal fun PageBackgroundLayer(
                     listOf(
                         primary.copy(alpha = 0.55f),
                         primary.copy(alpha = 0.22f),
-                        Color(0xFF0A0A0C),
+                        bikiNeutral(Color(0xFF0A0A0C), Color(0xFFF5F5F3)),
                     )
                 )
             }
             Box(Modifier.fillMaxSize().background(brush))
-            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = background.dim)))
+            if (background.dim > 0f) Box(Modifier.fillMaxSize().background(BikiPaper.copy(alpha = background.dim)))
         }
         is PageBackground.SubjectPalette -> {
             PagePaletteBackdrop(coverUrl = subjectCover, wash = background.wash)
@@ -162,7 +165,7 @@ internal fun PageBackgroundLayer(
 }
 
 internal fun pageBackgroundBrush(colors: List<Color>, gradient: GradientKind = GradientKind.Vertical): Brush {
-    if (colors.isEmpty()) return SolidColor(Color.Black)
+    if (colors.isEmpty()) return SolidColor(BikiPaper)
     if (colors.size == 1) return SolidColor(colors[0])
     return when (gradient) {
         GradientKind.Vertical -> Brush.verticalGradient(colors)

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.update
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Rect
@@ -54,8 +56,8 @@ fun VersionRing(
     scrollProgress: () -> Float = { 0f },
     radius: Dp = 140.dp,
     band: Dp = 46.dp,
-    ringColor: Color = Color.White.copy(alpha = 0.08f),
-    textColor: Color = Color.White.copy(alpha = 0.3f),
+    ringColor: Color = BikiInk.copy(alpha = 0.08f),
+    textColor: Color = BikiInk.copy(alpha = 0.3f),
     turnMillis: Int = 26_000,
 ) {
     val canBlur = rememberElementBlurAvailable()

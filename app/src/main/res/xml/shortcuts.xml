@@ -8,7 +8,7 @@
         <intent
             android:action="com.mochyy.mochymusic.action.SEARCH"
             android:targetClass="com.mochyy.mochymusic.MainActivity"
-            android:targetPackage="com.mochy.mochymusic" />
+            android:targetPackage="com.alvi.biki" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -18,7 +18,7 @@
         <intent
             android:action="com.mochyy.mochymusic.action.LIBRARY"
             android:targetClass="com.mochyy.mochymusic.MainActivity"
-            android:targetPackage="com.mochy.mochymusic" />
+            android:targetPackage="com.alvi.biki" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -28,6 +28,6 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.mochyy.mochymusic.ui.screens.chylog.ChyLogsActivity"
-            android:targetPackage="com.mochy.mochymusic" />
+            android:targetPackage="com.alvi.biki" />
     </shortcut>
 </shortcuts>

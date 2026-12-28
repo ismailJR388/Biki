@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -141,11 +143,11 @@ private fun ModuleMenuRow(title: String, picture: Any?, enabled: Boolean, onClic
                 alpha = alpha,
             )
         } else {
-            SheetIcon(R.drawable.puzzle, tint = Color.White.copy(alpha = alpha))
+            SheetIcon(R.drawable.puzzle, tint = BikiInk.copy(alpha = alpha))
         }
         Spacer(Modifier.width(14.dp))
         Text(
-            title, color = Color.White.copy(alpha = alpha), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+            title, color = BikiInk.copy(alpha = alpha), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
     }

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.mixit
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -73,14 +75,14 @@ internal fun MixItTransitionConnectorRow(
                     modifier = Modifier
                         .size(if (isCustom) 7.dp else 5.dp)
                         .clip(CircleShape)
-                        .background(if (isCustom) MixItColors.Gold else Color.White.copy(alpha = 0.35f)),
+                        .background(if (isCustom) MixItColors.Gold else BikiInk.copy(alpha = 0.35f)),
                 )
                 Text(
                     text = label,
                     fontFamily = InterFontFamily,
                     fontWeight = if (isCustom) FontWeight.SemiBold else FontWeight.Medium,
                     fontSize = 11.5.sp,
-                    color = if (isCustom) MixItColors.GoldBright else Color.White.copy(alpha = 0.58f),
+                    color = if (isCustom) MixItColors.GoldBright else BikiInk.copy(alpha = 0.58f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -89,7 +91,7 @@ internal fun MixItTransitionConnectorRow(
                         text = cueSummary,
                         fontFamily = FontFamily.Monospace,
                         fontSize = 10.sp,
-                        color = Color.White.copy(alpha = 0.45f),
+                        color = BikiInk.copy(alpha = 0.45f),
                         maxLines = 1,
                     )
                 }
@@ -102,7 +104,7 @@ internal fun MixItTransitionConnectorRow(
                     .height(1.dp)
                     .background(
                         if (isCustom) MixItColors.Gold.copy(alpha = 0.38f)
-                        else Color.White.copy(alpha = 0.14f),
+                        else BikiInk.copy(alpha = 0.14f),
                     ),
             )
         }
@@ -116,11 +118,11 @@ internal fun MixItTransitionConnectorRow(
                 .clip(CircleShape)
                 .background(
                     if (isCustom) MixItColors.Gold.copy(alpha = 0.22f)
-                    else Color.White.copy(alpha = 0.16f),
+                    else BikiInk.copy(alpha = 0.16f),
                 )
                 .border(
                     width = 1.dp,
-                    color = if (isCustom) MixItColors.Gold.copy(alpha = 0.65f) else Color.White.copy(alpha = 0.14f),
+                    color = if (isCustom) MixItColors.Gold.copy(alpha = 0.65f) else BikiInk.copy(alpha = 0.14f),
                     shape = CircleShape,
                 )
                 .clickable(interactionSource = interaction, indication = null, onClick = onEditClick)
@@ -131,7 +133,7 @@ internal fun MixItTransitionConnectorRow(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 11.sp,
-                color = if (isCustom) MixItColors.GoldBright else Color.White.copy(alpha = 0.92f),
+                color = if (isCustom) MixItColors.GoldBright else BikiInk.copy(alpha = 0.92f),
                 maxLines = 1,
             )
         }

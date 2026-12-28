@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -63,7 +65,7 @@ internal fun CardExtraLine(
         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 17.sp),
         fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Medium,
         fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal,
-        color = Color.White.copy(alpha = alpha),
+        color = BikiInk.copy(alpha = alpha),
         maxLines = 1,
         softWrap = false,
         overflow = TextOverflow.Ellipsis,

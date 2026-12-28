@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,7 +56,7 @@ private const val GridCenterX = 0.56f
 private const val GridCenterY = 0.36f
 
 // the concept's blank tile, shown until a cover loads
-private val TileBlank = Color(0xFFD9D9D9)
+private val TileBlank  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
 
 // the hero's own scrims dim this card already, so the wash keeps more of the covers' colour than a card does
 private val HeroTintDarkening = floatArrayOf(0.3f, 0.45f, 0.6f)
@@ -174,8 +177,8 @@ private fun SummonChevrons(modifier: Modifier = Modifier) {
             .drawWithCache {
                 val stroke = Stroke(width = 11.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 val brush = Brush.verticalGradient(
-                    0f to Color.White.copy(alpha = 0.42f),
-                    1f to Color.White.copy(alpha = 0.08f),
+                    0f to BikiInk.copy(alpha = 0.42f),
+                    1f to BikiInk.copy(alpha = 0.08f),
                 )
                 val arm = size.height / 2f - stroke.width
                 val reach = arm * 0.8f

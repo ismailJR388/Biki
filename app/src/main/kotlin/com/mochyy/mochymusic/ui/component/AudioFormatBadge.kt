@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.requiredSize
@@ -45,7 +47,7 @@ fun AudioFormatBadge(
         codecs.contains("ac-3") || codecs.contains("ec-3") -> R.drawable.dolby
         else -> R.drawable.low_res_mp3
     }
-    val contentColor = if (tint == Color.Unspecified) Color.White else tint
+    val contentColor = if (tint == Color.Unspecified) BikiInk else tint
     val badgeWidth = when (iconRes) {
         R.drawable.low_res_mp3 -> height * (107f / 34f)
         R.drawable.aac -> height * (71f / 34f)

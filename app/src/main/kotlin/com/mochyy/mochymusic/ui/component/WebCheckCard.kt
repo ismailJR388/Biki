@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.view.ViewGroup
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -35,7 +38,7 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.modules.browser.WebCheckRunner
 import com.mochyy.mochymusic.ui.utils.stableSystemBars
 
-private val CardFill: Color get() = com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(Color(0xFF1E1E1E))
+private val CardFill: Color get() = com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(bikiNeutral(Color(0xFF1E1E1E), Color(0xFFE1E1E1)))
 private val CardShape = RoundedCornerShape(30.dp)
 
 /** shows a running site check over everything once it wants a tap; until then its page sits out of sight above the screen, still attached so the check keeps running */
@@ -72,13 +75,13 @@ fun WebCheckCardHost() {
         ) {
             Text(
                 text = stringResource(R.string.web_check_title, check.check.site),
-                color = Color.White,
+                color = BikiInk,
                 fontWeight = FontWeight.Bold,
                 fontSize = 17.sp,
             )
             Text(
                 text = stringResource(R.string.web_check_body, check.check.site),
-                color = Color.White.copy(alpha = 0.7f),
+                color = BikiInk.copy(alpha = 0.7f),
                 fontSize = 13.sp,
             )
             key(check) {

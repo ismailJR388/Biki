@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.devices
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -56,8 +59,8 @@ import com.mochyy.mochymusic.ui.screens.together.showRoomSheet
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import dagger.hilt.android.EntryPointAccessors
 
-private val PillSurface = Color(0xFF1C1C1F)
-private val AvatarBlank = Color(0xFF3A3A3F)
+private val PillSurface  get() = bikiNeutral(Color(0xFF1C1C1F), Color(0xFFE3E3E0))
+private val AvatarBlank  get() = bikiNeutral(Color(0xFF3A3A3F), Color(0xFFC5C5C0))
 private val AwayRed = Color(0xFFFF5C5C)
 
 // floats over the mini player: active listen together replaces the pc pill with circular member avatars and no status dot
@@ -134,7 +137,7 @@ fun ControllingPill(
                                 Icon(
                                     painterResource(R.drawable.person),
                                     contentDescription = null,
-                                    tint = Color.White.copy(alpha = 0.78f),
+                                    tint = BikiInk.copy(alpha = 0.78f),
                                     modifier = Modifier.size(12.dp),
                                 )
                             }
@@ -177,7 +180,7 @@ fun ControllingPill(
                 .padding(start = 10.dp, end = 9.dp, top = 7.dp, bottom = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(device.kind.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
+            Icon(device.kind.icon, contentDescription = null, tint = BikiInk, modifier = Modifier.size(15.dp))
             Spacer(Modifier.width(6.dp))
             Box(Modifier.size(7.dp).clip(CircleShape).background(if (reachable) LiveGreen else AwayRed))
         }

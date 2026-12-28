@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -166,13 +168,13 @@ private fun SampleRow(modifier: Modifier = Modifier, wash: DrawScope.() -> Unit)
             }
             .padding(horizontal = SlabInset + 10.dp),
     ) {
-        Box(Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(Color.White.copy(alpha = 0.14f)))
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)).background(BikiInk.copy(alpha = 0.14f)))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Box(Modifier.fillMaxWidth(0.55f).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)))
-            Box(Modifier.fillMaxWidth(0.32f).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.13f)))
+            Box(Modifier.fillMaxWidth(0.55f).height(8.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.22f)))
+            Box(Modifier.fillMaxWidth(0.32f).height(8.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.13f)))
         }
         Spacer(Modifier.width(12.dp))
-        Box(Modifier.size(26.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.5f)))
+        Box(Modifier.size(26.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.5f)))
     }
 }

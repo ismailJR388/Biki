@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -80,7 +82,7 @@ internal fun LinkImportPage(
         Spacer(Modifier.height(16.dp))
         when (pending) {
             is PendingImport.Loading -> Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White)
+                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = BikiInk)
                 Spacer(Modifier.width(12.dp))
                 Text(stringResource(R.string.onb_link_reading_body), color = Onb.Subtitle, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -107,7 +109,7 @@ private fun LinkField(link: String, onLinkChange: (String) -> Unit, onDone: () -
             val showPaste = link.isEmpty()
             Text(
                 text = stringResource(if (showPaste) R.string.onb_link_paste else R.string.onb_link_clear),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
@@ -150,7 +152,7 @@ private fun LinkPreviewCard(parsed: ParsedImport) {
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(name, color = Color.White, fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(name, color = BikiInk, fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         parsed.provider?.let { source ->
                             ImportSourceIcon(source, size = 18.dp)
@@ -190,7 +192,7 @@ private fun AuthorRow(author: PlaylistAuthor) {
                 .clip(CircleShape)
                 .background(Onb.ButtonPrimary),
         ) {
-            Text(author.name.take(1).uppercase(), color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(author.name.take(1).uppercase(), color = BikiInk, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             if (author.avatarUrl != null) {
                 AsyncImage(model = author.avatarUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }

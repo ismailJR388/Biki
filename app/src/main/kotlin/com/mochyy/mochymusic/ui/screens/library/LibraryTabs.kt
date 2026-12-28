@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -49,9 +51,9 @@ enum class LibraryTab(val labelRes: Int, val shelf: LibraryShelfKind? = null) {
     Imported(R.string.library_tab_imported),
 }
 
-internal val ChipTrack = Color(0xFF161618)
-internal val Chip = Color(0xFF232326)
-internal val ChipSelected = Color(0xFF3D3D41)
+internal val ChipTrack  get() = bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7))
+internal val Chip  get() = bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9))
+internal val ChipSelected  get() = bikiNeutral(Color(0xFF3D3D41), Color(0xFFC2C2BE))
 
 private val ChipTrackPadding = 3.dp
 private val ChipGap = 4.dp
@@ -172,7 +174,7 @@ fun LibraryManagePill(text: String, onClick: () -> Unit, modifier: Modifier = Mo
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .clip(RoundedCornerShape(percent = 50))
-                .background(Color(0xFF2E2E31))
+                .background(bikiNeutral(Color(0xFF2E2E31), Color(0xFFD1D1CE)))
                 .clickable(role = Role.Button, onClick = onClick)
                 .heightIn(min = 30.dp)
                 .padding(horizontal = 18.dp, vertical = 6.dp),

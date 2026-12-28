@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
@@ -93,7 +95,7 @@ private fun LarpSheetContent(picked: MutableState<LarpLevel>) {
         Spacer(Modifier.height(24.dp))
         Text(
             text = stringResource(R.string.larp_sheet_title),
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 24.sp,
@@ -104,7 +106,7 @@ private fun LarpSheetContent(picked: MutableState<LarpLevel>) {
         Spacer(Modifier.height(10.dp))
         Text(
             text = stringResource(R.string.larp_sheet_body),
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,

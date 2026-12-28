@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -32,8 +34,8 @@ fun LineSlider(
     trackHeight: Dp = 6.dp,
 
     touchHeight: Dp = 28.dp,
-    activeColor: Color = Color.White,
-    inactiveColor: Color = Color.White.copy(alpha = 0.22f),
+    activeColor: Color = BikiInk,
+    inactiveColor: Color = BikiInk.copy(alpha = 0.22f),
 ) {
     val widthPx = remember { mutableFloatStateOf(0f) }
     val latest by rememberUpdatedState(onValueChange)

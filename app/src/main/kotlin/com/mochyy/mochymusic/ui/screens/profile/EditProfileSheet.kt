@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.profile
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -177,7 +180,7 @@ private fun EditablePhoto(photo: Any?, onClick: () -> Unit) {
                 scaleY = s
             }
             .clip(CircleShape)
-            .background(Color(0xFF4F4F4F))
+            .background(bikiNeutral(Color(0xFF4F4F4F), Color(0xFFB0B0B0)))
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
     ) {
         if (photo != null) {
@@ -191,7 +194,7 @@ private fun EditablePhoto(photo: Any?, onClick: () -> Unit) {
             Icon(
                 painterResource(R.drawable.add),
                 contentDescription = stringResource(R.string.profile_picture_add_cd),
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = BikiInk.copy(alpha = 0.7f),
                 modifier = Modifier.size(34.dp),
             )
         }

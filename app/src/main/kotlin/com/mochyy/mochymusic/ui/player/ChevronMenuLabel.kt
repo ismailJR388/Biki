@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
@@ -23,7 +26,7 @@ internal fun chevronMenuLabelStyle(color: Color, fontSize: TextUnit): TextStyle 
     val fontFamily = InterFontFamily
     return remember(color, fontSize, density, fontFamily) {
         // a very soft shade, dark under light words and light under dark ones, so it lifts them without a hard edge
-        val shade = if (color.luminance() > 0.5f) Color.Black else Color.White
+        val shade = if (color.luminance() > 0.5f) BikiPaper else BikiInk
         TextStyle(
             color = color,
             fontFamily = fontFamily,

@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -106,7 +110,7 @@ private fun TakeoverPage(
     val subject = rememberPageSubject(name, entry)
     if (name == "mochy_settings") {
         // settings takeover always pins a native escape bar above the module page so Modules and native Settings can never be hidden
-        Column(Modifier.fillMaxSize().background(Color.Black)) {
+        Column(Modifier.fillMaxSize().background(BikiPaper)) {
             ModuleSafetyBanner(
                 moduleName = module.module.info.name,
                 onOpenModules = { navController.navigate("modules") },
@@ -148,15 +152,15 @@ private fun ModuleSafetyBanner(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF141417))
+            .background(bikiNeutral(Color(0xFF141417), Color(0xFFEBEBE8)))
             .stableStatusBarsPadding()
             .padding(horizontal = 16.dp, vertical = 10.dp),
     ) {
-        Icon(painterResource(R.drawable.puzzle), null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
+        Icon(painterResource(R.drawable.puzzle), null, tint = BikiInk.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
         Text(
             stringResource(R.string.module_settings_styled_by, moduleName),
             fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp,
-            color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            color = BikiInk.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         SafetyChip(stringResource(R.string.module_settings_open_modules), onOpenModules)
@@ -169,12 +173,12 @@ private fun SafetyChip(label: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(Color.White.copy(alpha = 0.12f))
-            .border(0.75.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(50))
+            .background(BikiInk.copy(alpha = 0.12f))
+            .border(0.75.dp, BikiInk.copy(alpha = 0.18f), RoundedCornerShape(50))
             .clickable(onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
-        Text(label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, color = Color.White, maxLines = 1)
+        Text(label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, color = BikiInk, maxLines = 1)
     }
 }
 

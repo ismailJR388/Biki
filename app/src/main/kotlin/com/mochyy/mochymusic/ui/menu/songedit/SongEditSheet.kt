@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.menu.songedit
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -101,7 +103,7 @@ private class SongEditFlow(
         ) {
             Text(
                 text = stringResource(R.string.song_edit_need_library),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,

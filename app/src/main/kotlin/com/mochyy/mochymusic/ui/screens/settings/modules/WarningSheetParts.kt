@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -125,14 +127,14 @@ internal fun TypedWarningContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(22.dp))
-                .background(Color.White.copy(alpha = 0.14f))
+                .background(BikiInk.copy(alpha = 0.14f))
                 .padding(horizontal = 18.dp, vertical = 13.dp),
         ) {
             BasicTextField(
                 value = typed,
                 onValueChange = { typed = it.take(80) },
-                textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontSize = 14.sp),
-                cursorBrush = SolidColor(Color.White),
+                textStyle = TextStyle(color = BikiInk, fontFamily = InterFontFamily, fontSize = 14.sp),
+                cursorBrush = SolidColor(BikiInk),
                 singleLine = true,
                 // no autocorrect or capitals, the keyboard would otherwise change the words being typed
                 keyboardOptions = KeyboardOptions(
@@ -176,7 +178,7 @@ internal fun ModuleSheetBody(onGoBack: () -> Unit, content: @Composable ColumnSc
 private fun WarningText(text: String, alpha: Float = 0.88f, size: Int = 14, weight: FontWeight = FontWeight.Medium) {
     Text(
         text = text,
-        color = Color.White.copy(alpha = alpha),
+        color = BikiInk.copy(alpha = alpha),
         fontFamily = InterFontFamily,
         fontWeight = weight,
         fontSize = size.sp,

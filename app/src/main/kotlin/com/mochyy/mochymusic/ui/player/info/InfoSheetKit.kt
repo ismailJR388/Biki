@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -48,15 +50,15 @@ import com.mochyy.mochymusic.ui.theme.squarable
 // the look both info sheets share, drawn from the about song and stream info mocks
 
 internal val InfoSidePadding = 20.dp
-internal val InfoMuted = Color.White.copy(alpha = 0.55f)
-internal val InfoLine = Color.White.copy(alpha = 0.12f)
+internal val InfoMuted  get() = BikiInk.copy(alpha = 0.55f)
+internal val InfoLine  get() = BikiInk.copy(alpha = 0.12f)
 private val CardShape by squarable { RoundedCornerShape(26.dp) }
 
 @Composable
 internal fun InfoSheetTitle(text: String) {
     Text(
         text = text,
-        color = Color.White,
+        color = BikiInk,
         fontSize = 28.sp,
         lineHeight = 32.sp,
         fontWeight = FontWeight.Bold,
@@ -69,7 +71,7 @@ internal fun InfoSectionTitle(text: String, modifier: Modifier = Modifier, trail
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth()) {
         Text(
             text = text,
-            color = Color.White,
+            color = BikiInk,
             fontSize = 21.sp,
             lineHeight = 25.sp,
             fontWeight = FontWeight.Bold,
@@ -153,7 +155,7 @@ internal fun StatLine(label: String, value: String) {
         )
         Text(
             text = value,
-            color = Color.White,
+            color = BikiInk,
             fontSize = 13.sp,
             lineHeight = 17.sp,
             fontWeight = FontWeight.SemiBold,
@@ -171,7 +173,7 @@ internal fun InfoPill(text: String, filled: Boolean, onClick: () -> Unit, enable
         modifier = Modifier
             .height(30.dp)
             .clip(shape)
-            .then(if (filled) Modifier.background(Color.White.copy(alpha = if (enabled) 0.28f else 0.12f)) else Modifier.border(1.dp, Color.White.copy(alpha = 0.3f), shape))
+            .then(if (filled) Modifier.background(BikiInk.copy(alpha = if (enabled) 0.28f else 0.12f)) else Modifier.border(1.dp, BikiInk.copy(alpha = 0.3f), shape))
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -182,7 +184,7 @@ internal fun InfoPill(text: String, filled: Boolean, onClick: () -> Unit, enable
     ) {
         Text(
             text = text,
-            color = Color.White.copy(alpha = if (!enabled) 0.4f else if (filled) 1f else 0.75f),
+            color = BikiInk.copy(alpha = if (!enabled) 0.4f else if (filled) 1f else 0.75f),
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -204,8 +206,8 @@ internal fun InfoCircleIconButton(
         modifier = Modifier
             .size(30.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = if (enabled) 0.22f else 0.10f))
-            .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape)
+            .background(BikiInk.copy(alpha = if (enabled) 0.22f else 0.10f))
+            .border(1.dp, BikiInk.copy(alpha = 0.22f), CircleShape)
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -216,7 +218,7 @@ internal fun InfoCircleIconButton(
         Icon(
             painter = painterResource(iconRes),
             contentDescription = contentDescription,
-            tint = Color.White.copy(alpha = if (enabled) 0.95f else 0.4f),
+            tint = BikiInk.copy(alpha = if (enabled) 0.95f else 0.4f),
             modifier = Modifier.size(16.dp),
         )
     }
@@ -230,7 +232,7 @@ internal fun LoadingBar(width: Dp, height: Dp = 12.dp) {
             .width(width)
             .height(height)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.10f)),
+            .background(BikiInk.copy(alpha = 0.10f)),
     )
 }
 
@@ -243,7 +245,7 @@ internal fun InfoBullet(label: String, value: String) {
             text = buildAnnotatedString {
                 withStyle(SpanStyle(color = InfoMuted)) { append(label) }
                 append("  ")
-                withStyle(SpanStyle(color = Color.White)) { append(value) }
+                withStyle(SpanStyle(color = BikiInk)) { append(value) }
             },
             fontSize = 14.sp,
             lineHeight = 19.sp,

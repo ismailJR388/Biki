@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -56,7 +59,7 @@ import kotlinx.coroutines.flow.first
 internal const val StoreTermsVersion = 1
 
 private const val ReleasesUrl = "https://github.com/realidkroo/Mochy-Music/releases"
-private val WelcomeSurface = Color(0xFF1E1E1E)
+private val WelcomeSurface  get() = bikiNeutral(Color(0xFF1E1E1E), Color(0xFFE1E1E1))
 private val TermsShape by squarable { RoundedCornerShape(28.dp) }
 private val ArtHeight = 210.dp
 private val LandscapeArtHeight = 130.dp
@@ -122,7 +125,7 @@ private fun WelcomeContent(name: String, scroll: ScrollState) {
         Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(horizontal = 26.dp)) {
             Spacer(Modifier.height(artHeight - TitleOverlap))
             Text(
-                stringResource(R.string.module_store_welcome_title), color = Color.White, fontFamily = InterFontFamily,
+                stringResource(R.string.module_store_welcome_title), color = BikiInk, fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-1.2).sp,
             )
             Spacer(Modifier.height(14.dp))
@@ -158,10 +161,10 @@ private fun WelcomeArt(modifier: Modifier) {
 private fun StoreTerms() {
     val parts = stringArrayResource(R.array.module_store_terms)
     Column(Modifier.fillMaxWidth().clip(TermsShape).background(BrowserCard).padding(horizontal = 22.dp, vertical = 20.dp)) {
-        Text(stringResource(R.string.module_store_terms_intro), color = Color.White.copy(alpha = 0.8f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+        Text(stringResource(R.string.module_store_terms_intro), color = BikiInk.copy(alpha = 0.8f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         parts.toList().chunked(2).forEach { part ->
             Spacer(Modifier.height(14.dp))
-            Text(part[0], color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Text(part[0], color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             part.getOrNull(1)?.let {
                 Spacer(Modifier.height(4.dp))
                 Text(it, color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp)
@@ -178,11 +181,11 @@ internal fun ForkNote(modifier: Modifier = Modifier) {
         Icon(
             painter = painterResource(R.drawable.warning),
             contentDescription = null,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(48.dp),
         )
         Spacer(Modifier.height(14.dp))
-        Text(stringResource(R.string.module_store_fork_title), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+        Text(stringResource(R.string.module_store_fork_title), color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp)
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.module_store_fork_body), color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp)
         ForkPart(stringResource(R.string.module_store_fork_users_title), stringResource(R.string.module_store_fork_users))
@@ -195,7 +198,7 @@ internal fun ForkNote(modifier: Modifier = Modifier) {
 @Composable
 private fun ForkPart(title: String, body: String) {
     Spacer(Modifier.height(18.dp))
-    Text(title, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+    Text(title, color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
     Spacer(Modifier.height(4.dp))
     Text(body, color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp)
 }

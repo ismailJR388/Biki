@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -42,7 +45,7 @@ internal val SpeedDialTileShape by squarable { RoundedCornerShape(12.dp) }
 // dark only where the title sits, so the cover stays bright above it
 private val TitleFade = Brush.verticalGradient(
     0.4f to Color.Transparent,
-    1f to Color.Black.copy(alpha = 0.85f),
+    1f to BikiPaper.copy(alpha = 0.85f),
 )
 
 private val TileTitleStyleCache = com.mochyy.mochymusic.ui.theme.globalTextStyle(
@@ -100,7 +103,7 @@ fun SpeedDialGridItem(
             Text(
                 text = item.title,
                 style = TileTitleStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -111,7 +114,7 @@ fun SpeedDialGridItem(
                 Icon(
                     painter = painterResource(R.drawable.navigate_next),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(14.dp)
                 )
             }
@@ -125,12 +128,12 @@ fun SpeedDialGridItem(
                     .padding(6.dp)
                     .size(20.dp)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(BikiPaper.copy(alpha = 0.45f))
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_push_pin),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(12.dp)
                 )
             }

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.DropdownMenu
@@ -37,7 +40,7 @@ fun LookDropdownMenu(
     modifier: Modifier = Modifier,
     offset: DpOffset = DpOffset(0.dp, 0.dp),
     defaultShape: Shape = RoundedCornerShape(18.dp),
-    defaultContainerColor: Color = Color(0xFF1E1F23),
+    defaultContainerColor: Color = bikiNeutral(Color(0xFF1E1F23), Color(0xFFE1E0DC)),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val themed = LookTheme.outlinedDropdown || LookTheme.noGrey
@@ -73,7 +76,7 @@ fun LookDropdownMenu(
 fun LookChevronIcon(
     expanded: Boolean,
     modifier: Modifier = Modifier,
-    tint: Color = LookTheme.ink ?: Color.White.copy(alpha = 0.72f),
+    tint: Color = LookTheme.ink ?: BikiInk.copy(alpha = 0.72f),
     contentDescription: String? = null,
 ) {
     val cfg = LookTheme.dropdownConfig

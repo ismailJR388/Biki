@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.welcome
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Spacer
@@ -40,9 +42,9 @@ import kotlinx.coroutines.withContext
 import kotlin.math.ceil
 
 internal object WelcomeColors {
-    val Page = Color(0xFF1C1C1C)
-    val Dot = Color(0xFF2F2F2F)
-    val Outline = Color(0xFF343434)
+    val Page = bikiNeutral(Color(0xFF1C1C1C), Color(0xFFE3E3E3))
+    val Dot = bikiNeutral(Color(0xFF2F2F2F), Color(0xFFD0D0D0))
+    val Outline = bikiNeutral(Color(0xFF343434), Color(0xFFCBCBCB))
 }
 
 // the dot grid, drawn as one batch of points that never changes

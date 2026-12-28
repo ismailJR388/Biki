@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -157,7 +159,7 @@ private fun ColumnScope.DuplicateList(review: DuplicateReview, songs: List<Playl
                         else -> R.string.duplicates_hint
                     },
                 ),
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 fontSize = 13.sp,
                 modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 4.dp),
             )
@@ -171,7 +173,7 @@ private fun ColumnScope.DuplicateList(review: DuplicateReview, songs: List<Playl
                         first.song.song.title,
                         first.song.artists.joinToString { it.name },
                     ),
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = BikiInk.copy(alpha = 0.7f),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
@@ -218,7 +220,7 @@ private fun DuplicateRowItem(row: DuplicateRow, isFirst: Boolean, ticked: Boolea
         trailing = {
             SheetIcon(
                 icon = if (ticked) R.drawable.radio_button_checked else R.drawable.radio_button_unchecked,
-                tint = if (ticked) Color.White else Color.White.copy(alpha = 0.4f),
+                tint = if (ticked) BikiInk else BikiInk.copy(alpha = 0.4f),
             )
         },
     )

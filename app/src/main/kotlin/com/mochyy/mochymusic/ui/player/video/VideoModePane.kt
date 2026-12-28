@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.video
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -80,7 +83,7 @@ internal fun BoxScope.VideoPaneBackdrop(
     val paneLeftPx = with(density) { (frame.width - frame.paneWidth).toPx() }
     val slidePx = with(density) { frame.videoSlide.toPx() }
     val rampMask = remember(progressive) {
-        if (progressive) null else Brush.horizontalGradient(0f to Color.Transparent, PaneBlurRamp to Color.Black, 1f to Color.Black)
+        if (progressive) null else Brush.horizontalGradient(0f to Color.Transparent, PaneBlurRamp to BikiPaper, 1f to BikiPaper)
     }
 
     Box(
@@ -191,7 +194,7 @@ internal fun BoxScope.VideoPaneHandle(
             }
             .size(HandleWidth, HandleHeight)
             .clip(CircleShape)
-            .background(Color.White),
+            .background(BikiInk),
     )
     // turned sideways, the screen's bottom edge is the phone's right one: without this a swipe up from the bar is taken as back
     val closed by remember { derivedStateOf { state.pane.value < 0.001f && !state.paneDragging } }

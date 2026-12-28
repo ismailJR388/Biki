@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.EnterExitState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -212,20 +214,20 @@ private fun OrbitIndicator(settings: EightDSettings) {
             center.y + sin(radians) * orbitRadius,
         )
         drawLine(
-            color = Color.White.copy(alpha = if (settings.enabled) 0.32f else 0.12f),
+            color = BikiInk.copy(alpha = if (settings.enabled) 0.32f else 0.12f),
             start = center,
             end = source,
             strokeWidth = 1.dp.toPx(),
         )
         drawCircle(
-            color = Color.White.copy(alpha = if (settings.enabled) 1f else 0.35f),
+            color = BikiInk.copy(alpha = if (settings.enabled) 1f else 0.35f),
             radius = 5.dp.toPx(),
             center = source,
         )
 
         val headsetRadius = radius * 0.22f
         drawArc(
-            color = Color.White,
+            color = BikiInk,
             startAngle = 200f,
             sweepAngle = 140f,
             useCenter = false,
@@ -234,12 +236,12 @@ private fun OrbitIndicator(settings: EightDSettings) {
             style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
         )
         drawRoundRect(
-            color = Color.White,
+            color = BikiInk,
             topLeft = Offset(center.x - headsetRadius, center.y - 2.dp.toPx()),
             size = Size(5.dp.toPx(), 13.dp.toPx()),
         )
         drawRoundRect(
-            color = Color.White,
+            color = BikiInk,
             topLeft = Offset(center.x + headsetRadius - 5.dp.toPx(), center.y - 2.dp.toPx()),
             size = Size(5.dp.toPx(), 13.dp.toPx()),
         )

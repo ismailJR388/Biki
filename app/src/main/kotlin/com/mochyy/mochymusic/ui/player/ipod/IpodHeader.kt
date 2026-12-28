@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.ipod
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -102,7 +105,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawBattery(level: 
     drawRect(BatteryShell, topLeft = Offset(left + bodyW, top + h * 0.3f), size = Size(nub, h * 0.4f))
     val inset = 1.5f * unit
     val innerW = bodyW - inset * 2f
-    drawRect(Color.White, topLeft = Offset(left + inset, top + inset), size = Size(innerW, h - inset * 2f))
+    drawRect(BikiInk, topLeft = Offset(left + inset, top + inset), size = Size(innerW, h - inset * 2f))
     drawRect(
         brush = if (level < 0.2f) BatteryLow else BatteryFull,
         topLeft = Offset(left + inset, top + inset),
@@ -147,6 +150,6 @@ private fun Intent.batteryFraction(): Float? {
 }
 
 private val PlayBrush = Brush.verticalGradient(listOf(Color(0xFF9AD6FF), Color(0xFF2A8BDD)))
-private val BatteryShell = Color(0xFF6E6E6E)
+private val BatteryShell  get() = bikiNeutral(Color(0xFF6E6E6E), Color(0xFF919191))
 private val BatteryFull = Brush.verticalGradient(listOf(Color(0xFFD9F5B6), Color(0xFF9BD563), Color(0xFF6DAE34)))
 private val BatteryLow = Brush.verticalGradient(listOf(Color(0xFFFFC2B8), Color(0xFFF0624D), Color(0xFFC9311F)))

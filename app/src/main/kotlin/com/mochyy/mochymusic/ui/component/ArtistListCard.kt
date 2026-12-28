@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -102,7 +104,7 @@ fun ArtistListCard(
                         text = group.artistName,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         fontSize = 24.sp,
-                        color = Color.White,
+                        color = BikiInk,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

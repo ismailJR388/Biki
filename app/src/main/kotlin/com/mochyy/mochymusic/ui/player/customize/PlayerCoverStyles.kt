@@ -18,7 +18,7 @@ import com.mochyy.mochymusic.constants.YtVideoBackgroundLyricsSyncKey
 
 val PlayerCoverStyle.isDisc: Boolean
     get() = when (this) {
-        PlayerCoverStyle.EDGE_TO_EDGE, PlayerCoverStyle.SQUARED -> false
+        PlayerCoverStyle.EDGE_TO_EDGE, PlayerCoverStyle.SQUARED, PlayerCoverStyle.FLOATING -> false
         else -> true
     }
 
@@ -44,6 +44,7 @@ val PlayerCoverStyle.displayName: String
         when (this) {
             PlayerCoverStyle.EDGE_TO_EDGE -> R.string.ps_cover_edge_to_edge
             PlayerCoverStyle.SQUARED -> R.string.ps_cover_squared
+            PlayerCoverStyle.FLOATING -> R.string.ps_cover_floating
             PlayerCoverStyle.DISC_SMALL_FULL -> R.string.ps_cover_disc_small_full
             PlayerCoverStyle.DISC_SMALL_LABEL -> R.string.ps_cover_disc_small_label
             PlayerCoverStyle.DISC_BIG_FULL -> R.string.ps_cover_disc_big_full
@@ -150,7 +151,7 @@ private fun coverZoomOption() = CoverOption.Slider(
 @get:Composable
 val PlayerCoverStyle.options: List<CoverOption>
     get() = when (this) {
-        PlayerCoverStyle.SQUARED -> listOf(coverZoomOption(), animatedCanvasOption())
+        PlayerCoverStyle.SQUARED, PlayerCoverStyle.FLOATING -> listOf(coverZoomOption(), animatedCanvasOption())
         PlayerCoverStyle.EDGE_TO_EDGE -> {
             val ytVideo = ytVideoOption()
             listOf(coverZoomOption(), ytVideo, timestampMatchingOption(ytVideo), animatedCanvasOption())

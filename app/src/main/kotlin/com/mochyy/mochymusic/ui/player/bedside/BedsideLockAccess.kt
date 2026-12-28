@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.player.bedside
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.app.AppOpsManager
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -48,7 +52,7 @@ import com.mochyy.mochymusic.utils.rememberPreference
 private const val MiuiShowWhenLockedOp = 10020
 
 private val PromptShape = RoundedCornerShape(24.dp)
-private val PromptFill = Color(0xFF1C1C1E)
+private val PromptFill  get() = bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1))
 
 // whether the phone lets mochy stand over the lock screen; only miui and hyperos ever say no
 internal fun canShowOnLockScreen(context: Context): Boolean {
@@ -109,9 +113,9 @@ internal fun LockScreenPrompt(modifier: Modifier = Modifier) {
             .background(PromptFill)
             .padding(horizontal = 22.dp, vertical = 18.dp),
     ) {
-        BasicText(stringResource(R.string.bedside_lock_ask_title), style = promptText(16.sp, FontWeight.Bold, Color.White))
+        BasicText(stringResource(R.string.bedside_lock_ask_title), style = promptText(16.sp, FontWeight.Bold, BikiInk))
         Spacer(Modifier.height(6.dp))
-        BasicText(stringResource(R.string.bedside_lock_ask_body), style = promptText(13.sp, FontWeight.Normal, Color.White.copy(alpha = 0.65f)))
+        BasicText(stringResource(R.string.bedside_lock_ask_body), style = promptText(13.sp, FontWeight.Normal, BikiInk.copy(alpha = 0.65f)))
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PromptButton(stringResource(R.string.bedside_lock_ask_later), filled = false, modifier = Modifier.weight(1f)) { dismissed = true }
@@ -125,12 +129,12 @@ private fun PromptButton(label: String, filled: Boolean, modifier: Modifier, onC
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(50))
-            .background(if (filled) Color.White else Color.White.copy(alpha = 0.12f))
+            .background(if (filled) BikiInk else BikiInk.copy(alpha = 0.12f))
             .clickable(onClick = onClick)
             .padding(vertical = 11.dp),
         contentAlignment = androidx.compose.ui.Alignment.Center,
     ) {
-        BasicText(label, style = promptText(14.sp, FontWeight.SemiBold, if (filled) Color.Black else Color.White))
+        BasicText(label, style = promptText(14.sp, FontWeight.SemiBold, if (filled) BikiPaper else BikiInk))
     }
 }
 

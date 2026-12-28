@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.graphics.Shader
 import android.os.Build
 import androidx.compose.foundation.layout.Box
@@ -125,7 +127,7 @@ fun ScrollAwayCover(
                     val p = progress()
                     if (p > 0f) {
                         if (p < CoverFadeTo) {
-                            drawRect(Color.Black.copy(alpha = CoverDim * p))
+                            drawRect(BikiPaper.copy(alpha = CoverDim * p))
                             val clear = 0.1f + 0.45f * smoothstep(0f, 0.8f, p)
                             val top = size.height * (1f - clear)
                             val bg = fadeColor?.invoke()
@@ -143,7 +145,7 @@ fun ScrollAwayCover(
                             } else {
                                 drawRect(
                                     brush = Brush.verticalGradient(
-                                        0f to Color.Black,
+                                        0f to BikiPaper,
                                         1f to Color.Transparent,
                                         startY = top,
                                         endY = size.height,

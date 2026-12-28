@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -99,14 +102,14 @@ private fun SourceRow(source: AboutSource, preview: String, isSelected: Boolean,
     ) {
         when (source) {
             AboutSource.YouTube -> ProviderSquircle(service = AccountService.YOUTUBE_MUSIC, size = 40.dp)
-            AboutSource.Musixmatch -> SourceMark("M", Color(0xFFFF6050), Color.White)
-            AboutSource.Genius -> SourceMark("G", Color(0xFFFFFF64), Color.Black)
-            AboutSource.Wikipedia -> SourceMark("W", Color.White, Color.Black)
-            AboutSource.Modules -> SourceMark(moduleName?.take(1)?.uppercase() ?: "M", Color(0xFF8E8CF8), Color.White)
+            AboutSource.Musixmatch -> SourceMark("M", Color(0xFFFF6050), BikiInk)
+            AboutSource.Genius -> SourceMark("G", Color(0xFFFFFF64), BikiPaper)
+            AboutSource.Wikipedia -> SourceMark("W", BikiInk, BikiPaper)
+            AboutSource.Modules -> SourceMark(moduleName?.take(1)?.uppercase() ?: "M", Color(0xFF8E8CF8), BikiInk)
         }
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = source.label, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(text = source.label, color = BikiInk, fontSize = 15.sp, fontWeight = FontWeight.Bold)
             Text(
                 text = preview,
                 color = InfoMuted,
@@ -122,9 +125,9 @@ private fun SourceRow(source: AboutSource, preview: String, isSelected: Boolean,
                 .size(24.dp)
                 .graphicsLayer { alpha = checkAlpha }
                 .clip(CircleShape)
-                .background(Color.White),
+                .background(BikiInk),
         ) {
-            Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.Check, contentDescription = null, tint = BikiPaper, modifier = Modifier.size(16.dp))
         }
     }
 }

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -43,7 +45,7 @@ internal fun BoxScope.SkinBackdrop(context: SkinContext) {
     Box(Modifier.fillMaxSize().then(capture)) {
         SkinBackgroundFill(layout.background, context, Modifier.fillMaxSize())
         SkinLayers(context)
-        if (layout.dim > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = layout.dim)))
+        if (layout.dim > 0f) Box(Modifier.fillMaxSize().background(BikiPaper.copy(alpha = layout.dim)))
     }
 }
 
@@ -116,10 +118,10 @@ private fun SkinPictureBackdrop(background: SkinBackground.Picture, context: Ski
 }
 
 private val SkinPictureEdgeVignette = Brush.verticalGradient(
-    0f to Color.Black.copy(alpha = 0.45f),
+    0f to BikiPaper.copy(alpha = 0.45f),
     0.28f to Color.Transparent,
     0.68f to Color.Transparent,
-    1f to Color.Black.copy(alpha = 0.65f),
+    1f to BikiPaper.copy(alpha = 0.65f),
 )
 
 // the song's cover art blurred once off the main thread with a dim veil
@@ -130,7 +132,7 @@ private fun SkinCoverBlurBackdrop(background: SkinBackground.CoverBlur, context:
     val rawModel = if (wantBlur) context.track.artwork?.resize(256, 256) else context.track.artwork
     val targetPx = if (background.blur < 10f) 384 else 192
     val model = if (wantBlur) rememberFallbackBlurredImage(rawModel, background.blur, targetPx) else rawModel
-    Box(modifier.background(Color.Black)) {
+    Box(modifier.background(BikiPaper)) {
         AsyncImage(
             model = model,
             contentDescription = null,
@@ -138,7 +140,7 @@ private fun SkinCoverBlurBackdrop(background: SkinBackground.CoverBlur, context:
             modifier = Modifier.fillMaxSize(),
         )
         if (background.dim > 0f) {
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = background.dim)))
+            Box(Modifier.fillMaxSize().background(BikiPaper.copy(alpha = background.dim)))
         }
     }
 }

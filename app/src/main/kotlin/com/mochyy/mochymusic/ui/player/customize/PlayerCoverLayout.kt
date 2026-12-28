@@ -27,6 +27,7 @@ class CoverBoxF(val x: Float, val y: Float, val width: Float, val height: Float)
 // the cover's box with its region's bottom moved by the offset from where it usually is, every size in one unit with the unit being 1dp in it, the edge to edge cover is the region itself so it zooms the picture in and out, a boxed cover scales with the region from half its size up to a 12dp margin and always fits under the status bar, and at offset 0 this is exactly the player's usual cover
 fun coverArtBoxF(
     boxed: Boolean,
+    stageInsetDp: Float = StageInsetDp,
     width: Float,
     height: Float,
     statusTop: Float,
@@ -40,7 +41,7 @@ fun coverArtBoxF(
     val top = statusTop + 16f * unit
     // never bigger than the room above the controls, or a squarish screen pushes the cover into them
     val maxSide = (region - top - 8f * unit).coerceAtLeast(0f)
-    val usualSide = (width - StageInsetDp * unit * 2f).coerceIn(0f, maxSide)
+    val usualSide = (width - stageInsetDp * unit * 2f).coerceIn(0f, maxSide)
     var side = (usualSide * region / usualRegion).coerceAtMost(maxSide)
     if (offset > 0f) side = side.coerceAtMost(minOf(maxSide, maxOf(usualSide, width - MinStageInsetDp * unit * 2f)))
     if (offset < 0f) side = side.coerceAtMost(maxSide.coerceAtLeast(usualSide * 0.5f))
@@ -55,6 +56,8 @@ fun coverArtBox(
     statusBarTop: Dp,
     offset: Dp = 0.dp,
 ): CoverArtBox {
-    val box = coverArtBoxF(style.usesBoxedStage, maxWidth.value, maxHeight.value, statusBarTop.value, 1f, offset.value)
+    // the floating card sits a touch bigger than the squared one, reference size or slightly more
+    val inset = if (style == PlayerCoverStyle.FLOATING) 20f else StageInsetDp
+    val box = coverArtBoxF(style.usesBoxedStage, inset, maxWidth.value, maxHeight.value, statusBarTop.value, 1f, offset.value)
     return CoverArtBox(x = box.x.dp, y = box.y.dp, width = box.width.dp, height = box.height.dp)
 }

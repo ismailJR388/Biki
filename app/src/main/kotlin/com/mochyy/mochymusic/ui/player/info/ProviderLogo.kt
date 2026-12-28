@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -56,12 +59,12 @@ internal fun ProviderLogo(providerId: String, name: String, size: Dp) {
         )
         PlayingFrom.Device, PlayingFrom.Downloads -> Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(size).clip(SquircleShape).background(Color.White.copy(alpha = 0.9f)),
+            modifier = Modifier.size(size).clip(SquircleShape).background(BikiInk.copy(alpha = 0.9f)),
         ) {
             Icon(
                 imageVector = if (providerId == PlayingFrom.Device) Icons.Rounded.Smartphone else Icons.Rounded.DownloadDone,
                 contentDescription = name,
-                tint = Color.Black.copy(alpha = 0.75f),
+                tint = BikiPaper.copy(alpha = 0.75f),
                 modifier = Modifier.size(size * 0.5f),
             )
         }
@@ -77,10 +80,10 @@ private fun ModuleIcon(providerId: String, name: String, size: Dp) {
     val art = remember(entries, providerId) { artModel(entries.firstOrNull { it.id == providerId }?.icon) }
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.size(size).clip(SquircleShape).background(Color.White.copy(alpha = 0.16f)),
+        modifier = Modifier.size(size).clip(SquircleShape).background(BikiInk.copy(alpha = 0.16f)),
     ) {
         if (art == null) {
-            Text(text = name.take(1).uppercase(), color = Color.White, fontSize = (size.value * 0.42f).sp, fontWeight = FontWeight.Bold)
+            Text(text = name.take(1).uppercase(), color = BikiInk, fontSize = (size.value * 0.42f).sp, fontWeight = FontWeight.Bold)
         } else {
             AsyncImage(model = art, contentDescription = name, contentScale = ContentScale.Crop, modifier = Modifier.size(size))
         }

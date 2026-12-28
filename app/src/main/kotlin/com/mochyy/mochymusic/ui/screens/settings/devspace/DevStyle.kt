@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.devspace
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -20,17 +23,17 @@ internal val DevSideInset = 34.dp
 internal val DevCardCorner = 24.dp
 internal val DevCardPad = 20.dp
 
-internal val DevCard = Color(0xFF1C1C1E)
-internal val DevRow = Color(0xFF2C2C2E)
-internal val DevMuted = Color(0xFF8E8E93)
-internal val DevPill = Color(0xFF3A3A3C)
-internal val DevRule = Color.White.copy(alpha = 0.16f)
-internal val DevLinkText = Color(0xFFAEAEB2)
+internal val DevCard  get() = bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1))
+internal val DevRow  get() = bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1))
+internal val DevMuted  get() = bikiNeutral(Color(0xFF8E8E93), Color(0xFF71716C))
+internal val DevPill  get() = bikiNeutral(Color(0xFF3A3A3C), Color(0xFFC5C5C3))
+internal val DevRule  get() = BikiInk.copy(alpha = 0.16f)
+internal val DevLinkText  get() = bikiNeutral(Color(0xFFAEAEB2), Color(0xFF51514D))
 
 internal fun devText(
     size: Float,
     weight: FontWeight = FontWeight.Bold,
-    color: Color = Color.White,
+    color: Color = BikiInk,
     tracking: Float = -0.4f,
 ) = TextStyle(fontFamily = InterFontFamily, fontWeight = weight, fontSize = size.sp, letterSpacing = tracking.sp, color = color)
 

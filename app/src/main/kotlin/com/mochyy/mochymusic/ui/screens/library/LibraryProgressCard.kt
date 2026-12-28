@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -133,10 +135,10 @@ internal fun ProgressBar(fraction: State<Float>, modifier: Modifier = Modifier, 
             .fillMaxWidth()
             .height(height)
             .clip(RoundedCornerShape(percent = 50))
-            .background(Color.White.copy(alpha = 0.16f))
+            .background(BikiInk.copy(alpha = 0.16f))
             .drawBehind {
                 drawRoundRect(
-                    color = Color.White,
+                    color = BikiInk,
                     size = Size(size.width * fraction.value.coerceIn(0.02f, 1f), size.height),
                     cornerRadius = CornerRadius(size.height / 2f),
                 )
@@ -172,7 +174,7 @@ internal fun TransferRing(state: TransferState, progress: Float, modifier: Modif
         val stroke = 2.6.dp.toPx()
         val inset = stroke / 2f
         val arcSize = Size(size.width - stroke, size.height - stroke)
-        val track = if (state == TransferState.Failed) Color.White.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.2f)
+        val track = if (state == TransferState.Failed) BikiInk.copy(alpha = 0.12f) else BikiInk.copy(alpha = 0.2f)
         drawCircle(color = track, radius = size.minDimension / 2f - inset, style = Stroke(stroke))
         if (sweep.value > 0f) {
             rotate(spin?.value ?: 0f) {

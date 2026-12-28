@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,7 +31,7 @@ import kotlin.math.absoluteValue
 @Composable
 fun PinnedBottomScaffold(
     modifier: Modifier = Modifier,
-    scrimColor: Color = Color(0xFF161616),
+    scrimColor: Color = bikiNeutral(Color(0xFF161616), Color(0xFFE9E9E9)),
     scrimExtraHeight: Dp = 32.dp,
     bottomBar: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit,

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,9 +68,9 @@ fun Modifier.lookTransitionGlitch(triggerKey: Any?): Modifier {
         }
     }
 
-    val ink = LookTheme.line ?: LookTheme.ink ?: Color.White
+    val ink = LookTheme.line ?: LookTheme.ink ?: BikiInk
     val flash = LookTheme.press ?: ink
-    val paper = LookTheme.background ?: Color.Black
+    val paper = LookTheme.background ?: BikiPaper
     val glitch = LookTheme.glitchMotion
     val keyHash = triggerKey?.hashCode() ?: 13
 

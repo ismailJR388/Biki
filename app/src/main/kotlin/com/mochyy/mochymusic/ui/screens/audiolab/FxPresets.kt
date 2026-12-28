@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -59,7 +61,7 @@ internal fun FxPresetsSection(viewModel: AudioLabViewModel) {
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
             letterSpacing = (-0.02).em,
-            color = Color.White,
+            color = BikiInk,
             modifier = Modifier.weight(1f),
         )
         pickedId?.let { id -> LabTextAction(stringResource(R.string.edit), R.drawable.edit) { edit(id) } }
@@ -93,7 +95,7 @@ private fun AddPresetButton(onClick: () -> Unit) {
         Icon(
             painterResource(R.drawable.add),
             contentDescription = stringResource(R.string.preset_sheet_new),
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(18.dp),
         )
     }

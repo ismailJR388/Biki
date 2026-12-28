@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -32,7 +34,7 @@ import com.mochyy.mochymusic.ui.theme.flickerOf
 import kotlinx.coroutines.launch
 
 /** the pressed row from the Figma: #1E1E1E on the black pages, and the same lift on any darker colour */
-val HighlightColor = Color.White.copy(alpha = 0.12f)
+val HighlightColor  get() = BikiInk.copy(alpha = 0.12f)
 
 // a soft rounded box that fades in behind whatever is pressed in place of material's square ripple, darwn under the content so nothing gets clipped and it can spill past the bounds or sit inside them so a card or row gets some room around it
 @Immutable
@@ -160,10 +162,10 @@ private class RemoteFocusNode(private val interactionSource: InteractionSource) 
         if (s <= 0f) return
         // round enough to hug a circle icon, capped so a big card keeps roughly its own corners
         val corner = CornerRadius(minOf(size.minDimension / 2f, RemoteFocusCorner.toPx()))
-        drawRoundRect(color = Color.White.copy(alpha = 0.16f * s), cornerRadius = corner)
+        drawRoundRect(color = BikiInk.copy(alpha = 0.16f * s), cornerRadius = corner)
         val stroke = RemoteFocusStroke.toPx()
         drawRoundRect(
-            color = Color.White.copy(alpha = 0.85f * s),
+            color = BikiInk.copy(alpha = 0.85f * s),
             topLeft = Offset(stroke / 2f, stroke / 2f),
             size = Size(size.width - stroke, size.height - stroke),
             cornerRadius = corner,

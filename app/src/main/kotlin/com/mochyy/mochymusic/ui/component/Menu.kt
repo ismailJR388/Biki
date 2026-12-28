@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -64,7 +66,7 @@ internal fun MenuItemRow(
 ) {
     val contentAlpha = if (enabled) 1f else 0.35f
     val rowShape = RoundedCornerShape(16.dp)
-    val ink = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White
+    val ink = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: BikiInk
     val rowBorder = com.mochyy.mochymusic.ui.theme.LookTheme.border
 
     Row(

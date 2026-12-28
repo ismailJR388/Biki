@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,7 +97,7 @@ fun SocialPeopleScreen(navController: NavController, viewModel: SocialPeopleView
             item(key = "foot", contentType = "foot") {
                 Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                     when {
-                        state.loading -> CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
+                        state.loading -> CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.size(26.dp))
                         state.unofficial -> SocialText(stringResource(R.string.socials_unofficial), 14.sp, color = SocialColors.Soft, weight = FontWeight.Medium, maxLines = 3)
                         state.closed -> SocialText(stringResource(R.string.social_private_list), 14.sp, color = SocialColors.Soft, weight = FontWeight.Medium)
                         state.offline -> SocialText(stringResource(R.string.socials_offline), 14.sp, color = SocialColors.Soft, weight = FontWeight.Medium, maxLines = 3, modifier = Modifier.clickable(onClick = viewModel::loadMore))
@@ -115,7 +117,7 @@ internal fun PersonRow(
     onOpen: () -> Unit,
     onFollow: () -> Unit,
     modifier: Modifier = Modifier,
-    textColor: Color = Color.White,
+    textColor: Color = BikiInk,
     softColor: Color = SocialColors.Soft,
 ) {
     Row(

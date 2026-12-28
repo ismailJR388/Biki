@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.SizeTransform
@@ -38,7 +40,7 @@ fun StreamFormatBadge(
     text: String,
     modifier: Modifier = Modifier,
     height: Dp = 20.dp,
-    color: Color = Color.White.copy(alpha = 0.55f),
+    color: Color = BikiInk.copy(alpha = 0.55f),
     /** the player's badge eases from one format to the next; list rows keep the plain tag */
     morph: Boolean = false,
 ) {

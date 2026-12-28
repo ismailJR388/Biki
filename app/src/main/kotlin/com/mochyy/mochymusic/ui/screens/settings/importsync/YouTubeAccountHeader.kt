@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -40,7 +43,7 @@ import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.screens.profiles.ProfileLook
 import com.mochyy.mochymusic.ui.theme.CircleShape
 
-private val HeaderButton = Color(0xFF2C2C2E)
+private val HeaderButton  get() = bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1))
 
 // the signed-in account across the top of the youtube page: picture, name and plan, the switch chevron, then when it last synced and the sync button
 @Composable
@@ -72,7 +75,7 @@ internal fun YouTubeAccountHeader(
                 Column {
                     Text(
                         text = name.ifBlank { stringResource(R.string.yt_sync_signed_in) },
-                        color = Color.White,
+                        color = BikiInk,
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = (-0.6).sp,
@@ -81,7 +84,7 @@ internal fun YouTubeAccountHeader(
                     )
                     Text(
                         text = stringResource(if (isPremium) R.string.yt_account_premium else R.string.yt_account_free),
-                        color = Color.White.copy(alpha = 0.85f),
+                        color = BikiInk.copy(alpha = 0.85f),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -100,7 +103,7 @@ internal fun YouTubeAccountHeader(
                 Icon(
                     painter = painterResource(R.drawable.expand_more),
                     contentDescription = stringResource(R.string.yt_accounts_switch_cd),
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(24.dp),
                 )
             }
@@ -111,7 +114,7 @@ internal fun YouTubeAccountHeader(
                 ?: stringResource(R.string.yt_integration_never_synced)
             Text(
                 text = if (pendingCount > 0) "$synced · ${stringResource(R.string.yt_integration_pending_badge, pendingCount)}" else synced,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -140,10 +143,10 @@ private fun SyncPill(syncing: Boolean, onClick: () -> Unit) {
             )
             .padding(horizontal = 20.dp, vertical = 10.dp),
     ) {
-        if (syncing) CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
+        if (syncing) CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
         Text(
             text = stringResource(R.string.yt_sync_now_title),
-            color = Color.White.copy(alpha = if (syncing) 0.6f else 1f),
+            color = BikiInk.copy(alpha = if (syncing) 0.6f else 1f),
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold,
         )

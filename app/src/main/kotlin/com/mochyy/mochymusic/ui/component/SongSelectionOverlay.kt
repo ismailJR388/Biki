@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,12 +54,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private val CoverShape = RoundedCornerShape(12.dp)
-private val CoverBacking = Color(0xFF3A3A3D)
+private val CoverBacking  get() = bikiNeutral(Color(0xFF3A3A3D), Color(0xFFC5C5C2))
 private val CoverShadow = 10.dp
 private val GhostShape = RoundedCornerShape(14.dp)
-private val GhostSurface = Color(0xFF2C2C2F)
+private val GhostSurface  get() = bikiNeutral(Color(0xFF2C2C2F), Color(0xFFD3D3D0))
 private val GhostShadow = 16.dp
-private val BadgeRest = Color(0xFF3A3A3D)
+private val BadgeRest  get() = bikiNeutral(Color(0xFF3A3A3D), Color(0xFFC5C5C2))
 private val BadgeAdding = Color(0xFF2FA866)
 // the sheet's little pile shows this many covers
 private const val SheetPile = 4
@@ -189,7 +192,7 @@ private fun CarryBadge(scene: CarryScene) {
     val text = if (scene.adding) stringResource(R.string.song_carry_adding, count) else count.toString()
     Text(
         text,
-        color = Color.White,
+        color = BikiInk,
         fontSize = 14.sp,
         fontWeight = FontWeight.SemiBold,
         maxLines = 1,

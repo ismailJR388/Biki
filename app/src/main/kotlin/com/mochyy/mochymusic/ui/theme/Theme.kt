@@ -29,7 +29,9 @@ import com.materialkolor.rememberDynamicColorScheme
 import com.materialkolor.score.Score
 import com.mochyy.mochymusic.modules.skin.ActiveSkin
 import com.mochyy.mochymusic.modules.skin.ActiveTheme
+import com.mochyy.mochymusic.constants.AppThemeKey
 import com.mochyy.mochymusic.ui.component.FlickerTap
+import com.mochyy.mochymusic.utils.rememberPreference
 
 val DefaultThemeColor = Color(0xFF8E8E8E)
 
@@ -79,15 +81,25 @@ fun MochyTheme(
     pureBlack: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val baseColorScheme = if (darkTheme) DarkBaseColorScheme else LightBaseColorScheme
+    // Biki whole-app theme (Settings > Theme): Default keeps today's exact
+    // look; a future theme (bright) supplies its own tokens/scheme here and
+    // re-skins the whole app without touching any data.
+    val (appThemeId) = rememberPreference(AppThemeKey, defaultValue = "default")
+    val appTheme = bikiThemeById(appThemeId)
+    BikiPaletteState.light = !appTheme.dark
+    val baseColorScheme = if (appTheme.id == DefaultBikiTheme.id) {
+        if (darkTheme) DarkBaseColorScheme else LightBaseColorScheme
+    } else {
+        appTheme.colorScheme
+    }
 
     val look = ActiveSkin.theme
-    val colorScheme = remember(baseColorScheme, pureBlack, darkTheme, look) {
-        if (darkTheme && pureBlack) {
+    val colorScheme = remember(baseColorScheme, pureBlack, darkTheme, look, appTheme) {
+        if (appTheme.dark && darkTheme && pureBlack) {
             baseColorScheme.pureBlack(true)
         } else {
             baseColorScheme
-        }.withLook(look)
+        }.let { if (appTheme.dark) it.withLook(look) else it }
     }
 
     val resolvedFonts = AppFonts.resolvedFonts()
@@ -97,6 +109,7 @@ fun MochyTheme(
         typography = typography,
         shapes = if (LookShapes.square) SquareShapes else DefaultShapes,
     ) {
+      CompositionLocalProvider(LocalBikiTheme provides appTheme) {
         // material put its ripple here; a theme that flickers taps puts its flash on every plain tap instead
         if (look?.flickerPress == true) {
             CompositionLocalProvider(LocalIndication provides FlickerTap) {
@@ -108,6 +121,7 @@ fun MochyTheme(
                 content = content
             )
         }
+      }
     }
 }
 

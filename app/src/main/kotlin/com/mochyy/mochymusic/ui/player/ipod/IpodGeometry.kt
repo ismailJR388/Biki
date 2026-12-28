@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.ipod
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Immutable
@@ -82,17 +85,17 @@ class IpodBodyPaint(geometry: IpodGeometry, look: IpodLook) {
     private val corner = CornerRadius(geometry.corner)
     private val fill = Brush.verticalGradient(listOf(look.body.top, look.body.bottom), startY = body.top, endY = body.bottom)
     private val shadeDown = if (look.shadow) Brush.verticalGradient(
-        0f to Color(0x0D000000), 0.03f to Color.Transparent, 0.86f to Color.Transparent, 1f to Color(0x3A000000),
+        0f to bikiNeutral(Color(0x0D000000), Color(0x0DFFFFFF)), 0.03f to Color.Transparent, 0.86f to Color.Transparent, 1f to bikiNeutral(Color(0x3A000000), Color(0x3AFFFFFF)),
         startY = body.top, endY = body.bottom,
     ) else null
     private val shadeSides = if (look.shadow) Brush.horizontalGradient(
-        0f to Color(0x1C000000), 0.045f to Color.Transparent, 0.955f to Color.Transparent, 1f to Color(0x1C000000),
+        0f to bikiNeutral(Color(0x1C000000), Color(0x1CFFFFFF)), 0.045f to Color.Transparent, 0.955f to Color.Transparent, 1f to bikiNeutral(Color(0x1C000000), Color(0x1CFFFFFF)),
         startX = body.left, endX = body.right,
     ) else null
 
     // the shell, darker along its edges and toward the bottom unless the shadow is turned off
     fun DrawScope.draw(onBlack: Boolean) {
-        if (onBlack) drawRect(Color.Black)
+        if (onBlack) drawRect(BikiPaper)
         drawRoundRect(fill, body.topLeft, body.size, corner)
         shadeDown?.let { drawRoundRect(it, body.topLeft, body.size, corner) }
         shadeSides?.let { drawRoundRect(it, body.topLeft, body.size, corner) }

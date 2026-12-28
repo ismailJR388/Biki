@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab.stage
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -77,7 +80,7 @@ private fun SourceChips(stage: State<StageSettings>, selected: Int?, onSelect: (
     val names = StageSource.entries.associateWith { stringResource(sourceName(it)) }
     val labels = labelsOf(objects, names, stringResource(R.string.stage_source_numbered))
     val chips = objects.map { (id, source) -> LabChip(id.toString(), labels.getValue(id), sourceColor(source)) } +
-        LabChip(YouKey, stringResource(R.string.stage_you), Color.White)
+        LabChip(YouKey, stringResource(R.string.stage_you), BikiInk)
     LabChips(
         chips = chips,
         selectedKey = when (selected) {
@@ -136,8 +139,8 @@ private fun ListenerControls(viewModel: AudioLabViewModel, stage: State<StageSet
 /** a small on/off pill, white while on, like the chips */
 @Composable
 internal fun StagePill(label: String, on: Boolean, onClick: () -> Unit) {
-    val background by animateColorAsState(if (on) Color.White else LabColors.Chip, tween(180), label = "pillBg")
-    val foreground by animateColorAsState(if (on) Color.Black else Color.White, tween(180), label = "pillFg")
+    val background by animateColorAsState(if (on) BikiInk else LabColors.Chip, tween(180), label = "pillBg")
+    val foreground by animateColorAsState(if (on) BikiPaper else BikiInk, tween(180), label = "pillFg")
     Box(
         modifier = Modifier
             .height(34.dp)

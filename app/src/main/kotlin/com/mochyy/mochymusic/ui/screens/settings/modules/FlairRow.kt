@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -66,7 +68,7 @@ val FlairTone.colors: Pair<Color, Color>
         FlairTone.Red -> Color(0xFF3D1A1A) to Color(0xFFFF6B60)
         FlairTone.Blue -> Color(0xFF16283F) to Color(0xFF7CB8FF)
         FlairTone.Pink -> Color(0xFF3A1730) to Color(0xFFFF8AD8)
-        FlairTone.Neutral -> Color(0xFF2A2A2D) to Color(0xFFB8B8BE)
+        FlairTone.Neutral -> bikiNeutral(Color(0xFF2A2A2D), Color(0xFFD5D5D2)) to bikiNeutral(Color(0xFFB8B8BE), Color(0xFF474741))
     }
 
 @get:StringRes

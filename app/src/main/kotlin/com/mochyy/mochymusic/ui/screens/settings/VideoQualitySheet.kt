@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -79,6 +81,6 @@ private fun VideoQualityPicker(selected: VideoQuality, onPick: (VideoQuality) ->
 internal fun ChoiceMark(selected: Boolean) {
     SheetIcon(
         icon = if (selected) R.drawable.radio_button_checked else R.drawable.radio_button_unchecked,
-        tint = if (selected) Color.White else Color.White.copy(alpha = 0.4f),
+        tint = if (selected) BikiInk else BikiInk.copy(alpha = 0.4f),
     )
 }

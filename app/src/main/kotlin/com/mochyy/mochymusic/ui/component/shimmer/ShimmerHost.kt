@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component.shimmer
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.infiniteRepeatable
@@ -37,7 +39,7 @@ fun ShimmerHost(
             .drawWithContent {
                 drawContent()
                 drawRect(
-                    brush = Brush.verticalGradient(listOf(Color.Black, Color.Transparent)),
+                    brush = Brush.verticalGradient(listOf(BikiPaper, Color.Transparent)),
                     blendMode = BlendMode.DstIn,
                 )
             },

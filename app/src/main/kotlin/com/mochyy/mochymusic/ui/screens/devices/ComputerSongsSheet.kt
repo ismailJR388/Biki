@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.devices
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -106,19 +108,19 @@ private fun SongLine(song: MediaMetadata, onPlay: () -> Unit, onSave: () -> Unit
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(BikiInk.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Muted, modifier = Modifier.size(18.dp))
             song.thumbnailUrl?.let { AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(44.dp)) }
         }
         Column(Modifier.weight(1f)) {
-            Text(song.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(song.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             song.artists.firstOrNull()?.let {
                 Text(it.name, fontFamily = InterFontFamily, fontSize = 12.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Spacer(Modifier.width(4.dp))
         IconButton(onClick = onSave) {
-            Icon(Icons.Rounded.Download, contentDescription = stringResource(R.string.computer_save), tint = Color.White)
+            Icon(Icons.Rounded.Download, contentDescription = stringResource(R.string.computer_save), tint = BikiInk)
         }
     }
 }

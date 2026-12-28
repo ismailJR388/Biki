@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -31,9 +34,9 @@ import com.mochyy.mochymusic.ui.theme.CircleShape
 internal fun ProviderSquircle(service: AccountService, size: Dp = 40.dp, modifier: Modifier = Modifier) {
     val art = when (service) {
         // logo on its own black square
-        AccountService.SPOTIFY -> ProviderArt(R.drawable.provider_spotify, SolidColor(Color(0xFF191414)))
+        AccountService.SPOTIFY -> ProviderArt(R.drawable.provider_spotify, SolidColor(bikiNeutral(Color(0xFF191414), Color(0xFFE6EBEB))))
         // round logo on white: zoomed inside the black disc so no white edge draws a light ring
-        AccountService.TIDAL -> ProviderArt(R.drawable.provider_tidal, SolidColor(Color.Black), circular = true, zoom = 1.06f)
+        AccountService.TIDAL -> ProviderArt(R.drawable.provider_tidal, SolidColor(BikiPaper), circular = true, zoom = 1.06f)
         // red disc: red behind it, so the squircle reads as one red icon
         AccountService.YOUTUBE_MUSIC -> ProviderArt(R.drawable.provider_youtube_music, SolidColor(Color(0xFFFF0000)), zoom = 1.06f)
         // already an app icon with rounded corners; enlarged a touch so its own corners fall outside

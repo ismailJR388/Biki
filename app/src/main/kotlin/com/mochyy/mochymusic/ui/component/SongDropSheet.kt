@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -36,7 +38,7 @@ import com.mochyy.mochymusic.ui.screens.search.SearchColors
 
 private val PileCover = 92.dp
 private val PileShape = RoundedCornerShape(12.dp)
-private val PileBacking = Color(0xFF3A3A3D)
+private val PileBacking  get() = bikiNeutral(Color(0xFF3A3A3D), Color(0xFFC5C5C2))
 
 /** [onClosed] runs however the sheet goes away, after [onAdd] too */
 fun PopupSheetState.showSongDropSheet(

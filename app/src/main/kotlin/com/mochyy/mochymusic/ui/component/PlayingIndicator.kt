@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -45,7 +49,7 @@ import kotlin.random.Random
 private val LargeCoverMinWidth = 96.dp
 
 /** the rounded play glyph from the Figma (Image 6), light grey with no circle behind it */
-val CoverGlyphColor = Color(0xFFD9D9D9)
+val CoverGlyphColor  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
 
 // five small equaliser bars, each grows out from its middle up and down at once rather than up from the floor and wanders betwen heights on its own clock
 @Composable
@@ -107,8 +111,8 @@ fun PlayingIndicatorBox(
     modifier: Modifier = Modifier,
     isActive: Boolean,
     playWhenReady: Boolean,
-    color: Color = Color.White,
-    dimColor: Color = Color.Black,
+    color: Color = BikiInk,
+    dimColor: Color = BikiPaper,
     shape: Shape? = null,
 ) = PlayingIndicatorBox(modifier, isActive, { playWhenReady }, color, dimColor, shape)
 
@@ -118,8 +122,8 @@ fun PlayingIndicatorBox(
     modifier: Modifier = Modifier,
     isActive: Boolean,
     playWhenReady: () -> Boolean,
-    color: Color = Color.White,
-    dimColor: Color = Color.Black,
+    color: Color = BikiInk,
+    dimColor: Color = BikiPaper,
     shape: Shape? = null,
 ) {
     // starts at the current value, so a cover that is already active doesn't fade in

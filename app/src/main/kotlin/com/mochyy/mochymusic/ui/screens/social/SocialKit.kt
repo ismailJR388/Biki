@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -50,16 +54,16 @@ import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
 internal object SocialColors {
-    val Page = Color.Black
-    val Sheet = Color(0xFF1E1E1E)
-    val Card = Color(0xFF1C1C1E)
-    val Pill = Color(0xFF3A3A3C)
-    val Field = Color(0xFF4A4A4C)
-    val Blank = Color(0xFF3F3F42)
-    val Dots = Color.White.copy(alpha = 0.075f)
-    val Soft = Color(0xFFB4B4BA)
-    val Faint = Color(0xFF7C7C84)
-    val Line = Color(0xFF4A4A4F)
+    val Page = BikiPaper
+    val Sheet = bikiNeutral(Color(0xFF1E1E1E), Color(0xFFE1E1E1))
+    val Card = bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1))
+    val Pill = bikiNeutral(Color(0xFF3A3A3C), Color(0xFFC5C5C3))
+    val Field = bikiNeutral(Color(0xFF4A4A4C), Color(0xFFB5B5B3))
+    val Blank = bikiNeutral(Color(0xFF3F3F42), Color(0xFFC0C0BD))
+    val Dots = BikiInk.copy(alpha = 0.075f)
+    val Soft = bikiNeutral(Color(0xFFB4B4BA), Color(0xFF4B4B45))
+    val Faint = bikiNeutral(Color(0xFF7C7C84), Color(0xFF83837B))
+    val Line = bikiNeutral(Color(0xFF4A4A4F), Color(0xFFB5B5B0))
 }
 
 // the dotted black page the profile and socials sit on; transparent lets the id card morph backdrop shine through
@@ -83,7 +87,7 @@ internal fun SocialText(
     text: String,
     size: TextUnit,
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
+    color: Color = BikiInk,
     weight: FontWeight = FontWeight.SemiBold,
     maxLines: Int = 1,
     tracking: Float = -0.02f,
@@ -113,7 +117,7 @@ internal fun SocialPill(
     @DrawableRes icon: Int? = R.drawable.add,
     enabled: Boolean = true,
     color: Color = SocialColors.Pill,
-    ink: Color = Color.White,
+    ink: Color = BikiInk,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -149,7 +153,7 @@ internal fun SocialTile(
             .clickable(onClick = onClick)
             .padding(horizontal = 18.dp),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(30.dp))
+        Icon(painterResource(icon), contentDescription = null, tint = BikiInk, modifier = Modifier.size(30.dp))
         SocialText(label, 14.sp, maxLines = 2)
     }
 }
@@ -164,7 +168,7 @@ internal fun StatCard(label: String, value: String, modifier: Modifier = Modifie
             .background(SocialColors.Card)
             .padding(start = 15.dp, end = 15.dp, top = 22.dp, bottom = 12.dp),
     ) {
-        SocialText(label, 13.sp, color = Color(0xFFCFCFD4), weight = FontWeight.Medium)
+        SocialText(label, 13.sp, color = bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)), weight = FontWeight.Medium)
         SocialText(value, 28.sp, weight = FontWeight.SemiBold, tracking = -0.045f)
     }
 }
@@ -197,7 +201,7 @@ internal fun ShareShelf(
 ) {
     if (items.isEmpty()) return
     val haptic = LocalHapticFeedback.current
-    SocialText(title, 15.sp, color = Color(0xFFDADADF), modifier = Modifier.padding(start = edge, top = 26.dp, bottom = 12.dp))
+    SocialText(title, 15.sp, color = bikiNeutral(Color(0xFFDADADF), Color(0xFF252520)), modifier = Modifier.padding(start = edge, top = 26.dp, bottom = 12.dp))
     LazyRow(contentPadding = PaddingValues(horizontal = edge), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         items(items, key = { "${it.kind}:${it.ref}" }, contentType = { "share" }) { item ->
             val pressModifier = if (onLongClick != null) {

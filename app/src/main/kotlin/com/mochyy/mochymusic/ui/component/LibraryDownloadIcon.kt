@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.Spring
@@ -152,12 +155,12 @@ fun LibraryDownloadIcon(icon: @Composable () -> Unit) {
                     modifier = Modifier
                         .size(CoverSize)
                         .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.3f)),
+                        .background(BikiPaper.copy(alpha = 0.3f)),
                 )
                 Icon(
                     painter = painterResource(R.drawable.arrow_downward),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(12.dp),
                 )
                 Canvas(modifier = Modifier.fillMaxSize()) {
@@ -165,12 +168,12 @@ fun LibraryDownloadIcon(icon: @Composable () -> Unit) {
                     val inset = stroke / 2f
                     val arcSize = Size(size.width - stroke, size.height - stroke)
                     drawCircle(
-                        color = Color.White.copy(alpha = 0.32f),
+                        color = BikiInk.copy(alpha = 0.32f),
                         radius = size.minDimension / 2f - inset,
                         style = Stroke(stroke),
                     )
                     drawArc(
-                        color = Color.White,
+                        color = BikiInk,
                         startAngle = -90f,
                         sweepAngle = 360f * progress.coerceIn(0f, 1f),
                         useCenter = false,
@@ -204,7 +207,7 @@ private fun PileCover(cover: DroppedCover) {
         }
         .clip(CircleShape)
     if (cover.url == null) {
-        Box(modifier.background(Color.White.copy(alpha = 0.18f)))
+        Box(modifier.background(BikiInk.copy(alpha = 0.18f)))
     } else {
         AsyncImage(
             model = cover.url.resize(96, 96),

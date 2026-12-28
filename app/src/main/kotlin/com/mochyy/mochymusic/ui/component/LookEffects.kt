@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
@@ -29,7 +32,7 @@ fun Modifier.lookCover(): Modifier {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return this
     val theme = ActiveSkin.theme ?: return this
     val program = theme.cover ?: return this
-    return shaderEffect(program, theme.coverUniforms, theme.color { ink } ?: Color.White, theme.color { background } ?: Color.Black)
+    return shaderEffect(program, theme.coverUniforms, theme.color { ink } ?: BikiInk, theme.color { background } ?: BikiPaper)
 }
 
 /** the whole app drawn through the look theme's screen shader; its clock only runs while the app is on screen and the shader asks for time */
@@ -39,8 +42,8 @@ fun Modifier.lookScreen(): Modifier {
     val theme = ActiveSkin.theme ?: return this
     val program = theme.screen ?: return this
     val clock = if ("time" in program.declared) rememberScreenClock() else null
-    val ink = theme.color { ink } ?: Color.White
-    val paper = theme.color { background } ?: Color.Black
+    val ink = theme.color { ink } ?: BikiInk
+    val paper = theme.color { background } ?: BikiPaper
     return shaderEffect(program, theme.screenUniforms, ink, paper, time = clock?.let { { it.floatValue } })
 }
 

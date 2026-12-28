@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -21,8 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 
-private val CurtainFill = Color(0xFFD9D9D9)
-private val CurtainOutline = Color(0xFFB4B4B4)
+private val CurtainFill  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
+private val CurtainOutline  get() = bikiNeutral(Color(0xFFB4B4B4), Color(0xFF4B4B4B))
 private const val CurtainWord = "BIKIBIKIBIKIBIKI"
 
 /** the curtain's width in screens: wider than the page, so it covers everything for a moment without ever stopping */

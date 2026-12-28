@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component.detail
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -47,10 +50,10 @@ import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.utils.stableStatusBarsPadding
 
 private val BarHeight = 44.dp
-private val BarFill: Color get() = LookTheme.cardFill(Color(0xFF3A3D42).copy(alpha = 0.78f))
+private val BarFill: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF3A3D42), Color(0xFFC5C2BD)).copy(alpha = 0.78f))
 
 private val FieldTextCache = com.mochyy.mochymusic.ui.theme.globalTextStyle(
-    TextStyle(fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.2).sp, color = Color.White),
+    TextStyle(fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.2).sp, color = BikiInk),
 )
 private val FieldText: TextStyle get() = FieldTextCache.current()
 
@@ -96,7 +99,7 @@ fun PlaylistSearchBar(
                 onValueChange = onQueryChange,
                 singleLine = true,
                 textStyle = FieldText.copy(fontWeight = FontWeight.SemiBold),
-                cursorBrush = SolidColor(Color.White),
+                cursorBrush = SolidColor(BikiInk),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
                 modifier = Modifier
@@ -120,7 +123,7 @@ fun PlaylistSearchBar(
             Icon(
                 painter = painterResource(R.drawable.close),
                 contentDescription = stringResource(R.string.close_search),
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(20.dp),
             )
         }

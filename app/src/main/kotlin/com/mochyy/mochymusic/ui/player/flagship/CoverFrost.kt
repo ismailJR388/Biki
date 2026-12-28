@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,8 +42,8 @@ private val FrostRadius = 40.dp
 // one pass growing from sharp to 70% at the title's middle and full frost just under it, then held all the way down
 private val ProgressiveMask = Brush.verticalGradient(
     0f to Color.Transparent,
-    0.04f to Color.Black,
-    1f to Color.Black,
+    0.04f to BikiPaper,
+    1f to BikiPaper,
 )
 
 // one even blur (low quality, android 12) can only fade in, which reads much shorter than the growing one, so it starts higher and is full by the title's top
@@ -53,9 +55,9 @@ private const val FlatFullAt = (FlatFull - FlatTop) / (FrostBottom - FlatTop)
 private val FlatMask = Brush.verticalGradient(
     *Array(9) { i ->
         val t = i / 8f
-        t * FlatFullAt to Color.Black.copy(alpha = t * t * (3f - 2f * t))
+        t * FlatFullAt to BikiPaper.copy(alpha = t * t * (3f - 2f * t))
     },
-    1f to Color.Black,
+    1f to BikiPaper,
 )
 
 // the frost over the cover fading into its blurred copy: starts above the title, 70% at the title's middle, full from just under it down

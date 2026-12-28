@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.utils
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.Modifier
@@ -32,7 +34,7 @@ fun Modifier.fadingEdge(
                     colors =
                     listOf(
                         Color.Transparent,
-                        Color.Black,
+                        BikiPaper,
                     ),
                     startY = 0f,
                     endY = top.toPx(),
@@ -46,7 +48,7 @@ fun Modifier.fadingEdge(
                 Brush.verticalGradient(
                     colors =
                     listOf(
-                        Color.Black,
+                        BikiPaper,
                         Color.Transparent,
                     ),
                     startY = size.height - bottom.toPx(),
@@ -61,7 +63,7 @@ fun Modifier.fadingEdge(
                 Brush.horizontalGradient(
                     colors =
                     listOf(
-                        Color.Black,
+                        BikiPaper,
                         Color.Transparent,
                     ),
                     startX = 0f,
@@ -77,7 +79,7 @@ fun Modifier.fadingEdge(
                     colors =
                     listOf(
                         Color.Transparent,
-                        Color.Black,
+                        BikiPaper,
                     ),
                     startX = size.width - right.toPx(),
                     endX = size.width,
@@ -107,14 +109,14 @@ fun Modifier.scrollEdgeFade(width: Dp, left: () -> Float, right: () -> Float) = 
     val r = right()
     if (l > 0f) {
         drawRect(
-            brush = Brush.horizontalGradient(0f to Color.Black.copy(alpha = 1f - l), 1f to Color.Black, startX = 0f, endX = edge),
+            brush = Brush.horizontalGradient(0f to BikiPaper.copy(alpha = 1f - l), 1f to BikiPaper, startX = 0f, endX = edge),
             size = Size(edge, size.height),
             blendMode = BlendMode.DstIn,
         )
     }
     if (r > 0f) {
         drawRect(
-            brush = Brush.horizontalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - r), startX = size.width - edge, endX = size.width),
+            brush = Brush.horizontalGradient(0f to BikiPaper, 1f to BikiPaper.copy(alpha = 1f - r), startX = size.width - edge, endX = size.width),
             topLeft = Offset(size.width - edge, 0f),
             size = Size(edge, size.height),
             blendMode = BlendMode.DstIn,

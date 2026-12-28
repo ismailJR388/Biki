@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -109,9 +111,9 @@ private fun LinkField(text: String, onCopy: (() -> Unit)?) {
             .then(if (onCopy != null) Modifier.clickable(onClick = onCopy) else Modifier)
             .padding(start = 18.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
     ) {
-        SocialText(text, 14.sp, color = if (onCopy != null) Color.White else SocialColors.Soft, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
+        SocialText(text, 14.sp, color = if (onCopy != null) BikiInk else SocialColors.Soft, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
         if (onCopy != null) {
-            Icon(painterResource(R.drawable.content_copy), contentDescription = stringResource(R.string.playlist_copy_invite), tint = Color.White, modifier = Modifier.size(18.dp))
+            Icon(painterResource(R.drawable.content_copy), contentDescription = stringResource(R.string.playlist_copy_invite), tint = BikiInk, modifier = Modifier.size(18.dp))
         }
     }
 }

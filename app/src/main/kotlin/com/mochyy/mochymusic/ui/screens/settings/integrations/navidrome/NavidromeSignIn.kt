@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations.navidrome
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -106,12 +109,12 @@ internal fun NavidromeSignInForm(
                     .weight(1f)
                     .height(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(if (tokenSelected) Color.White else DiscordColors.Field)
+                    .background(if (tokenSelected) BikiInk else DiscordColors.Field)
                     .clickable { legacyAuth = false },
             ) {
                 Text(
                     text = stringResource(R.string.navidrome_auth_token),
-                    color = if (tokenSelected) Color.Black else DiscordColors.Secondary,
+                    color = if (tokenSelected) BikiPaper else DiscordColors.Secondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -122,12 +125,12 @@ internal fun NavidromeSignInForm(
                     .weight(1f)
                     .height(34.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(if (!tokenSelected) Color.White else DiscordColors.Field)
+                    .background(if (!tokenSelected) BikiInk else DiscordColors.Field)
                     .clickable { legacyAuth = true },
             ) {
                 Text(
                     text = stringResource(R.string.navidrome_auth_legacy),
-                    color = if (!tokenSelected) Color.Black else DiscordColors.Secondary,
+                    color = if (!tokenSelected) BikiPaper else DiscordColors.Secondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -171,7 +174,7 @@ internal fun NavidromeSignInForm(
                 .fillMaxWidth()
                 .height(48.dp)
                 .clip(CircleShape)
-                .background(if (canSubmit) Color.White else DiscordColors.Field)
+                .background(if (canSubmit) BikiInk else DiscordColors.Field)
                 .clickable(enabled = canSubmit) {
                     connecting = true
                     connectError = null
@@ -204,12 +207,12 @@ internal fun NavidromeSignInForm(
                     CircularProgressIndicator(
                         modifier = Modifier.size(16.dp),
                         strokeWidth = 2.dp,
-                        color = Color.White,
+                        color = BikiInk,
                     )
                     Spacer(Modifier.width(10.dp))
                     Text(
                         text = stringResource(R.string.navidrome_connecting),
-                        color = Color.White,
+                        color = BikiInk,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -217,7 +220,7 @@ internal fun NavidromeSignInForm(
             } else {
                 Text(
                     text = stringResource(R.string.navidrome_connect_button),
-                    color = if (canSubmit) Color.Black else DiscordColors.Secondary,
+                    color = if (canSubmit) BikiPaper else DiscordColors.Secondary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                 )

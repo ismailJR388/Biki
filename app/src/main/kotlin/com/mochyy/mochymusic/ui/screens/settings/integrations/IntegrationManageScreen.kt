@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -161,5 +163,5 @@ private fun tintOf(serviceId: String): Color = when (serviceId) {
     ServiceIds.APPLE_MUSIC -> Color(0xFFFA233B)
     ServiceIds.SPOTIFY -> Color(0xFF1DB954)
     ServiceIds.NAVIDROME -> Color(0xFF0084FF)
-    else -> Color(0xFF3A3A40)
+    else -> bikiNeutral(Color(0xFF3A3A40), Color(0xFFC5C5BF))
 }

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -90,7 +92,7 @@ private fun AppLanguagePicker(selected: String, onPick: (String) -> Unit) {
         SheetLabel(stringResource(R.string.app_language), Modifier.padding(start = 4.dp))
         Text(
             text = stringResource(R.string.app_language_incomplete),
-            color = Color.White.copy(alpha = 0.55f),
+            color = BikiInk.copy(alpha = 0.55f),
             fontSize = 13.sp,
             lineHeight = 18.sp,
             modifier = Modifier.padding(start = 4.dp, top = 4.dp, bottom = 14.dp),

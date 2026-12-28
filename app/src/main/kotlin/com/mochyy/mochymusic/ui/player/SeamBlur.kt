@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -72,8 +74,8 @@ fun SeamBlur(
         mutableStateOf(
             trackInfo.thumbnailUrl?.let { url ->
                 SeamScrimCache.get(url)
-                    ?: com.mochyy.mochymusic.ui.theme.ArtworkPaletteRepository.cached(url)?.gradientColors(Color.Black)?.getOrNull(1)
-            } ?: Color.Black
+                    ?: com.mochyy.mochymusic.ui.theme.ArtworkPaletteRepository.cached(url)?.gradientColors(BikiPaper)?.getOrNull(1)
+            } ?: BikiPaper
         )
     }
     LaunchedEffect(trackInfo.mediaId, trackInfo.thumbnailUrl) {
@@ -84,7 +86,7 @@ fun SeamBlur(
         }
         val picked = com.mochyy.mochymusic.ui.theme.ArtworkPaletteRepository
             .load(context, url)
-            ?.gradientColors(Color.Black)
+            ?.gradientColors(BikiPaper)
             ?.getOrNull(1) ?: return@LaunchedEffect
         SeamScrimCache.put(url, picked)
         scrimColor = picked
@@ -150,7 +152,7 @@ private val SeamScrimCache = android.util.LruCache<String, Color>(32)
 
 private val SeamMask = Brush.verticalGradient(
     0f to Color.Transparent,
-    0.25f to Color.Black,
-    0.8f to Color.Black,
+    0.25f to BikiPaper,
+    0.8f to BikiPaper,
     1f to Color.Transparent,
 )

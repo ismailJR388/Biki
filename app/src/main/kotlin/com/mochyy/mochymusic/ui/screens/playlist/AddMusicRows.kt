@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.playlist
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -94,7 +97,7 @@ internal fun PickRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -102,7 +105,7 @@ internal fun PickRow(
             )
             Text(
                 text = if (inPlaylist) stringResource(R.string.ui_in_this_playlist, artists) else artists,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 fontSize = 12.5.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -125,12 +128,12 @@ internal fun PickBox(checked: Boolean) {
             .size(18.dp)
             .clip(RoundedCornerShape(5.dp))
             // Read in the draw pass, so the tick animating doesn't recompose the row.
-            .drawBehind { drawRect(lerp(Color.White.copy(alpha = 0.2f), Color.White, fill)) },
+            .drawBehind { drawRect(lerp(BikiInk.copy(alpha = 0.2f), BikiInk, fill)) },
     ) {
         Icon(
             painter = painterResource(R.drawable.check),
             contentDescription = null,
-            tint = Color.Black,
+            tint = BikiPaper,
             modifier = Modifier
                 .size(14.dp)
                 .graphicsLayer {
@@ -150,7 +153,7 @@ internal fun AddMusicChip(text: String, selected: Boolean, onClick: () -> Unit) 
         modifier = Modifier
             .heightIn(min = 32.dp)
             .clip(RoundedCornerShape(percent = 50))
-            .background(if (selected) Color.White else MenuRowSurface)
+            .background(if (selected) BikiInk else MenuRowSurface)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = RemoteFocus,
@@ -160,7 +163,7 @@ internal fun AddMusicChip(text: String, selected: Boolean, onClick: () -> Unit) 
     ) {
         Text(
             text = text,
-            color = if (selected) Color.Black else Color.White,
+            color = if (selected) BikiPaper else BikiInk,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -194,7 +197,7 @@ internal fun PickRowBones(rows: Int = 6) {
 internal fun SheetNote(text: String) {
     Text(
         text = text,
-        color = Color.White.copy(alpha = 0.55f),
+        color = BikiInk.copy(alpha = 0.55f),
         fontSize = 14.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier

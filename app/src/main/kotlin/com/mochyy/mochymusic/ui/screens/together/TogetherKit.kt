@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.together
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,12 +41,12 @@ object TogetherRoutes {
 }
 
 internal object TogetherColors {
-    val Sheet = Color(0xFF1E1E1E)
-    val Tile = Color(0xFF444446)
-    val Seats = Color(0xFF283233)
-    val SeatsPlain = Color(0xFF262628)
-    val Room = Color(0xFF0B1214)
-    val FreeSeat = Color(0xFFD9D9D9)
+    val Sheet = bikiNeutral(Color(0xFF1E1E1E), Color(0xFFE1E1E1))
+    val Tile = bikiNeutral(Color(0xFF444446), Color(0xFFBBBBB9))
+    val Seats = bikiNeutral(Color(0xFF283233), Color(0xFFD7CDCC))
+    val SeatsPlain = bikiNeutral(Color(0xFF262628), Color(0xFFD9D9D7))
+    val Room = bikiNeutral(Color(0xFF0B1214), Color(0xFFF4EDEB))
+    val FreeSeat = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
     val Taken = Color(0xFF59646A)
     val Reachable = Color(0xFF4CD964)
     val Unreachable = Color(0xFFFF5A52)
@@ -70,7 +72,7 @@ internal fun ServerStatusMark(check: ServerCheck?) {
                     when (check) {
                         is ServerCheck.Ready -> TogetherColors.Reachable
                         ServerCheck.Unreachable -> TogetherColors.Unreachable
-                        null -> Color(0xFF8A8A90)
+                        null -> bikiNeutral(Color(0xFF8A8A90), Color(0xFF75756F))
                     },
                 ),
         )
@@ -85,12 +87,12 @@ internal fun ServerPill(url: String, check: ServerCheck?, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .clip(CircleShape)
-            .background(Color(0xFF3A3A3C))
+            .background(bikiNeutral(Color(0xFF3A3A3C), Color(0xFFC5C5C3)))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
         ServerStatusMark(check)
-        SocialText(TogetherServers.label(url), 12.sp, color = Color(0xFFDADADF))
+        SocialText(TogetherServers.label(url), 12.sp, color = bikiNeutral(Color(0xFFDADADF), Color(0xFF252520)))
     }
 }
 

@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.screens.update
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -31,17 +35,17 @@ import com.mochyy.mochymusic.ui.component.PopupSheetHandleHeight
 import com.mochyy.mochymusic.ui.component.PopupSheetState
 
 // the concept's grey, a touch lighter than the version sheet under it
-private val PathSurface = Color(0xFF1F1F1F)
-private val PathSoftText = Color.White.copy(alpha = 0.6f)
+private val PathSurface  get() = bikiNeutral(Color(0xFF1F1F1F), Color(0xFFE0E0E0))
+private val PathSoftText  get() = BikiInk.copy(alpha = 0.6f)
 
 // the picture's own shape (401 x 427), drawn the sheet's full width
 private const val ArtAspect = 427f / 401f
 
 // the sign stays readable behind the title, the road goes dark under it and melts into the sheet
 private val ArtShade = Brush.verticalGradient(
-    0f to Color.Black.copy(alpha = 0.3f),
-    0.44f to Color.Black.copy(alpha = 0.38f),
-    0.47f to Color.Black.copy(alpha = 0.62f),
+    0f to BikiPaper.copy(alpha = 0.3f),
+    0.44f to BikiPaper.copy(alpha = 0.38f),
+    0.47f to BikiPaper.copy(alpha = 0.62f),
     0.8f to PathSurface.copy(alpha = 0.85f),
     1f to PathSurface,
 )
@@ -106,7 +110,7 @@ private fun PathChangeContent(toNightly: Boolean) {
                     lineHeight = 38.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-1.4).sp,
-                    color = Color.White,
+                    color = BikiInk,
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
@@ -124,7 +128,7 @@ private fun PathChangeContent(toNightly: Boolean) {
                 lineHeight = 38.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-1.4).sp,
-                color = Color.White,
+                color = BikiInk,
             )
             Spacer(Modifier.height(14.dp))
             Text(

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
@@ -89,7 +91,7 @@ private fun ColumnScope.MarkedArtistsList(
             item(key = "hint", contentType = "hint") {
                 Text(
                     text = stringResource(hintText),
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     fontSize = 13.sp,
                     modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
                 )
@@ -103,7 +105,7 @@ private fun ColumnScope.MarkedArtistsList(
                 trailing = {
                     Text(
                         text = stringResource(action),
-                        color = Color.White.copy(alpha = 0.7f),
+                        color = BikiInk.copy(alpha = 0.7f),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.setup
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.net.Uri
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -109,7 +111,7 @@ fun SetupWizardContainer(
                     .fillMaxSize()
                     .drawBehind {
                         val p = effectiveProgress().coerceIn(0f, 1f)
-                        if (p > 0.001f) drawRect(Color.Black.copy(alpha = 0.7f * p))
+                        if (p > 0.001f) drawRect(BikiPaper.copy(alpha = 0.7f * p))
                     }
                     .backdropClick()
             )

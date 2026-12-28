@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -126,7 +128,7 @@ private fun OfflineHeaderPill(icon: Int, text: String, onClick: () -> Unit) {
     }
 }
 
-private val OfflinePillFill = Color(0xFF2E2E31)
+private val OfflinePillFill  get() = bikiNeutral(Color(0xFF2E2E31), Color(0xFFD1D1CE))
 
 // left queues the song, right adds it to the library or takes it out, as on Songs
 private fun LazyListScope.offlineRows(

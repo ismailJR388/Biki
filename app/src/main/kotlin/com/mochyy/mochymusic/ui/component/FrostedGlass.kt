@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -40,14 +43,14 @@ private const val FrostTintAlpha = 0.78f
 
 /** The hairline is 2 real pixels on every screen, not 2dp: any thicker and it reads as a border. */
 private const val ChromeOutlineWidthPx = 2f
-private val ChromeOutlineColor = Color.White.copy(alpha = 0.05f)
+private val ChromeOutlineColor  get() = BikiInk.copy(alpha = 0.05f)
 private val ChromeOutlineStroke = Stroke(ChromeOutlineWidthPx)
 
 /** Lifts the chrome off a light page without looking like a dark halo on a black one. */
-val ChromeShadow = Shadow(radius = 6.3.dp, color = Color.Black.copy(alpha = 0.12f), spread = 2.dp)
+val ChromeShadow: Shadow get() = Shadow(radius = 10.dp, color = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) Color.Black.copy(alpha = 0.14f) else BikiPaper.copy(alpha = 0.12f), spread = 1.dp)
 
 /** The lit tab's pill in the nav bar, and the round press behind the mini player's buttons. */
-val ChromeHighlightColor: Color get() = if (LookTheme.pureOutline || LookTheme.noGrey) Color.Transparent else Color.White.copy(alpha = 0.1f)
+val ChromeHighlightColor: Color get() = if (LookTheme.pureOutline || LookTheme.noGrey) Color.Transparent else BikiInk.copy(alpha = 0.1f)
 
 // a faint grain over the glass, a dark blur only has a few shades to work with so without it the glass shows bands, this breaks them up and is too faint to see as grain
 private const val FrostGrainAlpha = 0.035f
@@ -83,7 +86,7 @@ fun FrostedChromeGlass(
     obscured: (() -> Boolean)? = null,
 ) {
     if (LookTheme.noBlur) {
-        Box(modifier = modifier.fillMaxSize().background(LookTheme.cardFill(Color.Black)))
+        Box(modifier = modifier.fillMaxSize().background(LookTheme.cardFill(BikiPaper)))
         return
     }
     val moduleGlass = rememberChromeModuleGlass()
@@ -125,7 +128,7 @@ fun FrostedChromeGlass(
             }
         }
     }
-    val color = if (pureBlack) Color.Black else GlassChromeColor
+    val color = if (pureBlack) BikiPaper else GlassChromeColor
     // the grain only matters on the finer, high quality glass
     val grain = LocalBlurQuality.current == com.mochyy.mochymusic.constants.BlurQuality.HIGH
     Box(

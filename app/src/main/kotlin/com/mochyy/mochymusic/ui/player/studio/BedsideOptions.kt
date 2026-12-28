@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -118,7 +120,7 @@ private val BedsideNightTint.caption: Int
 
 // a dot of the colour it settles into, the cover colour taken from the song playing now
 private fun BedsideNightTint.swatch(coverHue: Color): Color = when (this) {
-    BedsideNightTint.OFF -> Color.White
+    BedsideNightTint.OFF -> BikiInk
     BedsideNightTint.ORANGE -> BedsideOrange
     BedsideNightTint.COVER -> coverHue
 }

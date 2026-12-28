@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.util.LruCache
 import androidx.compose.animation.animateColorAsState
@@ -33,11 +36,11 @@ import kotlinx.coroutines.withContext
 
 // what a big card sits on until its covers are read, picked by a hash so each card keeps its own
 private val CardFallbackGradients = listOf(
-    listOf(Color(0xFF2B1B38), Color(0xFF151521), Color.Black),
-    listOf(Color(0xFF1B2838), Color(0xFF0F1521), Color.Black),
-    listOf(Color(0xFF381B24), Color(0xFF1F0F15), Color.Black),
-    listOf(Color(0xFF1B382D), Color(0xFF0F1F17), Color.Black),
-    listOf(Color(0xFF2D2B55), Color(0xFF151521), Color.Black),
+    listOf(Color(0xFF2B1B38), bikiNeutral(Color(0xFF151521), Color(0xFFEAEADE)), BikiPaper),
+    listOf(Color(0xFF1B2838), Color(0xFF0F1521), BikiPaper),
+    listOf(Color(0xFF381B24), Color(0xFF1F0F15), BikiPaper),
+    listOf(Color(0xFF1B382D), Color(0xFF0F1F17), BikiPaper),
+    listOf(Color(0xFF2D2B55), bikiNeutral(Color(0xFF151521), Color(0xFFEAEADE)), BikiPaper),
 )
 
 // how far each stop is pulled toward black, top to bottom, so the white text stays readable on any cover
@@ -55,7 +58,7 @@ fun Modifier.coverTintBackground(
     darkening: FloatArray = CardTintDarkening,
 ): Modifier {
     if (LookTheme.noCoverTint) {
-        val flat = LookTheme.cardFill(Color.Black)
+        val flat = LookTheme.cardFill(BikiPaper)
         return drawBehind { drawRect(flat) }
     }
     val context = LocalContext.current

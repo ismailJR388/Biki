@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations.backup
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -112,7 +114,7 @@ private fun BackupRow(backup: CloudBackupFile, isPicked: Boolean, onClick: () ->
         modifier = Modifier
             .fillMaxWidth()
             .clip(RowShape)
-            .background(Color.White.copy(alpha = if (isPicked) 0.14f else 0.06f))
+            .background(BikiInk.copy(alpha = if (isPicked) 0.14f else 0.06f))
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {

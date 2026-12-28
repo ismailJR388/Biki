@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,8 +32,8 @@ private const val GlareShade = 0.3f
 // clear at the top, 24% black by 46% of the way down, then held: just enough for white text over the blurred cover
 private val ShadeStops = arrayOf(
     0f to Color.Transparent,
-    0.46f to Color.Black.copy(alpha = 0.24f),
-    1f to Color.Black.copy(alpha = 0.24f),
+    0.46f to BikiPaper.copy(alpha = 0.24f),
+    1f to BikiPaper.copy(alpha = 0.24f),
 )
 
 // the new flagship's dark shade under its controls, over the cover fading into its blurred copy; one gradient, no blur of its own
@@ -62,7 +64,7 @@ fun ControlsShade(
                 val shade = Brush.verticalGradient(*ShadeStops, startY = screen * (ShadeTop - GlareTop), endY = size.height)
                 val glareDark = Brush.verticalGradient(
                     0f to Color.Transparent,
-                    1f to Color.Black.copy(alpha = GlareShade),
+                    1f to BikiPaper.copy(alpha = GlareShade),
                     startY = 0f,
                     endY = screen * (GlareFull - GlareTop),
                 )

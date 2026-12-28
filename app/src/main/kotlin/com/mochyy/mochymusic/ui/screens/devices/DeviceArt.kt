@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.devices
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,8 +19,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.link.DeviceKind
 
-private val Body = Color(0xFF3A3A3D)
-private val Edge = Color.White.copy(alpha = 0.55f)
+private val Body  get() = bikiNeutral(Color(0xFF3A3A3D), Color(0xFFC5C5C2))
+private val Edge  get() = BikiInk.copy(alpha = 0.55f)
 
 // a phone handing over to a tv with a dashed arrow between them; small on the hero card, big when adding a device
 @Composable
@@ -80,7 +83,7 @@ private fun DrawScope.drawTv(topLeft: Offset, screen: Size) {
 }
 
 private fun DrawScope.drawArrow(from: Offset, to: Offset, width: Float, dash: Float) {
-    val color = Color.White.copy(alpha = 0.8f)
+    val color = BikiInk.copy(alpha = 0.8f)
     val head = width * 4f
     drawLine(color, from, Offset(to.x - width, to.y), width, StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(dash, dash * 0.8f)))
     drawLine(color, Offset(to.x - head, to.y - head), to, width, StrokeCap.Round)

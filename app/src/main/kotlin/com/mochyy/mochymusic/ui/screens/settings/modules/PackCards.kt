@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -63,7 +65,7 @@ internal fun InstalledPackCard(pack: InstalledPackInfo, on: Boolean, onToggle: (
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -88,7 +90,7 @@ internal fun InstalledPackCard(pack: InstalledPackInfo, on: Boolean, onToggle: (
                 "${stringResource(R.string.modules_pack_providers_count, pack.providerIds.size)} · v${pack.version}",
                 fontFamily = InterFontFamily,
                 fontSize = 12.sp,
-                color = Color.White.copy(alpha = 0.8f),
+                color = BikiInk.copy(alpha = 0.8f),
             )
             Text(
                 stringResource(R.string.modules_pack_fingerprint, pack.packSha256.take(16) + "…"),

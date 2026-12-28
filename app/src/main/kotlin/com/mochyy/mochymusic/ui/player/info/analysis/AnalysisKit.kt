@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.info.analysis
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
@@ -48,8 +51,8 @@ internal object AnalysisColors {
     val Warn = Color(0xFFFFC45C)
     val Bad = Color(0xFFFF7A6B)
     val Accent = Color(0xFFFF9B4A)
-    val Hairline = Color.White.copy(alpha = 0.08f)
-    val Plot = Color(0xFF0B0B0E)
+    val Hairline = BikiInk.copy(alpha = 0.08f)
+    val Plot = bikiNeutral(Color(0xFF0B0B0E), Color(0xFFF4F4F1))
 }
 
 // the view shows -120 to 0 db, like every spectrogram people compare with
@@ -96,7 +99,7 @@ internal fun CardTitle(text: String, modifier: Modifier = Modifier, trailing: @C
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth()) {
         Text(
             text = text,
-            color = Color.White,
+            color = BikiInk,
             fontSize = 18.sp,
             lineHeight = 22.sp,
             fontWeight = FontWeight.Bold,
@@ -123,7 +126,7 @@ internal fun StatLabel(text: String, color: Color = InfoMuted) {
 }
 
 @Composable
-internal fun Stat(label: String, value: String, modifier: Modifier = Modifier, sub: String? = null, valueColor: Color = Color.White) {
+internal fun Stat(label: String, value: String, modifier: Modifier = Modifier, sub: String? = null, valueColor: Color = BikiInk) {
     Column(modifier = modifier) {
         StatLabel(label)
         Spacer(Modifier.height(3.dp))
@@ -163,7 +166,7 @@ internal fun ToggleChips(options: List<String>, selected: Int, onSelect: (Int) -
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         modifier = Modifier
             .clip(shape)
-            .background(Color.White.copy(alpha = 0.06f))
+            .background(BikiInk.copy(alpha = 0.06f))
             .padding(2.dp),
     ) {
         options.forEachIndexed { index, option ->
@@ -173,7 +176,7 @@ internal fun ToggleChips(options: List<String>, selected: Int, onSelect: (Int) -
                 modifier = Modifier
                     .height(26.dp)
                     .clip(shape)
-                    .background(if (picked) Color.White.copy(alpha = 0.2f) else Color.Transparent)
+                    .background(if (picked) BikiInk.copy(alpha = 0.2f) else Color.Transparent)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = RemoteFocus,
@@ -183,7 +186,7 @@ internal fun ToggleChips(options: List<String>, selected: Int, onSelect: (Int) -
             ) {
                 Text(
                     text = option,
-                    color = Color.White.copy(alpha = if (picked) 1f else 0.6f),
+                    color = BikiInk.copy(alpha = if (picked) 1f else 0.6f),
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
                 )

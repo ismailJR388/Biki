@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.donate
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -85,7 +87,7 @@ private fun SupportSheetContent() {
                 fontWeight = FontWeight.Bold,
                 letterSpacing = (-1).sp,
                 textAlign = TextAlign.Center,
-                color = Color.White,
+                color = BikiInk,
             )
             Spacer(Modifier.height(14.dp))
             Text(

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -213,7 +215,7 @@ fun AnimatedWordV2(
                             val center = (size.width + edgeWidth * 2) * progress - edgeWidth
                             drawRect(
                                 brush = Brush.horizontalGradient(
-                                    colors = listOf(Color.Black, Color.Transparent),
+                                    colors = listOf(BikiPaper, Color.Transparent),
                                     startX = center - edgeWidth,
                                     endX = center + edgeWidth,
                                 ),

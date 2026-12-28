@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -53,14 +55,14 @@ fun SkinCustomiseSheet(
         ) {
             Text(
                 text = customise?.title ?: stringResource(R.string.skin_customise_title),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.height(6.dp))
             Text(
                 text = if (entry == null || fields.isEmpty()) stringResource(R.string.skin_customise_empty) else stringResource(R.string.skin_customise_body, name),
-                color = Color.White.copy(alpha = 0.6f),
+                color = BikiInk.copy(alpha = 0.6f),
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
             )

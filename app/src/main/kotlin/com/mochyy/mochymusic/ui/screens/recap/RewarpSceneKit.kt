@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
@@ -43,7 +46,7 @@ internal fun Mock.type(
     alpha: Float = 1f,
     lineHeight: Float = 1f,
     align: TextAlign = TextAlign.Start,
-    color: Color = Color.White,
+    color: Color = BikiInk,
 ): TextStyle = TextStyle(
     fontFamily = InterFontFamily,
     fontWeight = FontWeight.Bold,
@@ -135,7 +138,7 @@ internal fun RwArt(
         url = url,
         decodePx = decodePx,
         shape = shape,
-        fallbackTint = Color(0x40FFFFFF),
+        fallbackTint = bikiNeutral(Color(0x40FFFFFF), Color(0x40000000)),
         modifier = Modifier
             .placeOrigin()
             .graphicsLayer(layer)

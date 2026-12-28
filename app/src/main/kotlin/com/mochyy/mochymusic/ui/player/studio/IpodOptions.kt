@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.ColumnScope
@@ -84,7 +86,7 @@ private fun Swatch(look: IpodLook, title: String, description: String) {
         Canvas(Modifier.size(width = 26.dp, height = 40.dp)) {
             val corner = CornerRadius(5.dp.toPx())
             drawRoundRect(look.body.brush, cornerRadius = corner)
-            drawRoundRect(Color.White.copy(alpha = 0.18f), cornerRadius = corner, style = Stroke(1.dp.toPx()))
+            drawRoundRect(BikiInk.copy(alpha = 0.18f), cornerRadius = corner, style = Stroke(1.dp.toPx()))
             val glass = Size(size.width * 0.72f, size.height * 0.3f)
             drawRoundRect(look.screen.background, topLeft = Offset((size.width - glass.width) / 2f, size.height * 0.1f), size = glass, cornerRadius = CornerRadius(2.dp.toPx()))
             val wheelCenter = Offset(size.width / 2f, size.height * 0.7f)

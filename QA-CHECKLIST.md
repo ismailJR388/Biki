@@ -73,3 +73,94 @@ the previous build without data loss.
   never upstream Discord. Support tile opens github.com/ismailJR388/Biki;
   Users Playground tile opens .../Biki/issues; no "Developer playground"
   text. Version 1.0/102, installs over biki(2).
+- biki(4).apk (2026-12-24): Developer Profile system. Checks: profile UI
+  looks exactly as biki(3) (same layout/cards/avatar fit-in-circle, no
+  crop); Developer page shows live name/handle/title/bio from
+  developer/profile.json; announcement empty shows no banner, non-empty
+  shows banner; Featured songs list shows Starboy + Die For You, tapping
+  one searches and plays it, no-result shows a toast not a crash; Discord/
+  GitHub buttons open Alvi's links; offline reopen shows cached profile;
+  editing profile.json on GitHub changes the page without app update.
+  Version 1.0/103, installs over biki(3).
+- biki(5).apk (2026-12-24): developer avatar circle crop. Checks:
+  Developer page avatar fills the whole circle center-cropped like a
+  social profile pic (no pale ring/gaps, no fit-inside square); App
+  info developer row avatar same; new expanded picture is the bundled
+  fallback; live profile.json avatar also circle-cropped; profile UI
+  layout otherwise unchanged. Version 1.0/104, installs over biki(4).
+- biki(6).apk (2026-12-24): cold-start fix. Checks: tap icon -> Biki logo
+  splash appears almost immediately (no multi-second blank black screen);
+  intro animation itself unchanged; home interactive noticeably sooner;
+  installs over biki(5) with data intact; playback/background, profile,
+  Developer page + featured songs still work. Version 1.0/105.
+  Alvi to time cold start (force-stop, then launch) vs biki(5)'s ~6-7s.
+- biki(7).apk (2026-12-25): Biki Floating player. Checks: Styles picker
+  shows "Biki Floating" FIRST (before Flagship) with a preview card that
+  shows the floating rounded cover on near-black; selecting it keeps
+  title/artist, heart + chevron, minimal progress line (no waveform),
+  plain white prev/play/next and download/playlist actions exactly as
+  Flagship; cover is a big floating card with extra-round corners and a
+  dim blurred glow of the same cover behind it on near-black; track
+  change crossfades cover + glow, cover swipe works, pause settles the
+  card smaller; no jank opening/closing or swiping (Pixel 6a); other
+  styles (Flagship, Turntable, ...) unchanged. Version 1.0/106,
+  installs over biki(6).
+- biki(8).apk (2026-12-25): Biki Floating corrections. Checks: glow/blur
+  covers the FULL screen with no hard edge near progress/buttons, darker
+  gradient from progress area to bottom (player + Styles preview);
+  lyrics show blurred cover-colour background with past/upcoming lines
+  visible dimmed/blurred and active line bright (not black with only
+  the sung line); Styles Edit button enabled for Biki Floating and the
+  editor customises middle/menu/controls/bottom bar, cover page shows
+  the floating card only. Version 1.0/107, installs over biki(7).
+- biki(9).apk (2026-12-25): profile fixes. Checks: scratch card foil reads
+  "SCRATCH · BIKI" repeating, no MOCHY text anywhere on profile/scratch
+  surfaces; tapping the profile card opens Edit profile (username, profile
+  picture, passcode), never Socials/"Official Biki only"; long-press card
+  still opens profile switching; saving edit updates card name/photo.
+  Version 1.0/108, installs over biki(8).
+- biki(10).apk (2026-12-25): checks: Biki Floating cover same size playing
+  and paused (paused size, no grow on play); home logo visibly slightly
+  smaller and launcher icon mark smaller with more black margin, not
+  cropped/distorted; Settings shows Theme card under App behaviour /
+  Security & privacy, opens Theme page listing only Default selected/
+  Applied, tapping it keeps current look, choice persists after restart,
+  settings search "theme" finds it. Version 1.0/109, installs over biki(9).
+- biki(11).apk (2026-12-25): Theme card design. Checks: Settings Theme
+  card corner shows big fanned dark swatch chips (slate/plum/amber/teal/
+  charcoal with hole) cropped by card edges, NOT the Customisation colour
+  dots; small icon above "Theme" is overlapping swatch tabs, same size as
+  other card icons; Customisation card unchanged; Theme card still opens
+  Theme page with Default selected. Version 1.0/110, installs over biki(10).
+- biki(12).apk (2026-12-25): Light theme. Checks: Theme page lists Default
+  first, Light below with preview; selecting Light instantly re-skins
+  Home/Search/Library/Profile/Settings/Player/Lyrics/dialogs (near-white
+  bg, black text, light cards, bright mini player/nav, dark status icons,
+  Rewrap text black, library numbers readable darker gray, progress line
+  black played part with shadow under it); no white-on-white or black
+  cards left; placement/mechanisms unchanged; switching back to Default
+  restores exact previous look; choice persists after restart; data,
+  playlists, liked songs untouched; no jank on switch/scroll.
+  Version 1.0/111, installs over biki(11).
+- biki(13).apk (2026-12-26): Light perfection. Checks: Light cold start
+  gradients black->white slowly with logo fading white->black (never
+  white-on-white), then intro as before; Default intro unchanged; home
+  roll/hero has white blurry wash, no dark shade; home covers have soft
+  shadow; no black gradient behind bottom bar, bar/mini player shadow
+  visible; Playlists top is white only, playlist covers shadowed;
+  Library + Profile option boxes shadowed minimally/premium; progress
+  line/dot shadow exactly under the line; no jank. Version 1.0/112,
+  installs over biki(12).
+- biki(14).apk (2026-12-26): per-theme opening animation. Checks: Light
+  cold start exactly as biki(13) (black->white gradient, logo white->black
+  fade, then intro); Default cold start exactly pre-biki(13) (black
+  backdrop, white logo visible the whole flight into home logo, no fade
+  to white/black logo); switching theme and cold-starting each way shows
+  its own animation; nothing else changed. Version 1.0/113, installs
+  over biki(13).
+- biki(14) extra checks: Light playlist detail cover gradient blends to
+  white, title/meta readable, list area white; scrolling playlist up
+  brings no dark gradient (top bar white); home roll page top/bottom
+  shades white, no black gradient. Default unchanged.
+
+- [ ] biki(14) aapt package is com.alvi.biki (no .debug suffix); installs fresh alongside old com.mochy.mochymusic.debug; launcher shortcuts open the app.

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.appmanager
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
@@ -19,15 +21,15 @@ import com.mochyy.mochymusic.modules.graph.SplitNodes
 import kotlin.math.abs
 
 internal object GraphColors {
-    val Canvas = Color(0xFF0C0C0E)
-    val Dot = Color(0xFF202024)
-    val Card = Color(0xFF161618)
-    val Row = Color(0xFF222226)
-    val PortDock = Color(0xFF19191C)
-    val PortIdle = Color(0xFF34343A)
-    val PillThumb = Color(0xFF5A5A60)
-    val Flow = Color(0xFF43434A)
-    val Soft = Color(0xFF8A8A8E)
+    val Canvas = bikiNeutral(Color(0xFF0C0C0E), Color(0xFFF3F3F1))
+    val Dot = bikiNeutral(Color(0xFF202024), Color(0xFFDFDFDB))
+    val Card = bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7))
+    val Row = bikiNeutral(Color(0xFF222226), Color(0xFFDDDDD9))
+    val PortDock = bikiNeutral(Color(0xFF19191C), Color(0xFFE6E6E3))
+    val PortIdle = bikiNeutral(Color(0xFF34343A), Color(0xFFCBCBC5))
+    val PillThumb = bikiNeutral(Color(0xFF5A5A60), Color(0xFFA5A59F))
+    val Flow = bikiNeutral(Color(0xFF43434A), Color(0xFFBCBCB5))
+    val Soft = bikiNeutral(Color(0xFF8A8A8E), Color(0xFF757571))
     val Manage = Color(0xFFF2D14B)
     val Complete = Color(0xFF69F0AE)
     val Partial = Color(0xFFFFB340)

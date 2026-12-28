@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -117,7 +120,7 @@ fun SettingsListPane(navController: NavController, selectedRoute: String?, modif
                 .align(Alignment.CenterEnd)
                 .width(0.8.dp)
                 .fillMaxHeight()
-                .background(Color.White.copy(alpha = 0.1f)),
+                .background(BikiInk.copy(alpha = 0.1f)),
         )
     }
 }
@@ -128,7 +131,7 @@ fun SettingsPanePlaceholder() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(BikiPaper),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -139,7 +142,7 @@ fun SettingsPanePlaceholder() {
             Icon(
                 painter = painterResource(R.drawable.ic_mochy_mark),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.35f),
+                tint = BikiInk.copy(alpha = 0.35f),
                 modifier = Modifier.size(40.dp),
             )
             Text(
@@ -147,7 +150,7 @@ fun SettingsPanePlaceholder() {
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Medium,
                 fontSize = 15.sp,
-                color = Color.White.copy(alpha = 0.5f),
+                color = BikiInk.copy(alpha = 0.5f),
                 textAlign = TextAlign.Center,
             )
         }

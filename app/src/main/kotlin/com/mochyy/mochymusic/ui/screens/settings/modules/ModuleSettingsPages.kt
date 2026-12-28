@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -39,10 +42,10 @@ import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import com.mochyy.mochymusic.ui.theme.squarable
 import dagger.hilt.android.EntryPointAccessors
 
-private val BubbleColor = Color(0xFF1C1C1E)
-private val SelectedBubbleColor = Color(0xFF3A3A3E)
-private val GridCardColor = Color(0xFF171718)
-private val GridSelectedCardColor = Color(0xFF2B2B2F)
+private val BubbleColor  get() = bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1))
+private val SelectedBubbleColor  get() = bikiNeutral(Color(0xFF3A3A3E), Color(0xFFC5C5C1))
+private val GridCardColor  get() = bikiNeutral(Color(0xFF171718), Color(0xFFE8E8E7))
+private val GridSelectedCardColor  get() = bikiNeutral(Color(0xFF2B2B2F), Color(0xFFD4D4D0))
 private val GridCardShape by squarable { RoundedCornerShape(SettingsGridCardCornerRadius) }
 private val BubbleShape by squarable { RoundedCornerShape(22.dp) }
 private val GridIconShape by squarable { RoundedCornerShape(16.dp) }
@@ -61,7 +64,7 @@ fun ModuleSettingsPages(open: (String) -> Unit, selected: String? = null) {
                 .clickable { open(row.route) }
                 .padding(horizontal = 16.dp),
         ) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(Color(0xFF333338)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(40.dp).clip(CircleShape).background(bikiNeutral(Color(0xFF333338), Color(0xFFCCCCC7))), contentAlignment = Alignment.Center) {
                 ModuleLogo(row.moduleId, row.moduleName, size = 40, corner = 0.5f)
                 if (row.icon != null) {
                     AsyncImage(
@@ -74,8 +77,8 @@ fun ModuleSettingsPages(open: (String) -> Unit, selected: String? = null) {
             }
             Spacer(Modifier.width(12.dp))
             Column {
-                Text(row.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(row.subtitle, fontFamily = InterFontFamily, fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(row.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(row.subtitle, fontFamily = InterFontFamily, fontSize = 12.sp, color = BikiInk.copy(alpha = 0.55f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -129,7 +132,7 @@ fun ModuleSettingsGridPages(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Medium,
                     fontSize = 14.5.sp,
-                    color = Color.White.copy(alpha = 0.94f),
+                    color = BikiInk.copy(alpha = 0.94f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -137,7 +140,7 @@ fun ModuleSettingsGridPages(
                     row.subtitle,
                     fontFamily = InterFontFamily,
                     fontSize = 11.5.sp,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

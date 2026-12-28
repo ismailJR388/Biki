@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -48,7 +50,7 @@ fun RemoteStreamInfoSheet(song: MediaMetadata, deviceName: String, stream: Remot
                 // a song the device itself streams from another phone names that phone instead of a provider
                 Text(
                     text = stringResource(R.string.ps_remote_stream_from, deviceName, stream.from ?: stream.provider),
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = BikiInk.copy(alpha = 0.7f),
                     fontSize = 14.sp,
                 )
                 NerdsDivider()

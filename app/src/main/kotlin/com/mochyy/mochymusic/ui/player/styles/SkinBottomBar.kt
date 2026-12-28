@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -162,7 +164,7 @@ private fun BarSurface(block: SkinBlock.BottomBar, context: SkinContext, modifie
                 modifier = Modifier.matchParentSize(),
             )
             cfg.shader?.let { prog -> SkinShaderSurface(prog, context, Modifier.matchParentSize()) {} }
-            if (cfg.outline) Box(Modifier.matchParentSize().border(1.dp, Color.White.copy(alpha = 0.2f), shape))
+            if (cfg.outline) Box(Modifier.matchParentSize().border(1.dp, BikiInk.copy(alpha = 0.2f), shape))
         } else {
             val fill = colors.ifEmpty { listOf(context.tones.chip) }
             Box(Modifier.matchParentSize().background(if (fill.size == 1) androidx.compose.ui.graphics.SolidColor(fill[0]) else Brush.horizontalGradient(fill)))

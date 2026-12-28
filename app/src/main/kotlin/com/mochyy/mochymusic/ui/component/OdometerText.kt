@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -40,7 +43,7 @@ fun OdometerNumber(
     fontSize: TextUnit = 46.sp,
     fontWeight: FontWeight = FontWeight.Bold,
     fontFamily: FontFamily = InterFontFamily,
-    color: Color = Color.White,
+    color: Color = BikiInk,
     letterSpacing: TextUnit = (-2.0).sp,
     modifier: Modifier = Modifier,
 ) {
@@ -110,8 +113,8 @@ private fun SingleOdometerDigit(
                 drawRect(
                     brush = Brush.verticalGradient(
                         0f to Color.Transparent,
-                        0.22f to Color.Black,
-                        0.78f to Color.Black,
+                        0.22f to BikiPaper,
+                        0.78f to BikiPaper,
                         1f to Color.Transparent,
                     ),
                     blendMode = BlendMode.DstIn,

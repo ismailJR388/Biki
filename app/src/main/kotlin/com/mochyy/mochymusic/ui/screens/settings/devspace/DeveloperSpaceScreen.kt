@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.devspace
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -38,6 +41,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -66,9 +70,13 @@ private const val PickerOpenMs = 2600L
 fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
     val stats by DevSpaceRepository.current.collectAsState()
     val loading by DevSpaceRepository.loading.collectAsState()
+    val profile by DeveloperProfileRepository.current.collectAsState()
+    val context = LocalContext.current
 
     // every open asks GitHub again; the playground page reuses what this fetched
     LaunchedEffect(Unit) { DevSpaceRepository.refresh(BuildConfig.BUILD_TIME_MILLIS, force = true) }
+    // live developer profile from developer/profile.json (cached copy shows first)
+    LaunchedEffect(Unit) { DeveloperProfileRepository.refresh(context) }
 
     val pagerState = rememberPagerState(initialPage = initialPage.coerceIn(0, DevPeople.lastIndex)) { DevPeople.size }
     val scrollStates = DevPeople.map { rememberScrollState() }
@@ -101,7 +109,7 @@ fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
     val glassState = remember { GlassState() }
     val ready = stats != null || !loading
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    Box(Modifier.fillMaxSize().background(BikiPaper)) {
         // glassRoot wraps the content only, the glass bar is a sibling or it crashes (see docs/notes/settings.md)
         Box(
             Modifier
@@ -116,6 +124,7 @@ fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
                 val person = DevPeople[page]
                 DevProfilePage(
                     person = person,
+                    profile = profile,
                     scrollState = scrollStates[page],
                     bannerHeight = bannerHeight,
                     modifier = Modifier.graphicsLayer {
@@ -144,7 +153,7 @@ fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
                 ProgressiveGlassBackground(
                     state = glassState,
                     maxBlurRadius = { 50f },
-                    foundationColor = Color.Black.copy(alpha = 0.5f),
+                    foundationColor = BikiPaper.copy(alpha = 0.5f),
                     direction = BlurDirection.BottomToTop,
                     steps = 3,
                     modifier = Modifier.fillMaxSize(),
@@ -156,9 +165,9 @@ fun DeveloperSpaceScreen(navController: NavController, initialPage: Int = 0) {
                     .fillMaxSize()
                     .drawWithCache {
                         val brush = if (progressiveBar) {
-                            Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.7f), Color.Transparent))
+                            Brush.verticalGradient(listOf(BikiPaper, BikiPaper.copy(alpha = 0.7f), Color.Transparent))
                         } else {
-                            androidx.compose.ui.graphics.SolidColor(Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
+                            androidx.compose.ui.graphics.SolidColor(BikiPaper.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
                         }
                         onDrawBehind { drawRect(brush) }
                     },
@@ -204,6 +213,6 @@ private fun BackButton(onClick: () -> Unit) {
             .background(DevBarButtonFill)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
     ) {
-        Icon(painterResource(R.drawable.chevron_leftpx), contentDescription = stringResource(R.string.back_content_desc), tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painterResource(R.drawable.chevron_leftpx), contentDescription = stringResource(R.string.back_content_desc), tint = BikiInk, modifier = Modifier.size(20.dp))
     }
 }

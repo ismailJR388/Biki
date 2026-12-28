@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -60,7 +63,7 @@ fun moduleRankingRoute(chart: StoreChart) = "module_store_ranking/${chart.wire}"
 private val RankKinds = listOf(FeedKind.Look, FeedKind.Player, FeedKind.Source, FeedKind.Other)
 private const val PerSection = 3
 private val HeroHeight = 330.dp
-private val HeroShade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.15f), 0.55f to Color.Black.copy(alpha = 0.45f), 1f to Color.Black)
+private val HeroShade = Brush.verticalGradient(0f to BikiPaper.copy(alpha = 0.15f), 0.55f to BikiPaper.copy(alpha = 0.45f), 1f to BikiPaper)
 // on a tablet the cards stop growing here and the page centres
 private val SlideMaxWidth = 560.dp
 
@@ -82,7 +85,7 @@ fun ModuleRankingScreen(navController: NavController, chart: StoreChart, viewMod
     val slideWidth = min(LocalConfiguration.current.screenWidthDp.dp, SlideMaxWidth)
     val trend = chart == StoreChart.Trending
 
-    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(BikiPaper), contentAlignment = Alignment.TopCenter) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 140.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             item(key = "hero", contentType = "hero") { RankingHero(chart, ranking.firstOrNull(), statusTop) }
             if (store != null && sections.isEmpty()) {
@@ -125,11 +128,11 @@ private fun RankingHero(chart: StoreChart, leader: FeedModule?, statusTop: Dp) {
         Column(Modifier.align(Alignment.BottomStart).padding(horizontal = StorePadding).padding(bottom = 18.dp)) {
             Text(
                 stringResource(chart.label),
-                color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 40.sp, letterSpacing = (-1.2).sp,
+                color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 40.sp, letterSpacing = (-1.2).sp,
             )
             Text(
                 stringResource(chart.blurb),
-                color = Color.White.copy(alpha = 0.85f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 19.sp,
+                color = BikiInk.copy(alpha = 0.85f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 19.sp,
                 modifier = Modifier.widthIn(max = 340.dp),
             )
         }
@@ -142,13 +145,13 @@ private fun SectionTitle(chart: StoreChart, kind: FeedKind, modifier: Modifier, 
     Row(modifier.fillMaxWidth().padding(horizontal = StorePadding).padding(top = 24.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(R.string.module_store_chart_in, stringResource(chart.label), stringResource(kind.storeLabel)),
-            color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.5).sp,
+            color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.5).sp,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
         Spacer(Modifier.width(10.dp))
         Text(
             stringResource(R.string.module_store_view_rank),
-            color = Color.White.copy(alpha = 0.85f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp,
+            color = BikiInk.copy(alpha = 0.85f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp,
             modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(BrowserCard).clickable(onClick = onRank).padding(horizontal = 14.dp, vertical = 6.dp),
         )
     }

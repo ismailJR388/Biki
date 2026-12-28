@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.video
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -76,13 +79,13 @@ fun VideoLoadingIndicator(
         val stroke = 2.6.dp.toPx()
         val t = timeMs / TurnMs
         val sweep = 360f * (ArcMin + (ArcMax - ArcMin) * (0.5f + 0.5f * sin(t * 2.4f)))
-        drawCircle(Color.Black.copy(alpha = 0.28f), radius = this.size.minDimension / 2f + stroke * 2.2f)
+        drawCircle(BikiPaper.copy(alpha = 0.28f), radius = this.size.minDimension / 2f + stroke * 2.2f)
         val inset = stroke / 2f
         val arcSize = Size(this.size.width - stroke, this.size.height - stroke)
-        drawCircle(Color.White.copy(alpha = 0.18f), radius = arcSize.minDimension / 2f, style = Stroke(stroke))
+        drawCircle(BikiInk.copy(alpha = 0.18f), radius = arcSize.minDimension / 2f, style = Stroke(stroke))
         rotate(degrees = (t * 360f) % 360f) {
             drawArc(
-                color = Color.White,
+                color = BikiInk,
                 startAngle = -90f,
                 sweepAngle = sweep,
                 useCenter = false,

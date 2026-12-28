@@ -5,6 +5,7 @@ plugins {
 group = "com.mochyy.mochymusic"
 
 repositories {
+    maven { url = uri("file:///home/hatch/workspace/toolchain/local-maven") }
     mavenCentral()
 }
 

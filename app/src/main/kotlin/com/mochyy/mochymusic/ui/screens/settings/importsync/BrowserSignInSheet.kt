@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -27,7 +29,7 @@ import com.mochyy.mochymusic.ui.screens.setup.onboarding.BrowserSheetBar
 import com.mochyy.mochymusic.ui.screens.setup.onboarding.ProviderSquircle
 
 // the browser sheet's own grey, the same as the library import's browser
-internal val SignInSheetSurface = Color(0xFF1C1C1C)
+internal val SignInSheetSurface  get() = bikiNeutral(Color(0xFF1C1C1C), Color(0xFFE3E3E3))
 
 // what a sign-in sheet's page gets: where to report the address it's on, a way to close the sheet, and the size to fill
 typealias SignInPage = @Composable (onUrlChange: (String) -> Unit, close: () -> Unit, modifier: Modifier) -> Unit

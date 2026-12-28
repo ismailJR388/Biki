@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -89,7 +91,7 @@ private fun StageRow(stage: SignalStage, first: Boolean, last: Boolean) {
                 .clip(CircleShape)
                 .background(rail),
         ) {
-            Icon(painterResource(stage.icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(painterResource(stage.icon), contentDescription = null, tint = BikiInk, modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -98,7 +100,7 @@ private fun StageRow(stage: SignalStage, first: Boolean, last: Boolean) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = stage.title,
-                        color = Color.White,
+                        color = BikiInk,
                         fontSize = 19.sp,
                         lineHeight = 23.sp,
                         fontWeight = FontWeight.Bold,
@@ -137,7 +139,7 @@ private fun Badge(badge: SignalBadge) {
 
 /** the score, its bar and one line per check; drawn bare so the stats sheet and dac's stuff can each put it on their own card */
 @Composable
-internal fun SignalIntegrityContent(score: Int, checks: List<SignalCheck>, ink: Color = Color.White, muted: Color = InfoMuted) {
+internal fun SignalIntegrityContent(score: Int, checks: List<SignalCheck>, ink: Color = BikiInk, muted: Color = InfoMuted) {
     val scoreColor = toneColor(
         when {
             score >= 95 -> SignalTone.GOOD
@@ -215,7 +217,7 @@ private fun iconFor(tone: SignalTone): Int = when (tone) {
 // soft enough to sit on mochy's greys, the same family as the equalizer's node colours
 internal fun toneColor(tone: SignalTone): Color = when (tone) {
     SignalTone.GOOD -> Color(0xFF8FD98B)
-    SignalTone.NEUTRAL -> Color.White.copy(alpha = 0.6f)
+    SignalTone.NEUTRAL -> BikiInk.copy(alpha = 0.6f)
     SignalTone.WARN -> Color(0xFFF2C46B)
     SignalTone.BAD -> Color(0xFFF28B82)
 }

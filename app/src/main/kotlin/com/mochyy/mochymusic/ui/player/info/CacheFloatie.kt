@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -101,7 +104,7 @@ private fun CacheFloatie(service: MusicService) {
                         y = (y + drag.y).coerceIn(0f, maxY)
                     }
                 }
-                .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(12.dp))
+                .background(BikiPaper.copy(alpha = 0.75f), RoundedCornerShape(12.dp))
                 .padding(horizontal = 10.dp, vertical = 8.dp)
                 .widthIn(max = 250.dp),
         ) {
@@ -133,7 +136,7 @@ private fun SongLines(song: SongCache) {
 @Composable
 private fun Line(text: String, bold: Boolean = false, dim: Boolean = false) = Text(
     text = text,
-    color = Color.White.copy(alpha = if (dim) 0.6f else 1f),
+    color = BikiInk.copy(alpha = if (dim) 0.6f else 1f),
     fontSize = 11.sp,
     lineHeight = 14.sp,
     fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
