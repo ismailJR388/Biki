@@ -88,6 +88,7 @@ fun MochyTheme(
     val appTheme = bikiThemeById(appThemeId)
     BikiPaletteState.light = !appTheme.dark
     BikiPaletteState.fluid = appTheme.id == "fluid"
+    FluidMotion.on = appTheme.id == "fluid"
     val baseColorScheme = if (appTheme.id == DefaultBikiTheme.id) {
         if (darkTheme) DarkBaseColorScheme else LightBaseColorScheme
     } else {

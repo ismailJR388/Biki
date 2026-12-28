@@ -192,6 +192,19 @@ fun AppNavigationBar(
     /** the player is over the app, so a look's moving bar can rest */
     obscured: () -> Boolean = { false },
 ) {
+    // the Fluid motion theme has a dock of its own
+    if (com.mochyy.mochymusic.ui.theme.FluidMotion.on) {
+        FluidDock(
+            navigationItems = navigationItems,
+            selectedTabRoute = selectedTabRoute,
+            onItemClick = onItemClick,
+            onSearchDoubleTap = onSearchDoubleTap,
+            pureBlack = pureBlack,
+            obscured = obscured,
+            modifier = modifier,
+        )
+        return
+    }
     // a look with a nav bar of its own draws it in this one's place
     val moduleBar = com.mochyy.mochymusic.modules.skin.ActiveSkin.bar
     if (moduleBar != null) {

@@ -745,6 +745,9 @@ fun ProfileScreen(navController: NavController) {
                         ) {
                             if (!showBack) {
                                 ProfileIdCard(
+                                    modifier = if (FluidMotion.on) {
+                                        Modifier.dropShadow(RoundedCornerShape(24.dp), FluidMotion.Glow)
+                                    } else Modifier,
                                     username = accountName,
                                     photo = photo,
                                     cardNumber = cardNumber,

@@ -1465,6 +1465,13 @@ fun MorphingCover(
                         transformOrigin = TransformOrigin(0.5f, 0.5f)
                         alpha = (1f - (p / 0.5f)).coerceIn(0f, 1f)
                     }
+                    .then(
+                        if (FluidMotion.on) {
+                            Modifier
+                                .dropShadow(FluidMotion.Capsule, FluidMotion.Glow)
+                                .background(Color.White, FluidMotion.Capsule)
+                        } else Modifier
+                    )
             ) {
                 val miniHaptics = LocalMochyHaptics.current
                 MiniPlayerButton(
@@ -1474,7 +1481,7 @@ fun MorphingCover(
                         playerConnection?.togglePlayPause()
                     },
                 ) {
-                    val tint = MaterialTheme.colorScheme.onSurface
+                    val tint = if (FluidMotion.on) FluidMotion.Base else MaterialTheme.colorScheme.onSurface
                     // replay pops in for a finished song; play and pause swap with the flagship's squash
                     AnimatedContent(
                         targetState = playbackState == Player.STATE_ENDED,

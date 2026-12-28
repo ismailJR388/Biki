@@ -180,14 +180,15 @@ fun DrawScope.drawChromeOutline(
 ) {
     // a theme that draws things as lines puts its own line round the bars, square when its corners are
     val line = LookTheme.line?.takeIf { LookTheme.outline > 0.dp }
-    val width = if (line != null) LookTheme.outline.toPx() else ChromeOutlineWidthPx
+    val fluid = line == null && FluidMotion.on
+    val width = if (line != null) LookTheme.outline.toPx() else if (fluid) 1.dp.toPx() else ChromeOutlineWidthPx
     val half = width / 2f
     drawRoundRect(
-        color = line ?: ChromeOutlineColor,
+        color = line ?: if (fluid) Color.White.copy(alpha = 0.16f) else ChromeOutlineColor,
         topLeft = Offset(topLeft.x + half, topLeft.y + half),
         size = Size(size.width - width, size.height - width),
         cornerRadius = CornerRadius(if (LookShapes.square) 0f else (cornerRadius - half).coerceAtLeast(0f)),
-        style = if (line != null) Stroke(width) else ChromeOutlineStroke,
+        style = if (line != null || fluid) Stroke(width) else ChromeOutlineStroke,
         alpha = alpha,
     )
 }

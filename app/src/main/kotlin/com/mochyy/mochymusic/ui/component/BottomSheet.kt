@@ -1,6 +1,7 @@
 // BottomSheet.kt
 
 package com.mochyy.mochymusic.ui.component
+import com.mochyy.mochymusic.ui.theme.FluidMotion
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
@@ -391,7 +392,7 @@ fun BottomSheet(
             // in the wide bar the pill is a stadium like the bar round it, so it lifts out of it cleanly
             val pillCorner = when {
                 LookShapes.square -> 0.dp
-                pillFrame.merged -> pillFrame.height / 2
+                pillFrame.merged || FluidMotion.on -> pillFrame.height / 2
                 else -> PillCornerRadius
             }
 
@@ -850,7 +851,7 @@ private fun BoxScope.PillShadow(state: BottomSheetState, pillPress: PillPress, p
                     .padding(start = pillFrame.start, end = pillFrame.end)
                     .fillMaxWidth()
                     .height(pillFrame.height)
-                    .dropShadow(PillShape, ChromeShadow)
+                    .dropShadow(if (FluidMotion.on) FluidMotion.Capsule else PillShape, if (FluidMotion.on) FluidMotion.ChromeDrop else ChromeShadow)
             )
         }
     }

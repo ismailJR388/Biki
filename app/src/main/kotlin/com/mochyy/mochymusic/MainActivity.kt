@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic
 
+import com.mochyy.mochymusic.constants.AppThemeStyleKey
+import com.mochyy.mochymusic.constants.AppThemeStyle
+import com.mochyy.mochymusic.ui.theme.fluidBackdrop
+import com.mochyy.mochymusic.ui.theme.FluidMotion
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.PendingIntent
@@ -914,7 +918,14 @@ class MainActivity : ComponentActivity() {
                 val chromeScrollCollapse = remember { com.mochyy.mochymusic.ui.component.ChromeScrollCollapseState() }
                 val activeModuleBar = com.mochyy.mochymusic.modules.skin.ActiveSkin.bar
                 val collapseDensity = LocalDensity.current
-                LaunchedEffect(activeModuleBar, collapseDensity) {
+                val fluidDock = FluidMotion.on && wideBar == null
+                LaunchedEffect(activeModuleBar, collapseDensity, fluidDock) {
+                    if (fluidDock) {
+                        chromeScrollCollapse.enabled = true
+                        chromeScrollCollapse.mergesMini = true
+                        chromeScrollCollapse.thresholdPx = with(collapseDensity) { 40.dp.toPx() }
+                        return@LaunchedEffect
+                    }
                     val cfg = activeModuleBar?.bar?.collapse?.takeIf { it.onScroll && it.condition?.holdsFor(activeModuleBar.values) != false }
                     chromeScrollCollapse.enabled = cfg != null
                     chromeScrollCollapse.mergesMini = cfg?.mergeMini == true
@@ -1026,6 +1037,7 @@ class MainActivity : ComponentActivity() {
                             }
                         ) {
                             Scaffold(
+                            containerColor = if (FluidMotion.on) FluidMotion.Base else MaterialTheme.colorScheme.background,
                             snackbarHost = { SnackbarHost(snackbarHostState) },
                             topBar = {
                                 // read the current route only inside the top bar so route changes skip the root scaffold
@@ -1082,8 +1094,8 @@ class MainActivity : ComponentActivity() {
                                                 },
                                                 scrollBehavior = topAppBarScrollBehavior,
                                                 colors = TopAppBarDefaults.topAppBarColors(
-                                                    containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer,
-                                                    scrolledContainerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer,
+                                                    containerColor = if (FluidMotion.on) Color.Transparent else if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer,
+                                                    scrolledContainerColor = if (FluidMotion.on) FluidMotion.Sheet else if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer,
                                                     titleContentColor = MaterialTheme.colorScheme.onSurface,
                                                     actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     navigationIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1378,6 +1390,8 @@ class MainActivity : ComponentActivity() {
                                                             (!chromeCapturePaused.value && !this@SharedTransitionLayout.isTransitionActive))
                                                 },
                                             )
+                                            // inside the capture, so the dock frosts the glows too
+                                            .fluidBackdrop()
                                     ) {
                                     // skip route observation unless a look module actually supplied an app background
                                     if (com.mochyy.mochymusic.modules.skin.ActiveSkin.appBackground != null) {

@@ -125,6 +125,7 @@ fun SearchScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(SearchColors.page(pureBlack))
+                .fluidBackdrop()
         ) {
             SearchBrowseContent(
                 listState = rememberLazyListState(),
@@ -277,6 +278,7 @@ fun SearchScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(SearchColors.page(pureBlack))
+                .fluidBackdrop()
     ) {
 
         Box(

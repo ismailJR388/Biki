@@ -20,6 +20,10 @@ val IsFirstRunKey = booleanPreferencesKey("isFirstRun")
 val EnableHighRefreshRateKey = booleanPreferencesKey("enableHighRefreshRate")
 val PreloadAnimationsKey = booleanPreferencesKey("preloadAnimations")
 val DynamicThemeKey = booleanPreferencesKey("dynamicTheme")
+
+/** settings > customisation > theme */
+val AppThemeStyleKey = stringPreferencesKey("appThemeStyle")
+enum class AppThemeStyle { CLASSIC, FLUID_MOTION }
 val SelectedThemeColorKey = intPreferencesKey("selectedThemeColor")
 val DarkModeKey = stringPreferencesKey("darkMode")
 val PureBlackKey = booleanPreferencesKey("pureBlack")

@@ -1290,8 +1290,18 @@ internal fun HeroPill(
         modifier = Modifier
             .pressBounce(interaction)
             .height(33.dp)
+            .then(
+                if (FluidMotion.on && kind != HeroPillKind.Share) Modifier.dropShadow(FluidMotion.Capsule, FluidMotion.Glow) else Modifier
+            )
             .clip(RoundedCornerShape(50))
-            .background(HeroPillFill)
+            .background(
+                when {
+                    !FluidMotion.on -> HeroPillFill
+                    kind == HeroPillKind.Share -> Color.White.copy(alpha = 0.18f)
+                    else -> Color.White
+                }
+            )
+            .fluidRim(FluidMotion.Capsule)
             .clickable(interactionSource = interaction, indication = RemoteFocus, enabled = enabled) {
                 val cue = when (kind) {
                     HeroPillKind.Play -> HapticCue.PLAY
@@ -1352,7 +1362,7 @@ internal fun HeroPill(
                         HeroPillKind.Share -> stringResource(R.string.rw_hero_share)
                     },
                     style = HomeLabelStyle,
-                    color = HeroPillContent,
+                    color = if (FluidMotion.on && current == HeroPillKind.Share) Color.White else HeroPillContent,
                 )
                 if (current == HeroPillKind.View || current == HeroPillKind.Summon) {
                     Spacer(Modifier.width(5.dp))

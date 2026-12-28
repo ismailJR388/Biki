@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.fluidBackdrop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -69,7 +70,8 @@ fun LibraryScaffold(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .glassRoot(glassState, isActive = { collapseProvider() > 0.01f }),
+                .glassRoot(glassState, isActive = { collapseProvider() > 0.01f })
+                .fluidBackdrop(),
         ) {
             LazyColumn(
                 state = listState,
