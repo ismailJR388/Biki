@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -393,8 +395,8 @@ private fun CollapsedInlineBar(
                 if (showInlineMini && media != null) {
                     val current = media!!
                     val shape = RoundedCornerShape(50)
-                    val ink = bar.active?.onChrome(accent, active.values) ?: Color.White
-                    val muted = bar.color?.onChrome(accent, active.values) ?: Color.White.copy(alpha = 0.65f)
+                    val ink = bar.active?.onChrome(accent, active.values) ?: BikiInk
+                    val muted = bar.color?.onChrome(accent, active.values) ?: BikiInk.copy(alpha = 0.65f)
                     Box(
                         modifier = Modifier
                             .press3D(maxTilt = 3f, pressedScale = 0.985f)
@@ -449,7 +451,7 @@ private fun CollapsedInlineBar(
                                 modifier = Modifier
                                     .size(32.dp)
                                     .clip(RoundedCornerShape(7.dp))
-                                    .background(Color.White.copy(alpha = 0.08f)),
+                                    .background(BikiInk.copy(alpha = 0.08f)),
                             )
                             Column(Modifier.weight(1f)) {
                                 Text(
@@ -616,8 +618,8 @@ private fun StandaloneGlassOrb(
     val interaction = remember { MutableInteractionSource() }
     val lastTap = remember { longArrayOf(0L) }
     val litness = animateFloatAsState(if (lit) 1f else 0f, tween(200), label = "orb_lit")
-    val unlit = bar.color?.onChrome(accent, active.values) ?: Color.White.copy(alpha = UnlitAlpha)
-    val shown = bar.active?.onChrome(accent, active.values) ?: Color.White
+    val unlit = bar.color?.onChrome(accent, active.values) ?: BikiInk.copy(alpha = UnlitAlpha)
+    val shown = bar.active?.onChrome(accent, active.values) ?: BikiInk
     val label = slot.tab.label ?: slot.screen?.let { stringResource(it.titleId) }
     Box(
         contentAlignment = Alignment.Center,
@@ -676,8 +678,8 @@ private fun RowScope.BarTabView(
     val select = rememberOneShot(bar.select, trigger = lit.takeIf { it })
     val idle = rememberLoop(bar.idle, running = lit, obscured = obscured)
     val pose = remember { PoseSum() }
-    val unlit = bar.color?.onChrome(accent, active.values) ?: Color.White.copy(alpha = UnlitAlpha)
-    val shown = bar.active?.onChrome(accent, active.values) ?: Color.White
+    val unlit = bar.color?.onChrome(accent, active.values) ?: BikiInk.copy(alpha = UnlitAlpha)
+    val shown = bar.active?.onChrome(accent, active.values) ?: BikiInk
     val label = slot.tab.label ?: slot.screen?.let { stringResource(it.titleId) }
     val showLabel = label != null && (bar.labels == BarLabels.Always || (bar.labels == BarLabels.Selected && lit))
     Box(
@@ -803,7 +805,7 @@ private fun Modifier.barIndicator(bar: SkinBar, pill: NavPillState, tabCount: In
     val indicator = bar.indicator
     if (indicator.kind == IndicatorKind.None) return@drawBehind
     val rect = pill.rect(size, tabCount, this) ?: return@drawBehind
-    val color = indicator.color?.onChrome(accent, values) ?: if (indicator.kind == IndicatorKind.Pill) ChromeHighlightColor else Color.White
+    val color = indicator.color?.onChrome(accent, values) ?: if (indicator.kind == IndicatorKind.Pill) ChromeHighlightColor else BikiInk
     val shown = pill.shown.value
     val lift = pill.lift.value
     when (indicator.kind) {
@@ -870,9 +872,9 @@ internal fun SkinColor.onChrome(accent: Color, values: Map<String, String>): Col
     is SkinColor.Fixed -> color
     SkinColor.Accent, SkinColor.Cover, SkinColor.Played -> accent
     SkinColor.Remaining -> accent.copy(alpha = 0.6f)
-    SkinColor.InkSoft -> Color.White.copy(alpha = 0.6f)
-    SkinColor.Chip -> Color.White.copy(alpha = 0.12f)
-    SkinColor.Ink -> Color.White
+    SkinColor.InkSoft -> BikiInk.copy(alpha = 0.6f)
+    SkinColor.Chip -> BikiInk.copy(alpha = 0.12f)
+    SkinColor.Ink -> BikiInk
     // a setting can't point at another setting, so this never loops
     is SkinColor.Setting -> skinColor(values[key])?.takeIf { it !is SkinColor.Setting }?.onChrome(accent, values) ?: fallback.onChrome(accent, values)
 }

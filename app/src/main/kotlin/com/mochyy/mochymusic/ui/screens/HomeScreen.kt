@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import com.mochyy.mochymusic.ui.component.lookCover
 import com.mochyy.mochymusic.ui.theme.CircleShape
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
@@ -346,8 +349,8 @@ private val CommunityCardScrim = Brush.verticalGradient(
     colors = listOf(
         Color.Transparent,
         Color.Transparent,
-        Color.Black.copy(alpha = 0.7f),
-        Color.Black.copy(alpha = 0.9f),
+        BikiPaper.copy(alpha = 0.7f),
+        BikiPaper.copy(alpha = 0.9f),
     )
 )
 
@@ -442,14 +445,14 @@ fun CommunityPlaylistCard(
                     style = MaterialTheme.typography.titleLarge,
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
                 Text(
                     text = item.playlist.songCountText ?: "",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.75f),
+                    color = BikiInk.copy(alpha = 0.75f),
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
@@ -459,7 +462,7 @@ fun CommunityPlaylistCard(
 }
 
 private val AllTimeHitsGradient = Brush.verticalGradient(
-    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.55f)),
+    colors = listOf(Color.Transparent, BikiPaper.copy(alpha = 0.55f)),
 )
 
 @Composable
@@ -502,7 +505,7 @@ fun AllTimeHitsCard(
         Text(
             text = artistName,
             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             modifier = Modifier
@@ -513,8 +516,8 @@ fun AllTimeHitsCard(
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-private val HomeMarkWidth = 34.dp
-private val HomeMarkHeight = 34.dp
+private val HomeMarkWidth = 28.dp
+private val HomeMarkHeight = 28.dp
 private val HomeTopBarRise = 16.dp
 
 // home before the player service is up, the top bar, hero and bones in exactly the same places so the swap to the real thing can't be seen
@@ -560,7 +563,7 @@ private fun HomeShell() {
             Icon(
                 painter = painterResource(R.drawable.ic_mochy_mark),
                 contentDescription = stringResource(R.string.app_name),
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier
                     .launchMarkTarget()
                     .size(HomeMarkWidth, HomeMarkHeight)
@@ -928,7 +931,7 @@ fun HomeScreen(
                             Icon(
                                 painter = painterResource(R.drawable.queue_music),
                                 contentDescription = null,
-                                tint = Color.White.copy(alpha = 0.6f),
+                                tint = BikiInk.copy(alpha = 0.6f),
                                 modifier = Modifier.size(size / 3)
                             )
                         },
@@ -1332,7 +1335,7 @@ fun HomeScreen(
                                     Icon(
                                         painter = painterResource(R.drawable.queue_music),
                                         contentDescription = null,
-                                        tint = Color.White.copy(alpha = 0.6f),
+                                        tint = BikiInk.copy(alpha = 0.6f),
                                         modifier = Modifier.size(size / 3)
                                     )
                                 },
@@ -1349,7 +1352,7 @@ fun HomeScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                val backgroundColor = Color.Black
+                val backgroundColor = BikiPaper
                 CompositionLocalProvider(
                     com.mochyy.mochymusic.ui.component.LocalGridItemPadding provides 0.dp
                 ) {
@@ -1682,7 +1685,7 @@ fun HomeScreen(
                                                     Icon(
                                                         painter = painterResource(id = R.drawable.person),
                                                         contentDescription = null,
-                                                        tint = Color.White.copy(alpha = 0.69f),
+                                                        tint = BikiInk.copy(alpha = 0.69f),
                                                         modifier = Modifier.size(30.dp)
                                                     )
                                                 }
@@ -1910,13 +1913,13 @@ fun HomeScreen(
                                 // every stop is black, so the fade is built once and only its alpha follows the scroll
                                 val fade = if (progressiveBar) {
                                     Brush.verticalGradient(
-                                        0f to Color.Black.copy(alpha = 0.9f),
-                                        0.3f to Color.Black.copy(alpha = 0.6f),
-                                        0.6f to Color.Black.copy(alpha = 0.3f),
+                                        0f to BikiPaper.copy(alpha = 0.9f),
+                                        0.3f to BikiPaper.copy(alpha = 0.6f),
+                                        0.6f to BikiPaper.copy(alpha = 0.3f),
                                         1f to Color.Transparent
                                     )
                                 } else {
-                                    androidx.compose.ui.graphics.SolidColor(Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
+                                    androidx.compose.ui.graphics.SolidColor(BikiPaper.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
                                 }
                                 onDrawBehind {
                                     drawRect(brush = fade, alpha = heroScrollProgressProvider().coerceIn(0f, 1f))
@@ -1951,7 +1954,7 @@ fun HomeScreen(
                         Icon(
                             painter = painterResource(R.drawable.ic_mochy_mark),
                             contentDescription = stringResource(R.string.app_name),
-                            tint = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White,
+                            tint = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: BikiInk,
                             modifier = Modifier
                                 .launchMarkTarget()
                                 .size(HomeMarkWidth, HomeMarkHeight)
@@ -1977,7 +1980,7 @@ fun HomeScreen(
                                 fontSize = 32.sp,
                                 letterSpacing = (-0.06).em,
                             ),
-                            color = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White,
+                            color = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: BikiInk,
                             maxLines = 1,
                             modifier = Modifier.graphicsLayer {
                                 val p = topBarProgressState.value

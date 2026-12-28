@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -596,7 +599,7 @@ fun LyricsScreen(
                     Text(
                         text = stringResource(R.string.lyrics_not_found),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White.copy(alpha = 0.5f),
+                        color = BikiInk.copy(alpha = 0.5f),
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .align(Alignment.Center)
@@ -623,8 +626,8 @@ fun LyricsScreen(
                                         val fade = Brush.verticalGradient(
                                             0f to Color.Transparent,
                                             0.004f to Color.Transparent,
-                                            TopFadeFraction to Color.Black,
-                                            BottomFadeStart to Color.Black,
+                                            TopFadeFraction to BikiPaper,
+                                            BottomFadeStart to BikiPaper,
                                             0.996f to Color.Transparent,
                                             1f to Color.Transparent,
                                         )
@@ -1015,7 +1018,7 @@ internal fun LyricsLoadingDots(
                         scaleY = s
                     }
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(BikiInk)
             )
         }
     }

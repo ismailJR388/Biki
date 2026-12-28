@@ -23,6 +23,8 @@ val DynamicThemeKey = booleanPreferencesKey("dynamicTheme")
 val SelectedThemeColorKey = intPreferencesKey("selectedThemeColor")
 val DarkModeKey = stringPreferencesKey("darkMode")
 val PureBlackKey = booleanPreferencesKey("pureBlack")
+// Biki whole-app theme id (Settings > Theme); "default" is the current look, future themes (bright) change the whole app, data untouched
+val AppThemeKey = stringPreferencesKey("appTheme")
 val PureBlackMiniPlayerKey = booleanPreferencesKey("pureBlackMiniPlayer")
 val Enable26RecapKey = booleanPreferencesKey("enable26Recap")
 /** Opens the monthly recap even before the 3rd or with fewer than 10 songs played (Experimental). */
@@ -765,6 +767,8 @@ enum class PlayerBackgroundStyle {
 enum class PlayerCoverStyle {
     EDGE_TO_EDGE,
     SQUARED,
+    /** Biki's own: a big floating rounded cover card over a dark blurred glow of itself. */
+    FLOATING,
     DISC_SMALL_FULL,
     DISC_SMALL_LABEL,
     DISC_BIG_FULL,
@@ -778,6 +782,8 @@ enum class PlayerCoverStyle {
 enum class PlayerStyle(@StringRes val displayNameRes: Int, @StringRes val selectorNameRes: Int) {
     // the flagship as it is now: frosted cover fade, moving cover colours, the new buttons and bottom bar
     FLAGSHIP(R.string.final_player_style_flagship, R.string.final_player_style_flagship),
+    /** the flagship's controls untouched, only the cover floats as a big rounded card on near-black */
+    FLOATING(R.string.final_player_style_floating, R.string.final_player_style_floating),
     /** the flagship with a record player for its cover, whose arm is the seek bar */
     TURNTABLE(R.string.ps_cover_turntable, R.string.ps_cover_turntable),
     // the song's youtube video across the whole screen, turned sideways, with its lyrics in a pane
@@ -794,16 +800,16 @@ enum class PlayerStyle(@StringRes val displayNameRes: Int, @StringRes val select
     // a look module's own player, drawn from its layout; kept last so the others keep their places, and only offered while such a module is on
     MODULE(R.string.final_player_style_module, R.string.final_player_style_module);
 
-    val editable: Boolean get() = this == FLAGSHIP || this == TURNTABLE || this == POSTER || this == IPOD || isBedside
+    val editable: Boolean get() = this == FLAGSHIP || this == FLOATING || this == TURNTABLE || this == POSTER || this == IPOD || isBedside
 
     // the two nightstand styles share their sheet, their night look and their lock screen rules
     val isBedside: Boolean get() = this == BEDSIDE || this == BEDSIDE_TILES
 
     /** drawn by the flagship's own player (cover, controls, card), not a design of its own */
-    val flagshipFamily: Boolean get() = this == FLAGSHIP || this == TURNTABLE
+    val flagshipFamily: Boolean get() = this == FLAGSHIP || this == FLOATING || this == TURNTABLE
 
     // the flagship the full editor works on: cover, middle part, controls and bottom bar
-    val hasFullEditor: Boolean get() = this == FLAGSHIP
+    val hasFullEditor: Boolean get() = this == FLAGSHIP || this == FLOATING
 
     // the styles whose menu has a rotate button, each with a landscape layout of its own to turn into
     val turnable: Boolean get() = this == TURNTABLE || this == POSTER || this == TIMELINE || this == LYRICS || this == MODULE || isBedside
@@ -826,6 +832,8 @@ enum class PlayerStyle(@StringRes val displayNameRes: Int, @StringRes val select
 
         // the selector's columns, each look with its variants stacked under it, a swipe down away
         val selectorColumns: List<List<PlayerStyle>> = listOf(
+            // Biki Floating first: Alvi's own style leads the selector
+            listOf(FLOATING),
             listOf(FLAGSHIP),
             listOf(TURNTABLE),
             listOf(VIDEO),

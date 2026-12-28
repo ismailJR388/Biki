@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.mixit
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -107,7 +110,7 @@ internal fun PopupSheetState.showMixItEffectsPicker(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 24.sp,
-                color = Color.White,
+                color = BikiInk,
             )
             Spacer(Modifier.height(2.dp))
             Text(
@@ -134,7 +137,7 @@ internal fun PopupSheetState.showMixItEffectsPicker(
                             .background(if (isSelected) MixItColors.GoldSoft else MixItColors.CardSurface)
                             .border(
                                 width = if (isSelected) 1.5.dp else 1.dp,
-                                color = if (isSelected) MixItColors.Gold else Color.White.copy(alpha = 0.06f),
+                                color = if (isSelected) MixItColors.Gold else BikiInk.copy(alpha = 0.06f),
                                 shape = RoundedCornerShape(14.dp),
                             )
                             .clickable { selected = fx }
@@ -145,7 +148,7 @@ internal fun PopupSheetState.showMixItEffectsPicker(
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp,
-                            color = if (isSelected) MixItColors.GoldBright else Color.White,
+                            color = if (isSelected) MixItColors.GoldBright else BikiInk,
                             modifier = Modifier.weight(1f),
                         )
                         if (isSelected) {
@@ -237,7 +240,7 @@ internal fun PopupSheetState.showMixItStemMixer(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 23.sp,
-                color = Color.White,
+                color = BikiInk,
             )
             Spacer(Modifier.height(12.dp))
 
@@ -272,7 +275,7 @@ internal fun PopupSheetState.showMixItStemMixer(
                             modifier = Modifier
                                 .size(18.dp)
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color.Black.copy(alpha = 0.25f)),
+                                .background(BikiPaper.copy(alpha = 0.25f)),
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
@@ -280,7 +283,7 @@ internal fun PopupSheetState.showMixItStemMixer(
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
-                            color = if (selected) MixItColors.OnGold else Color.White.copy(alpha = 0.72f),
+                            color = if (selected) MixItColors.OnGold else BikiInk.copy(alpha = 0.72f),
                             maxLines = 1,
                         )
                     }
@@ -333,7 +336,7 @@ internal fun PopupSheetState.showMixItStemMixer(
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 11.sp,
-                            color = if (matches) MixItColors.GoldBright else Color.White.copy(alpha = 0.84f),
+                            color = if (matches) MixItColors.GoldBright else BikiInk.copy(alpha = 0.84f),
                             maxLines = 1,
                         )
                     }
@@ -386,7 +389,7 @@ internal fun PopupSheetState.showMixItStemMixer(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.5.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     modifier = Modifier.weight(1f),
                 )
                 AppSwitch(
@@ -418,7 +421,7 @@ private fun StemSliderRow(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
-                color = Color.White,
+                color = BikiInk,
                 modifier = Modifier.weight(1f),
             )
             Text(
@@ -429,7 +432,7 @@ private fun StemSliderRow(
                 color = if (pct < 100) MixItColors.GoldBright else MixItColors.TextSecondary,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(if (pct < 100) MixItColors.GoldSoft else Color.White.copy(alpha = 0.06f))
+                    .background(if (pct < 100) MixItColors.GoldSoft else BikiInk.copy(alpha = 0.06f))
                     .clickable { onValueChange(if (pct > 0) 0f else 1f) }
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
@@ -441,7 +444,7 @@ private fun StemSliderRow(
             colors = SliderDefaults.colors(
                 thumbColor = MixItColors.Gold,
                 activeTrackColor = MixItColors.Gold,
-                inactiveTrackColor = Color.White.copy(alpha = 0.14f),
+                inactiveTrackColor = BikiInk.copy(alpha = 0.14f),
             ),
         )
     }
@@ -468,7 +471,7 @@ internal fun PopupSheetState.showMixItPresetsPicker(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 24.sp,
-                color = Color.White,
+                color = BikiInk,
             )
             Spacer(Modifier.height(14.dp))
 
@@ -522,7 +525,7 @@ internal fun PopupSheetState.showMixItPresetsPicker(
                             .background(if (isCurrent) MixItColors.CardSurfaceElevated else MixItColors.CardSurface)
                             .border(
                                 width = if (isCurrent) 1.5.dp else 1.dp,
-                                color = if (isCurrent) MixItColors.Gold else Color.White.copy(alpha = 0.06f),
+                                color = if (isCurrent) MixItColors.Gold else BikiInk.copy(alpha = 0.06f),
                                 shape = RoundedCornerShape(14.dp),
                             )
                             .clickable {
@@ -536,7 +539,7 @@ internal fun PopupSheetState.showMixItPresetsPicker(
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp,
-                            color = if (isCurrent) MixItColors.GoldBright else Color.White,
+                            color = if (isCurrent) MixItColors.GoldBright else BikiInk,
                             modifier = Modifier.weight(1f),
                         )
                         Text(
@@ -596,7 +599,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 23.sp,
-                color = Color.White,
+                color = BikiInk,
             )
 
             Spacer(Modifier.height(14.dp))
@@ -647,7 +650,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.5.sp,
-                            color = if (selected) MixItColors.OnGold else Color.White.copy(alpha = 0.85f),
+                            color = if (selected) MixItColors.OnGold else BikiInk.copy(alpha = 0.85f),
                             maxLines = 1,
                         )
                     }
@@ -713,7 +716,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                         fontFamily = InterFontFamily,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp,
-                        color = Color.White,
+                        color = BikiInk,
                         modifier = Modifier.weight(1f),
                     )
                     AppSwitch(
@@ -734,7 +737,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                         fontFamily = InterFontFamily,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp,
-                        color = Color.White,
+                        color = BikiInk,
                         modifier = Modifier.weight(1f),
                     )
                     AppSwitch(
@@ -763,7 +766,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                         fontFamily = InterFontFamily,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.5.sp,
-                        color = Color.White,
+                        color = BikiInk,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
@@ -804,7 +807,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 11.5.sp,
-                                color = if (step == 0) MixItColors.GoldBright else Color.White,
+                                color = if (step == 0) MixItColors.GoldBright else BikiInk,
                             )
                         }
                     }
@@ -828,7 +831,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                         fontFamily = InterFontFamily,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.5.sp,
-                        color = Color.White,
+                        color = BikiInk,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
@@ -861,7 +864,7 @@ internal fun PopupSheetState.showMixItBeatMatchCustomizer(
                     colors = SliderDefaults.colors(
                         thumbColor = MixItColors.Gold,
                         activeTrackColor = MixItColors.Gold,
-                        inactiveTrackColor = Color.White.copy(alpha = 0.16f),
+                        inactiveTrackColor = BikiInk.copy(alpha = 0.16f),
                     ),
                 )
             }
@@ -963,7 +966,7 @@ private fun VisualBeatMatchStage(
                     color = if (summary.isLocked) MixItColors.OnGold else MixItColors.TextSecondary,
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(if (summary.isLocked) MixItColors.Gold else Color.White.copy(alpha = 0.08f))
+                        .background(if (summary.isLocked) MixItColors.Gold else BikiInk.copy(alpha = 0.08f))
                         .padding(horizontal = 6.dp, vertical = 2.dp),
                 )
             }
@@ -988,7 +991,7 @@ private fun VisualBeatMatchStage(
                 .fillMaxWidth()
                 .height(30.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color.Black.copy(alpha = 0.35f)),
+                .background(BikiPaper.copy(alpha = 0.35f)),
         ) {
             val beats = 8
             val spacing = size.width / beats
@@ -1059,13 +1062,13 @@ private fun VisualTrackSyncTile(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(if (isLeader || isAdapting) Color.White.copy(alpha = 0.05f) else Color.White.copy(alpha = 0.025f))
+            .background(if (isLeader || isAdapting) BikiInk.copy(alpha = 0.05f) else BikiInk.copy(alpha = 0.025f))
             .border(
                 width = if (isAdapting) 1.2.dp else 1.dp,
                 color = when {
                     isAdapting -> MixItColors.Gold
                     isLeader -> MixItColors.Gold.copy(alpha = 0.4f)
-                    else -> Color.White.copy(alpha = 0.06f)
+                    else -> BikiInk.copy(alpha = 0.06f)
                 },
                 shape = RoundedCornerShape(12.dp),
             )
@@ -1086,7 +1089,7 @@ private fun VisualTrackSyncTile(
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 11.sp,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
@@ -1136,7 +1139,7 @@ internal fun PopupSheetState.showMixItPlaylistOptions(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 22.sp,
-                color = Color.White,
+                color = BikiInk,
             )
             Spacer(Modifier.height(14.dp))
 
@@ -1153,7 +1156,7 @@ internal fun PopupSheetState.showMixItPlaylistOptions(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     modifier = Modifier.weight(1f),
                 )
                 AppSwitch(
@@ -1180,7 +1183,7 @@ internal fun PopupSheetState.showMixItPlaylistOptions(
                             .background(if (selected) MixItColors.GoldSoft else MixItColors.CardSurface)
                             .border(
                                 width = if (selected) 1.5.dp else 1.dp,
-                                color = if (selected) MixItColors.Gold else Color.White.copy(alpha = 0.06f),
+                                color = if (selected) MixItColors.Gold else BikiInk.copy(alpha = 0.06f),
                                 shape = RoundedCornerShape(14.dp),
                             )
                             .clickable {
@@ -1194,7 +1197,7 @@ internal fun PopupSheetState.showMixItPlaylistOptions(
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 14.5.sp,
-                            color = if (selected) MixItColors.GoldBright else Color.White,
+                            color = if (selected) MixItColors.GoldBright else BikiInk,
                             modifier = Modifier.weight(1f),
                         )
                         if (selected) {

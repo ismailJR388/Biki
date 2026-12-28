@@ -2,6 +2,11 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.bikiSoftShadow
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import com.mochyy.mochymusic.ui.component.BlurEffectCache
 import com.mochyy.mochymusic.ui.component.rememberDeviceTilt
 import androidx.activity.compose.BackHandler
@@ -145,7 +150,7 @@ import com.mochyy.mochymusic.ui.component.ProgressiveGlassBackground
 import com.mochyy.mochymusic.ui.component.damageBoundary
 import com.mochyy.mochymusic.ui.component.glassRoot
 import com.mochyy.mochymusic.ui.screens.donate.showSupportSheet
-import com.mochyy.mochymusic.ui.screens.profile.ProfileMorphHost
+import com.mochyy.mochymusic.ui.screens.profile.showEditProfileSheet
 import com.mochyy.mochymusic.ui.screens.profile.rememberProfileMorphState
 import com.mochyy.mochymusic.ui.screens.profiles.CardLook
 import com.mochyy.mochymusic.ui.screens.profiles.LocalProfileSheet
@@ -239,10 +244,10 @@ private object MochyGreeting {
 /** Where the header is in its pull-down / scratch / recap life. */
 private enum class HeaderStage { Collapsed, Pulling, Expanding, Expanded, Scanning, Invalid, Story }
 
-private val PageCard = Color(0xFF131313)
-private val HeaderSurfaceDark = Color(0xFF0A0A0A)
-private val HeaderSurfaceDots = Color(0xFF161616)
-private val HeaderSurfaceText = Color(0xFF121212)
+private val PageCard  get() = bikiNeutral(Color(0xFF131313), Color(0xFFECECEC))
+private val HeaderSurfaceDark  get() = bikiNeutral(Color(0xFF0A0A0A), Color(0xFFF5F5F5))
+private val HeaderSurfaceDots  get() = bikiNeutral(Color(0xFF161616), Color(0xFFE9E9E9))
+private val HeaderSurfaceText  get() = bikiNeutral(Color(0xFF121212), Color(0xFFEDEDED))
 private val CardDateShort: DateTimeFormatter = DateTimeFormatter.ofPattern("MM/dd/yy")
 
 @Composable
@@ -487,11 +492,11 @@ fun ProfileScreen(navController: NavController) {
     val bottomBarInset = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
 
     // the Mochy page, and over it the profile page when the card has been tapped
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = Modifier.fillMaxSize().background(BikiPaper)) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black)
+                .background(BikiPaper)
                 .onGloballyPositioned { coords ->
                     val p = coords.positionOnScreen()
                     if (kotlin.math.abs(p.x - rootOnScreen.x) > 0.5f || kotlin.math.abs(p.y - rootOnScreen.y) > 0.5f) {
@@ -734,7 +739,8 @@ fun ProfileScreen(navController: NavController) {
                                 ) {
                                     if (expand > 0f) return@combinedClickable
                                     haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
-                                    profile.open()
+                                    // Biki: card tap opens Edit profile (Socials entry removed)
+                                    zoomOutState.showEditProfileSheet(currentName = accountName, currentPhoto = photo)
                                 },
                         ) {
                             if (!showBack) {
@@ -793,7 +799,7 @@ fun ProfileScreen(navController: NavController) {
                             Icon(
                                 painter = painterResource(R.drawable.expand_more),
                                 contentDescription = stringResource(R.string.profile_pull_down_cd),
-                                tint = Color.White.copy(alpha = 0.35f),
+                                tint = BikiInk.copy(alpha = 0.35f),
                                 modifier = Modifier
                                     .size(30.dp)
                                     .graphicsLayer {
@@ -807,7 +813,7 @@ fun ProfileScreen(navController: NavController) {
                             if (recapWaiting) {
                                 Text(
                                     text = if (landscape) stringResource(R.string.recap_tap_hint) else stringResource(R.string.profile_swipe_down_hint),
-                                    style = MonoSmall.copy(color = Color.White.copy(alpha = 0.6f)),
+                                    style = MonoSmall.copy(color = BikiInk.copy(alpha = 0.6f)),
                                     maxLines = 1,
                                     modifier = Modifier.graphicsLayer {
                                         val w = hintWords.value
@@ -843,12 +849,12 @@ fun ProfileScreen(navController: NavController) {
                             if (invalid) {
                                 Text(
                                     text = (recap as? RecapAvailability.NotYet)?.comeBackText?.invoke(context).orEmpty(),
-                                    style = PageTitle.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, color = Color.White.copy(alpha = 0.6f)),
+                                    style = PageTitle.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, color = BikiInk.copy(alpha = 0.6f)),
                                     modifier = Modifier.padding(top = 6.dp),
                                 )
                                 Text(
                                     text = stringResource(R.string.profile_swipe_up_to_close),
-                                    style = MonoSmall.copy(color = Color.White.copy(alpha = 0.35f)),
+                                    style = MonoSmall.copy(color = BikiInk.copy(alpha = 0.35f)),
                                     modifier = Modifier.padding(top = 26.dp),
                                 )
                             }
@@ -861,12 +867,12 @@ fun ProfileScreen(navController: NavController) {
                     val sheetModifier = if (landscape) {
                         Modifier
                             .fillMaxWidth()
-                            .background(Color.Black)
+                            .background(BikiPaper)
                     } else {
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(topStart = SheetCornerDp, topEnd = SheetCornerDp))
-                            .background(Color.Black)
+                            .background(BikiPaper)
                     }
                     Column(
                         modifier = sheetModifier
@@ -984,7 +990,7 @@ fun ProfileScreen(navController: NavController) {
                     ProgressiveGlassBackground(
                         state = glassState,
                         maxBlurRadius = { 55f },
-                        foundationColor = Color.Black.copy(alpha = 0.55f),
+                        foundationColor = BikiPaper.copy(alpha = 0.55f),
                         direction = BlurDirection.BottomToTop,
                         steps = 3,
                         obscured = { obscured.value },
@@ -999,10 +1005,10 @@ fun ProfileScreen(navController: NavController) {
                             .drawWithCache {
                                 val fade = if (progressiveBar) {
                                     Brush.verticalGradient(
-                                        listOf(Color.Black, Color.Black.copy(alpha = 0.85f), Color.Transparent),
+                                        listOf(BikiPaper, BikiPaper.copy(alpha = 0.85f), Color.Transparent),
                                     )
                                 } else {
-                                    androidx.compose.ui.graphics.SolidColor(Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
+                                    androidx.compose.ui.graphics.SolidColor(BikiPaper.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha))
                                 }
                                 onDrawBehind {
                                     drawRect(brush = fade, alpha = collapseProgress.value)
@@ -1025,7 +1031,7 @@ fun ProfileScreen(navController: NavController) {
                     Icon(
                         painter = painterResource(R.drawable.ic_mochy_mark),
                         contentDescription = stringResource(R.string.app_name),
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier
                             .size(width = 34.dp, height = 34.dp)
                             .graphicsLayer {
@@ -1061,13 +1067,6 @@ fun ProfileScreen(navController: NavController) {
             }
         }
 
-        ProfileMorphHost(
-            state = profile,
-            username = accountName,
-            photo = photo,
-            cardNumber = cardNumber,
-            navController = navController,
-        )
     }
 
     story?.let { (data, anchors) ->
@@ -1176,7 +1175,7 @@ private val TopBarLogoTop = 32.dp
 private fun collapsedHeaderPx(top: Float, cardH: Float, density: Float): Float = top + CardTopDp * density + cardH + 58f * density
 
 private val PageTitleCache = com.mochyy.mochymusic.ui.theme.headingTextStyle(
-    TextStyle(fontWeight = FontWeight.Bold, fontSize = 23.sp, letterSpacing = (-0.6).sp, color = Color.White),
+    TextStyle(fontWeight = FontWeight.Bold, fontSize = 23.sp, letterSpacing = (-0.6).sp, color = BikiInk),
 )
 private val PageTitle: TextStyle get() = PageTitleCache.current()
 
@@ -1214,7 +1213,7 @@ private fun SectionHeading(text: String) {
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
             letterSpacing = (-0.5).sp,
-            color = Color(0xFFD6D6D6),
+            color = bikiNeutral(Color(0xFFD6D6D6), Color(0xFF292929)),
         ),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -1235,6 +1234,7 @@ private fun ActionTile(
         modifier = modifier
             .height(114.dp)
             .tactilePressScale(interaction)
+            .bikiSoftShadow(ProfileCardShape)
             .clip(ProfileCardShape)
             .background(PageCard)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
@@ -1243,7 +1243,7 @@ private fun ActionTile(
         Icon(
             painter = painterResource(iconRes),
             contentDescription = null,
-            tint = Color(0xFFD8D8D8),
+            tint = bikiNeutral(Color(0xFFD8D8D8), Color(0xFF272727)),
             modifier = Modifier.size(24.dp),
         )
         Text(
@@ -1253,7 +1253,7 @@ private fun ActionTile(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 16.sp,
                 letterSpacing = (-0.3).sp,
-                color = Color(0xFFEAEAEA),
+                color = bikiNeutral(Color(0xFFEAEAEA), Color(0xFF151515)),
             ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1276,6 +1276,7 @@ private fun MascotBannerCard(
             .fillMaxWidth()
             .height(94.dp)
             .tactilePressScale(interaction)
+            .bikiSoftShadow(ProfileCardShape)
             .clip(ProfileCardShape)
             .background(PageCard)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
@@ -1301,7 +1302,7 @@ private fun MascotBannerCard(
                         fontWeight = FontWeight.Medium,
                         fontSize = 12.sp,
                         letterSpacing = (-0.2).sp,
-                        color = Color(0xFF8E8E8E),
+                        color = bikiNeutral(Color(0xFF8E8E8E), Color(0xFF717171)),
                     ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -1316,7 +1317,7 @@ private fun MascotBannerCard(
                     fontSize = 22.sp,
                     lineHeight = 25.sp,
                     letterSpacing = (-0.6).sp,
-                    color = Color.White,
+                    color = BikiInk,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1364,6 +1365,7 @@ private fun VersionCard(
         modifier = Modifier
             .fillMaxWidth()
             .tactilePressScale(interaction)
+            .bikiSoftShadow(ProfileCardShape)
             .clip(ProfileCardShape)
             .background(PageCard)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onCardClick)
@@ -1384,7 +1386,7 @@ private fun VersionCard(
                             fontWeight = FontWeight.Black,
                             fontSize = watermarkSizeSp,
                             letterSpacing = (-10f * k).sp,
-                            color = Color.White.copy(alpha = 0.055f),
+                            color = BikiInk.copy(alpha = 0.055f),
                             platformStyle = PlatformTextStyle(includeFontPadding = false),
                         ),
                         softWrap = false,
@@ -1405,7 +1407,7 @@ private fun VersionCard(
                     Icon(
                         painter = painterResource(R.drawable.ic_mochy_mark),
                         contentDescription = null,
-                        tint = Color(0xFFA0A0A0),
+                        tint = bikiNeutral(Color(0xFFA0A0A0), Color(0xFF5F5F5F)),
                         modifier = Modifier.size(width = 17.5.dp, height = 17.5.dp),
                     )
                     Spacer(Modifier.width(8.dp))
@@ -1416,7 +1418,7 @@ private fun VersionCard(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp,
                             letterSpacing = (-0.2).sp,
-                            color = Color(0xFFA0A0A0),
+                            color = bikiNeutral(Color(0xFFA0A0A0), Color(0xFF5F5F5F)),
                         ),
                     )
                 }
@@ -1430,7 +1432,7 @@ private fun VersionCard(
                             fontSize = figureSp(44f * k),
                             lineHeight = figureSp(44f * k),
                             letterSpacing = (-1.9).sp,
-                            color = Color.White,
+                            color = BikiInk,
                             platformStyle = PlatformTextStyle(includeFontPadding = false),
                         ),
                         maxLines = 1,
@@ -1445,7 +1447,7 @@ private fun VersionCard(
                             fontWeight = FontWeight.Normal,
                             fontSize = figureSp(12.5f * k),
                             letterSpacing = 0.4.sp,
-                            color = Color(0xFFB0B0B0),
+                            color = bikiNeutral(Color(0xFFB0B0B0), Color(0xFF4F4F4F)),
                         ),
                         maxLines = 1,
                         softWrap = false,
@@ -1521,6 +1523,7 @@ private fun DeveloperCard(onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .tactilePressScale(interaction)
+            .bikiSoftShadow(ProfileCardShape)
             .clip(ProfileCardShape)
             .background(PageCard)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
@@ -1546,7 +1549,7 @@ private fun DeveloperCard(onClick: () -> Unit) {
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
                 letterSpacing = (-0.4).sp,
-                color = Color.White,
+                color = BikiInk,
             ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1563,6 +1566,7 @@ private fun SocialsTile(onClick: () -> Unit) {
             .fillMaxWidth()
             .height(94.dp)
             .tactilePressScale(interaction)
+            .bikiSoftShadow(ProfileCardShape)
             .clip(ProfileCardShape)
             .background(PageCard)
             .drawWithCache {
@@ -1594,7 +1598,7 @@ private fun SocialsTile(onClick: () -> Unit) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 12.sp,
                     letterSpacing = (-0.2).sp,
-                    color = Color(0xFF9A9A9A),
+                    color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1608,7 +1612,7 @@ private fun SocialsTile(onClick: () -> Unit) {
                     fontSize = 24.sp,
                     lineHeight = 27.sp,
                     letterSpacing = (-0.6).sp,
-                    color = Color.White,
+                    color = BikiInk,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -1627,6 +1631,7 @@ private fun SupportTile(
         modifier = modifier
             .height(112.dp)
             .tactilePressScale(interaction)
+            .bikiSoftShadow(ProfileCardShape)
             .clip(ProfileCardShape)
             .background(PageCard)
             .drawWithCache {
@@ -1645,7 +1650,7 @@ private fun SupportTile(
     ) {
         Text(
             text = "on GitHub",
-            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, color = Color(0xFF9A9A9A)),
+            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565))),
             modifier = Modifier.align(Alignment.TopStart),
         )
         Text(
@@ -1656,7 +1661,7 @@ private fun SupportTile(
                 fontSize = 16.sp,
                 lineHeight = 19.sp,
                 letterSpacing = (-0.3).sp,
-                color = Color(0xFFEAEAEA),
+                color = bikiNeutral(Color(0xFFEAEAEA), Color(0xFF151515)),
             ),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -1675,6 +1680,7 @@ private fun PlaygroundTile(
         modifier = modifier
             .height(112.dp)
             .tactilePressScale(interaction)
+            .bikiSoftShadow(ProfileCardShape)
             .clip(ProfileCardShape)
             .background(PageCard)
             .drawWithCache {
@@ -1694,7 +1700,7 @@ private fun PlaygroundTile(
     ) {
         Text(
             text = "reviews, bugs & ideas",
-            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, color = Color(0xFF9A9A9A)),
+            style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565))),
             modifier = Modifier.align(Alignment.TopStart),
         )
         Text(
@@ -1705,7 +1711,7 @@ private fun PlaygroundTile(
                 fontSize = 16.sp,
                 lineHeight = 19.sp,
                 letterSpacing = (-0.3).sp,
-                color = Color(0xFFEAEAEA),
+                color = bikiNeutral(Color(0xFFEAEAEA), Color(0xFF151515)),
             ),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

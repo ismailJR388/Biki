@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -216,6 +218,7 @@ private class MorphEndpointsPx(
     val miniHeightPx: Float,
     val fullHeightPx: Float,
     val boxedStage: Boolean,
+    val stageInsetDp: Float = 24f,
     val growLate: Boolean,
     val statusTopPx: Float,
     val dpPx: Float,
@@ -244,7 +247,7 @@ private class MorphEndpointsPx(
             out[3] = fullArtHeightPx
             return
         }
-        val box = coverArtBoxF(boxedStage, fullWidthPx, fullHeightPx, statusTopPx, dpPx, offset)
+        val box = coverArtBoxF(boxedStage, stageInsetDp, fullWidthPx, fullHeightPx, statusTopPx, dpPx, offset)
         out[0] = box.x
         out[1] = box.y
         out[2] = box.width
@@ -312,10 +315,13 @@ internal val LyricsHeaderArtTopFromStatusBar = 28.dp
 
 private val SquaredCoverCornerRadius = 22.dp
 
+// Biki Floating's card corners: extra round, Spotify-premium style
+private val FloatingCoverCornerRadius = 30.dp
+
 // room between two squared cards while they swipe, so one card leaves whole before the next arrives
 private val SquaredCardGap = 20.dp
 
-private val TurntableDim = Color.Black.copy(alpha = 0.58f)
+private val TurntableDim  get() = BikiPaper.copy(alpha = 0.58f)
 
 private fun lerpF(start: Float, stop: Float, fraction: Float): Float =
     start + (stop - start) * fraction
@@ -637,6 +643,7 @@ fun MorphingCover(
                 miniHeightPx = endpoints.miniHeight.toPx(),
                 fullHeightPx = endpoints.fullHeight.toPx(),
                 boxedStage = coverStyle.usesBoxedStage,
+                stageInsetDp = if (coverStyle == PlayerCoverStyle.FLOATING) 20f else 24f,
                 growLate = coverStyle != PlayerCoverStyle.EDGE_TO_EDGE,
                 statusTopPx = statusBarTop.toPx(),
                 dpPx = density.density,
@@ -781,6 +788,8 @@ fun MorphingCover(
         val isEdgeToEdge = coverStyle == PlayerCoverStyle.EDGE_TO_EDGE
         // a record player stays put when paused: the record stops, the arm says where it is
         val targetPauseScale = when {
+            // Biki Floating stays at its paused size while playing too (Alvi): no grow/shrink on play/pause
+            coverStyle == PlayerCoverStyle.FLOATING -> 0.94f
             coverStyle == PlayerCoverStyle.TURNTABLE -> 1.0f
             isPlaying -> if (isEdgeToEdge) 1.05f else 1.0f
             else -> if (isEdgeToEdge) 1.0f else 0.94f
@@ -847,6 +856,7 @@ fun MorphingCover(
                 val expandedRadius = when {
                     intoModule -> com.mochyy.mochymusic.ui.player.styles.ModuleCoverSlot.corner
                     coverStyle == PlayerCoverStyle.SQUARED -> SquaredCoverCornerRadius
+                    coverStyle == PlayerCoverStyle.FLOATING -> FloatingCoverCornerRadius
                     else -> 0.dp
                 }
                 val base = lerp(ThumbnailCornerRadius, expandedRadius, coverGrowth(p, endpointsPx.growLate && !intoModule))
@@ -873,7 +883,7 @@ fun MorphingCover(
             label = "pauseSaturation"
         )
         // the squared cover swipes as whole cards: each song's picture and canvas is a rounded card that slides out frame and all
-        val squaredCards = coverStyle == PlayerCoverStyle.SQUARED && !alternateStyle
+        val squaredCards = (coverStyle == PlayerCoverStyle.SQUARED || coverStyle == PlayerCoverStyle.FLOATING) && !alternateStyle
         val swipesCards by androidx.compose.runtime.rememberUpdatedState(squaredCards)
         val cardGreyFilter = remember(pauseFilter, animatedPauseSaturationState) {
             Modifier.graphicsLayer {
@@ -948,6 +958,56 @@ fun MorphingCover(
                     artBuf = veilArt,
                 ),
             )
+        }
+
+        // Biki Floating: the cover's own blurred, dimmed glow over the WHOLE screen (Alvi,
+        // biki(8): it must not end abruptly near the progress/buttons), deepening into a dark
+        // gradient from the progress area to the bottom. It also stays up behind the lyrics:
+        // the resting lines soft-light onto this backdrop, so on plain black they vanished.
+        // The blur is a pre-blurred cached bitmap (BlurredCoverPicture), so per frame this is
+        // only alpha on one layer; the carousel crossfades/swipes it with the card.
+        if (coverStyle == PlayerCoverStyle.FLOATING && !alternateStyle && trackInfo.thumbnailUrl != null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        val p = progressProvider()
+                        val lp = lyricsProgressProvider().coerceIn(0f, 1f)
+                        val grow = ((p - 0.35f) / 0.5f).coerceIn(0f, 1f)
+                        // a touch stronger behind the lyrics, like the other styles' backdrop
+                        alpha = grow * (0.58f + 0.16f * lp)
+                    }
+            ) {
+                CarouselPictures(
+                    carousel = carousel,
+                    fallbackUrl = trackInfo.thumbnailUrl,
+                    modifier = Modifier.fillMaxSize(),
+                    parallax = 0f,
+                ) { url, pictureModifier ->
+                    Box(modifier = pictureModifier) {
+                        BlurredCoverPicture(url = url, modifier = Modifier.fillMaxSize())
+                        Box(modifier = Modifier.fillMaxSize().background(BikiPaper.copy(alpha = 0.38f)))
+                    }
+                }
+                // smooth premium falloff: clear at the top, darker from the progress/buttons
+                // area down to the bottom edge, easing off a little behind the lyrics
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            alpha = 1f - 0.3f * lyricsProgressProvider().coerceIn(0f, 1f)
+                        }
+                        .background(
+                            Brush.verticalGradient(
+                                0f to Color.Transparent,
+                                0.45f to BikiPaper.copy(alpha = 0.08f),
+                                0.68f to BikiPaper.copy(alpha = 0.38f),
+                                0.82f to BikiPaper.copy(alpha = 0.62f),
+                                1f to BikiPaper.copy(alpha = 0.82f),
+                            )
+                        )
+                )
+            }
         }
 
         // behind another style the cover is only the mini player's thumbnail faded out by 40% open, kept composed above that at alpha 0 because building it at 42% was a heavy frame mid close
@@ -1164,7 +1224,7 @@ fun MorphingCover(
                         )
                         .coverMorphFade(
                             // the sides dissolve into the backdrop while the cover flies between mini and full player, none at either end and not into the lyrics header, and the squared card flies whole since melting looked broken
-                            sides = if (coverStyle == PlayerCoverStyle.SQUARED) NoCoverFade else {
+                            sides = if (coverStyle == PlayerCoverStyle.SQUARED || coverStyle == PlayerCoverStyle.FLOATING) NoCoverFade else {
                                 {
                                     coverMorphSideFade(progressProvider()) *
                                         (1f - lyricsProgressProvider()).coerceIn(0f, 1f)
@@ -1577,8 +1637,8 @@ private fun MiniSongInfo(
             .drawWithCache {
 
                 val fade = Brush.horizontalGradient(
-                    0f to Color.Black,
-                    0.82f to Color.Black,
+                    0f to BikiPaper,
+                    0.82f to BikiPaper,
                     1f to Color.Transparent,
                 )
                 onDrawWithContent {
@@ -2189,7 +2249,8 @@ private fun SheetBackdrop(
         }
     }
     if (!composed) return
-    val containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+    val floating = coverStyle == PlayerCoverStyle.FLOATING
+    val containerColor = if (pureBlack || floating) BikiPaper else MaterialTheme.colorScheme.surfaceContainer
     // the sheet only shows its top strip during the fade, keep the picture full size but blend just that strip
     val currentProgress by androidx.compose.runtime.rememberUpdatedState(progressProvider)
     val blending = remember { derivedStateOf { currentProgress() < BackdropSolidAt } }
@@ -2210,7 +2271,7 @@ private fun SheetBackdrop(
             .background(containerColor)
     ) {
         // a song without art has no cover gradient, the crossfade would hold the last song's picture so it gets the plain surface
-        if (!alternateStyle && (trackInfo.thumbnailUrl != null || backgroundStyle != PlayerBackgroundStyle.COVER_GRADIENT)) {
+        if (!floating && !alternateStyle && (trackInfo.thumbnailUrl != null || backgroundStyle != PlayerBackgroundStyle.COVER_GRADIENT)) {
             PlayerBackdropCrossfade(
                 trackInfo = trackInfo,
                 backgroundStyle = backgroundStyle,

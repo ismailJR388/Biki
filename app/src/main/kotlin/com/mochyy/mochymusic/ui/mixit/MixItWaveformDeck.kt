@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.mixit
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -414,23 +417,23 @@ internal fun MixItWaveformDeck(
 
                 // Dark lane rails + subtle centerline
                 drawRect(
-                    color = Color.White.copy(alpha = 0.03f),
+                    color = BikiInk.copy(alpha = 0.03f),
                     topLeft = Offset(0f, lane1Top),
                     size = Size(size.width, laneHeight),
                 )
                 drawRect(
-                    color = Color.White.copy(alpha = 0.03f),
+                    color = BikiInk.copy(alpha = 0.03f),
                     topLeft = Offset(0f, lane2Top),
                     size = Size(size.width, laneHeight),
                 )
                 drawLine(
-                    color = Color.White.copy(alpha = 0.05f),
+                    color = BikiInk.copy(alpha = 0.05f),
                     start = Offset(0f, lane1Rect.center.y),
                     end = Offset(size.width, lane1Rect.center.y),
                     strokeWidth = 0.75.dp.toPx(),
                 )
                 drawLine(
-                    color = Color.White.copy(alpha = 0.05f),
+                    color = BikiInk.copy(alpha = 0.05f),
                     start = Offset(0f, lane2Rect.center.y),
                     end = Offset(size.width, lane2Rect.center.y),
                     strokeWidth = 0.75.dp.toPx(),
@@ -617,13 +620,13 @@ internal fun MixItWaveformDeck(
                     val headX = winLeftPx + playheadWindowProgress * winWidthPx
                     if (headX in -10f..(size.width + 10f)) {
                         drawLine(
-                            color = Color.White.copy(alpha = 0.24f),
+                            color = BikiInk.copy(alpha = 0.24f),
                             start = Offset(headX, 0f),
                             end = Offset(headX, size.height),
                             strokeWidth = 7.dp.toPx(),
                         )
                         drawLine(
-                            color = Color.White,
+                            color = BikiInk,
                             start = Offset(headX, 0f),
                             end = Offset(headX, size.height),
                             strokeWidth = 2.dp.toPx(),
@@ -635,7 +638,7 @@ internal fun MixItWaveformDeck(
                         shapePath.lineTo(headX, 2f + dSize * 2f)
                         shapePath.lineTo(headX - dSize, 2f + dSize)
                         shapePath.close()
-                        drawPath(shapePath, Color.White)
+                        drawPath(shapePath, BikiInk)
                     }
                 }
             }
@@ -691,7 +694,7 @@ internal fun MixItWaveformDeck(
                     modifier = Modifier
                         .align(Alignment.Center)
                         .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.78f))
+                        .background(BikiPaper.copy(alpha = 0.78f))
                         .border(1.dp, MixItColors.Gold.copy(alpha = 0.75f), CircleShape)
                         .padding(horizontal = 12.dp, vertical = 4.dp),
                 ) {
@@ -726,7 +729,7 @@ internal fun MixItWaveformDeck(
                 fontFamily = FontFamily.Monospace,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.White.copy(alpha = 0.45f),
+                color = BikiInk.copy(alpha = 0.45f),
                 modifier = Modifier.offset { IntOffset(endStampX.roundToInt(), with(density) { 2.dp.roundToPx() }) },
             )
             Text(
@@ -744,7 +747,7 @@ internal fun MixItWaveformDeck(
                 fontFamily = FontFamily.Monospace,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color.White.copy(alpha = 0.45f),
+                color = BikiInk.copy(alpha = 0.45f),
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .offset { IntOffset(endStampX.roundToInt(), with(density) { (-2).dp.roundToPx() }) },
@@ -790,7 +793,7 @@ private fun YellowDeckBadge(
             .background(if (highlighted) MixItColors.Gold else MixItColors.Gold.copy(alpha = 0.85f))
             .border(
                 width = if (highlighted) 1.6.dp else 1.dp,
-                color = if (highlighted) Color.White else Color.Black.copy(alpha = 0.25f),
+                color = if (highlighted) BikiInk else BikiPaper.copy(alpha = 0.25f),
                 shape = CircleShape,
             )
             .clickable(onClick = onClick),
@@ -843,7 +846,7 @@ private fun FullSongMiniScrubber(
                 .weight(1f)
                 .height(22.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color.White.copy(alpha = 0.05f))
+                .background(BikiInk.copy(alpha = 0.05f))
                 .pointerInput(Unit) {
                     detectTapGestures { offset ->
                         val frac = (offset.x / size.width.coerceAtLeast(1)).coerceIn(0f, 1f)
@@ -959,7 +962,7 @@ private fun DrawScope.drawBeatGrid(
             isBar && inWin && highlightInside -> MixItColors.Gold.copy(alpha = 0.42f)
             isBar -> MixItColors.Gold.copy(alpha = 0.22f)
             inWin && highlightInside -> MixItColors.Gold.copy(alpha = 0.16f)
-            else -> Color.White.copy(alpha = 0.06f)
+            else -> BikiInk.copy(alpha = 0.06f)
         }
         drawLine(
             color = color,
@@ -1001,12 +1004,12 @@ private fun DrawScope.drawHighResWaveform(
         val startX = anchorX + (0L - anchorMs) * pxPerMs
         if (startX > 0f) {
             drawRect(
-                color = Color.Black.copy(alpha = 0.45f),
+                color = BikiPaper.copy(alpha = 0.45f),
                 topLeft = Offset(0f, rect.top),
                 size = Size(startX.coerceAtMost(rect.width), rect.height),
             )
             drawLine(
-                color = Color.White.copy(alpha = 0.28f),
+                color = BikiInk.copy(alpha = 0.28f),
                 start = Offset(startX, rect.top),
                 end = Offset(startX, rect.bottom),
                 strokeWidth = 1.2.dp.toPx(),
@@ -1016,12 +1019,12 @@ private fun DrawScope.drawHighResWaveform(
         if (endX < rect.width) {
             val left = endX.coerceAtLeast(0f)
             drawRect(
-                color = Color.Black.copy(alpha = 0.45f),
+                color = BikiPaper.copy(alpha = 0.45f),
                 topLeft = Offset(left, rect.top),
                 size = Size(rect.width - left, rect.height),
             )
             drawLine(
-                color = Color.White.copy(alpha = 0.28f),
+                color = BikiInk.copy(alpha = 0.28f),
                 start = Offset(endX, rect.top),
                 end = Offset(endX, rect.bottom),
                 strokeWidth = 1.2.dp.toPx(),
@@ -1154,7 +1157,7 @@ private fun DrawScope.drawCurveHandle(center: Offset, active: Boolean) {
         center = center,
     )
     drawCircle(
-        color = Color.White.copy(alpha = 0.92f),
+        color = BikiInk.copy(alpha = 0.92f),
         radius = dotRadius,
         center = center,
         style = Stroke(width = 1.5.dp.toPx()),
@@ -1170,7 +1173,7 @@ private fun DrawScope.drawResizeChevron(center: Offset, pointingLeft: Boolean, a
     path.lineTo(center.x - dir * arm * 0.55f, center.y + arm)
     drawPath(
         path = path,
-        color = if (active) Color.White else MixItColors.Gold,
+        color = if (active) BikiInk else MixItColors.Gold,
         style = Stroke(width = (if (active) 3.dp else 2.4.dp).toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
     )
 }
@@ -1184,7 +1187,7 @@ private fun DrawScope.drawScrollArrow(center: Offset, pointingRight: Boolean, al
     path.lineTo(center.x - dir * arm * 0.45f, center.y + arm)
     drawPath(
         path = path,
-        color = Color.White.copy(alpha = alpha),
+        color = BikiInk.copy(alpha = alpha),
         style = Stroke(width = 1.7.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
     )
 }

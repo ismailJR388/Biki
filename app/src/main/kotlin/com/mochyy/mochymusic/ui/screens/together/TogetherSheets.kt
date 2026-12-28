@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.together
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -305,7 +309,7 @@ internal fun TogetherServersSheetBody() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(if (url == selected) Color(0xFF3A3A3C) else Color.Transparent)
+                    .background(if (url == selected) bikiNeutral(Color(0xFF3A3A3C), Color(0xFFC5C5C3)) else Color.Transparent)
                     .clickable {
                         servers.select(url)
                         check(url)
@@ -320,7 +324,7 @@ internal fun TogetherServersSheetBody() {
                     if (status is ServerCheck.Blocked) {
                         SocialText(stringResource(R.string.together_official_only_short), 11.sp, color = TogetherColors.Warning, weight = FontWeight.Medium)
                     } else if (url != TogetherServers.Official) {
-                        SocialText(stringResource(R.string.socials_third_party), 11.sp, color = Color(0xFF9A9AA0), weight = FontWeight.Medium)
+                        SocialText(stringResource(R.string.socials_third_party), 11.sp, color = bikiNeutral(Color(0xFF9A9AA0), Color(0xFF65655F)), weight = FontWeight.Medium)
                     }
                 }
                 if (url != TogetherServers.Official) {
@@ -339,20 +343,20 @@ internal fun TogetherServersSheetBody() {
                 value = typed,
                 onValueChange = { typed = it.take(200) },
                 singleLine = true,
-                textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
-                cursorBrush = SolidColor(Color.White),
+                textStyle = TextStyle(color = BikiInk, fontFamily = InterFontFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+                cursorBrush = SolidColor(BikiInk),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { add() }),
                 decorationBox = { field ->
                     Box {
-                        if (typed.isEmpty()) SocialText(stringResource(R.string.together_server_hint), 15.sp, color = Color(0xFF8A8A90))
+                        if (typed.isEmpty()) SocialText(stringResource(R.string.together_server_hint), 15.sp, color = bikiNeutral(Color(0xFF8A8A90), Color(0xFF75756F)))
                         field()
                     }
                 },
                 modifier = Modifier
                     .weight(1f)
                     .clip(CircleShape)
-                    .background(Color(0xFF4A4A4C))
+                    .background(bikiNeutral(Color(0xFF4A4A4C), Color(0xFFB5B5B3)))
                     .padding(horizontal = 18.dp, vertical = 12.dp),
             )
             SocialPill(stringResource(R.string.together_add_server), ::add)
@@ -415,15 +419,15 @@ internal fun CreateRoomBody(
                 modifier = Modifier
                     .size(46.dp, 52.dp)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xFF2E2E32)),
+                    .background(bikiNeutral(Color(0xFF2E2E32), Color(0xFFD1D1CD))),
             ) {
                 SocialText(size.toString(), 28.sp, weight = FontWeight.Bold)
             }
             StepButton("+", enabled = size < maxSize) { size++ }
-            SocialText(pluralStringResource(R.plurals.together_people, size), 14.sp, color = Color(0xFFB4B4BA))
+            SocialText(pluralStringResource(R.plurals.together_people, size), 14.sp, color = bikiNeutral(Color(0xFFB4B4BA), Color(0xFF4B4B45)))
         }
         Spacer(Modifier.height(22.dp))
-        SocialText(stringResource(R.string.together_options), 12.sp, color = Color(0xFFB4B4BA))
+        SocialText(stringResource(R.string.together_options), 12.sp, color = bikiNeutral(Color(0xFFB4B4BA), Color(0xFF4B4B45)))
         Spacer(Modifier.height(8.dp))
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -435,7 +439,7 @@ internal fun CreateRoomBody(
                 .clickable { roomBased = !roomBased }
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            Icon(painterResource(R.drawable.discover_tune), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(painterResource(R.drawable.discover_tune), contentDescription = null, tint = BikiInk, modifier = Modifier.size(20.dp))
             SocialText(stringResource(R.string.together_room_based), 15.sp, modifier = Modifier.weight(1f))
             AppSwitch(checked = roomBased, onCheckedChange = { roomBased = it })
         }
@@ -523,14 +527,14 @@ internal fun JoinRoomBody(
         Spacer(Modifier.height(18.dp))
         SocialText(stringResource(R.string.together_join_title), 32.sp, weight = FontWeight.Bold, tracking = -0.045f)
         Spacer(Modifier.height(4.dp))
-        SocialText(stringResource(R.string.together_enter_code), 14.sp, color = Color(0xFFB4B4BA))
+        SocialText(stringResource(R.string.together_enter_code), 14.sp, color = bikiNeutral(Color(0xFFB4B4BA), Color(0xFF4B4B45)))
         Spacer(Modifier.height(14.dp))
         CodeBoxes(
             code = code,
             focus = focus,
             onCode = { code = it },
             splitAfter = 3,
-            boxColor = Color(0xFF2E2E32),
+            boxColor = bikiNeutral(Color(0xFF2E2E32), Color(0xFFD1D1CD)),
             outlined = false,
             enabled = !joining,
         )
@@ -556,20 +560,20 @@ private fun roomPaletteOf(raw: Color?): RoomPalette {
         return RoomPalette(
             bg = TogetherColors.Room,
             stage = TogetherColors.Seats,
-            tile = Color(0xFF1C2526),
-            card = Color.White.copy(alpha = 0.12f),
-            pill = Color(0xFF283233),
+            tile = bikiNeutral(Color(0xFF1C2526), Color(0xFFE3DAD9)),
+            card = BikiInk.copy(alpha = 0.12f),
+            pill = bikiNeutral(Color(0xFF283233), Color(0xFFD7CDCC)),
             accent = Color(0xFF7EC5D1),
         )
     }
     val strength = if (raw.luminance() > 0.55f) 0.14f else 0.22f
     return RoomPalette(
-        bg = lerp(Color(0xFF090B0C), raw, strength),
-        stage = lerp(Color(0xFF171B1D), raw, strength + 0.08f),
-        tile = lerp(Color(0xFF121618), raw, strength + 0.05f),
-        card = lerp(Color(0xFF24282A), raw, strength + 0.10f).copy(alpha = 0.74f),
-        pill = lerp(Color(0xFF24282A), raw, strength + 0.10f),
-        accent = lerp(raw, Color.White, 0.30f),
+        bg = lerp(bikiNeutral(Color(0xFF090B0C), Color(0xFFF6F4F3)), raw, strength),
+        stage = lerp(bikiNeutral(Color(0xFF171B1D), Color(0xFFE8E4E2)), raw, strength + 0.08f),
+        tile = lerp(bikiNeutral(Color(0xFF121618), Color(0xFFEDE9E7)), raw, strength + 0.05f),
+        card = lerp(bikiNeutral(Color(0xFF24282A), Color(0xFFDBD7D5)), raw, strength + 0.10f).copy(alpha = 0.74f),
+        pill = lerp(bikiNeutral(Color(0xFF24282A), Color(0xFFDBD7D5)), raw, strength + 0.10f),
+        accent = lerp(raw, BikiInk, 0.30f),
     )
 }
 
@@ -786,7 +790,7 @@ private fun ActiveRoomSheetContent(
                     .then(if (Build.VERSION.SDK_INT >= 31) Modifier.blur(20.dp) else Modifier)
                     .drawWithContent {
                         drawContent()
-                        drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.22f), 1f to bg))
+                        drawRect(Brush.verticalGradient(0f to BikiPaper.copy(alpha = 0.22f), 1f to bg))
                     },
             )
         }
@@ -882,7 +886,7 @@ private fun RoomHostHeader(room: RoomUi, onHoldHost: (RoomMember) -> Unit) {
     SocialText(stringResource(R.string.together_room_title, host?.name ?: "?"), 20.sp, weight = FontWeight.Bold)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         SocialAvatar(host?.avatar, 16.dp)
-        SocialText(stringResource(R.string.together_host_tag, host?.name ?: ""), 12.sp, color = Color(0xFFCFCFD4), weight = FontWeight.Medium)
+        SocialText(stringResource(R.string.together_host_tag, host?.name ?: ""), 12.sp, color = bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)), weight = FontWeight.Medium)
         if (!room.connected) {
             SocialText("· " + stringResource(R.string.together_reconnecting), 12.sp, color = Color(0xFFFFB74D), weight = FontWeight.Medium)
         }
@@ -901,13 +905,13 @@ private fun RoomNowPlayingCard(room: RoomUi, cardBg: Color) {
             .background(cardBg)
             .padding(14.dp),
     ) {
-        Box(Modifier.size(58.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF3F4A4C))) {
+        Box(Modifier.size(58.dp).clip(RoundedCornerShape(12.dp)).background(bikiNeutral(Color(0xFF3F4A4C), Color(0xFFC0B5B3)))) {
             if (track?.thumb != null) AsyncImage(track.thumb, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         Column(Modifier.weight(1f)) {
             SocialText(track?.title ?: stringResource(R.string.together_nothing), 16.sp)
             val sub = track?.artists?.joinToString(", ")?.takeIf { it.isNotBlank() }
-            if (sub != null) SocialText(sub, 13.sp, color = Color(0xFFCFCFD4), weight = FontWeight.Medium)
+            if (sub != null) SocialText(sub, 13.sp, color = bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)), weight = FontWeight.Medium)
         }
     }
 }
@@ -917,8 +921,8 @@ private fun RoomListenerCount(room: RoomUi) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(vertical = 12.dp)) {
         SocialText(room.listening.toString(), 52.sp, weight = FontWeight.Bold, tracking = -0.05f)
         Column {
-            SocialText(pluralStringResource(R.plurals.together_listeners, room.listening), 14.sp, color = Color(0xFFCFCFD4))
-            SocialText(stringResource(R.string.together_listening_to), 14.sp, color = Color(0xFFCFCFD4))
+            SocialText(pluralStringResource(R.plurals.together_listeners, room.listening), 14.sp, color = bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)))
+            SocialText(stringResource(R.string.together_listening_to), 14.sp, color = bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)))
         }
     }
 }
@@ -973,7 +977,7 @@ private fun RoomStageBlock(
                 .clickable { together.setUse3d(!room.use3d) }
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
-            Icon(painterResource(R.drawable.discover_tune), contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+            Icon(painterResource(R.drawable.discover_tune), contentDescription = null, tint = BikiInk, modifier = Modifier.size(18.dp))
             SocialText(stringResource(R.string.together_use_3d), 14.sp, modifier = Modifier.weight(1f))
             AppSwitch(checked = room.use3d, onCheckedChange = together::setUse3d)
         }
@@ -988,7 +992,7 @@ private fun RoomCodeBlock(code: String, onCopy: () -> Unit) {
             .clickable(onClick = onCopy)
             .padding(vertical = 4.dp),
     ) {
-        SocialText(stringResource(R.string.together_room_code), 13.sp, color = Color(0xFFCFCFD4))
+        SocialText(stringResource(R.string.together_room_code), 13.sp, color = bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)))
         SocialText("${code.take(3)} - ${code.drop(3)}", 50.sp, weight = FontWeight.ExtraBold, tracking = -0.04f)
     }
 }
@@ -1000,10 +1004,10 @@ private fun StepButton(label: String, enabled: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .size(32.dp)
             .clip(CircleShape)
-            .background(Color(0xFF3A3A3C).copy(alpha = if (enabled) 1f else 0.4f))
+            .background(bikiNeutral(Color(0xFF3A3A3C), Color(0xFFC5C5C3)).copy(alpha = if (enabled) 1f else 0.4f))
             .clickable(enabled = enabled, onClick = onClick),
     ) {
-        SocialText(label, 16.sp, color = Color.White.copy(alpha = if (enabled) 1f else 0.4f))
+        SocialText(label, 16.sp, color = BikiInk.copy(alpha = if (enabled) 1f else 0.4f))
     }
 }
 
@@ -1014,18 +1018,18 @@ private fun PasswordField(value: String, onChange: (String) -> Unit) {
         onValueChange = { onChange(it.take(64)) },
         singleLine = true,
         visualTransformation = PasswordVisualTransformation(),
-        textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
-        cursorBrush = SolidColor(Color.White),
+        textStyle = TextStyle(color = BikiInk, fontFamily = InterFontFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+        cursorBrush = SolidColor(BikiInk),
         decorationBox = { field ->
             Box {
-                if (value.isEmpty()) SocialText(stringResource(R.string.together_password), 15.sp, color = Color(0xFF8A8A90))
+                if (value.isEmpty()) SocialText(stringResource(R.string.together_password), 15.sp, color = bikiNeutral(Color(0xFF8A8A90), Color(0xFF75756F)))
                 field()
             }
         },
         modifier = Modifier
             .fillMaxWidth()
             .clip(CircleShape)
-            .background(Color(0xFF4A4A4C))
+            .background(bikiNeutral(Color(0xFF4A4A4C), Color(0xFFB5B5B3)))
             .padding(horizontal = 18.dp, vertical = 12.dp),
     )
 }

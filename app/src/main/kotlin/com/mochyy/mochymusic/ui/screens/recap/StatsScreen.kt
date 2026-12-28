@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -97,8 +101,8 @@ import java.util.Locale
 import java.time.format.TextStyle as JavaTextStyle
 import com.mochyy.mochymusic.ui.component.sheetHandleRoom
 
-private val StatsCard = Color(0xFF0F0F0F)
-private val ChipBg = Color(0xFF2A2A2A)
+private val StatsCard  get() = bikiNeutral(Color(0xFF0F0F0F), Color(0xFFF0F0F0))
+private val ChipBg  get() = bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))
 private val PagePadding = 20.dp
 
 private fun statsText(
@@ -186,7 +190,7 @@ fun StatsScreen(navController: NavController) {
                                 .fillMaxWidth()
                                 .height(54.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFF666666))
+                                .background(bikiNeutral(Color(0xFF666666), Color(0xFF999999)))
                                 .clickable {
                                     kind = choice.kind
                                     year = choice.year
@@ -203,7 +207,7 @@ fun StatsScreen(navController: NavController) {
             }
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = Modifier.fillMaxSize().background(BikiPaper)) {
         Box(modifier = Modifier.fillMaxSize().glassRoot(glassState, isActive = { collapse > 0f })) {
             LazyColumn(
                 state = listState,
@@ -328,7 +332,7 @@ fun StatsScreen(navController: NavController) {
                 ProgressiveGlassBackground(
                     state = glassState,
                     maxBlurRadius = { 50f * collapse },
-                    foundationColor = Color.Black.copy(alpha = 0.5f),
+                    foundationColor = BikiPaper.copy(alpha = 0.5f),
                     direction = BlurDirection.BottomToTop,
                     steps = 3,
                     modifier = Modifier.fillMaxSize(),
@@ -340,10 +344,10 @@ fun StatsScreen(navController: NavController) {
             Box(
                 Modifier.fillMaxSize().background(
                     if (progressiveBar) {
-                        Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.7f), Color.Transparent))
+                        Brush.verticalGradient(listOf(BikiPaper, BikiPaper.copy(alpha = 0.7f), Color.Transparent))
                     } else {
                         androidx.compose.ui.graphics.SolidColor(
-                            Color.Black.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha),
+                            BikiPaper.copy(alpha = com.mochyy.mochymusic.ui.component.FlatBarScrimAlpha),
                         )
                     },
                 ),
@@ -368,7 +372,7 @@ fun StatsScreen(navController: NavController) {
                 Icon(
                     painter = painterResource(R.drawable.ic_mochy_mark),
                     contentDescription = stringResource(R.string.app_name),
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier =
                         Modifier
                             .size(width = 34.dp, height = 34.dp)
@@ -410,7 +414,7 @@ fun StatsScreen(navController: NavController) {
                     Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF2A2A2A)),
+                        .background(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))),
             )
         }
     }
@@ -484,7 +488,7 @@ private fun Chevron(
     Icon(
         painter = painterResource(R.drawable.expand_more),
         contentDescription = stringResource(if (open) R.string.rc_stats_cd_collapse else R.string.rc_stats_cd_expand),
-        tint = Color.White,
+        tint = BikiInk,
         modifier = Modifier.size(size.dp).graphicsLayer { rotationZ = turn },
     )
 }
@@ -559,7 +563,7 @@ private fun TotalCard(
         }
         ComparisonLine(s)
         Spacer(Modifier.height(10.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF3A3A3A)))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(bikiNeutral(Color(0xFF3A3A3A), Color(0xFFC5C5C5))))
         Spacer(Modifier.height(12.dp))
         // wraps onto a second line; in one row the last fact got squeezed to a sliver under the chevron
         FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -574,7 +578,7 @@ private fun TotalCard(
 @Composable
 private fun Fact(text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(11.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFFD9D9D9)))
+        Box(Modifier.size(11.dp).clip(RoundedCornerShape(3.dp)).background(bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))))
         Spacer(Modifier.width(5.dp))
         Text(text, style = statsText(13f, FontWeight.SemiBold, StatsInkSecondary, 0f), maxLines = 1)
     }
@@ -704,7 +708,7 @@ private fun ArtistCard(
                 model = top.thumbnailUrl?.resize(240, 240),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(80.dp).clip(CircleShape).background(Color(0xFF2A2A2A)),
+                modifier = Modifier.size(80.dp).clip(CircleShape).background(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))),
             )
             Spacer(Modifier.width(16.dp))
             Column {
@@ -755,7 +759,7 @@ private fun SongCard(
                 model = top.thumbnailUrl?.resize(240, 240),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(78.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF2A2A2A)),
+                modifier = Modifier.size(78.dp).clip(RoundedCornerShape(12.dp)).background(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))),
             )
             Spacer(Modifier.width(16.dp))
             Column {
@@ -875,7 +879,7 @@ private fun RepeatCard(repeat: RepeatDay) {
                 model = repeat.song.thumbnailUrl?.resize(240, 240),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF2A2A2A)),
+                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(10.dp)).background(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))),
             )
             Spacer(Modifier.width(14.dp))
             Column {
@@ -928,7 +932,7 @@ private fun NewFindsCard(
                     model = best.thumbnailUrl?.resize(160, 160),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFF2A2A2A)),
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)).background(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))),
                 )
                 Spacer(Modifier.width(12.dp))
                 Column {
@@ -991,7 +995,7 @@ private fun RowScope.HabitTile(
             Modifier
                 .weight(1f)
                 .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFF1A1A1A))
+                .background(bikiNeutral(Color(0xFF1A1A1A), Color(0xFFE5E5E5)))
                 .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
         Text(label, style = statsText(12f, FontWeight.SemiBold, StatsInkMuted, 0f))
@@ -1069,11 +1073,11 @@ private fun ColumnScope.StatsPicker(
                         .padding(vertical = 5.dp)
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (on) Color(0xFF4A4A4A) else Color(0xFF2A2A2A))
+                        .background(if (on) bikiNeutral(Color(0xFF4A4A4A), Color(0xFFB5B5B5)) else bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5)))
                         .then(
                             if (on) {
                                 Modifier.border(
-                                    BorderStroke(1.dp, Color.White.copy(alpha = 0.45f)),
+                                    BorderStroke(1.dp, BikiInk.copy(alpha = 0.45f)),
                                     RoundedCornerShape(14.dp),
                                 )
                             } else {
@@ -1082,8 +1086,8 @@ private fun ColumnScope.StatsPicker(
                         ).clickable { k = value }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
-                Box(Modifier.size(28.dp).clip(CircleShape).background(Color(0xFFD9D9D9)), contentAlignment = Alignment.Center) {
-                    if (on) Box(Modifier.size(12.dp).clip(CircleShape).background(Color(0xFF2A2A2A)))
+                Box(Modifier.size(28.dp).clip(CircleShape).background(bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))), contentAlignment = Alignment.Center) {
+                    if (on) Box(Modifier.size(12.dp).clip(CircleShape).background(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))))
                 }
                 Spacer(Modifier.width(14.dp))
                 Text(label, style = statsText(18f), modifier = Modifier.weight(1f))
@@ -1095,7 +1099,7 @@ private fun ColumnScope.StatsPicker(
                 .padding(vertical = 18.dp)
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(Color(0xFF555555)),
+                .background(bikiNeutral(Color(0xFF555555), Color(0xFFAAAAAA))),
         )
         Text(stringResource(R.string.rc_stats_what_year), style = statsText(36f, tracking = -1.4f))
         Wheel(items = years, selected = y, label = { "$it" }, onSelected = { y = it })
@@ -1149,7 +1153,7 @@ private fun <T> Wheel(
                     .align(Alignment.Center)
                     .fillMaxWidth()
                     .height(rowH)
-                    .border(BorderStroke(1.dp, Color(0xFF8A8A8A)), CircleShape),
+                    .border(BorderStroke(1.dp, bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575))), CircleShape),
         )
         androidx.compose.foundation.lazy.LazyColumn(
             state = state,

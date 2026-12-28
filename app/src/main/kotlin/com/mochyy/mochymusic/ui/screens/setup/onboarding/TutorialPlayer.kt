@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.os.Build
 import androidx.compose.animation.AnimatedContent
@@ -250,7 +254,7 @@ internal fun TutorialPlayer(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(BikiPaper)
             .onGloballyPositioned { playerCoords = it },
     ) {
         val screenWidth = maxWidth
@@ -283,7 +287,7 @@ internal fun TutorialPlayer(
                     .graphicsLayer { renderEffect = lyricsBlur(lyrics) }
                     .drawWithContent {
                         drawContent()
-                        drawRect(Color.Black.copy(alpha = 0.32f * lyrics))
+                        drawRect(BikiPaper.copy(alpha = 0.32f * lyrics))
                     },
             ) {
                 if (backgroundStyle == PlayerBackgroundStyle.AMBIENT) {
@@ -334,8 +338,8 @@ internal fun TutorialPlayer(
                         .drawWithCache {
                             val shade = Brush.verticalGradient(
                                 0f to Color.Transparent,
-                                0.46f to Color.Black.copy(alpha = 0.24f),
-                                1f to Color.Black.copy(alpha = 0.24f),
+                                0.46f to BikiPaper.copy(alpha = 0.24f),
+                                1f to BikiPaper.copy(alpha = 0.24f),
                             )
                             onDrawBehind { drawRect(shade) }
                         },
@@ -564,7 +568,7 @@ private fun TutorialExpandMenu(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .drawBehind { drawRect(Color.Black, alpha = bgAlpha.value) },
+            .drawBehind { drawRect(BikiPaper, alpha = bgAlpha.value) },
     ) {
         Column(
             modifier = Modifier
@@ -603,14 +607,14 @@ private fun TutorialExpandMenu(
                 ) {
                     Text(
                         text = stringResource(action.labelRes),
-                        style = chevronMenuLabelStyle(Color.White, 14.sp),
+                        style = chevronMenuLabelStyle(BikiInk, 14.sp),
                         modifier = Modifier.padding(end = 4.dp),
                     )
                     Box(contentAlignment = Alignment.Center) {
                         PressScaleActionButton(
                             icon = action.icon,
-                            tint = Color.White.copy(alpha = 0.85f),
-                            containerColor = Color.White.copy(alpha = 0.16f),
+                            tint = BikiInk.copy(alpha = 0.85f),
+                            containerColor = BikiInk.copy(alpha = 0.16f),
                             hasShadow = false,
                             onClick = { tapOther?.invoke() },
                         )
@@ -628,8 +632,8 @@ private fun TutorialExpandMenu(
         ) {
             PressScaleActionButton(
                 icon = R.drawable.expand_less,
-                tint = Color.White,
-                containerColor = Color.White.copy(alpha = 0.32f),
+                tint = BikiInk,
+                containerColor = BikiInk.copy(alpha = 0.32f),
                 hasShadow = false,
                 onClick = {},
                 modifier = Modifier.graphicsLayer {
@@ -656,7 +660,7 @@ private fun TutorialActionMenuSheet(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .drawBehind { drawRect(Color.Black, alpha = 0.35f * progress()) },
+            .drawBehind { drawRect(BikiPaper, alpha = 0.35f * progress()) },
     ) {
         Box(
             modifier = Modifier
@@ -686,13 +690,13 @@ private fun TutorialActionMenuSheet(
                         modifier = Modifier
                             .size(52.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color.White.copy(alpha = 0.08f)),
+                            .background(BikiInk.copy(alpha = 0.08f)),
                     )
                     Spacer(Modifier.width(14.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = song.title,
-                            color = Color.White,
+                            color = BikiInk,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -700,7 +704,7 @@ private fun TutorialActionMenuSheet(
                         )
                         Text(
                             text = stringResource(R.string.ps_menu_by_artist, song.artist),
-                            color = Color(0xFFB3B3B3),
+                            color = bikiNeutral(Color(0xFFB3B3B3), Color(0xFF4C4C4C)),
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -803,8 +807,8 @@ private fun TutorialLyrics(
                 .graphicsLayer { alpha = open() },
         ) {
             Column {
-                Text(song.title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(song.artist, color = Color.White.copy(alpha = 0.6f), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(song.title, color = BikiInk, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(song.artist, color = BikiInk.copy(alpha = 0.6f), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Column(
@@ -818,11 +822,11 @@ private fun TutorialLyrics(
                     translationY = (1f - p) * 48.dp.toPx()
                 },
         ) {
-            Text(song.lyric, color = Color.White, fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold)
+            Text(song.lyric, color = BikiInk, fontSize = 32.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold)
             // the lines still to come, as soft bars rather than words
             for (width in listOf(0.82f, 0.64f, 0.74f)) {
                 Spacer(Modifier.height(22.dp))
-                Box(Modifier.fillMaxWidth(width).height(26.dp).clip(RoundedCornerShape(9.dp)).background(Color.White.copy(alpha = 0.14f)))
+                Box(Modifier.fillMaxWidth(width).height(26.dp).clip(RoundedCornerShape(9.dp)).background(BikiInk.copy(alpha = 0.14f)))
             }
         }
     }
@@ -952,8 +956,8 @@ private fun TutorialDeck(lyric: String, next: TutorialSong, onFlipped: (() -> Un
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
                 .clip(RoundedCornerShape(FlagshipCardLook.corner))
-                .background(Color.White.copy(alpha = FlagshipCardLook.frontFill))
-                .border(FlagshipCardLook.borderWidth, Color.White.copy(alpha = FlagshipCardLook.frontBorder), RoundedCornerShape(FlagshipCardLook.corner)),
+                .background(BikiInk.copy(alpha = FlagshipCardLook.frontFill))
+                .border(FlagshipCardLook.borderWidth, BikiInk.copy(alpha = FlagshipCardLook.frontBorder), RoundedCornerShape(FlagshipCardLook.corner)),
         ) {
             Box(modifier = Modifier.fillMaxWidth().height(PlayerCardHeight)) {
                 if (front == 0) LyricLine(lyric) else NextUp(next)
@@ -983,8 +987,8 @@ private fun BoxScope.BackCardPeek() {
         val top = size.height - cardHeight * BackCardScale - PeekOffset.toPx()
         val tall = Size(width, cardHeight + CardBleed.toPx())
         clipRect(bottom = frontTop) {
-            drawRoundRect(Color.White.copy(alpha = FlagshipCardLook.backFill), Offset(left, top), tall, corner)
-            drawRoundRect(Color.White.copy(alpha = FlagshipCardLook.backBorder), Offset(left, top), tall, corner, style = Stroke(border))
+            drawRoundRect(BikiInk.copy(alpha = FlagshipCardLook.backFill), Offset(left, top), tall, corner)
+            drawRoundRect(BikiInk.copy(alpha = FlagshipCardLook.backBorder), Offset(left, top), tall, corner, style = Stroke(border))
         }
     }
 }
@@ -993,7 +997,7 @@ private fun BoxScope.BackCardPeek() {
 private fun BoxScope.LyricLine(lyric: String) {
     Text(
         text = lyric,
-        color = Color.White,
+        color = BikiInk,
         fontSize = 15.sp,
         fontWeight = FontWeight.SemiBold,
         maxLines = 1,
@@ -1026,13 +1030,13 @@ private fun BoxScope.NextUp(next: TutorialSong) {
             Text(
                 text = stringResource(R.string.pc_next_song),
                 style = MaterialTheme.typography.labelSmall.copy(lineHeight = 11.sp),
-                color = Color.White.copy(alpha = 0.5f),
+                color = BikiInk.copy(alpha = 0.5f),
             )
             Text(
                 text = "${next.title} - ${next.artist}",
                 style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 15.sp),
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1073,8 +1077,8 @@ internal fun HintDot(hint: GestureHint, scale: Float, modifier: Modifier = Modif
                 // the finger lands, then a ring spreads out while it holds
                 val press = (t / 0.25f).coerceIn(0f, 1f)
                 val ring = ((t - 0.2f) / 0.6f).coerceIn(0f, 1f)
-                drawCircle(Color.White.copy(alpha = 0.35f * (1f - ring)), radius = dot + 26f * unit * ring, center = centre, style = Stroke(2.5f * unit))
-                drawCircle(Color.White.copy(alpha = 0.9f * press * (1f - smoothEnd(t))), radius = dot * (1.1f - 0.15f * press), center = centre)
+                drawCircle(BikiInk.copy(alpha = 0.35f * (1f - ring)), radius = dot + 26f * unit * ring, center = centre, style = Stroke(2.5f * unit))
+                drawCircle(BikiInk.copy(alpha = 0.9f * press * (1f - smoothEnd(t))), radius = dot * (1.1f - 0.15f * press), center = centre)
             }
             GestureHint.SwipeSideways, GestureHint.SwipeUp, GestureHint.SwipeDown -> {
                 // the dot slides along, leaving a fading streak behind it
@@ -1089,13 +1093,13 @@ internal fun HintDot(hint: GestureHint, scale: Float, modifier: Modifier = Modif
                 val now = start + along * (travel * 2f * move)
                 val shown = (t / 0.12f).coerceIn(0f, 1f) * (1f - smoothEnd(t))
                 drawLine(
-                    brush = Brush.linearGradient(listOf(Color.White.copy(alpha = 0f), Color.White.copy(alpha = 0.4f * shown)), start = start, end = now),
+                    brush = Brush.linearGradient(listOf(BikiInk.copy(alpha = 0f), BikiInk.copy(alpha = 0.4f * shown)), start = start, end = now),
                     start = start,
                     end = now,
                     strokeWidth = dot * 1.4f,
                     cap = androidx.compose.ui.graphics.StrokeCap.Round,
                 )
-                drawCircle(Color.White.copy(alpha = 0.9f * shown), radius = dot, center = now)
+                drawCircle(BikiInk.copy(alpha = 0.9f * shown), radius = dot, center = now)
             }
         }
     }

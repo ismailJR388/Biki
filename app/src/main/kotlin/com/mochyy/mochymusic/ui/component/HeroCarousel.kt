@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.graphics.Shader
 import android.media.AudioAttributes
@@ -207,9 +211,9 @@ private val HeroSectionTuck = 7.dp
 private val HeroSlideEasing = CubicBezierEasing(0.32f, 0f, 0.15f, 1f)
 private const val HeroSlideMillis = 1150
 private const val HeroAdvanceMillis = 5500L
-private val HeroPillContent = Color(0xFF2F2F2F)
-private val HeroPillFill = Color.White.copy(alpha = 0.64f)
-private val HeroLabelColor = Color.White.copy(alpha = 0.69f)
+private val HeroPillContent  get() = bikiNeutral(Color(0xFF2F2F2F), Color(0xFFD0D0D0))
+private val HeroPillFill  get() = BikiInk.copy(alpha = 0.64f)
+private val HeroLabelColor  get() = BikiInk.copy(alpha = 0.69f)
 
 // once the hero scrolls away its video holds still and the carousel stops turning, so the scroll blur only sees a still frame
 private const val HeroStillFrom = 0.08f
@@ -1104,9 +1108,9 @@ private fun BoxScope.HeroBlurBand(
 ) {
     val mask = remember(atTop) {
         if (atTop) {
-            Brush.verticalGradient(0f to Color.Black, 0.35f to Color.Black.copy(alpha = 0.85f), 1f to Color.Transparent)
+            Brush.verticalGradient(0f to BikiPaper, 0.35f to BikiPaper.copy(alpha = 0.85f), 1f to Color.Transparent)
         } else {
-            Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.85f), 1f to Color.Black)
+            Brush.verticalGradient(0f to Color.Transparent, 0.55f to BikiPaper.copy(alpha = 0.85f), 1f to BikiPaper)
         }
     }
     // pause re-blurring while home is scaling back in a cover transition so hwui doesn't re-run render effects at every intermediate scale
@@ -1174,14 +1178,14 @@ private fun BoxScope.TvHeroScrims() {
             .matchParentSize()
             .drawWithCache {
                 val behindWords = Brush.horizontalGradient(
-                    0f to Color.Black.copy(alpha = 0.7f),
-                    0.3f to Color.Black.copy(alpha = 0.45f),
+                    0f to BikiPaper.copy(alpha = 0.7f),
+                    0.3f to BikiPaper.copy(alpha = 0.45f),
                     0.58f to Color.Transparent,
                     endX = size.width,
                 )
                 val intoRows = Brush.verticalGradient(
                     0.8f to Color.Transparent,
-                    1f to Color.Black,
+                    1f to BikiPaper,
                     endY = size.height,
                 )
                 onDrawBehind {
@@ -1193,7 +1197,13 @@ private fun BoxScope.TvHeroScrims() {
 }
 
 /** black at [gradient], over the 36% dim */
-private fun heroScrimBlack(gradient: Float): Color = Color.Black.copy(alpha = 1f - (1f - HeroDim) * (1f - gradient))
+/** Light: white blurry wash that actually mixes into the page (no dark shade); Default: original black scrim. */
+private fun heroScrimBlack(gradient: Float): Color =
+    if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) {
+        Color(0xFFFAFAFB).copy(alpha = (0.18f + 0.82f * gradient).coerceIn(0f, 1f))
+    } else {
+        BikiPaper.copy(alpha = 1f - (1f - HeroDim) * (1f - gradient))
+    }
 
 /** label, title and pill, sitting on the hero's bottom left like the Figma */
 @Composable
@@ -1219,7 +1229,7 @@ internal fun HeroText(
             Text(
                 text = text,
                 style = titleStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1256,7 +1266,7 @@ private fun HeroLabelLine(label: HeroLabel) {
             Text(
                 text = label.subject,
                 style = HomeLabelStyle,
-                color = Color.White.copy(alpha = 0.88f),
+                color = BikiInk.copy(alpha = 0.88f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -1399,7 +1409,7 @@ fun HeroCarouselBones(modifier: Modifier = Modifier) {
 private fun QuietHero(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.background(
-            Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.06f), Color.Transparent))
+            Brush.verticalGradient(listOf(BikiInk.copy(alpha = 0.06f), Color.Transparent))
         )
     ) {
         Column(
@@ -1411,7 +1421,7 @@ private fun QuietHero(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.pc_hero_play_something),
                 style = HomeTitleStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1511,7 +1521,7 @@ private fun settle(from: Color, to: Color, fraction: Float): Color {
 }
 
 private val GachaPointerColor = Color(0xFFF0908D)
-private val GachaPipColor = Color(0xFF3C3C3C)
+private val GachaPipColor  get() = bikiNeutral(Color(0xFF3C3C3C), Color(0xFFC3C3C3))
 
 /** the two colours the card takes from a cover: a lit one for the glow and a deep one for the wash */
 @Immutable
@@ -1550,7 +1560,9 @@ private fun shiftBrightness(rgb: Int, minValue: Float, maxValue: Float, maxSatur
 private fun easedShade(height: Float, alphaAt: (Float) -> Float): android.graphics.LinearGradient {
     val steps = 24
     val positions = FloatArray(steps + 1) { it / steps.toFloat() }
-    val colors = IntArray(steps + 1) { android.graphics.Color.argb((alphaAt(positions[it]) * 255f).roundToInt(), 0, 0, 0) }
+    // Light: white shade (top blur-like, bottom matching the white page), never black
+    val v = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) 250 else 0
+    val colors = IntArray(steps + 1) { android.graphics.Color.argb((alphaAt(positions[it]) * 255f).roundToInt(), v, v, v) }
     return android.graphics.LinearGradient(0f, 0f, 0f, height, colors, positions, Shader.TileMode.CLAMP)
 }
 
@@ -1995,7 +2007,7 @@ private fun GachaPage(
 
                                 // the win: a ring that leaves the winner and fades as it grows
                                 if (win > 0f && win < 1f) {
-                                    ringPaint.color = lerp(lit, Color.White, 0.5f).copy(alpha = (1f - win) * 0.9f).toArgb()
+                                    ringPaint.color = lerp(lit, BikiInk, 0.5f).copy(alpha = (1f - win) * 0.9f).toArgb()
                                     ringPaint.strokeWidth = (1f - win) * 10.dp.toPx() + 1.dp.toPx()
                                     native.drawCircle(glowX, glowY, focusPx * (0.55f + win * 1.1f), ringPaint)
                                 }
@@ -2005,7 +2017,7 @@ private fun GachaPage(
             )
 
             // white until a cover loads, as a painter not a background so a fading cover draws at lower alpha instead of rendering offscreen every frame
-            val blankCover = remember { ColorPainter(Color.White) }
+            val blankCover = remember { ColorPainter(BikiInk) }
             candidates.forEachIndexed { index, song ->
                 key(song.id) {
                     AsyncImage(
@@ -2154,7 +2166,7 @@ private fun GachaDie(spinning: Boolean) {
             .size(21.dp)
             .graphicsLayer { rotationZ = rotation.value }
     ) {
-        drawRoundRect(color = Color.White, cornerRadius = CornerRadius(4.5.dp.toPx()))
+        drawRoundRect(color = BikiInk, cornerRadius = CornerRadius(4.5.dp.toPx()))
         val pip = 2.1.dp.toPx()
         val near = size.width * 0.28f
         val far = size.width * 0.72f

@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.together
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -133,8 +137,8 @@ internal fun RoomSpatialStage(
     myId: String?,
     modifier: Modifier = Modifier,
     color: Color = TogetherColors.Seats,
-    controlColor: Color = Color(0xFF1C2526),
-    accentColor: Color = Color.White,
+    controlColor: Color = bikiNeutral(Color(0xFF1C2526), Color(0xFFE3DAD9)),
+    accentColor: Color = BikiInk,
     height: Dp = 272.dp,
     use3d: Boolean = true,
     playing: Boolean = false,
@@ -252,7 +256,7 @@ private fun FlatListenersCard(
                                         .clip(CircleShape)
                                         .background(
                                             Brush.radialGradient(
-                                                0f to Color.White.copy(alpha = 0.24f),
+                                                0f to BikiInk.copy(alpha = 0.24f),
                                                 1f to Color.Transparent,
                                             ),
                                         ),
@@ -268,7 +272,7 @@ private fun FlatListenersCard(
                         SocialText(
                             text = member.name,
                             size = 11.sp,
-                            color = if (isMe) Color.White else Color(0xFFCFCFD4),
+                            color = if (isMe) BikiInk else bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)),
                             weight = if (isMe) FontWeight.SemiBold else FontWeight.Medium,
                         )
                     }
@@ -593,13 +597,13 @@ private fun Stage3dRoomBlock(
                         .padding(10.dp)
                         .size(30.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.09f))
+                        .background(BikiInk.copy(alpha = 0.09f))
                         .clickable {
                             camYaw = DefaultCameraYaw
                             camPitch = DefaultCameraPitch
                         },
                 ) {
-                    Icon(painterResource(R.drawable.refresh), contentDescription = stringResource(R.string.together_reset_view), tint = Color.White, modifier = Modifier.size(15.dp))
+                    Icon(painterResource(R.drawable.refresh), contentDescription = stringResource(R.string.together_reset_view), tint = BikiInk, modifier = Modifier.size(15.dp))
                 }
             }
 
@@ -614,10 +618,10 @@ private fun Stage3dRoomBlock(
                     Box(
                         Modifier
                             .clip(CircleShape)
-                            .background(Color.Black.copy(alpha = 0.56f))
+                            .background(BikiPaper.copy(alpha = 0.56f))
                             .padding(horizontal = 11.dp, vertical = 4.dp),
                     ) {
-                        SocialText(badge, 11.sp, color = Color.White, weight = FontWeight.SemiBold)
+                        SocialText(badge, 11.sp, color = BikiInk, weight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -710,7 +714,7 @@ private fun Stage3dRoomBlock(
                                         .clip(CircleShape)
                                         .background(
                                             Brush.radialGradient(
-                                                0f to Color.White.copy(alpha = if (isDraggingMe || selectedKey == ListenerKey) 0.42f else 0.24f),
+                                                0f to BikiInk.copy(alpha = if (isDraggingMe || selectedKey == ListenerKey) 0.42f else 0.24f),
                                                 1f to Color.Transparent,
                                             ),
                                         ),
@@ -725,7 +729,7 @@ private fun Stage3dRoomBlock(
                         SocialText(
                             text = member.name,
                             size = 10.sp,
-                            color = if (isMe) Color.White else Color(0xFFCFCFD4),
+                            color = if (isMe) BikiInk else bikiNeutral(Color(0xFFCFCFD4), Color(0xFF30302B)),
                             weight = if (isMe) FontWeight.SemiBold else FontWeight.Medium,
                         )
                     }
@@ -773,7 +777,7 @@ private fun StageFxStrip(
         ) {
             FxChip(
                 label = stringResource(R.string.stage_you),
-                dot = Color.White,
+                dot = BikiInk,
                 selected = selectedKey == ListenerKey,
                 muted = false,
                 baseColor = controlColor,
@@ -852,7 +856,7 @@ private fun StageFxStrip(
                         }
                     }
                     if (onUpdateWalls != null) {
-                        Box(Modifier.padding(horizontal = 2.dp).size(3.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.24f)))
+                        Box(Modifier.padding(horizontal = 2.dp).size(3.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.24f)))
                         for (wall in StageWalls.entries) {
                             val label = when (wall) {
                                 StageWalls.Soft -> R.string.stage_walls_soft
@@ -897,7 +901,7 @@ private fun FxChip(
         SocialText(
             text = label,
             size = 12.sp,
-            color = if (muted) Color.White.copy(alpha = 0.45f) else Color.White,
+            color = if (muted) BikiInk.copy(alpha = 0.45f) else BikiInk,
             weight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
         )
     }
@@ -908,7 +912,7 @@ private fun MiniTogglePill(
     label: String,
     active: Boolean,
     activeColor: Color,
-    baseColor: Color = Color.White.copy(alpha = 0.08f),
+    baseColor: Color = BikiInk.copy(alpha = 0.08f),
     onClick: () -> Unit,
 ) {
     Box(
@@ -919,7 +923,7 @@ private fun MiniTogglePill(
             .clickable(onClick = onClick)
             .padding(horizontal = 11.dp, vertical = 6.dp),
     ) {
-        SocialText(label, 11.sp, color = Color.White, weight = if (active) FontWeight.SemiBold else FontWeight.Medium)
+        SocialText(label, 11.sp, color = BikiInk, weight = if (active) FontWeight.SemiBold else FontWeight.Medium)
     }
 }
 
@@ -947,7 +951,7 @@ private fun CompactLevelBar(
                 .weight(1f)
                 .height(26.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.09f))
+                .background(BikiInk.copy(alpha = 0.09f))
                 .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
                 .pointerInput(Unit) {
                     detectTapGestures { offset -> updateAt(offset.x) }
@@ -969,7 +973,7 @@ private fun CompactLevelBar(
             SocialText(
                 text = dbLabel,
                 size = 11.sp,
-                color = Color.White,
+                color = BikiInk,
                 weight = FontWeight.SemiBold,
                 modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = 10.dp),
             )
@@ -1016,7 +1020,7 @@ private fun DrawScope.draw3dFxStage(
     for ((a, b) in RoomEdges) {
         val back = corners[a].depth == farthest || corners[b].depth == farthest
         val alpha = if (back) 0.16f else 0.34f
-        drawLine(Color.White.copy(alpha = alpha), corners[a].point, corners[b].point, 1.dp.toPx(), cap = StrokeCap.Round)
+        drawLine(BikiInk.copy(alpha = alpha), corners[a].point, corners[b].point, 1.dp.toPx(), cap = StrokeCap.Round)
     }
 
     // dashed floor alignment guides for whichever sound source or listener is selected
@@ -1027,7 +1031,7 @@ private fun DrawScope.draw3dFxStage(
         drawLine(guide, view.project(-1f, 0f, pickedMark.z).point, view.project(1f, 0f, pickedMark.z).point, 1.dp.toPx(), pathEffect = dash)
         drawLine(guide, view.project(pickedMark.x, 0f, -1f).point, view.project(pickedMark.x, 0f, 1f).point, 1.dp.toPx(), pathEffect = dash)
     } else if (me != null) {
-        val guide = Color.White.copy(alpha = 0.22f)
+        val guide = BikiInk.copy(alpha = 0.22f)
         drawLine(guide, view.project(-1f, 0f, me.z).point, view.project(1f, 0f, me.z).point, 1.dp.toPx(), pathEffect = dash)
         drawLine(guide, view.project(me.x, 0f, -1f).point, view.project(me.x, 0f, 1f).point, 1.dp.toPx(), pathEffect = dash)
     }
@@ -1051,7 +1055,7 @@ private fun DrawScope.draw3dFxStage(
         drawPath(
             path,
             Brush.radialGradient(
-                listOf(Color.White.copy(alpha = 0.16f), Color.Transparent),
+                listOf(BikiInk.copy(alpha = 0.16f), Color.Transparent),
                 center = start,
                 radius = view.pixels(view.project(me.x, 0f, me.z), reach) + 1f,
             ),
@@ -1062,7 +1066,7 @@ private fun DrawScope.draw3dFxStage(
     members.forEachIndexed { idx, member ->
         val pos = if (member.id == myId && me != null) me else member.resolvedPos(size, idx)
         val alpha = if (member.away) 0.32f else if (member.id == myId) 0.72f else 0.45f
-        drawFloorStem(view, pos.x, listenerY, pos.z, Color.White, alpha)
+        drawFloorStem(view, pos.x, listenerY, pos.z, BikiInk, alpha)
     }
 
     // audio fx sources sorted far-to-near so nearer glowing stems sit cleanly in front
@@ -1114,11 +1118,11 @@ private fun DrawScope.drawStageMark(view: StageView, mark: StageMark, selected: 
     } else {
         drawCircle(color.copy(alpha = alpha), r, p.point)
     }
-    drawCircle(Color.White.copy(alpha = 0.55f * alpha), r * 0.32f, p.point + Offset(-r * 0.3f, -r * 0.3f))
+    drawCircle(BikiInk.copy(alpha = 0.55f * alpha), r * 0.32f, p.point + Offset(-r * 0.3f, -r * 0.3f))
     if (mark.label != null) {
         drawText(
             mark.label,
-            color = Color.White.copy(alpha = (if (selected) 0.96f else 0.80f) * alpha),
+            color = BikiInk.copy(alpha = (if (selected) 0.96f else 0.80f) * alpha),
             topLeft = Offset(p.point.x - mark.label.size.width / 2f, p.point.y + r + 4.dp.toPx()),
         )
     }

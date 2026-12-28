@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.os.Build
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.RepeatMode
@@ -258,7 +260,7 @@ fun LyricsGlowLine(
     val baseColor = LocalContentColor.current
     // eased with the alpha and scale, and read only while drawing so the fade doesn't recompose the line every frame
     val lineColor = com.mochyy.mochymusic.ui.utils.animateColorOnChange(
-        target = if (state == LyricsLineState.ACTIVE) Color.White else baseColor,
+        target = if (state == LyricsLineState.ACTIVE) BikiInk else baseColor,
         spec = tween(durationMillis = 600),
     )
     val textColor = remember(lineColor) { ColorProducer { lineColor.value } }
@@ -411,7 +413,7 @@ fun LyricsGlowLine(
                 fontWeight = LyricsSungWeight,
                 baseColor = unsungColor,
 
-                highlightColor = Color.White,
+                highlightColor = BikiInk,
                 // the reading is drawn below for both paths, moving it into the karaoke block made it jump on every line change
                 subLine = null,
                 highBloom = highBloom,
@@ -1162,8 +1164,8 @@ internal fun TextLayoutResult.sweepHeadX(h: Float, headOffset: Int, headLine: In
 internal fun TextLayoutResult.lineStartX(line: Int, rtl: Boolean): Float = if (rtl) getLineRight(line) else getLineLeft(line)
 internal fun TextLayoutResult.lineEndX(line: Int, rtl: Boolean): Float = if (rtl) getLineLeft(line) else getLineRight(line)
 
-private val DefaultRubyColor = ColorProducer { Color.White.copy(alpha = 0.4f) }
-private val LitRubyColor = ColorProducer { Color.White }
+private val DefaultRubyColor = ColorProducer { BikiInk.copy(alpha = 0.4f) }
+private val LitRubyColor = ColorProducer { BikiInk }
 
 internal class LyricLineParts(
     val lead: String,
@@ -1312,7 +1314,7 @@ private fun BackingVocalLine(
                 positionProvider = positionProvider,
                 waveAmplitudeProvider = waveAmplitudeProvider,
                 baseColor = { color().copy(alpha = ActiveUnsungAlpha) },
-                highlightColor = Color.White,
+                highlightColor = BikiInk,
                 fontSize = BackingVocalFontSize,
                 lineHeight = BackingVocalLineHeight,
                 highBloom = highBloom,
@@ -2301,7 +2303,7 @@ internal fun rememberWordMotionModifier(
                 val centreY = (m.clipTop[i] + m.clipBottom[i]) / 2f + (m.dy[i] + m.dy[j]) / 2f
                 drawOval(
                     brush = Brush.radialGradient(
-                        colors = listOf(Color.White.copy(alpha = FakeGlowAlpha * meanSwell * glow), Color.Transparent),
+                        colors = listOf(BikiInk.copy(alpha = FakeGlowAlpha * meanSwell * glow), Color.Transparent),
                         center = Offset(pivot, centreY),
                         radius = maxOf(width, height) * 0.75f,
                     ),

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import com.mochyy.mochymusic.models.toMediaMetadata
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -203,14 +206,14 @@ fun ListItem(
                         .size(ListThumbnailSize)
                         .align(Alignment.Center)
                         .background(
-                            Color.Black.copy(alpha = 0.25f),
+                            BikiPaper.copy(alpha = 0.25f),
                             RoundedCornerShape(ThumbnailCornerRadius)
                         )
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.offline),
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier
                             .size(ListThumbnailSize / 2)
                             .align(Alignment.Center)
@@ -1219,7 +1222,7 @@ fun ItemThumbnail(
                     .fillMaxSize()
                     .zIndex(1f)
                     .clip(shape)
-                    .background(Color.Black.copy(alpha = 0.5f))
+                    .background(BikiPaper.copy(alpha = 0.5f))
             ) {
                 Icon(
                     painter = painterResource(R.drawable.done),
@@ -1231,8 +1234,8 @@ fun ItemThumbnail(
         PlayingIndicatorBox(
             isActive = isActive,
             playWhenReady = isPlaying,
-            color = if (albumIndex != null) MaterialTheme.colorScheme.onBackground else Color.White,
-            dimColor = if (albumIndex != null) Color.Transparent else Color.Black,
+            color = if (albumIndex != null) MaterialTheme.colorScheme.onBackground else BikiInk,
+            dimColor = if (albumIndex != null) Color.Transparent else BikiPaper,
             shape = shape,
             modifier = Modifier.fillMaxSize()
         )
@@ -1273,11 +1276,11 @@ fun LocalThumbnail(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.4f), shape)
+                    .background(BikiPaper.copy(alpha = 0.4f), shape)
             ) {
                 if (isPlaying) {
                     PlayingIndicator(
-                        color = Color.White,
+                        color = BikiInk,
                         barWidth = 2.dp,
                         spacing = 1.5.dp,
                         modifier = Modifier.height(14.dp)
@@ -1286,7 +1289,7 @@ fun LocalThumbnail(
                     Icon(
                         painter = painterResource(R.drawable.ic_untitled_play),
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier.size(width = 12.dp, height = 13.dp)
                     )
                 }
@@ -1307,12 +1310,12 @@ fun LocalThumbnail(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.6f))
+                        .background(BikiPaper.copy(alpha = 0.6f))
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.play),
                         contentDescription = null,
-                        tint = Color.White
+                        tint = BikiInk
                     )
                 }
             }
@@ -1326,12 +1329,12 @@ fun LocalThumbnail(
                     .padding(8.dp)
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = ActiveBoxAlpha))
+                    .background(BikiPaper.copy(alpha = ActiveBoxAlpha))
             ) {
                 Icon(
                     painter = painterResource(R.drawable.play),
                     contentDescription = null,
-                    tint = Color.White
+                    tint = BikiInk
                 )
             }
         }
@@ -1407,12 +1410,12 @@ fun BoxScope.OverlayPlayButton(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(Color.Black.copy(alpha = ActiveBoxAlpha))
+                .background(BikiPaper.copy(alpha = ActiveBoxAlpha))
         ) {
             Icon(
                 painter = painterResource(R.drawable.play),
                 contentDescription = null,
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -1438,14 +1441,14 @@ fun BoxScope.OverlayEditButton(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(Color.Black.copy(alpha = ActiveBoxAlpha))
+                .background(BikiPaper.copy(alpha = ActiveBoxAlpha))
                 .padding(0.dp)
                 .clickable(onClick = onClick)
         ) {
             Icon(
                 painter = painterResource(R.drawable.edit),
                 contentDescription = null,
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -1470,13 +1473,13 @@ fun BoxScope.AlbumPlayButton(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(Color.Black.copy(alpha = ActiveBoxAlpha))
+                .background(BikiPaper.copy(alpha = ActiveBoxAlpha))
                 .clickable(onClick = onClick)
         ) {
             Icon(
                 painter = painterResource(R.drawable.play),
                 contentDescription = null,
-                tint = Color.White
+                tint = BikiInk
             )
         }
     }

@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -582,9 +585,10 @@ fun PlayerSelectorOverlay(
                                     shape = cachedCornerShape(CardCorner.toPx() * g.e.coerceIn(0f, 1f) / g.scale.coerceAtLeast(0.01f))
                                     clip = true
                                 }
-                                .background(Color.Black),
+                                .background(BikiPaper),
                         ) {
                             when (style) {
+                                PlayerStyle.FLOATING -> FlagshipPreview(floating = true)
                                 PlayerStyle.FLAGSHIP -> FlagshipPreview(flagship = true)
                                 PlayerStyle.TURNTABLE -> FlagshipPreview(turntable = true)
                                 PlayerStyle.MODULE -> CompositionLocalProvider(LocalModuleStyle provides moduleStyleAt(styles, index)) {
@@ -653,7 +657,7 @@ fun PlayerSelectorOverlay(
                                     shape = cachedCornerShape(CardCorner.toPx() * g.e.coerceIn(0f, 1f) / g.scale.coerceAtLeast(0.01f))
                                     clip = true
                                 }
-                                .background(Color.Black),
+                                .background(BikiPaper),
                         ) {
                             when (style) {
                                 LockScreenStyle.FLAGSHIP -> FlagshipLockScreen(preview = true, modifier = Modifier.fillMaxSize())
@@ -686,7 +690,7 @@ fun PlayerSelectorOverlay(
                         val cx = g.centerX(column, position)
                         val cy = g.centerY(row, rowPosition)
                         drawRoundRect(
-                            color = Color.White.copy(alpha = 0.16f * e * playerAlpha * rowLeaving(row, rowPosition) * variantFade(column, row, studio, e)),
+                            color = BikiInk.copy(alpha = 0.16f * e * playerAlpha * rowLeaving(row, rowPosition) * variantFade(column, row, studio, e)),
                             topLeft = Offset(cx - g.cardW / 2f + stroke / 2f, cy - g.cardH / 2f + stroke / 2f),
                             size = Size(g.cardW - stroke, g.cardH - stroke),
                             cornerRadius = CornerRadius(radius),
@@ -705,7 +709,7 @@ fun PlayerSelectorOverlay(
                         repeat(count) { i ->
                             val near = (1f - abs(rowPosition - i)).coerceIn(0f, 1f)
                             drawCircle(
-                                color = Color.White.copy(alpha = (0.32f + 0.6f * near) * settled * e * playerAlpha),
+                                color = BikiInk.copy(alpha = (0.32f + 0.6f * near) * settled * e * playerAlpha),
                                 radius = dot / 2f,
                                 center = Offset(x, top + i * step),
                             )
@@ -723,7 +727,7 @@ fun PlayerSelectorOverlay(
                         val cx = g.centerX(column, position)
                         val cy = g.centerY(row, rowPosition)
                         drawRoundRect(
-                            color = Color.White.copy(alpha = 0.16f * e * lockAlpha * rowLeaving(row, rowPosition)),
+                            color = BikiInk.copy(alpha = 0.16f * e * lockAlpha * rowLeaving(row, rowPosition)),
                             topLeft = Offset(cx - g.cardW / 2f + stroke / 2f, cy - g.cardH / 2f + stroke / 2f),
                             size = Size(g.cardW - stroke, g.cardH - stroke),
                             cornerRadius = CornerRadius(radius),
@@ -742,7 +746,7 @@ fun PlayerSelectorOverlay(
                         repeat(count) { i ->
                             val near = (1f - abs(rowPosition - i)).coerceIn(0f, 1f)
                             drawCircle(
-                                color = Color.White.copy(alpha = (0.32f + 0.6f * near) * settled * e * lockAlpha),
+                                color = BikiInk.copy(alpha = (0.32f + 0.6f * near) * settled * e * lockAlpha),
                                 radius = dot / 2f,
                                 center = Offset(x, top + i * step),
                             )
@@ -759,7 +763,7 @@ fun PlayerSelectorOverlay(
                         val from = restingBottomPx + 2.dp.toPx()
                         val scrim = Brush.verticalGradient(
                             0f to Color.Transparent,
-                            1f to Color.Black.copy(alpha = 0.9f),
+                            1f to BikiPaper.copy(alpha = 0.9f),
                             startY = from,
                             endY = from + 64.dp.toPx(),
                         )
@@ -789,13 +793,13 @@ fun PlayerSelectorOverlay(
                         .align(Alignment.CenterStart)
                         .size(30.dp)
                         .clip(CircleShape)
-                        .lookFill(Color.White.copy(alpha = 0.12f), CircleShape)
+                        .lookFill(BikiInk.copy(alpha = 0.12f), CircleShape)
                         .clickable(enabled = active) { studio.back() },
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.arrow_back_ios),
                         contentDescription = stringResource(R.string.back_button_desc),
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier.size(15.dp).offset(x = (-0.5).dp),
                     )
                 }
@@ -805,7 +809,7 @@ fun PlayerSelectorOverlay(
                 ) {
                     Text(
                         text = stringResource(if (inLockMode) R.string.ps_studio_lock_screen else R.string.ps_studio_styles),
-                        color = Color.White,
+                        color = BikiInk,
                         style = studioText(StudioType.Title, FontWeight.Bold),
                     )
                     val lockTitles = LockScreenStyle.entries.associateWith { stringResource(it.selectorNameRes) }
@@ -831,7 +835,7 @@ fun PlayerSelectorOverlay(
                         },
                         label = "selectorStyleName",
                     ) { name ->
-                        Text(name, color = Color.White.copy(alpha = 0.6f), style = studioText(StudioType.Subtitle, FontWeight.Medium))
+                        Text(name, color = BikiInk.copy(alpha = 0.6f), style = studioText(StudioType.Subtitle, FontWeight.Medium))
                     }
                 }
                 if (!onTv) {
@@ -870,7 +874,7 @@ fun PlayerSelectorOverlay(
                     repeat(activeDotCount) { i ->
                         val near = (1f - abs(position - i)).coerceIn(0f, 1f)
                         drawCircle(
-                            color = Color.White.copy(alpha = 0.32f + 0.68f * near),
+                            color = BikiInk.copy(alpha = 0.32f + 0.68f * near),
                             radius = dot / 2f,
                             center = Offset(start + i * step + dot / 2f, size.height / 2f),
                         )
@@ -912,19 +916,19 @@ fun PlayerSelectorOverlay(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .lookFill(Color.White.copy(alpha = 0.10f), RoundedCornerShape(50))
+                                .lookFill(BikiInk.copy(alpha = 0.10f), RoundedCornerShape(50))
                                 .clickable(enabled = active) { LockScreenController.openNeededPermission(context) }
                                 .padding(horizontal = 14.dp, vertical = 6.dp),
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.lock),
                                 contentDescription = null,
-                                tint = Color.White.copy(alpha = 0.78f),
+                                tint = BikiInk.copy(alpha = 0.78f),
                                 modifier = Modifier.size(13.dp),
                             )
                             Text(
                                 text = stringResource(R.string.ps_lock_allow_bg),
-                                color = Color.White.copy(alpha = 0.82f),
+                                color = BikiInk.copy(alpha = 0.82f),
                                 style = studioText(StudioType.Subtitle, FontWeight.Medium),
                             )
                         }
@@ -960,22 +964,22 @@ private fun SelectorModePill(
     modifier: Modifier = Modifier,
 ) {
     val playerFill by animateColorAsState(
-        targetValue = if (!lockMode) Color.White.copy(alpha = 0.18f) else Color.Transparent,
+        targetValue = if (!lockMode) BikiInk.copy(alpha = 0.18f) else Color.Transparent,
         animationSpec = tween(220),
         label = "pillPlayerFill",
     )
     val lockFill by animateColorAsState(
-        targetValue = if (lockMode) Color.White.copy(alpha = 0.18f) else Color.Transparent,
+        targetValue = if (lockMode) BikiInk.copy(alpha = 0.18f) else Color.Transparent,
         animationSpec = tween(220),
         label = "pillLockFill",
     )
     val playerTint by animateColorAsState(
-        targetValue = if (!lockMode) Color.White else Color.White.copy(alpha = 0.52f),
+        targetValue = if (!lockMode) BikiInk else BikiInk.copy(alpha = 0.52f),
         animationSpec = tween(220),
         label = "pillPlayerTint",
     )
     val lockTint by animateColorAsState(
-        targetValue = if (lockMode) Color.White else Color.White.copy(alpha = 0.52f),
+        targetValue = if (lockMode) BikiInk else BikiInk.copy(alpha = 0.52f),
         animationSpec = tween(220),
         label = "pillLockTint",
     )
@@ -984,7 +988,7 @@ private fun SelectorModePill(
         modifier = modifier
             .height(34.dp)
             .clip(RoundedCornerShape(50))
-            .lookFill(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+            .lookFill(BikiInk.copy(alpha = 0.12f), RoundedCornerShape(50))
             .padding(3.dp),
     ) {
         Box(
@@ -1007,7 +1011,7 @@ private fun SelectorModePill(
             modifier = Modifier
                 .width(1.dp)
                 .height(16.dp)
-                .background(Color.White.copy(alpha = 0.8f)),
+                .background(BikiInk.copy(alpha = 0.8f)),
         )
         Spacer(Modifier.width(4.dp))
         Box(
@@ -1040,14 +1044,14 @@ private fun CardIconButton(
         modifier = modifier
             .height(40.dp)
             .clip(RoundedCornerShape(50))
-            .lookFill(Color.White.copy(alpha = 0.15f), RoundedCornerShape(50))
+            .lookFill(BikiInk.copy(alpha = 0.15f), RoundedCornerShape(50))
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(iconRes),
             contentDescription = contentDescription,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(20.dp),
         )
     }
@@ -1065,11 +1069,11 @@ private fun CardButton(
         modifier = modifier
             .height(40.dp)
             .clip(RoundedCornerShape(50))
-            .lookFill(Color.White.copy(alpha = if (dimmed) 0.06f else 0.15f), RoundedCornerShape(50))
+            .lookFill(BikiInk.copy(alpha = if (dimmed) 0.06f else 0.15f), RoundedCornerShape(50))
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = label, color = Color.White.copy(alpha = if (dimmed) 0.35f else 1f), style = studioText(StudioType.Button))
+        Text(text = label, color = BikiInk.copy(alpha = if (dimmed) 0.35f else 1f), style = studioText(StudioType.Button))
     }
 }
 

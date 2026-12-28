@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.artist
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -400,7 +402,7 @@ fun ArtistScreen(
                                 Text(
                                     text = stats,
                                     style = PlaylistStatsStyle,
-                                    color = Color.White.copy(alpha = 0.7f),
+                                    color = BikiInk.copy(alpha = 0.7f),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -957,7 +959,7 @@ private fun ArtistAbout(name: String, bio: String, modifier: Modifier = Modifier
         Text(
             text = stringResource(R.string.artist_about, name),
             style = AboutTitleStyle,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
@@ -965,7 +967,7 @@ private fun ArtistAbout(name: String, bio: String, modifier: Modifier = Modifier
         Text(
             text = bio,
             style = AboutBodyStyle,
-            color = Color.White.copy(alpha = 0.82f),
+            color = BikiInk.copy(alpha = 0.82f),
             maxLines = if (expanded) Int.MAX_VALUE else 6,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
@@ -987,7 +989,7 @@ private fun ArtistRetry(onRetry: () -> Unit) {
         Text(
             text = stringResource(R.string.artist_load_failed),
             style = PlaylistStatsStyle,
-            color = Color.White.copy(alpha = 0.7f),
+            color = BikiInk.copy(alpha = 0.7f),
             modifier = Modifier
                 .clip(RoundedCornerShape(50))
                 .clickable(onClick = onRetry)

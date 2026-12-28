@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -116,9 +120,9 @@ fun rememberStyleTones(): StyleTones {
         StyleTones(
             played = tone(0.45f),
             remaining = tone(0.30f),
-            ink = Color(0xFFF1ECEC),
-            inkSoft = Color(0xFFF1ECEC).copy(alpha = 0.62f),
-            chip = Color.White.copy(alpha = 0.22f),
+            ink = bikiNeutral(Color(0xFFF1ECEC), Color(0xFF0E1313)),
+            inkSoft = bikiNeutral(Color(0xFFF1ECEC), Color(0xFF0E1313)).copy(alpha = 0.62f),
+            chip = BikiInk.copy(alpha = 0.22f),
         )
     }
 }
@@ -128,7 +132,7 @@ fun Modifier.shadedTone(color: Color, light: Offset = Offset(0.15f, 0.05f)): Mod
     drawRect(color)
     drawRect(
         Brush.radialGradient(
-            colors = listOf(Color.White.copy(alpha = 0.10f), Color.Transparent),
+            colors = listOf(BikiInk.copy(alpha = 0.10f), Color.Transparent),
             center = Offset(size.width * light.x, size.height * light.y),
             radius = size.maxDimension * 0.9f,
         )
@@ -136,7 +140,7 @@ fun Modifier.shadedTone(color: Color, light: Offset = Offset(0.15f, 0.05f)): Mod
     drawRect(
         Brush.verticalGradient(
             0.55f to Color.Transparent,
-            1f to Color.Black.copy(alpha = 0.16f),
+            1f to BikiPaper.copy(alpha = 0.16f),
         )
     )
 }
@@ -305,8 +309,8 @@ fun StyleCircle(
         contentAlignment = Alignment.Center,
     ) {
         val tint = when {
-            active -> Color.White
-            pill -> Color.White.copy(alpha = 0.9f)
+            active -> BikiInk
+            pill -> BikiInk.copy(alpha = 0.9f)
             else -> tones.ink
         }
         if (glyph != null) {
@@ -334,9 +338,9 @@ fun StyleCircle(
 internal const val ChevronMenuDim = 0.72f
 
 /** the Turntable's pill fill */
-private val PillFill = Color.White.copy(alpha = 0.08f)
+private val PillFill  get() = BikiInk.copy(alpha = 0.08f)
 /** a toggle that's on, as bright as the flagship's chevron menu shows one */
-private val ActiveFill = Color.White.copy(alpha = 0.32f)
+private val ActiveFill  get() = BikiInk.copy(alpha = 0.32f)
 
 /** one button in a style's chevron menu, with its name beside it */
 private class MenuItem(
@@ -571,7 +575,7 @@ fun BoxScope.StyleMenu(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .drawBehind { drawRect(Color.Black.copy(alpha = ChevronMenuDim * reveal.value.coerceIn(0f, 1f))) }
+                .drawBehind { drawRect(BikiPaper.copy(alpha = ChevronMenuDim * reveal.value.coerceIn(0f, 1f))) }
                 .pointerInput(Unit) { detectTapGestures { onOpenChange(false) } },
         )
         val connection = LocalPlayerConnection.current
@@ -650,7 +654,7 @@ fun BoxScope.StyleMenu(
                     },
                 ) {
                     // the circle stays nearest the edge the button sits on, the words face into the screen
-                    val labelInk = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: if (pill) Color.White else tones.ink
+                    val labelInk = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: if (pill) BikiInk else tones.ink
                     val label = @Composable {
                         Text(text = item.label, style = com.mochyy.mochymusic.ui.player.chevronMenuLabelStyle(labelInk, 13.sp))
                     }
@@ -832,7 +836,7 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSplit(
             native.drawRect(0f, 0f, 1f, 1f, SplitGradientPaints.vShade)
             native.restoreToCount(saved)
         }
-        drawRect(Color.White.copy(alpha = 0.10f), topLeft = Offset(0f, y - 1f), size = size.copy(height = 1.5f))
+        drawRect(BikiInk.copy(alpha = 0.10f), topLeft = Offset(0f, y - 1f), size = size.copy(height = 1.5f))
     } else {
         val x = size.width * b
         drawRect(played, size = size.copy(width = x))
@@ -851,7 +855,7 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSplit(
             native.drawRect(0f, 0f, 1f, 1f, SplitGradientPaints.hShade)
             native.restoreToCount(saved)
         }
-        drawRect(Color.White.copy(alpha = 0.10f), topLeft = Offset(x - 1f, 0f), size = size.copy(width = 1.5f))
+        drawRect(BikiInk.copy(alpha = 0.10f), topLeft = Offset(x - 1f, 0f), size = size.copy(width = 1.5f))
     }
 }
 

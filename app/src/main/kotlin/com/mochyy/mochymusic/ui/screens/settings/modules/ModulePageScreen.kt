@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
@@ -222,13 +225,13 @@ internal fun ModulePageSheetContent(
             Text(
                 page.title.ifBlank { entry.module.info.name },
                 fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 19.sp,
-                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
             )
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)).clickable(onClick = onDismiss),
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.1f)).clickable(onClick = onDismiss),
             ) {
-                Icon(painterResource(R.drawable.close), null, tint = Color.White, modifier = Modifier.size(16.dp))
+                Icon(painterResource(R.drawable.close), null, tint = BikiInk, modifier = Modifier.size(16.dp))
             }
         }
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
@@ -517,7 +520,7 @@ private fun PageCardBlock(block: PageBlock.Card, glass: GlassState?, page: PageC
                     direction = BlurDirection.BottomToTop, fallbackBlur = true, modifier = Modifier.matchParentSize(),
                 )
                 SkinBlurDirection.Radial -> {
-                    val radial = remember { Brush.radialGradient(0f to Color.Black, 0.72f to Color.Black, 1f to Color.Transparent) }
+                    val radial = remember { Brush.radialGradient(0f to BikiPaper, 0.72f to BikiPaper, 1f to Color.Transparent) }
                     GlassPillBackground(
                         state = glass, blurRadius = { radius }, tint = tint, mask = radial,
                         tileMode = android.graphics.Shader.TileMode.CLAMP, bleed = true,
@@ -536,7 +539,7 @@ private fun PageCardBlock(block: PageBlock.Card, glass: GlassState?, page: PageC
             Box(Modifier.matchParentSize().background(pageBackgroundBrush(colors.ifEmpty { listOf(LabColors.Card) })))
         }
         block.stroke?.let { width ->
-            val strokeColor = block.strokeColor?.onChrome(accent, values) ?: Color.White.copy(alpha = 0.18f)
+            val strokeColor = block.strokeColor?.onChrome(accent, values) ?: BikiInk.copy(alpha = 0.18f)
             Box(Modifier.matchParentSize().border(width, strokeColor, shape))
         }
         Column(Modifier.fillMaxWidth().padding(block.padding)) { content() }
@@ -555,13 +558,13 @@ private fun PageActionButtonBlock(block: PageBlock.ActionButton, page: PageConte
     val resolvedColors = block.colors.map { it.onChrome(accent, page.entry.values) }
     val bgColors = when {
         resolvedColors.isNotEmpty() -> resolvedColors
-        block.filled -> listOf(Color.White)
+        block.filled -> listOf(BikiInk)
         else -> listOf(LabColors.Card)
     }
     val textColor = when {
-        block.glass != null -> Color.White
-        resolvedColors.isEmpty() && block.filled -> Color.Black
-        else -> Color.White
+        block.glass != null -> BikiInk
+        resolvedColors.isEmpty() && block.filled -> BikiPaper
+        else -> BikiInk
     }
     val fallbackIcon = when (val t = block.target) {
         is ActionTarget.Control -> iconForButton(t.kind)
@@ -846,7 +849,7 @@ private fun PageShaderBlock(block: PageBlock.Shader, skin: ModuleSkin, values: M
     }
 }
 
-private val CardGlassTint = Color.Black.copy(alpha = 0.28f)
+private val CardGlassTint  get() = BikiPaper.copy(alpha = 0.28f)
 private val PageNullMeta = MutableStateFlow<MediaMetadata?>(null)
 
 @Composable
@@ -866,7 +869,7 @@ private fun PageBlockView(block: PageBlock, page: PageContext) {
     val navController = page.navController
     when (block) {
         is PageBlock.Heading -> Text(
-            page.subject.fill(block.text, page.entry.values, playing), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = Color.White,
+            page.subject.fill(block.text, page.entry.values, playing), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = BikiInk,
             modifier = Modifier.padding(top = 8.dp),
         )
         is PageBlock.Paragraph -> Text(
@@ -884,16 +887,16 @@ private fun PageBlockView(block: PageBlock, page: PageContext) {
                 .fillMaxWidth()
                 .height(48.dp)
                 .clip(RoundedCornerShape(24.dp))
-                .background(Color.White)
+                .background(BikiInk)
                 .clickable {
                     val url = page.subject.fill(block.link, page.entry.values, playing)
                     if (ModuleActionGuard.isSafeFinalUrl(url)) context.openDevUrl(url)
                 },
             contentAlignment = Alignment.Center,
         ) {
-            Text(page.subject.fill(block.text, page.entry.values, playing), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.Black)
+            Text(page.subject.fill(block.text, page.entry.values, playing), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiPaper)
         }
-        PageBlock.Divider -> Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
+        PageBlock.Divider -> Box(Modifier.fillMaxWidth().height(1.dp).background(BikiInk.copy(alpha = 0.12f)))
         is PageBlock.Space -> Spacer(Modifier.height(block.size))
         is PageBlock.Song -> PageRow(R.drawable.play, block.title, block.artist) {
             connection?.playQueue(YouTubeQueue(WatchEndpoint(videoId = block.id)))
@@ -930,11 +933,11 @@ private fun PageRow(@DrawableRes icon: Int, title: String, subtitle: String?, on
             modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(LabColors.Row),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(icon), null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(painterResource(icon), null, tint = BikiInk, modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             subtitle?.let {
                 Text(it, fontFamily = InterFontFamily, fontSize = 12.sp, color = LabColors.Secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.search
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -1076,9 +1079,9 @@ private fun TopResultCard(
                     .matchParentSize()
                     .background(
                         Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.35f),
-                            0.55f to Color.Black.copy(alpha = 0.62f),
-                            1f to Color.Black.copy(alpha = 0.88f),
+                            0f to BikiPaper.copy(alpha = 0.35f),
+                            0.55f to BikiPaper.copy(alpha = 0.62f),
+                            1f to BikiPaper.copy(alpha = 0.88f),
                         )
                     )
             )
@@ -1121,7 +1124,7 @@ private fun TopResultCard(
                     modifier = Modifier
                         .size(46.dp)
                         .clip(CircleShape)
-                        .background(Color.White)
+                        .background(BikiInk)
                         .clickable(onClick = onClick),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1130,7 +1133,7 @@ private fun TopResultCard(
                             if (isActive && isPlaying) R.drawable.ic_untitled_pause else R.drawable.play
                         ),
                         contentDescription = null,
-                        tint = Color.Black,
+                        tint = BikiPaper,
                         modifier = Modifier.size(22.dp),
                     )
                 }
@@ -1296,7 +1299,7 @@ private fun ServiceTopResultCard(
             .fillMaxWidth()
             .padding(horizontal = SearchHorizontalPadding)
             .clip(RoundedCornerShape(18.dp))
-            .background(Color.White.copy(alpha = 0.07f))
+            .background(BikiInk.copy(alpha = 0.07f))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = RemoteFocus,
@@ -1311,14 +1314,14 @@ private fun ServiceTopResultCard(
             modifier = Modifier
                 .size(64.dp)
                 .clip(if (circle) CircleShape else RoundedCornerShape(12.dp))
-                .background(Color.White.copy(alpha = 0.08f)),
+                .background(BikiInk.copy(alpha = 0.08f)),
         )
         Spacer(modifier = Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1339,7 +1342,7 @@ private fun ServiceTopResultCard(
             modifier = Modifier
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.12f))
+                .background(BikiInk.copy(alpha = 0.12f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = RemoteFocus,
@@ -1349,7 +1352,7 @@ private fun ServiceTopResultCard(
             Icon(
                 painter = painterResource(R.drawable.radio),
                 contentDescription = null,
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -1391,14 +1394,14 @@ private fun ServiceSearchTrackRow(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(BikiInk.copy(alpha = 0.08f)),
             )
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = track.title,
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium),
-                    color = if (busy) Color.White.copy(alpha = 0.55f) else Color.White,
+                    color = if (busy) BikiInk.copy(alpha = 0.55f) else BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -1428,7 +1431,7 @@ private fun ServiceSearchTrackRow(
                     Icon(
                         painter = painterResource(R.drawable.radio),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.72f),
+                        tint = BikiInk.copy(alpha = 0.72f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1448,7 +1451,7 @@ private fun ServiceSearchTrackRow(
                     Icon(
                         painter = painterResource(R.drawable.link),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.72f),
+                        tint = BikiInk.copy(alpha = 0.72f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1488,14 +1491,14 @@ private fun ServiceSearchMetaRow(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(if (circle) CircleShape else RoundedCornerShape(8.dp))
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(BikiInk.copy(alpha = 0.08f)),
             )
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium),
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -1524,7 +1527,7 @@ private fun ServiceSearchMetaRow(
                     Icon(
                         painter = painterResource(R.drawable.radio),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.72f),
+                        tint = BikiInk.copy(alpha = 0.72f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1544,7 +1547,7 @@ private fun ServiceSearchMetaRow(
                     Icon(
                         painter = painterResource(R.drawable.link),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.72f),
+                        tint = BikiInk.copy(alpha = 0.72f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -1612,7 +1615,7 @@ internal fun SearchStatusMessage(
                     color = SearchColors.Primary,
                     modifier = Modifier
                         .clip(RoundedCornerShape(100.dp))
-                        .background(Color.White.copy(alpha = 0.10f))
+                        .background(BikiInk.copy(alpha = 0.10f))
                         .clickable(onClick = onAction)
                         .padding(horizontal = 18.dp, vertical = 8.dp),
                 )

@@ -604,7 +604,8 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        val useDarkTheme = ForceDarkTheme
+        val (bikiAppThemeId) = rememberPreference(com.mochyy.mochymusic.constants.AppThemeKey, defaultValue = "default")
+        val useDarkTheme = bikiAppThemeId != "light"
 
         LaunchedEffect(useDarkTheme) {
             setSystemBarAppearance(useDarkTheme)
@@ -641,6 +642,9 @@ class MainActivity : ComponentActivity() {
             // share artwork color extraction through one coalesced repository so song switches decode once
             lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
                 playerConnection.service.currentMediaMetadata.collectLatest { song ->
+                    // Biki: never gate the launch intro on artwork palette loading;
+                    // the colour can settle in a moment after home is interactive
+                    themeSettled = true
                     val url = song?.thumbnailUrl
                     themeColorState.value = if (url != null) {
                         com.mochyy.mochymusic.ui.theme.ArtworkPaletteRepository
@@ -1150,7 +1154,7 @@ class MainActivity : ComponentActivity() {
                                                             )
                                                         )
                                                         onDrawBehind {
-                                                            val baseTint = com.mochyy.mochymusic.ui.theme.LookTheme.background ?: Color.Black
+                                                            val baseTint = com.mochyy.mochymusic.ui.theme.LookTheme.background ?: com.mochyy.mochymusic.ui.theme.BikiPaper
                                                             drawRect(
                                                                 brush = mask,
                                                                 colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(

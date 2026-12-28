@@ -271,6 +271,7 @@
             android:icon="@mipmap/ic_launcher"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/ic_launcher_round"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -287,6 +288,7 @@
             android:icon="@mipmap/app_icon_mark_white"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_white"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -303,6 +305,7 @@
             android:icon="@mipmap/app_icon_mark_black"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_black"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -319,6 +322,7 @@
             android:icon="@mipmap/app_icon_mark_material"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_material"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -335,6 +339,7 @@
             android:icon="@mipmap/app_icon_mark_transparent"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_transparent"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -351,6 +356,7 @@
             android:icon="@mipmap/app_icon_outline"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -367,6 +373,7 @@
             android:icon="@mipmap/app_icon_outline_white"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_white"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -383,6 +390,7 @@
             android:icon="@mipmap/app_icon_outline_black"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_black"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -399,6 +407,7 @@
             android:icon="@mipmap/app_icon_outline_material"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_material"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -415,6 +424,7 @@
             android:icon="@mipmap/app_icon_outline_transparent"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_transparent"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -431,6 +441,7 @@
             android:icon="@mipmap/app_icon_anime_white"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_white"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -447,6 +458,7 @@
             android:icon="@mipmap/app_icon_anime_dark"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_dark"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -463,6 +475,7 @@
             android:icon="@mipmap/app_icon_anime_material"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_material"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -479,6 +492,7 @@
             android:icon="@mipmap/app_icon_anime_transparent"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_transparent"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -496,6 +510,7 @@
             android:icon="@mipmap/app_icon_mark_custom_red"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_red"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -512,6 +527,7 @@
             android:icon="@mipmap/app_icon_mark_custom_orange"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_orange"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -528,6 +544,7 @@
             android:icon="@mipmap/app_icon_mark_custom_yellow"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_yellow"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -544,6 +561,7 @@
             android:icon="@mipmap/app_icon_mark_custom_green"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_green"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -560,6 +578,7 @@
             android:icon="@mipmap/app_icon_mark_custom_teal"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_teal"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -576,6 +595,7 @@
             android:icon="@mipmap/app_icon_mark_custom_sky"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_sky"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -592,6 +612,7 @@
             android:icon="@mipmap/app_icon_mark_custom_blue"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_blue"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -608,6 +629,7 @@
             android:icon="@mipmap/app_icon_mark_custom_indigo"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_indigo"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -624,6 +646,7 @@
             android:icon="@mipmap/app_icon_mark_custom_purple"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_purple"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -640,6 +663,7 @@
             android:icon="@mipmap/app_icon_mark_custom_pink"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_pink"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -656,6 +680,7 @@
             android:icon="@mipmap/app_icon_mark_custom_graphite"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_graphite"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -672,6 +697,7 @@
             android:icon="@mipmap/app_icon_mark_custom_cream"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_mark_custom_cream"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -688,6 +714,7 @@
             android:icon="@mipmap/app_icon_outline_custom_red"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_red"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -704,6 +731,7 @@
             android:icon="@mipmap/app_icon_outline_custom_orange"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_orange"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -720,6 +748,7 @@
             android:icon="@mipmap/app_icon_outline_custom_yellow"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_yellow"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -736,6 +765,7 @@
             android:icon="@mipmap/app_icon_outline_custom_green"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_green"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -752,6 +782,7 @@
             android:icon="@mipmap/app_icon_outline_custom_teal"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_teal"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -768,6 +799,7 @@
             android:icon="@mipmap/app_icon_outline_custom_sky"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_sky"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -784,6 +816,7 @@
             android:icon="@mipmap/app_icon_outline_custom_blue"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_blue"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -800,6 +833,7 @@
             android:icon="@mipmap/app_icon_outline_custom_indigo"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_indigo"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -816,6 +850,7 @@
             android:icon="@mipmap/app_icon_outline_custom_purple"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_purple"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -832,6 +867,7 @@
             android:icon="@mipmap/app_icon_outline_custom_pink"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_pink"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -848,6 +884,7 @@
             android:icon="@mipmap/app_icon_outline_custom_graphite"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_graphite"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -864,6 +901,7 @@
             android:icon="@mipmap/app_icon_outline_custom_cream"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_outline_custom_cream"
+            android:theme="@style/Theme.App.Starting"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -880,6 +918,7 @@
             android:icon="@mipmap/app_icon_anime_custom_red"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_red"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -896,6 +935,7 @@
             android:icon="@mipmap/app_icon_anime_custom_orange"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_orange"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -912,6 +952,7 @@
             android:icon="@mipmap/app_icon_anime_custom_yellow"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_yellow"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -928,6 +969,7 @@
             android:icon="@mipmap/app_icon_anime_custom_green"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_green"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -944,6 +986,7 @@
             android:icon="@mipmap/app_icon_anime_custom_teal"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_teal"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -960,6 +1003,7 @@
             android:icon="@mipmap/app_icon_anime_custom_sky"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_sky"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -976,6 +1020,7 @@
             android:icon="@mipmap/app_icon_anime_custom_blue"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_blue"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -992,6 +1037,7 @@
             android:icon="@mipmap/app_icon_anime_custom_indigo"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_indigo"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1008,6 +1054,7 @@
             android:icon="@mipmap/app_icon_anime_custom_purple"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_purple"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1024,6 +1071,7 @@
             android:icon="@mipmap/app_icon_anime_custom_pink"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_pink"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1040,6 +1088,7 @@
             android:icon="@mipmap/app_icon_anime_custom_graphite"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_graphite"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1056,6 +1105,7 @@
             android:icon="@mipmap/app_icon_anime_custom_cream"
             android:label="@string/app_name"
             android:roundIcon="@mipmap/app_icon_anime_custom_cream"
+            android:theme="@style/Theme.App.Starting.Icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

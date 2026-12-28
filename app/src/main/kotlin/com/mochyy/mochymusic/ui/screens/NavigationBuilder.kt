@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -316,7 +318,7 @@ private fun NavGraphBuilder.settingsGridComposable(
                         sourceCornerRadius = com.mochyy.mochymusic.ui.screens.settings.SettingsGridCardCornerRadius,
                         requireSource = true,
                     )
-                    .background(if (customBg) androidx.compose.ui.graphics.Color.Transparent else androidx.compose.ui.graphics.Color.Black),
+                    .background(if (customBg) androidx.compose.ui.graphics.Color.Transparent else BikiPaper),
             ) {
                 content(entry)
             }
@@ -361,7 +363,7 @@ private fun CoverRecedeDimBox(
         val moving = progress != null && scope.transition.currentState != scope.transition.targetState
         com.mochyy.mochymusic.ui.component.RecedingPage(if (moving) progress else null, content)
         if (progress != null) {
-            val dimTint = com.mochyy.mochymusic.ui.theme.LookTheme.background ?: Color.Black
+            val dimTint = com.mochyy.mochymusic.ui.theme.LookTheme.background ?: BikiPaper
             Box(Modifier.fillMaxSize().drawBehind {
                 val a = progress.value.coerceIn(0f, 1f) * 0.55f
                 if (a > 0.001f) drawRect(dimTint.copy(alpha = a))
@@ -664,6 +666,10 @@ fun NavGraphBuilder.navigationBuilder(
 
     settingsGridComposable(com.mochyy.mochymusic.ui.screens.settings.SecuritySettingsRoute) {
         com.mochyy.mochymusic.ui.screens.settings.SecuritySettingsScreen(navController = navController)
+    }
+
+    settingsGridComposable(com.mochyy.mochymusic.ui.screens.settings.ThemeSettingsRoute) {
+        com.mochyy.mochymusic.ui.screens.settings.ThemeSettingsScreen(navController = navController)
     }
 
     settingsGridComposable(com.mochyy.mochymusic.ui.screens.settings.PlaybackSettingsRoute) {

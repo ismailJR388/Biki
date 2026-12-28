@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.util.Log
@@ -140,12 +143,12 @@ internal class RecapAnchors(
     val topInset: Float,
 )
 
-internal val StoryDark = Color(0xFF0C0C0C)
-internal val HeaderGrey = Color(0xFF1C1C1C)
-internal val StoryTextDark = Color(0xFF111111)
-internal val HeaderText = Color(0xFF272727)
-internal val StoryDots = Color(0xFF171717)
-internal val HeaderDots = Color(0xFF262626)
+internal val StoryDark  get() = bikiNeutral(Color(0xFF0C0C0C), Color(0xFFF3F3F3))
+internal val HeaderGrey  get() = bikiNeutral(Color(0xFF1C1C1C), Color(0xFFE3E3E3))
+internal val StoryTextDark  get() = bikiNeutral(Color(0xFF111111), Color(0xFFEEEEEE))
+internal val HeaderText  get() = bikiNeutral(Color(0xFF272727), Color(0xFFD8D8D8))
+internal val StoryDots  get() = bikiNeutral(Color(0xFF171717), Color(0xFFE8E8E8))
+internal val HeaderDots  get() = bikiNeutral(Color(0xFF262626), Color(0xFFD9D9D9))
 
 internal val Emphasized: Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 internal val EmphasizedAccelerate: Easing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
@@ -657,7 +660,7 @@ private fun RecapStory(
                     .fillMaxSize()
                     .graphicsLayer { alpha = reveal.value }
                     .drawWithContent {
-                        drawRect(Color.Black, alpha = backdropAlpha.value)
+                        drawRect(BikiPaper, alpha = backdropAlpha.value)
                         drawContent()
                     },
             ) {
@@ -704,7 +707,7 @@ private fun RecapStory(
                         modifier = Modifier
                             .fillMaxSize()
                             .graphicsLayer { alpha = shareZoom() }
-                            .background(Color.Black),
+                            .background(BikiPaper),
                     )
 
                     Box(

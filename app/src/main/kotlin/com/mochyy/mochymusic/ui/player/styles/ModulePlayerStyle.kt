@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -310,7 +313,7 @@ private fun rememberChevronArt(button: SkinMenuButton, context: SkinContext): Ch
             tint = ink,
             scale = button.imageScale,
             turns = button.turns,
-            ring = button.stroke?.takeIf { it > 0.dp }?.let { BorderStroke(it, ring ?: Color.White.copy(alpha = 0.2f)) },
+            ring = button.stroke?.takeIf { it > 0.dp }?.let { BorderStroke(it, ring ?: BikiInk.copy(alpha = 0.2f)) },
         )
     }
 }
@@ -580,7 +583,7 @@ private fun SkinCover(block: SkinBlock.Cover, context: SkinContext, modifier: Mo
                         program = effect.first,
                         uniforms = effect.second,
                         ink = theme?.color { ink } ?: context.color(SkinColor.Ink),
-                        paper = theme?.color { background } ?: Color.Black,
+                        paper = theme?.color { background } ?: BikiPaper,
                     )
                 } else Modifier,
             )
@@ -608,7 +611,7 @@ private fun SkinCover(block: SkinBlock.Cover, context: SkinContext, modifier: Mo
                 .fillMaxSize()
                 .then(if (block.shadow) Modifier.shadow(18.dp, shape) else Modifier)
                 .clip(shape)
-                .background(Color.White.copy(alpha = 0.08f)),
+                .background(BikiInk.copy(alpha = 0.08f)),
         ) { url, pictureModifier ->
             AsyncImage(
                 model = url,
@@ -643,7 +646,7 @@ private fun SkinCover(block: SkinBlock.Cover, context: SkinContext, modifier: Mo
 }
 
 // the sharp cover holds until near its foot, then gives way to the blur drawn over it
-private val CoverFootFade = androidx.compose.ui.graphics.Brush.verticalGradient(0.7f to Color.Black, 1f to Color.Transparent)
+private val CoverFootFade = androidx.compose.ui.graphics.Brush.verticalGradient(0.7f to BikiPaper, 1f to Color.Transparent)
 
 // the lower half of a bleeding cover again, blurred more the lower it goes and easing out at the very bottom, so the art frosts into the player instead of just fading
 @Composable
@@ -667,8 +670,8 @@ private fun androidx.compose.foundation.layout.BoxScope.CoverFootBlur(layer: and
 
 private val CoverFootMask = androidx.compose.ui.graphics.Brush.verticalGradient(
     0f to Color.Transparent,
-    0.45f to Color.Black.copy(alpha = 0.9f),
-    0.82f to Color.Black.copy(alpha = 0.9f),
+    0.45f to BikiPaper.copy(alpha = 0.9f),
+    0.82f to BikiPaper.copy(alpha = 0.9f),
     1f to Color.Transparent,
 )
 

@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Intent
 import android.net.Uri
 import androidx.annotation.StringRes
@@ -158,7 +162,7 @@ import java.time.LocalDateTime
 
 private val PaletteColorCache = LruCache<String, Color>(128)
 private val AlbumMotionUrlCache = LruCache<String, String>(64)
-private val DefaultPaletteWash = Color(0xFF1A181C)
+private val DefaultPaletteWash  get() = bikiNeutral(Color(0xFF1A181C), Color(0xFFE5E7E3))
 private const val NoMotionSentinel = "__NONE__"
 
 @Composable
@@ -262,7 +266,7 @@ internal fun PageFloatingBarBlock(block: PageBlock.FloatingBar, page: PageContex
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 33.sp,
                 letterSpacing = (-0.6).sp,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -277,8 +281,8 @@ internal fun PageFloatingBarBlock(block: PageBlock.FloatingBar, page: PageContex
                 modifier = Modifier
                     .height(40.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.14f))
-                    .border(0.6.dp, Color.White.copy(alpha = 0.20f), RoundedCornerShape(50))
+                    .background(BikiInk.copy(alpha = 0.14f))
+                    .border(0.6.dp, BikiInk.copy(alpha = 0.20f), RoundedCornerShape(50))
                     .padding(horizontal = 6.dp)
                     .animateContentSize(),
             ) {
@@ -300,7 +304,7 @@ internal fun PageFloatingBarBlock(block: PageBlock.FloatingBar, page: PageContex
                             modifier = Modifier
                                 .size(34.dp)
                                 .clip(CircleShape)
-                                .background(if (active) Color.White.copy(alpha = 0.22f) else Color.Transparent)
+                                .background(if (active) BikiInk.copy(alpha = 0.22f) else Color.Transparent)
                                 .clickable {
                                     when (action) {
                                         "settings" -> page.navController.navigate("mochy_settings")
@@ -319,7 +323,7 @@ internal fun PageFloatingBarBlock(block: PageBlock.FloatingBar, page: PageContex
                                     }
                                 },
                         ) {
-                            Icon(painterResource(icon), contentDescription = action, tint = Color.White, modifier = Modifier.size(19.dp))
+                            Icon(painterResource(icon), contentDescription = action, tint = BikiInk, modifier = Modifier.size(19.dp))
                         }
                     }
                 }
@@ -345,8 +349,8 @@ private fun ProfileAvatarButton(onClick: () -> Unit) {
         modifier = Modifier
             .size(38.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.14f))
-            .border(1.dp, Color.White.copy(alpha = 0.24f), CircleShape)
+            .background(BikiInk.copy(alpha = 0.14f))
+            .border(1.dp, BikiInk.copy(alpha = 0.24f), CircleShape)
             .clickable(onClick = onClick),
     ) {
         if (req != null) {
@@ -357,7 +361,7 @@ private fun ProfileAvatarButton(onClick: () -> Unit) {
                 modifier = Modifier.fillMaxSize(),
             )
         } else {
-            Icon(painterResource(R.drawable.person), contentDescription = stringResource(R.string.page_label_profile), tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(painterResource(R.drawable.person), contentDescription = stringResource(R.string.page_label_profile), tint = BikiInk, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -369,11 +373,11 @@ private fun FloatingGlassCircle(icon: Int, onClick: () -> Unit) {
         modifier = Modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.14f))
-            .border(0.6.dp, Color.White.copy(alpha = 0.20f), CircleShape)
+            .background(BikiInk.copy(alpha = 0.14f))
+            .border(0.6.dp, BikiInk.copy(alpha = 0.20f), CircleShape)
             .clickable(onClick = onClick),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painterResource(icon), contentDescription = null, tint = BikiInk, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -469,7 +473,7 @@ internal fun PageHomeFeedBlock(block: PageBlock.HomeFeed, page: PageContext) {
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(if (picked) Color.White else Color.White.copy(alpha = 0.10f))
+                            .background(if (picked) BikiInk else BikiInk.copy(alpha = 0.10f))
                             .clickable { viewModel.toggleChip(chip) }
                             .padding(horizontal = 15.dp, vertical = 7.dp),
                     ) {
@@ -478,7 +482,7 @@ internal fun PageHomeFeedBlock(block: PageBlock.HomeFeed, page: PageContext) {
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
-                            color = if (picked) Color.Black else Color.White,
+                            color = if (picked) BikiPaper else BikiInk,
                             maxLines = 1,
                         )
                     }
@@ -488,7 +492,7 @@ internal fun PageHomeFeedBlock(block: PageBlock.HomeFeed, page: PageContext) {
 
         if (isLoading && homePage == null && quickPicks.isNullOrEmpty() && dailyDiscover.isNullOrEmpty()) {
             Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
+                CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
             }
             return@Column
         }
@@ -761,8 +765,8 @@ private fun HeroPortraitCard(
             .aspectRatio(0.73f)
             .homeSharedElement(coverTransitionKey(pick.item), corner, pick.item.thumbnail)
             .clip(RoundedCornerShape(corner))
-            .background(Color(0xFF1A1A1E))
-            .border(0.5.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(corner))
+            .background(bikiNeutral(Color(0xFF1A1A1E), Color(0xFFE5E5E1)))
+            .border(0.5.dp, BikiInk.copy(alpha = 0.14f), RoundedCornerShape(corner))
             .combinedClickable(onClick = onClick, onLongClick = onMenu),
     ) {
         if (pick.isMadeForYouMesh) {
@@ -785,7 +789,7 @@ private fun HeroPortraitCard(
                 fontWeight = FontWeight.Bold,
                 fontSize = 32.sp,
                 letterSpacing = (-0.6).sp,
-                color = Color.White,
+                color = BikiInk,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -800,7 +804,7 @@ private fun HeroPortraitCard(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Medium,
                     fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.78f),
+                    color = BikiInk.copy(alpha = 0.78f),
                     maxLines = 1,
                 )
                 if (pick.subtitle.isNotBlank()) {
@@ -809,7 +813,7 @@ private fun HeroPortraitCard(
                         fontFamily = InterFontFamily,
                         fontSize = 13.sp,
                         lineHeight = 17.sp,
-                        color = Color.White.copy(alpha = 0.92f),
+                        color = BikiInk.copy(alpha = 0.92f),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -831,8 +835,8 @@ private fun HeroPortraitCard(
                     .background(
                         Brush.verticalGradient(
                             0f to Color.Transparent,
-                            0.45f to Color.Black.copy(alpha = 0.52f),
-                            1f to Color.Black.copy(alpha = 0.88f),
+                            0.45f to BikiPaper.copy(alpha = 0.52f),
+                            1f to BikiPaper.copy(alpha = 0.88f),
                         ),
                     ),
             )
@@ -848,7 +852,7 @@ private fun HeroPortraitCard(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Normal,
                     fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.72f),
+                    color = BikiInk.copy(alpha = 0.72f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -858,7 +862,7 @@ private fun HeroPortraitCard(
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     lineHeight = 20.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -867,7 +871,7 @@ private fun HeroPortraitCard(
                         text = pick.subtitle,
                         fontFamily = InterFontFamily,
                         fontSize = 13.sp,
-                        color = Color.White.copy(alpha = 0.72f),
+                        color = BikiInk.copy(alpha = 0.72f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -930,7 +934,7 @@ private fun LocalItemShelfCard(
                 .aspectRatio(1f)
                 .homeSharedElement(localTransitionKey(item), corner, item.thumbnailUrl)
                 .clip(if (isArtist) CircleShape else RoundedCornerShape(corner))
-                .background(Color.White.copy(alpha = 0.06f)),
+                .background(BikiInk.copy(alpha = 0.06f)),
         )
         Spacer(Modifier.height(6.dp))
         Text(
@@ -938,7 +942,7 @@ private fun LocalItemShelfCard(
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -947,7 +951,7 @@ private fun LocalItemShelfCard(
                 text = sub,
                 fontFamily = InterFontFamily,
                 fontSize = 12.sp,
-                color = Color.White.copy(alpha = 0.56f),
+                color = BikiInk.copy(alpha = 0.56f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -985,7 +989,7 @@ private fun StandardShelfCard(
                 .then(if (isVideo) Modifier.aspectRatio(16f / 9f) else Modifier.aspectRatio(1f))
                 .homeSharedElement(coverTransitionKey(item), corner, item.thumbnail)
                 .clip(artShape)
-                .background(Color.White.copy(alpha = 0.06f)),
+                .background(BikiInk.copy(alpha = 0.06f)),
         )
         Spacer(Modifier.height(6.dp))
         Text(
@@ -993,7 +997,7 @@ private fun StandardShelfCard(
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (isArtist) TextAlign.Center else TextAlign.Start,
@@ -1003,7 +1007,7 @@ private fun StandardShelfCard(
                 text = subtitle,
                 fontFamily = InterFontFamily,
                 fontSize = 12.sp,
-                color = Color.White.copy(alpha = 0.56f),
+                color = BikiInk.copy(alpha = 0.56f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1057,7 +1061,7 @@ private fun PagedSongsRow(
                             modifier = Modifier
                                 .size(48.dp)
                                 .clip(RoundedCornerShape(7.dp))
-                                .background(Color.White.copy(alpha = 0.08f)),
+                                .background(BikiInk.copy(alpha = 0.08f)),
                         )
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -1065,7 +1069,7 @@ private fun PagedSongsRow(
                                 fontFamily = InterFontFamily,
                                 fontWeight = FontWeight.Medium,
                                 fontSize = 15.sp,
-                                color = Color.White,
+                                color = BikiInk,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -1073,7 +1077,7 @@ private fun PagedSongsRow(
                                 text = song.artists.joinToString(", ") { it.name },
                                 fontFamily = InterFontFamily,
                                 fontSize = 13.sp,
-                                color = Color.White.copy(alpha = 0.56f),
+                                color = BikiInk.copy(alpha = 0.56f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -1087,11 +1091,11 @@ private fun PagedSongsRow(
                                     menuState.show { YouTubeSongMenu(song = song, navController = navController, onDismiss = menuState::dismiss) }
                                 },
                         ) {
-                            Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+                            Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = BikiInk.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
                         }
                     }
                     if (idx < col.lastIndex) {
-                        HorizontalDivider(color = Color.White.copy(alpha = 0.08f), thickness = 0.5.dp, modifier = Modifier.padding(start = 60.dp))
+                        HorizontalDivider(color = BikiInk.copy(alpha = 0.08f), thickness = 0.5.dp, modifier = Modifier.padding(start = 60.dp))
                     }
                 }
             }
@@ -1158,7 +1162,7 @@ internal fun PageExploreGridBlock(block: PageBlock.ExploreGrid, page: PageContex
         val allGroups = groups.orEmpty()
         if (allGroups.isEmpty() && newReleases.isEmpty()) {
             Box(Modifier.fillMaxWidth().padding(vertical = 44.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
+                CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
             }
             return@Column
         }
@@ -1217,7 +1221,7 @@ private fun EditorialNewFeatureCard(
             fontWeight = FontWeight.SemiBold,
             fontSize = 11.sp,
             letterSpacing = 0.5.sp,
-            color = Color.White.copy(alpha = 0.52f),
+            color = BikiInk.copy(alpha = 0.52f),
             maxLines = 1,
         )
         Text(
@@ -1225,7 +1229,7 @@ private fun EditorialNewFeatureCard(
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Normal,
             fontSize = 20.sp,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -1234,7 +1238,7 @@ private fun EditorialNewFeatureCard(
                 text = artist,
                 fontFamily = InterFontFamily,
                 fontSize = 18.sp,
-                color = Color.White.copy(alpha = 0.54f),
+                color = BikiInk.copy(alpha = 0.54f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1246,7 +1250,7 @@ private fun EditorialNewFeatureCard(
                 .aspectRatio(1.48f)
                 .homeSharedElement("album-${album.id}", 14.dp, album.thumbnail)
                 .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFF1C1C20)),
+                .background(bikiNeutral(Color(0xFF1C1C20), Color(0xFFE3E3DF))),
         ) {
             AsyncImage(
                 model = req,
@@ -1259,7 +1263,7 @@ private fun EditorialNewFeatureCard(
                     .fillMaxWidth()
                     .height(74.dp)
                     .align(Alignment.BottomCenter)
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.65f)))),
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, BikiPaper.copy(alpha = 0.65f)))),
             )
         }
     }
@@ -1315,7 +1319,7 @@ private fun MoodSleeveCard(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.25f), Color.Transparent, Color.Black.copy(alpha = 0.22f)))),
+                .background(Brush.verticalGradient(listOf(BikiPaper.copy(alpha = 0.25f), Color.Transparent, BikiPaper.copy(alpha = 0.22f)))),
         )
         Text(
             text = item.title,
@@ -1323,7 +1327,7 @@ private fun MoodSleeveCard(
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
             lineHeight = 18.sp,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.TopStart).padding(12.dp),
@@ -1348,7 +1352,7 @@ private fun MoodTileCard(item: MoodAndGenres.Item, width: Dp, corner: Dp, onClic
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 14.sp,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.align(Alignment.BottomStart),
@@ -1381,19 +1385,19 @@ internal fun PageLibraryLinksBlock(block: PageBlock.LibraryLinks, page: PageCont
                     .clickable { page.navController.navigate(route) }
                     .padding(vertical = 13.dp, horizontal = 2.dp),
             ) {
-                Icon(painterResource(iconRes), contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+                Icon(painterResource(iconRes), contentDescription = null, tint = BikiInk, modifier = Modifier.size(22.dp))
                 Text(
                     text = label,
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Normal,
                     fontSize = 18.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     modifier = Modifier.weight(1f),
                 )
-                Icon(painterResource(R.drawable.navigate_next), contentDescription = null, tint = Color.White.copy(alpha = 0.35f), modifier = Modifier.size(18.dp))
+                Icon(painterResource(R.drawable.navigate_next), contentDescription = null, tint = BikiInk.copy(alpha = 0.35f), modifier = Modifier.size(18.dp))
             }
             if (idx < block.items.lastIndex) {
-                HorizontalDivider(color = Color.White.copy(alpha = 0.12f), thickness = 0.5.dp, modifier = Modifier.padding(start = 38.dp))
+                HorizontalDivider(color = BikiInk.copy(alpha = 0.12f), thickness = 0.5.dp, modifier = Modifier.padding(start = 38.dp))
             }
         }
     }
@@ -1490,14 +1494,14 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                 .fillMaxWidth()
                 .height(44.dp)
                 .clip(shape)
-                .background(if (block.glass) Color.White.copy(alpha = 0.11f) else Color(0xFF1C1C1E))
-                .border(0.6.dp, Color.White.copy(alpha = 0.14f), shape)
+                .background(if (block.glass) BikiInk.copy(alpha = 0.11f) else bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1)))
+                .border(0.6.dp, BikiInk.copy(alpha = 0.14f), shape)
                 .padding(horizontal = 14.dp),
         ) {
             Icon(
                 painterResource(R.drawable.search_outline),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.65f),
+                tint = BikiInk.copy(alpha = 0.65f),
                 modifier = Modifier
                     .size(18.dp)
                     .clickable { if (query.isNotBlank()) submittedQuery = query.trim() },
@@ -1508,7 +1512,7 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                         text = block.placeholder ?: stringResource(R.string.page_search_placeholder),
                         fontFamily = InterFontFamily,
                         fontSize = 15.sp,
-                        color = Color.White.copy(alpha = 0.45f),
+                        color = BikiInk.copy(alpha = 0.45f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -1517,8 +1521,8 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
-                    textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 15.sp, color = Color.White),
-                    cursorBrush = SolidColor(Color.White),
+                    textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 15.sp, color = BikiInk),
+                    cursorBrush = SolidColor(BikiInk),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = { if (query.isNotBlank()) submittedQuery = query.trim() }),
                     modifier = Modifier.fillMaxWidth(),
@@ -1530,13 +1534,13 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                     modifier = Modifier
                         .size(22.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.18f))
+                        .background(BikiInk.copy(alpha = 0.18f))
                         .clickable {
                             query = ""
                             submittedQuery = ""
                         },
                 ) {
-                    Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.clear), tint = Color.White, modifier = Modifier.size(13.dp))
+                    Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.clear), tint = BikiInk, modifier = Modifier.size(13.dp))
                 }
             }
         }
@@ -1555,12 +1559,12 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                     text = stringResource(R.string.page_search_library_hint),
                     fontFamily = InterFontFamily,
                     fontSize = 14.sp,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     modifier = Modifier.padding(vertical = 20.dp),
                 )
             } else {
                 if (localSongs.isEmpty() && localAlbums.isEmpty() && localArtists.isEmpty() && localPlaylists.isEmpty()) {
-                    Text(stringResource(R.string.page_search_no_library_matches), fontFamily = InterFontFamily, fontSize = 14.sp, color = Color.White.copy(alpha = 0.55f), modifier = Modifier.padding(vertical = 20.dp))
+                    Text(stringResource(R.string.page_search_no_library_matches), fontFamily = InterFontFamily, fontSize = 14.sp, color = BikiInk.copy(alpha = 0.55f), modifier = Modifier.padding(vertical = 20.dp))
                 }
                 if (localSongs.isNotEmpty()) {
                     ShelfHeader(title = stringResource(R.string.songs))
@@ -1629,11 +1633,11 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(if (lit) Color.White else Color.White.copy(alpha = 0.10f))
+                                .background(if (lit) BikiInk else BikiInk.copy(alpha = 0.10f))
                                 .clickable { activeTab = tab }
                                 .padding(horizontal = 15.dp, vertical = 7.dp),
                         ) {
-                            Text(stringResource(tab.label), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = if (lit) Color.Black else Color.White)
+                            Text(stringResource(tab.label), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = if (lit) BikiPaper else BikiInk)
                         }
                     }
                 }
@@ -1641,12 +1645,12 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
 
             if (loadingResults) {
                 Box(Modifier.fillMaxWidth().padding(vertical = 36.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(26.dp))
+                    CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(26.dp))
                 }
             } else if (activeTab == LiveSearchTab.All) {
                 val summaries = summary?.summaries.orEmpty()
                 if (summaries.isEmpty()) {
-                    Text(stringResource(R.string.page_search_no_results, submittedQuery), fontFamily = InterFontFamily, fontSize = 14.sp, color = Color.White.copy(alpha = 0.55f), modifier = Modifier.padding(vertical = 24.dp))
+                    Text(stringResource(R.string.page_search_no_results, submittedQuery), fontFamily = InterFontFamily, fontSize = 14.sp, color = BikiInk.copy(alpha = 0.55f), modifier = Modifier.padding(vertical = 24.dp))
                 } else {
                     val top = summaries.firstOrNull()?.items?.firstOrNull()
                     if (top != null) {
@@ -1674,7 +1678,7 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                 }
             } else {
                 if (filteredItems.isEmpty()) {
-                    Text(stringResource(R.string.page_search_nothing_here), fontFamily = InterFontFamily, fontSize = 14.sp, color = Color.White.copy(alpha = 0.55f), modifier = Modifier.padding(vertical = 24.dp))
+                    Text(stringResource(R.string.page_search_nothing_here), fontFamily = InterFontFamily, fontSize = 14.sp, color = BikiInk.copy(alpha = 0.55f), modifier = Modifier.padding(vertical = 24.dp))
                 } else {
                     filteredItems.forEach { item ->
                         CatalogResultRow(
@@ -1716,18 +1720,18 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                         }
                         .padding(vertical = 9.dp, horizontal = 4.dp),
                 ) {
-                    Icon(painterResource(R.drawable.search_outline), contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
-                    Text(sug, fontFamily = InterFontFamily, fontSize = 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Icon(painterResource(R.drawable.search_outline), contentDescription = null, tint = BikiInk.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+                    Text(sug, fontFamily = InterFontFamily, fontSize = 15.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     Icon(
                         painterResource(R.drawable.arrow_top_left),
                         contentDescription = stringResource(R.string.page_search_fill),
-                        tint = Color.White.copy(alpha = 0.45f),
+                        tint = BikiInk.copy(alpha = 0.45f),
                         modifier = Modifier.size(18.dp).clickable { query = sug },
                     )
                 }
             }
             if (suggestionState.topMatches.isNotEmpty() || suggestionState.items.isNotEmpty()) {
-                HorizontalDivider(color = Color.White.copy(alpha = 0.08f), thickness = 0.5.dp)
+                HorizontalDivider(color = BikiInk.copy(alpha = 0.08f), thickness = 0.5.dp)
                 (suggestionState.topMatches + suggestionState.items).distinctBy { it.id }.take(10).forEach { item ->
                     CatalogResultRow(
                         item = item,
@@ -1738,13 +1742,13 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
             }
         } else if (block.showHistory && history.isNotEmpty()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(pageLabel(block.labels, "recent", R.string.page_search_recent), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.White, modifier = Modifier.weight(1f))
+                Text(pageLabel(block.labels, "recent", R.string.page_search_recent), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = BikiInk, modifier = Modifier.weight(1f))
                 Text(
                     text = stringResource(R.string.clear),
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = BikiInk.copy(alpha = 0.6f),
                     modifier = Modifier.clickable { scope.launch(Dispatchers.IO) { database.clearSearchHistory() } },
                 )
             }
@@ -1760,16 +1764,16 @@ internal fun PageSearchLiveBlock(block: PageBlock.SearchLive, page: PageContext)
                         }
                         .padding(vertical = 9.dp),
                 ) {
-                    Icon(painterResource(R.drawable.music_history), contentDescription = null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
-                    Text(entry.query, fontFamily = InterFontFamily, fontSize = 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Icon(painterResource(R.drawable.music_history), contentDescription = null, tint = BikiInk.copy(alpha = 0.5f), modifier = Modifier.size(18.dp))
+                    Text(entry.query, fontFamily = InterFontFamily, fontSize = 15.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     Icon(
                         painterResource(R.drawable.close),
                         contentDescription = stringResource(R.string.page_search_remove),
-                        tint = Color.White.copy(alpha = 0.45f),
+                        tint = BikiInk.copy(alpha = 0.45f),
                         modifier = Modifier.size(16.dp).clickable { scope.launch(Dispatchers.IO) { database.delete(entry) } },
                     )
                 }
-                HorizontalDivider(color = Color.White.copy(alpha = 0.07f), thickness = 0.5.dp)
+                HorizontalDivider(color = BikiInk.copy(alpha = 0.07f), thickness = 0.5.dp)
             }
         }
     }
@@ -1791,8 +1795,8 @@ private fun TopResultCard(item: CatalogItem, onClick: () -> Unit, onMenu: () -> 
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(Color.White.copy(alpha = 0.08f))
-            .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(18.dp))
+            .background(BikiInk.copy(alpha = 0.08f))
+            .border(0.5.dp, BikiInk.copy(alpha = 0.12f), RoundedCornerShape(18.dp))
             .combinedClickable(onClick = onClick, onLongClick = onMenu)
             .padding(14.dp),
     ) {
@@ -1803,18 +1807,18 @@ private fun TopResultCard(item: CatalogItem, onClick: () -> Unit, onMenu: () -> 
             modifier = Modifier
                 .size(68.dp)
                 .clip(if (item is ArtistItem) CircleShape else RoundedCornerShape(12.dp))
-                .background(Color.White.copy(alpha = 0.08f)),
+                .background(BikiInk.copy(alpha = 0.08f)),
         )
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(R.string.page_search_top_result).uppercase(), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 10.sp, letterSpacing = 0.8.sp, color = Color.White.copy(alpha = 0.55f))
-            Text(item.title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(sub, fontFamily = InterFontFamily, fontSize = 13.sp, color = Color.White.copy(alpha = 0.65f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.page_search_top_result).uppercase(), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 10.sp, letterSpacing = 0.8.sp, color = BikiInk.copy(alpha = 0.55f))
+            Text(item.title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(sub, fontFamily = InterFontFamily, fontSize = 13.sp, color = BikiInk.copy(alpha = 0.65f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(36.dp).clip(CircleShape).clickable(onClick = onMenu),
         ) {
-            Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(19.dp))
+            Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = BikiInk.copy(alpha = 0.7f), modifier = Modifier.size(19.dp))
         }
     }
 }
@@ -1865,22 +1869,22 @@ private fun SearchResultSongRow(
                 modifier = Modifier
                     .size(50.dp)
                     .clip(if (circle) CircleShape else RoundedCornerShape(8.dp))
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(BikiInk.copy(alpha = 0.08f)),
             )
             Column(Modifier.weight(1f)) {
-                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (subtitle.isNotBlank()) {
-                    Text(subtitle, fontFamily = InterFontFamily, fontSize = 13.sp, color = Color.White.copy(alpha = 0.58f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(subtitle, fontFamily = InterFontFamily, fontSize = 13.sp, color = BikiInk.copy(alpha = 0.58f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(34.dp).clip(CircleShape).clickable(onClick = onMenu),
             ) {
-                Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
+                Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = BikiInk.copy(alpha = 0.55f), modifier = Modifier.size(18.dp))
             }
         }
-        HorizontalDivider(color = Color.White.copy(alpha = 0.08f), thickness = 0.5.dp, modifier = Modifier.padding(start = 62.dp))
+        HorizontalDivider(color = BikiInk.copy(alpha = 0.08f), thickness = 0.5.dp, modifier = Modifier.padding(start = 62.dp))
     }
 }
 
@@ -2025,7 +2029,7 @@ internal fun PageDetailHeaderBlock(block: PageBlock.DetailHeader, page: PageCont
                         .size(side)
                         .shadow(20.dp, RoundedCornerShape(10.dp), ambientColor = Color.Black, spotColor = Color.Black)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color.White.copy(alpha = 0.08f)),
+                        .background(BikiInk.copy(alpha = 0.08f)),
                 )
             }
             Spacer(Modifier.height(18.dp))
@@ -2064,15 +2068,15 @@ internal fun PageDetailHeaderBlock(block: PageBlock.DetailHeader, page: PageCont
                     .width(172.dp)
                     .height(48.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White)
+                    .background(BikiInk)
                     .clickable {
                         val items = subject.songs.map(MediaMetadata::toMediaItem)
                         if (items.isNotEmpty()) connection?.playQueue(ListQueue(title = subject.title, items = items))
                     },
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    Icon(painterResource(R.drawable.play), contentDescription = stringResource(R.string.play), tint = Color.Black, modifier = Modifier.size(18.dp))
-                    Text(stringResource(R.string.play), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.Black)
+                    Icon(painterResource(R.drawable.play), contentDescription = stringResource(R.string.play), tint = BikiPaper, modifier = Modifier.size(18.dp))
+                    Text(stringResource(R.string.play), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = BikiPaper)
                 }
             }
             if (block.showBookmark && albumEntity != null) {
@@ -2116,21 +2120,21 @@ internal fun PageDetailHeaderBlock(block: PageBlock.DetailHeader, page: PageCont
                     .padding(start = sidePad, end = sidePad, top = 14.dp)
                     .height(42.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.12f))
-                    .border(0.5.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(50))
+                    .background(BikiInk.copy(alpha = 0.12f))
+                    .border(0.5.dp, BikiInk.copy(alpha = 0.16f), RoundedCornerShape(50))
                     .padding(horizontal = 14.dp),
             ) {
-                Icon(painterResource(R.drawable.search_outline), contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(16.dp))
+                Icon(painterResource(R.drawable.search_outline), contentDescription = null, tint = BikiInk.copy(alpha = 0.55f), modifier = Modifier.size(16.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (page.subjectQuery.isEmpty()) {
-                        Text(stringResource(R.string.page_detail_filter), fontFamily = InterFontFamily, fontSize = 14.sp, color = Color.White.copy(alpha = 0.45f))
+                        Text(stringResource(R.string.page_detail_filter), fontFamily = InterFontFamily, fontSize = 14.sp, color = BikiInk.copy(alpha = 0.45f))
                     }
                     BasicTextField(
                         value = page.subjectQuery,
                         onValueChange = page.onSubjectQueryChange,
                         singleLine = true,
-                        textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 14.sp, color = Color.White),
-                        cursorBrush = SolidColor(Color.White),
+                        textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 14.sp, color = BikiInk),
+                        cursorBrush = SolidColor(BikiInk),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -2138,7 +2142,7 @@ internal fun PageDetailHeaderBlock(block: PageBlock.DetailHeader, page: PageCont
                     Icon(
                         painterResource(R.drawable.close),
                         contentDescription = stringResource(R.string.clear),
-                        tint = Color.White.copy(alpha = 0.6f),
+                        tint = BikiInk.copy(alpha = 0.6f),
                         modifier = Modifier.size(16.dp).clickable { page.onSubjectQueryChange("") },
                     )
                 }
@@ -2160,7 +2164,7 @@ internal fun PageDetailHeaderBlock(block: PageBlock.DetailHeader, page: PageCont
                     fontFamily = InterFontFamily,
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
-                    color = Color.White.copy(alpha = 0.78f),
+                    color = BikiInk.copy(alpha = 0.78f),
                     maxLines = if (expanded) 40 else 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(end = if (expanded) 0.dp else 46.dp),
@@ -2171,7 +2175,7 @@ internal fun PageDetailHeaderBlock(block: PageBlock.DetailHeader, page: PageCont
                         fontFamily = InterFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
-                        color = Color.White,
+                        color = BikiInk,
                         modifier = Modifier.align(Alignment.BottomEnd),
                     )
                 }
@@ -2196,7 +2200,7 @@ private fun DetailTitleMeta(
             fontWeight = FontWeight.Bold,
             fontSize = 21.sp,
             lineHeight = 25.sp,
-            color = Color.White,
+            color = BikiInk,
             textAlign = TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -2208,7 +2212,7 @@ private fun DetailTitleMeta(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Normal,
                 fontSize = 18.sp,
-                color = Color.White.copy(alpha = 0.88f),
+                color = BikiInk.copy(alpha = 0.88f),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -2222,7 +2226,7 @@ private fun DetailTitleMeta(
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Medium,
                 fontSize = 12.sp,
-                color = Color.White.copy(alpha = 0.62f),
+                color = BikiInk.copy(alpha = 0.62f),
                 textAlign = TextAlign.Center,
             )
         }
@@ -2236,11 +2240,11 @@ private fun DetailGlassCircleButton(icon: Int, active: Boolean, size: Dp = 48.dp
         modifier = Modifier
             .size(size)
             .clip(CircleShape)
-            .background(if (active) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.13f))
-            .border(0.6.dp, Color.White.copy(alpha = 0.18f), CircleShape)
+            .background(if (active) BikiInk.copy(alpha = 0.24f) else BikiInk.copy(alpha = 0.13f))
+            .border(0.6.dp, BikiInk.copy(alpha = 0.18f), CircleShape)
             .clickable(onClick = onClick),
     ) {
-        Icon(painterResource(icon), contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painterResource(icon), contentDescription = null, tint = BikiInk, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -2330,13 +2334,13 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                         modifier = Modifier
                             .size(66.dp)
                             .clip(CircleShape)
-                            .background(Color.White)
+                            .background(BikiInk)
                             .clickable {
                                 val items = page.subject.songs.map(MediaMetadata::toMediaItem)
                                 if (items.isNotEmpty()) connection?.playQueue(ListQueue(title = artist.name, items = items))
                             },
                     ) {
-                        Icon(painterResource(R.drawable.play), contentDescription = stringResource(R.string.play), tint = Color.Black, modifier = Modifier.size(28.dp))
+                        Icon(painterResource(R.drawable.play), contentDescription = stringResource(R.string.play), tint = BikiPaper, modifier = Modifier.size(28.dp))
                     }
                     DetailGlassCircleButton(
                         icon = if (artist.liked || artist.subscribed == true) R.drawable.favorite else R.drawable.favorite_border,
@@ -2360,8 +2364,8 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                     .fillMaxWidth()
                     .padding(horizontal = edgePad)
                     .clip(RoundedCornerShape(22.dp))
-                    .background(Color.White.copy(alpha = 0.09f))
-                    .border(0.6.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(22.dp))
+                    .background(BikiInk.copy(alpha = 0.09f))
+                    .border(0.6.dp, BikiInk.copy(alpha = 0.14f), RoundedCornerShape(22.dp))
                     .combinedClickable(
                         onClick = { page.navController.navigate("album/${latestRelease.browseId}") },
                         onLongClick = { openCatalogMenu(latestRelease, page.navController, menuState, scope) },
@@ -2372,7 +2376,7 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                     model = req,
                     contentDescription = latestRelease.title,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(92.dp).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.08f)),
+                    modifier = Modifier.size(92.dp).clip(RoundedCornerShape(14.dp)).background(BikiInk.copy(alpha = 0.08f)),
                 )
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     Text(
@@ -2381,14 +2385,14 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 11.sp,
                         letterSpacing = 0.6.sp,
-                        color = Color.White.copy(alpha = 0.58f),
+                        color = BikiInk.copy(alpha = 0.58f),
                     )
                     Text(
                         text = latestRelease.title,
                         fontFamily = InterFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
-                        color = Color.White,
+                        color = BikiInk,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -2396,7 +2400,7 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                         text = stringResource(R.string.page_artist_recent_release),
                         fontFamily = InterFontFamily,
                         fontSize = 13.sp,
-                        color = Color.White.copy(alpha = 0.65f),
+                        color = BikiInk.copy(alpha = 0.65f),
                     )
                 }
                 Box(
@@ -2404,10 +2408,10 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                     modifier = Modifier
                         .size(34.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.14f))
+                        .background(BikiInk.copy(alpha = 0.14f))
                         .clickable { openCatalogMenu(latestRelease, page.navController, menuState, scope) },
                 ) {
-                    Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                    Icon(painterResource(R.drawable.more_vert), contentDescription = null, tint = BikiInk, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -2479,7 +2483,7 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(16.dp))
-                            .background(Color.White.copy(alpha = 0.08f))
+                            .background(BikiInk.copy(alpha = 0.08f))
                             .clickable { expanded = !expanded }
                             .padding(14.dp),
                     ) {
@@ -2488,7 +2492,7 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                             fontFamily = InterFontFamily,
                             fontSize = 14.sp,
                             lineHeight = 20.sp,
-                            color = Color.White.copy(alpha = 0.82f),
+                            color = BikiInk.copy(alpha = 0.82f),
                             maxLines = if (expanded) 50 else 3,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -2497,7 +2501,7 @@ internal fun PageArtistShowcaseBlock(block: PageBlock.ArtistShowcase, page: Page
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 12.sp,
-                            color = Color.White,
+                            color = BikiInk,
                             modifier = Modifier.padding(top = 6.dp),
                         )
                     }
@@ -2512,12 +2516,12 @@ private fun StatGlassChip(label: String, value: String, modifier: Modifier) {
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(Color.White.copy(alpha = 0.09f))
-            .border(0.5.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+            .background(BikiInk.copy(alpha = 0.09f))
+            .border(0.5.dp, BikiInk.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
             .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
-        Text(value, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(label, fontFamily = InterFontFamily, fontSize = 11.sp, color = Color.White.copy(alpha = 0.6f), maxLines = 1)
+        Text(value, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, fontFamily = InterFontFamily, fontSize = 11.sp, color = BikiInk.copy(alpha = 0.6f), maxLines = 1)
     }
 }
 
@@ -2530,9 +2534,9 @@ internal fun PageStyledSettingBlock(block: PageBlock.Setting, page: PageContext)
     when {
         block.style == "segmented" && field.kind == FieldKind.Select && field.options.size in 2..5 -> {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                Text(field.label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White)
+                Text(field.label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = BikiInk)
                 if (field.description.isNotBlank()) {
-                    Text(field.description, fontFamily = InterFontFamily, fontSize = 12.sp, color = Color.White.copy(alpha = 0.56f))
+                    Text(field.description, fontFamily = InterFontFamily, fontSize = 12.sp, color = BikiInk.copy(alpha = 0.56f))
                 }
                 SegmentedPillBar(
                     items = field.options.map { it.id to it.label },
@@ -2552,9 +2556,9 @@ internal fun PageStyledSettingBlock(block: PageBlock.Setting, page: PageContext)
                     .padding(vertical = 6.dp),
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(field.label, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = Color.White)
+                    Text(field.label, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = BikiInk)
                     if (field.description.isNotBlank()) {
-                        Text(field.description, fontFamily = InterFontFamily, fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f), maxLines = 2)
+                        Text(field.description, fontFamily = InterFontFamily, fontSize = 12.sp, color = BikiInk.copy(alpha = 0.55f), maxLines = 2)
                     }
                 }
                 AppSwitch(
@@ -2581,8 +2585,8 @@ internal fun SegmentedPillBar(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(50))
-            .background(Color.White.copy(alpha = 0.09f))
-            .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(50))
+            .background(BikiInk.copy(alpha = 0.09f))
+            .border(0.5.dp, BikiInk.copy(alpha = 0.12f), RoundedCornerShape(50))
             .padding(3.dp),
     ) {
         items.forEach { (value, label) ->
@@ -2592,7 +2596,7 @@ internal fun SegmentedPillBar(
                 modifier = Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(50))
-                    .background(if (lit) Color.White else Color.Transparent)
+                    .background(if (lit) BikiInk else Color.Transparent)
                     .clickable { onSelect(value) }
                     .padding(vertical = 8.dp, horizontal = 6.dp),
             ) {
@@ -2601,7 +2605,7 @@ internal fun SegmentedPillBar(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
-                    color = if (lit) Color.Black else Color.White.copy(alpha = 0.78f),
+                    color = if (lit) BikiPaper else BikiInk.copy(alpha = 0.78f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -2626,7 +2630,7 @@ private fun ShelfHeader(title: String, onChevronClick: (() -> Unit)? = null) {
             fontWeight = FontWeight.Bold,
             fontSize = 21.sp,
             letterSpacing = (-0.25).sp,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -2635,7 +2639,7 @@ private fun ShelfHeader(title: String, onChevronClick: (() -> Unit)? = null) {
             Icon(
                 painterResource(R.drawable.navigate_next),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.55f),
+                tint = BikiInk.copy(alpha = 0.55f),
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -2649,12 +2653,12 @@ private fun GlassActionPill(label: String, filled: Boolean, modifier: Modifier =
         modifier = modifier
             .height(42.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (filled) Color.White else Color.White.copy(alpha = 0.10f))
-            .border(0.5.dp, Color.White.copy(alpha = if (filled) 0f else 0.14f), RoundedCornerShape(50))
+            .background(if (filled) BikiInk else BikiInk.copy(alpha = 0.10f))
+            .border(0.5.dp, BikiInk.copy(alpha = if (filled) 0f else 0.14f), RoundedCornerShape(50))
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp),
     ) {
-        Text(label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = if (filled) Color.Black else Color.White)
+        Text(label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = if (filled) BikiPaper else BikiInk)
     }
 }
 

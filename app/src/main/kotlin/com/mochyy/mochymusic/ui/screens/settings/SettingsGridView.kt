@@ -2,6 +2,12 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.bikiTint
+
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -86,9 +92,9 @@ import kotlin.math.sin
 
 internal val SettingsGridCardCornerRadius = 20.dp
 private val SettingsGridCardShape by squarable { RoundedCornerShape(SettingsGridCardCornerRadius) }
-private val SettingsGridCardColor = Color(0xFF171718)
-private val SettingsGridCardSelectedColor = Color(0xFF2B2B2F)
-private val SettingsSectionLabelColor = Color(0xFFAEAEB2)
+private val SettingsGridCardColor  get() = bikiNeutral(Color(0xFF171718), Color(0xFFE8E8E7))
+private val SettingsGridCardSelectedColor  get() = bikiNeutral(Color(0xFF2B2B2F), Color(0xFFD4D4D0))
+private val SettingsSectionLabelColor  get() = bikiNeutral(Color(0xFFAEAEB2), Color(0xFF51514D))
 private val SettingsCardHeight = 108.dp
 private val SettingsGridGap = 10.dp
 
@@ -274,6 +280,20 @@ internal fun LazyListScope.settingsGridItems(
                 artwork = { SecurityCardArtwork() },
             )
         }
+    }
+
+
+    // Theme: whole-app readymade looks, under App behaviour / Security & privacy
+    item(key = "grid_theme", contentType = "grid_theme") {
+        SettingsGridCard(
+            title = stringResource(R.string.settings_theme),
+            iconRes = R.drawable.theme_swatches,
+            selected = selected == ThemeSettingsRoute,
+            transformKey = if (enableExpandTransform) settingsCardTransformKey(ThemeSettingsRoute) else null,
+            onClick = { openFromGridCard(ThemeSettingsRoute) },
+            modifier = itemModifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = SettingsGridGap),
+            artwork = { ThemeCardArtwork() },
+        )
     }
 
     item(key = "grid_integrations", contentType = "grid_integrations") {
@@ -486,6 +506,15 @@ internal fun SettingsGridContent(
                     artwork = { SecurityCardArtwork() },
                 )
             }
+            SettingsGridCard(
+                title = stringResource(R.string.settings_theme),
+                iconRes = R.drawable.theme_swatches,
+                selected = selected == ThemeSettingsRoute,
+                transformKey = if (enableExpandTransform) settingsCardTransformKey(ThemeSettingsRoute) else null,
+                onClick = { openFromGridCard(ThemeSettingsRoute) },
+                modifier = Modifier.fillMaxWidth(),
+                artwork = { ThemeCardArtwork() },
+            )
         }
 
         // Integrations & module
@@ -607,7 +636,7 @@ private fun GridRecommendationsCard(
                         .fillMaxWidth()
                         .padding(horizontal = 18.dp)
                         .height(0.8.dp)
-                        .background(Color.White.copy(alpha = 0.08f)),
+                        .background(BikiInk.copy(alpha = 0.08f)),
                 )
             }
             Column(
@@ -622,7 +651,7 @@ private fun GridRecommendationsCard(
                 Icon(
                     painter = recommendation.icon(),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.height(7.dp))
@@ -632,7 +661,7 @@ private fun GridRecommendationsCard(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
                     lineHeight = 19.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -646,7 +675,7 @@ private fun GridRecommendationsCard(
                     fontWeight = FontWeight.Normal,
                     fontSize = 11.5.sp,
                     lineHeight = 14.sp,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -684,7 +713,7 @@ internal fun SettingsGridCard(
             .background(bgColor)
             .then(
                 if (selected) {
-                    Modifier.border(1.dp, Color.White.copy(alpha = 0.14f), SettingsGridCardShape)
+                    Modifier.border(1.dp, BikiInk.copy(alpha = 0.14f), SettingsGridCardShape)
                 } else {
                     Modifier
                 },
@@ -703,7 +732,7 @@ internal fun SettingsGridCard(
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(19.dp),
             )
             Spacer(modifier = Modifier.height(7.dp))
@@ -713,7 +742,7 @@ internal fun SettingsGridCard(
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.5.sp,
                 lineHeight = 18.sp,
-                color = Color.White.copy(alpha = 0.94f),
+                color = BikiInk.copy(alpha = 0.94f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -761,7 +790,7 @@ internal fun SettingsViewSwitcher(
             modifier = Modifier
                 .size(width = pillWidth, height = pillHeight)
                 .clip(pillShape)
-                .background(Color(0xFF232325)),
+                .background(bikiNeutral(Color(0xFF232325), Color(0xFFDCDCDA))),
         ) {
             // Sliding active pill indicator
             Box(
@@ -772,7 +801,7 @@ internal fun SettingsViewSwitcher(
                         translationX = slideFraction.value * size.width
                     }
                     .clip(thumbShape)
-                    .background(Color(0xFF3E3E42)),
+                    .background(bikiNeutral(Color(0xFF3E3E42), Color(0xFFC1C1BD))),
             )
 
             // Subtle vertical center divider matching the mockup
@@ -781,7 +810,7 @@ internal fun SettingsViewSwitcher(
                     .align(Alignment.Center)
                     .width(1.dp)
                     .height(16.dp)
-                    .background(Color.White.copy(alpha = 0.22f)),
+                    .background(BikiInk.copy(alpha = 0.22f)),
             )
 
             Row(modifier = Modifier.fillMaxSize()) {
@@ -806,7 +835,7 @@ internal fun SettingsViewSwitcher(
                     Icon(
                         imageVector = Icons.Rounded.GridView,
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = if (isGridView) 0.95f else 0.55f),
+                        tint = BikiInk.copy(alpha = if (isGridView) 0.95f else 0.55f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -832,7 +861,7 @@ internal fun SettingsViewSwitcher(
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.FormatListBulleted,
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = if (!isGridView) 0.95f else 0.55f),
+                        tint = BikiInk.copy(alpha = if (!isGridView) 0.95f else 0.55f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -849,7 +878,7 @@ private fun BoxScope.AudioLabCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val barColor = Color(0xFF42623B)
+                val barColor = bikiTint(Color(0xFF42623B))
                 val barW = 16.dp.toPx()
                 val corner = CornerRadius(barW / 2f, barW / 2f)
                 val gap = 22.dp.toPx()
@@ -890,8 +919,8 @@ private fun BoxScope.AudioQualityCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val accent = Color(0xFF334957)
-                val muted = Color(0xFF263540)
+                val accent = bikiTint(Color(0xFF334957))
+                val muted = bikiTint(Color(0xFF263540))
                 val barW = 7.dp.toPx()
                 val gap = 12.dp.toPx()
                 val corner = CornerRadius(barW / 2f, barW / 2f)
@@ -919,7 +948,7 @@ private fun BoxScope.PlaybackCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val color = Color(0xFF342E42)
+                val color = bikiTint(Color(0xFF342E42))
                 val w = size.width
                 val h = size.height
                 val p1 = Offset(w * 0.62f, h * 0.30f)
@@ -939,11 +968,11 @@ private fun BoxScope.CustomisationsCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val discColor = Color(0xFF23252C)
-                val topWashColor = Color(0xFF243B27)
-                val redDot = Color(0xFF7B4145)
-                val greenDot = Color(0xFF396C3B)
-                val blueDot = Color(0xFF34357A)
+                val discColor = bikiNeutral(Color(0xFF23252C), Color(0xFFDCDAD3))
+                val topWashColor = bikiTint(Color(0xFF243B27))
+                val redDot = bikiTint(Color(0xFF7B4145))
+                val greenDot = bikiTint(Color(0xFF396C3B))
+                val blueDot = bikiTint(Color(0xFF34357A))
                 val w = size.width
                 val h = size.height
                 val discCenter = Offset(w * 0.84f, h * 0.34f)
@@ -966,12 +995,87 @@ private fun BoxScope.CustomisationsCardArtwork() {
 }
 
 @Composable
+private fun BoxScope.ThemeCardArtwork() {
+    // Alvi-approved design: big fanned dark colour-swatch chips cropped by
+    // the card's right/top/bottom edges, charcoal chip with a hole in front.
+    Box(
+        modifier = Modifier
+            .matchParentSize()
+            .drawWithCache {
+                val chipColors = listOf(
+                    bikiTint(Color(0xFF2C3A52)), // slate blue (back)
+                    bikiTint(Color(0xFF3B2340)), // dark plum
+                    bikiTint(Color(0xFF54371C)), // dark amber
+                    bikiTint(Color(0xFF15525A)), // deep teal
+                    bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9)), // charcoal (front)
+                )
+                val chipW = 116.dp.toPx()
+                val chipH = 172.dp.toPx()
+                val corner = CornerRadius(14.dp.toPx(), 14.dp.toPx())
+                val edge = Stroke(width = 1.dp.toPx())
+                val edgeColor = BikiInk.copy(alpha = 0.10f)
+                val shadowColor = Color.Black.copy(alpha = 0.35f)
+                // front chip centre; each chip behind fans up-left from it
+                val frontCenter = Offset(size.width * 0.90f, size.height * 0.60f)
+                val fanStep = Offset(-27.dp.toPx(), -11.dp.toPx())
+                onDrawBehind {
+                    chipColors.forEachIndexed { index, color ->
+                        val depth = (chipColors.size - 1 - index).toFloat()
+                        val center = Offset(
+                            frontCenter.x + fanStep.x * depth,
+                            frontCenter.y + fanStep.y * depth,
+                        )
+                        val topLeft = Offset(center.x - chipW / 2f, center.y - chipH / 2f)
+                        rotate(degrees = 27f, pivot = center) {
+                            // soft drop shadow so overlapping chips separate
+                            drawRoundRect(
+                                color = shadowColor,
+                                topLeft = Offset(topLeft.x - 3.dp.toPx(), topLeft.y + 4.dp.toPx()),
+                                size = Size(chipW, chipH),
+                                cornerRadius = corner,
+                            )
+                            drawRoundRect(
+                                color = color,
+                                topLeft = topLeft,
+                                size = Size(chipW, chipH),
+                                cornerRadius = corner,
+                            )
+                            drawRoundRect(
+                                color = edgeColor,
+                                topLeft = topLeft,
+                                size = Size(chipW, chipH),
+                                cornerRadius = corner,
+                                style = edge,
+                            )
+                            if (index == chipColors.lastIndex) {
+                                // swatch hole near the front chip's lower end
+                                val holeCenter = Offset(center.x + 16.dp.toPx(), center.y + 50.dp.toPx())
+                                drawCircle(
+                                    color = SettingsGridCardColor,
+                                    radius = 11.dp.toPx(),
+                                    center = holeCenter,
+                                )
+                                drawCircle(
+                                    color = edgeColor,
+                                    radius = 11.dp.toPx(),
+                                    center = holeCenter,
+                                    style = edge,
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+    )
+}
+
+@Composable
 private fun BoxScope.NowPlayingCardArtwork() {
     Box(
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val color = Color(0xFF1A5056)
+                val color = bikiTint(Color(0xFF1A5056))
                 val boxSize = 84.dp.toPx()
                 val radius = CornerRadius(18.dp.toPx(), 18.dp.toPx())
                 val topLeft = Offset(size.width * 0.62f, -20.dp.toPx())
@@ -996,7 +1100,7 @@ private fun BoxScope.AppManagerCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val color = Color(0xFF1F5424)
+                val color = bikiTint(Color(0xFF1F5424))
                 val stroke = Stroke(width = 11.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 val w = size.width
                 val h = size.height
@@ -1021,7 +1125,7 @@ private fun BoxScope.AppBehaviourCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val color = Color(0xFF33394E)
+                val color = bikiTint(Color(0xFF33394E))
                 val center = Offset(size.width * 0.88f, size.height * 0.16f)
                 val outerR = 46.dp.toPx()
                 val innerR = 35.dp.toPx()
@@ -1059,7 +1163,7 @@ private fun BoxScope.SecurityCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val shieldColor = Color(0xFF5A3F21)
+                val shieldColor = bikiTint(Color(0xFF5A3F21))
                 val cx = size.width * 0.84f
                 val cy = size.height * 0.72f
                 val sw = 44.dp.toPx()
@@ -1120,7 +1224,7 @@ private fun BoxScope.IntegrationsCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val color = Color(0xFF414E34)
+                val color = bikiTint(Color(0xFF414E34))
                 val stroke = Stroke(width = 6.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 val cx = size.width * 0.78f
                 val cy = size.height * 0.25f
@@ -1152,7 +1256,7 @@ private fun BoxScope.ModuleManagerCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val color = Color(0xFF474952)
+                val color = bikiNeutral(Color(0xFF474952), Color(0xFFB8B6AD))
                 val cx = size.width * 0.74f
                 val cy = size.height * 0.26f
                 val r = 21.dp.toPx()
@@ -1222,9 +1326,9 @@ private fun BoxScope.DeviceIntegrationCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val frameFill = Color(0xFF1E1E21)
-                val frameBorder = Color(0xFF39393E)
-                val frontFill = Color(0xFF3D3D42)
+                val frameFill = bikiNeutral(Color(0xFF1E1E21), Color(0xFFE1E1DE))
+                val frameBorder = bikiNeutral(Color(0xFF39393E), Color(0xFFC6C6C1))
+                val frontFill = bikiNeutral(Color(0xFF3D3D42), Color(0xFFC2C2BD))
                 val w = size.width
                 val h = size.height
                 val radius = CornerRadius(14.dp.toPx(), 14.dp.toPx())
@@ -1254,8 +1358,8 @@ private fun BoxScope.StorageCardArtwork() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                val slabColor = Color(0xFF617188)
-                val topSlabColor = Color(0xFF56657A)
+                val slabColor = bikiTint(Color(0xFF617188))
+                val topSlabColor = bikiTint(Color(0xFF56657A))
                 val w = size.width
                 val h = size.height
                 val slabW = 104.dp.toPx()

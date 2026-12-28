@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.graphics.Bitmap
 import android.graphics.ComposeShader
 import android.graphics.LinearGradient
@@ -202,8 +205,8 @@ private val PanelGap = 28.dp
 private const val RecordBoxPerHeight = 1f / 1.406f
 
 // soft shade over the ambient backdrop so white text and icons stay crisp on bright covers
-private val EvenShade = Color.Black.copy(alpha = 0.18f)
-private val FullPanelShade = Color.Black.copy(alpha = 0.22f)
+private val EvenShade  get() = BikiPaper.copy(alpha = 0.18f)
+private val FullPanelShade  get() = BikiPaper.copy(alpha = 0.22f)
 private const val GlareShade = 0.26f
 
 // horizontal reflection mesh columns for the full-cover blurred mirror
@@ -484,8 +487,8 @@ internal fun FlagshipLandscape(
                         drawRect(
                             Brush.verticalGradient(
                                 0.5f to Color.Transparent,
-                                0.75f to Color.Black.copy(alpha = 0.45f),
-                                1f to Color.Black.copy(alpha = 0.85f),
+                                0.75f to BikiPaper.copy(alpha = 0.45f),
+                                1f to BikiPaper.copy(alpha = 0.85f),
                             ),
                         )
                     },
@@ -833,7 +836,7 @@ private fun BoxScope.LandscapeBackdrop(
                 }
                 val glareBrush = Brush.horizontalGradient(
                     0f to Color.Transparent,
-                    1f to Color.Black.copy(alpha = GlareShade),
+                    1f to BikiPaper.copy(alpha = GlareShade),
                     startX = from,
                     endX = cw,
                 )
@@ -1133,10 +1136,10 @@ private fun BoxScope.LandscapeCover(
                 val from = size.width * (1f - fadeShare)
                 val rightFade = Brush.horizontalGradient(
                     0f to Color.Transparent,
-                    0.25f to Color.Black.copy(alpha = 0.08f),
-                    0.55f to Color.Black.copy(alpha = 0.45f),
-                    0.82f to Color.Black.copy(alpha = 0.85f),
-                    1f to Color.Black,
+                    0.25f to BikiPaper.copy(alpha = 0.08f),
+                    0.55f to BikiPaper.copy(alpha = 0.45f),
+                    0.82f to BikiPaper.copy(alpha = 0.85f),
+                    1f to BikiPaper,
                     startX = from,
                     endX = size.width,
                 )
@@ -1144,9 +1147,9 @@ private fun BoxScope.LandscapeCover(
                     val top = size.height * start
                     top to Brush.verticalGradient(
                         0f to Color.Transparent,
-                        0.35f to Color.Black.copy(alpha = 0.15f),
-                        0.7f to Color.Black.copy(alpha = 0.6f),
-                        1f to Color.Black,
+                        0.35f to BikiPaper.copy(alpha = 0.15f),
+                        0.7f to BikiPaper.copy(alpha = 0.6f),
+                        1f to BikiPaper,
                         startY = top,
                         endY = size.height,
                     )
@@ -1174,21 +1177,21 @@ private fun BoxScope.LandscapeCover(
 // progressive horizontal blur across the cover-to-bg transition when blur is enabled, matching portrait's CoverFrost
 private val LandscapeFrostProgressiveMask = Brush.horizontalGradient(
     0f to Color.Transparent,
-    0.06f to Color.Black,
-    0.76f to Color.Black,
-    0.84f to Color.Black.copy(alpha = 0.72f),
-    0.92f to Color.Black.copy(alpha = 0.28f),
+    0.06f to BikiPaper,
+    0.76f to BikiPaper,
+    0.84f to BikiPaper.copy(alpha = 0.72f),
+    0.92f to BikiPaper.copy(alpha = 0.28f),
     1f to Color.Transparent,
 )
 
 private val LandscapeFrostFlatMask = Brush.horizontalGradient(
     *Array(9) { i ->
         val t = i / 8f
-        t * 0.52f to Color.Black.copy(alpha = t * t * (3f - 2f * t))
+        t * 0.52f to BikiPaper.copy(alpha = t * t * (3f - 2f * t))
     },
-    0.76f to Color.Black,
-    0.84f to Color.Black.copy(alpha = 0.72f),
-    0.92f to Color.Black.copy(alpha = 0.28f),
+    0.76f to BikiPaper,
+    0.84f to BikiPaper.copy(alpha = 0.72f),
+    0.92f to BikiPaper.copy(alpha = 0.28f),
     1f to Color.Transparent,
 )
 
@@ -1272,7 +1275,7 @@ private fun smoothCornerFadeBrush(
     verticalStart: Float,
     maxAlpha: Float,
     horizontalFadeStart: Float,
-    tint: Color = Color.Black,
+    tint: Color = BikiPaper,
 ): ShaderBrush {
     val steps = 8
     val hasPrefix = verticalStart > 0f
@@ -1388,7 +1391,7 @@ private fun TitleLines(title: String, artist: String, modifier: Modifier, compac
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = title,
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = if (compact) 17.sp else 22.sp,
@@ -1398,7 +1401,7 @@ private fun TitleLines(title: String, artist: String, modifier: Modifier, compac
         )
         Text(
             text = artist,
-            color = Color.White.copy(alpha = 0.72f),
+            color = BikiInk.copy(alpha = 0.72f),
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = if (compact) 13.sp else 15.sp,
@@ -1429,8 +1432,8 @@ private fun CoverButtons(
     ) {
         PressScaleActionButton(
             icon = if (liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
-            tint = Color.White,
-            containerColor = Color.White.copy(alpha = if (liked) 0.3f else 0.18f),
+            tint = BikiInk,
+            containerColor = BikiInk.copy(alpha = if (liked) 0.3f else 0.18f),
             size = ButtonSize,
             onClick = { likeBurst.likeFromButton(LikeSlot.PLAYER, liked, connection::toggleLike) },
             modifier = Modifier
@@ -1440,8 +1443,8 @@ private fun CoverButtons(
         )
         PressScaleActionButton(
             icon = R.drawable.expand_less,
-            tint = Color.White,
-            containerColor = Color.White.copy(alpha = 0.18f),
+            tint = BikiInk,
+            containerColor = BikiInk.copy(alpha = 0.18f),
             size = ButtonSize,
             onClick = onChevron,
             modifier = Modifier

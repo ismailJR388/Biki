@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
 
 import androidx.compose.foundation.background
@@ -373,7 +376,13 @@ private fun PlayerSheet(
     }
     // the Turntable is the flagship around a record player, whatever cover the flagship is set to
     val isTurntable = playerStyle == com.mochyy.mochymusic.constants.PlayerStyle.TURNTABLE
-    val shownCoverStyle = if (isTurntable) PlayerCoverStyle.TURNTABLE else coverStyle
+    // Biki Floating: the flagship around a floating cover card, whatever cover the flagship is set to
+    val isFloating = playerStyle == PlayerStyle.FLOATING
+    val shownCoverStyle = when {
+        isTurntable -> PlayerCoverStyle.TURNTABLE
+        isFloating -> PlayerCoverStyle.FLOATING
+        else -> coverStyle
+    }
     val controlsDrawShift = if (shownCoverStyle == PlayerCoverStyle.EDGE_TO_EDGE) ControlsDrawShift else 0.dp
     // the flagship: its own buttons and bottom bar, the cover frosting into moving colours
     val isFlagship = playerStyle == PlayerStyle.FLAGSHIP
@@ -915,7 +924,7 @@ private fun PlayerSheet(
                 // behind the player while it's shrunk into a card or a box, skipping draw when idle
                 .drawBehind {
                     val alpha = if (studio.engaged) 1f else menuReveal.floatValue
-                    if (alpha > 0.001f) drawRect(Color.Black, alpha = alpha)
+                    if (alpha > 0.001f) drawRect(BikiPaper, alpha = alpha)
                 }
         )
 
@@ -1140,7 +1149,7 @@ private fun PlayerSheet(
                     coverStyle = shownCoverStyle,
                     backgroundStyle = backgroundStyle,
                     ambient = if (isFlagship || backgroundStyle == PlayerBackgroundStyle.AMBIENT) ambient else null,
-                    pureBlack = pureBlack,
+                    pureBlack = pureBlack || isFloating,
                     editMode = studioEngaged,
                     sheetShowing = sheetShowingState.value,
                     interactive = remember(state) { { landscapeOpen && !studio.engaged } },
@@ -1159,7 +1168,7 @@ private fun PlayerSheet(
                     studioAnchors = if (playerStyle.hasFullEditor) studioAnchors else null,
                     studioPieces = if (playerStyle.hasFullEditor) studioPieces else null,
                     transport = { transportModifier ->
-                        if (isFlagship) {
+                        if (isFlagship || isFloating) {
                             FlagshipTransportRow(
                                 layout = transportLayout,
                                 queueOpen = showQueueState.value,
@@ -1171,7 +1180,7 @@ private fun PlayerSheet(
                         }
                     },
                     compactTransport = { transportModifier ->
-                        if (isFlagship) {
+                        if (isFlagship || isFloating) {
                             FlagshipTransportRow(
                                 layout = transportLayout,
                                 queueOpen = showQueueState.value,
@@ -1524,8 +1533,8 @@ private fun PlayerSheet(
                         ) {
                             PressScaleActionButton(
                                 icon = R.drawable.expand_less,
-                                tint = Color.White.copy(alpha = 0.90f),
-                                containerColor = Color.White.copy(alpha = 0.15f),
+                                tint = BikiInk.copy(alpha = 0.90f),
+                                containerColor = BikiInk.copy(alpha = 0.15f),
                                 onClick = { showExpandMenu = !showExpandMenu },
                                 hasShadow = false,
                                 modifier = Modifier
@@ -1563,8 +1572,8 @@ private fun PlayerSheet(
                                         } else {
                                             lyricsSideAction.icon
                                         },
-                                        tint = if (lyricsSideActive) Color.White else Color.White.copy(alpha = 0.85f),
-                                        containerColor = if (lyricsSideActive) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.15f),
+                                        tint = if (lyricsSideActive) BikiInk else BikiInk.copy(alpha = 0.85f),
+                                        containerColor = if (lyricsSideActive) BikiInk.copy(alpha = 0.30f) else BikiInk.copy(alpha = 0.15f),
                                         onClick = {
                                             if (lyricsSideIsLike) {
                                                 val currentLiked = trackInfoState.value.liked
@@ -1601,8 +1610,8 @@ private fun PlayerSheet(
                                     val shuffleOn = transportStateHolder.value.shuffleModeEnabled
                                     PressScaleActionButton(
                                         icon = R.drawable.shuffle,
-                                        tint = if (shuffleOn) Color.White else Color.White.copy(alpha = 0.85f),
-                                        containerColor = if (shuffleOn) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.15f),
+                                        tint = if (shuffleOn) BikiInk else BikiInk.copy(alpha = 0.85f),
+                                        containerColor = if (shuffleOn) BikiInk.copy(alpha = 0.32f) else BikiInk.copy(alpha = 0.15f),
                                         onClick = {
                                             playerHaptics.play(if (shuffleOn) com.mochyy.mochymusic.ui.component.HapticCue.TOGGLE_OFF else com.mochyy.mochymusic.ui.component.HapticCue.TOGGLE_ON)
                                             playerConnection.toggleShuffle()
@@ -1623,8 +1632,8 @@ private fun PlayerSheet(
                                 ) {
                                     PressScaleActionButton(
                                         icon = R.drawable.all_inclusive,
-                                        tint = if (infiniteQueue) Color.White else Color.White.copy(alpha = 0.85f),
-                                        containerColor = if (infiniteQueue) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.15f),
+                                        tint = if (infiniteQueue) BikiInk else BikiInk.copy(alpha = 0.85f),
+                                        containerColor = if (infiniteQueue) BikiInk.copy(alpha = 0.32f) else BikiInk.copy(alpha = 0.15f),
                                         onClick = { playerConnection.setInfiniteQueueEnabled(!infiniteQueue) },
                                         hasShadow = false,
                                         modifier = Modifier.graphicsLayer {
@@ -1681,7 +1690,7 @@ private fun PlayerSheet(
                     .studioAnchor(studioAnchors) { it.transport }
                     .studioTransportLayer(studioParts)
                     .studioPiece(studioPieces, StudioPieces.TRANSPORT)
-                if (isFlagship) {
+                if (isFlagship || isFloating) {
                     // the queue flag flips as its page opens; read here it recomposes the row alone
                     com.mochyy.mochymusic.ui.utils.OwnScope {
                     FlagshipTransportRow(
