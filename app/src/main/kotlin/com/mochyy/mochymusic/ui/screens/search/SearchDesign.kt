@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.search
 
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
@@ -624,7 +626,7 @@ fun MoodTile(
     Box(
         modifier = modifier
             .height(76.dp)
-            .com.mochyy.mochymusic.ui.theme.bikiCardEffect(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(14.dp)))
+            .bikiCardEffect(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(14.dp)))
             .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(14.dp)))
             .background(brush = tileBrush)
             .clickable(onClick = onClick),
@@ -1091,7 +1093,7 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
 fun Modifier.searchCardBorder(radius: Dp = 16.dp): Modifier =
     if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.pop ||
         com.mochyy.mochymusic.ui.theme.BikiPaletteState.material)
-        this.com.mochyy.mochymusic.ui.theme.bikiCardEffect(RoundedCornerShape(radius))
+        this.bikiCardEffect(RoundedCornerShape(radius))
     else this.border(
     width = androidx.compose.ui.unit.Dp.Hairline,
     color = BikiInk.copy(alpha = 0.05f),

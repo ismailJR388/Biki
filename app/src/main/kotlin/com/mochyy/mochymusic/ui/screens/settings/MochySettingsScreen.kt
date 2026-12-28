@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
@@ -206,7 +208,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
         modifier = Modifier
             .fillMaxSize()
             .background(if (customBg) Color.Transparent else BikiPaper)
-            .com.mochyy.mochymusic.ui.theme.bikiPageDots(),
+            .bikiPageDots(),
     ) {
         Box(
             modifier = Modifier

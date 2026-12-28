@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 
@@ -709,7 +711,7 @@ private fun BoxWithConstraintsScope.PopupSheetFrame(
                 drawRect(surfaceColor())
             }
             .then(if (sheetStroke != null) Modifier.border(sheetStroke, sheetStrokeColor, shape) else Modifier)
-            .com.mochyy.mochymusic.ui.theme.bikiCardEffect(shape)
+            .bikiCardEffect(shape)
             // the whole sheet is a touch target, or a tap on an empty patch fell through to the backdrop or the sheet behind and closed something
             .pointerInput(Unit) {}
             .then(if (isFront) Modifier else Modifier.clearAndSetSemantics {})

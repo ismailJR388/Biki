@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
@@ -559,7 +561,7 @@ fun MenuSheetSurface(
                     drawRect(surfaceColor())
                 }
                 .then(if (sheetStroke != null) Modifier.border(sheetStroke, sheetStrokeColor, sheetShape) else Modifier)
-                .com.mochyy.mochymusic.ui.theme.bikiCardEffect(sheetShape)
+                .bikiCardEffect(sheetShape)
         ) {
             val dragHandle = Modifier.draggable(
                 state = rememberDraggableState { delta ->
