@@ -1052,14 +1052,14 @@ private fun HeroMedia(
                     }
                 }
             }
-            if (isTvLayout()) TvHeroArt(item, art) else art(Modifier.fillMaxSize().heroCoverOpacityFade())
+            if (isTvLayout()) TvHeroArt(item, art) else art(Modifier.fillMaxSize())
         }
 
         // on a tv the words sit on the wash beside the cover, and a band there would only blur the cover's lower half
         if (edgeBlur && !isTvLayout()) {
             HeroBlurBand(mediaLayer, atTop = true, heightFraction = 0.46f, radius = 22f)
-            // no bottom blur band: it read as an extra dark gradient band;
-            // the cover itself fades to zero opacity instead (biki17)
+            // no bottom blur band (extra dark band); duplicate background
+            // layer gradient in HeroScrims instead (biki18)
         }
     }
 }
@@ -1146,19 +1146,21 @@ private fun BoxScope.HeroBlurBand(
     }
 }
 
-// the figma dim and the top and bottom gradients folded into one gradient, so it's one pass over the hero instead of three under every video frame
+// Biki(18): duplicate background layer over background+cover, gradiented.
+// Cover itself stays fully opaque (no opacity fade). Top black gradient
+// kept; from the same position the old cover fade started (50%) a second
+// copy of the home background plate fades in over the cover, reaching
+// fully opaque background colour at the bottom edge. No extra black band:
+// the layer colour is the page background itself (BikiPaper per theme).
+// Shared by single-song, Summon (SpeedDial) and Rewrap pages via HeroScrims.
 @Composable
 internal fun BoxScope.HeroScrims() {
     Box(
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
-                // Biki(17): top-side black gradient only (original stops).
-                // No gradient overlay across the middle or bottom at all:
-                // the cover image itself fades in opacity to zero at its
-                // lower edge into the home background (heroCoverOpacityFade).
                 val topEnd = 0.463f
-                val scrim = Brush.verticalGradient(
+                val top = Brush.verticalGradient(
                     0f to heroScrimBlack(0.86f),
                     0.475f * topEnd to heroScrimBlack(0.59f),
                     topEnd to heroScrimBlack(0f),
@@ -1166,35 +1168,24 @@ internal fun BoxScope.HeroScrims() {
                     startY = 0f,
                     endY = size.height,
                 )
-                onDrawBehind { drawRect(scrim) }
+                val backgroundLayer = Brush.verticalGradient(
+                    0f to BikiPaper.copy(alpha = 0f),
+                    0.5f to BikiPaper.copy(alpha = 0f),
+                    0.65f to BikiPaper.copy(alpha = 0.15f),
+                    0.78f to BikiPaper.copy(alpha = 0.45f),
+                    0.88f to BikiPaper.copy(alpha = 0.72f),
+                    0.95f to BikiPaper.copy(alpha = 0.9f),
+                    1f to BikiPaper.copy(alpha = 1f),
+                    startY = 0f,
+                    endY = size.height,
+                )
+                onDrawBehind {
+                    drawRect(backgroundLayer)
+                    drawRect(top)
+                }
             }
     )
 }
-
-// Biki(17): opacity gradient on the cover itself - fully opaque through
-// the upper half, then alpha eases down to exactly zero at the bottom
-// edge, so the home background plate shows through with no extra black
-// (or any colour) gradient band painted over the picture.
-private fun Modifier.heroCoverOpacityFade(): Modifier =
-    this
-        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        .drawWithContent {
-            drawContent()
-            drawRect(
-                brush = Brush.verticalGradient(
-                    0f to Color.Black,
-                    0.5f to Color.Black,
-                    0.65f to Color.Black.copy(alpha = 0.85f),
-                    0.78f to Color.Black.copy(alpha = 0.55f),
-                    0.88f to Color.Black.copy(alpha = 0.28f),
-                    0.95f to Color.Black.copy(alpha = 0.1f),
-                    1f to Color.Transparent,
-                    startY = 0f,
-                    endY = size.height,
-                ),
-                blendMode = BlendMode.DstIn,
-            )
-        }
 
 private const val HeroDim = 0.36f
 
@@ -1523,6 +1514,16 @@ private const val IdleWakeMillis = 28L
 private const val TopShadeEnd = 0.44f
 private const val BottomShadeStart = 0.56f
 
+// Biki(18) duplicate-background-layer alpha, same stops as HeroScrims
+private fun heroBackgroundLayerAlpha(y: Float): Float = when {
+    y <= 0.5f -> 0f
+    y <= 0.65f -> 0.15f * (y - 0.5f) / 0.15f
+    y <= 0.78f -> 0.15f + 0.3f * (y - 0.65f) / 0.13f
+    y <= 0.88f -> 0.45f + 0.27f * (y - 0.78f) / 0.1f
+    y <= 0.95f -> 0.72f + 0.18f * (y - 0.88f) / 0.07f
+    else -> 0.9f + 0.1f * ((y - 0.95f) / 0.05f).coerceIn(0f, 1f)
+}
+
 private val WashStops = floatArrayOf(0f, 0.5f, 1f)
 private val WanderStops = floatArrayOf(0f, 0.5f, 1f)
 private val GlowStops = floatArrayOf(0f, 0.45f, 1f)
@@ -1600,8 +1601,8 @@ private fun easedShade(height: Float, alphaAt: (Float) -> Float): android.graphi
     val steps = 24
     val positions = FloatArray(steps + 1) { it / steps.toFloat() }
     // Light: white shade (top blur-like, bottom matching the white page), never black
-    val v = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) 250 else 0
-    val colors = IntArray(steps + 1) { android.graphics.Color.argb((alphaAt(positions[it]) * 255f).roundToInt(), v, v, v) }
+    val base = BikiPaper
+    val colors = IntArray(steps + 1) { android.graphics.Color.argb((alphaAt(positions[it]) * 255f).roundToInt(), (base.red * 255f).roundToInt(), (base.green * 255f).roundToInt(), (base.blue * 255f).roundToInt()) }
     return android.graphics.LinearGradient(0f, 0f, 0f, height, colors, positions, Shader.TileMode.CLAMP)
 }
 
@@ -2105,13 +2106,13 @@ private fun GachaPage(
                         val h = size.height
                         val shadePaint = android.graphics.Paint().apply { isDither = true }
                         val top = easedShade(h) { y -> 0.85f * (1f - smoothstep(0f, TopShadeEnd, y)).let { it * it } }
-                        val bottom = easedShade(h) { y -> smoothstep(BottomShadeStart, 1f, y) }
+                        val bottom = easedShade(h) { y -> heroBackgroundLayerAlpha(y) }
                         onDrawBehind {
                             drawIntoCanvas { canvas ->
                                 shadePaint.shader = top
                                 canvas.nativeCanvas.drawRect(0f, 0f, size.width, h * TopShadeEnd, shadePaint)
                                 shadePaint.shader = bottom
-                                canvas.nativeCanvas.drawRect(0f, h * BottomShadeStart, size.width, h, shadePaint)
+                                canvas.nativeCanvas.drawRect(0f, h * 0.5f, size.width, h, shadePaint)
                             }
                         }
                     }
