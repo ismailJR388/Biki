@@ -14,4 +14,8 @@
     <string name="theme_classic_desc">The look you have now</string>
     <string name="theme_fluid_motion">Fluid motion</string>
     <string name="theme_fluid_motion_desc">Liquid glass dock and cards</string>
+    <string name="theme_material">Material 3 Expressive</string>
+    <string name="theme_material_desc">Bold shapes and tonal colour.</string>
+    <string name="theme_pop">Pop</string>
+    <string name="theme_pop_desc">Sticker cards, thick borders, hard shadows.</string>
 </resources>

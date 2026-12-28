@@ -159,8 +159,65 @@ val FluidBikiTheme = BikiThemeTokens(
     line = Color(0x24FFFFFF),
 )
 
+
+/** Material 3 Expressive: Claude design — violet on #15121B, tonal #37333D
+ * surfaces, #D0BCFF primary, #513E7F container. Palette picks re-tint it. */
+val MaterialBikiTheme = BikiThemeTokens(
+    id = "material",
+    nameRes = R.string.theme_material,
+    descriptionRes = R.string.theme_material_desc,
+    dark = true,
+    colorScheme = darkColorScheme(
+        primary = Color(0xFFD0BCFF), onPrimary = Color(0xFF14003B),
+        primaryContainer = Color(0xFF513E7F), onPrimaryContainer = Color(0xFFE7E0ED),
+        secondary = Color(0xFFA078FF), onSecondary = Color(0xFF14003B),
+        secondaryContainer = Color(0xFF37333D), onSecondaryContainer = Color(0xFFE7E0ED),
+        background = Color(0xFF15121B), onBackground = Color(0xFFE7E0ED),
+        surface = Color(0xFF15121B), onSurface = Color(0xFFE7E0ED),
+        surfaceVariant = Color(0xFF37333D), onSurfaceVariant = Color(0xFFCBC3D7),
+        surfaceTint = Color(0xFF15121B), outline = Color(0xFFCBC3D7),
+        surfaceContainerLowest = Color(0xFF15121B), surfaceContainerLow = Color(0xFF211D29),
+        surfaceContainer = Color(0xFF37333D), surfaceContainerHigh = Color(0xFF513E7F),
+        surfaceContainerHighest = Color(0xFF513E7F),
+        inverseSurface = Color(0xFFE7E0ED), inverseOnSurface = Color(0xFF14003B),
+        scrim = Color.Black,
+    ),
+    background = Color(0xFF15121B), surface = Color(0xFF15121B),
+    card = Color(0xFF37333D), ink = Color(0xFFE7E0ED),
+    muted = Color(0xFFCBC3D7), accent = Color(0xFFD0BCFF),
+    line = Color(0xFFCBC3D7),
+)
+
+/** Pop: Claude design — Lemon #FFD23F page, white sticker cards, #111111
+ * thick borders and hard shadows, #FF7A59 accent. Palette picks re-colour it. */
+val PopBikiTheme = BikiThemeTokens(
+    id = "pop",
+    nameRes = R.string.theme_pop,
+    descriptionRes = R.string.theme_pop_desc,
+    dark = false,
+    colorScheme = lightColorScheme(
+        primary = Color(0xFFFF7A59), onPrimary = Color(0xFF111111),
+        primaryContainer = Color(0xFFFFD23F), onPrimaryContainer = Color(0xFF111111),
+        secondary = Color(0xFF111111), onSecondary = Color.White,
+        secondaryContainer = Color.White, onSecondaryContainer = Color(0xFF111111),
+        background = Color(0xFFFFD23F), onBackground = Color(0xFF111111),
+        surface = Color(0xFFFFD23F), onSurface = Color(0xFF111111),
+        surfaceVariant = Color.White, onSurfaceVariant = Color(0xFF3D3D3D),
+        surfaceTint = Color(0xFFFFD23F), outline = Color(0xFF111111),
+        surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White,
+        surfaceContainer = Color.White, surfaceContainerHigh = Color.White,
+        surfaceContainerHighest = Color.White,
+        inverseSurface = Color(0xFF111111), inverseOnSurface = Color.White,
+        scrim = Color.Black,
+    ),
+    background = Color(0xFFFFD23F), surface = Color(0xFFFFD23F),
+    card = Color.White, ink = Color(0xFF111111),
+    muted = Color(0xFF3D3D3D), accent = Color(0xFFFF7A59),
+    line = Color(0xFF111111),
+)
+
 /** Readymade themes shown in Settings > Theme, in display order. */
-val BikiThemes: List<BikiThemeTokens> = listOf(DefaultBikiTheme, LightBikiTheme, FluidBikiTheme)
+val BikiThemes: List<BikiThemeTokens> = listOf(DefaultBikiTheme, LightBikiTheme, FluidBikiTheme, MaterialBikiTheme, PopBikiTheme)
 
 fun bikiThemeById(id: String?): BikiThemeTokens =
     BikiThemes.firstOrNull { it.id == id } ?: DefaultBikiTheme
