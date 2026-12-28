@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.core.animateFloatAsState
@@ -86,7 +88,7 @@ fun PopupSheetState.showLinkResolversSheet(initial: List<ResolverConfig>, onChan
         SheetTitle(stringResource(R.string.link_resolvers_sheet_title))
         Text(
             stringResource(R.string.link_resolvers_sheet_hint),
-            color = Color.White.copy(alpha = 0.6f),
+            color = BikiInk.copy(alpha = 0.6f),
             fontSize = 14.sp,
             modifier = Modifier.padding(top = 4.dp),
         )
@@ -98,7 +100,7 @@ fun PopupSheetState.showLinkResolversSheet(initial: List<ResolverConfig>, onChan
         }
         Text(
             stringResource(R.string.link_resolvers_self_host),
-            color = Color.White.copy(alpha = 0.7f),
+            color = BikiInk.copy(alpha = 0.7f),
             fontSize = 14.sp,
             modifier = Modifier
                 .fillMaxWidth()
@@ -188,14 +190,14 @@ private fun ReorderableCollectionItemScope.ResolverRow(
                 scaleY = 1f + 0.02f * lift.value
             }
             .clip(RoundedCornerShape(18.dp))
-            .background(if (isDragging) lerp(MenuRowSurface, Color.White, 0.1f) else MenuRowSurface)
+            .background(if (isDragging) lerp(MenuRowSurface, BikiInk, 0.1f) else MenuRowSurface)
             .longPressDraggableHandle(onDragStarted = { onPickUp() }, onDragStopped = { onDrop() })
             .padding(start = 18.dp, top = 6.dp, bottom = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 config.name,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -212,7 +214,7 @@ private fun ReorderableCollectionItemScope.ResolverRow(
                 Icon(
                     painter = painterResource(R.drawable.queue_drag_handle),
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = if (isDragging) 0.9f else 0.5f),
+                    tint = BikiInk.copy(alpha = if (isDragging) 0.9f else 0.5f),
                     modifier = Modifier.size(24.dp),
                 )
             }
@@ -220,7 +222,7 @@ private fun ReorderableCollectionItemScope.ResolverRow(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(end = 18.dp)) {
             Text(
                 address,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -247,7 +249,7 @@ private fun RowAction(text: String, enabled: Boolean = true, onClick: () -> Unit
             .clickable(enabled = enabled, onClick = onClick)
             .padding(start = 14.dp),
     ) {
-        Text(text, color = Color.White.copy(alpha = if (enabled) 0.9f else 0.5f), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(text, color = BikiInk.copy(alpha = if (enabled) 0.9f else 0.5f), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -262,6 +264,6 @@ private fun ActionRow(text: String, modifier: Modifier, onClick: () -> Unit) {
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp),
     ) {
-        Text(text, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Text(text, color = BikiInk, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -62,16 +65,16 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 internal val StatsAccent = Color(0xFF88FF76)
-internal val StatsInk = Color.White
-internal val StatsInkSecondary = Color(0xFFB8B8B8)
-internal val StatsInkMuted = Color(0xFF7A7A7A)
-private val Grid = Color(0xFF242424)
-private val BarRest = Color(0xFF3A3A3A)
-private val TooltipBg = Color(0xFF2C2C2C)
+internal val StatsInk  get() = BikiInk
+internal val StatsInkSecondary  get() = bikiNeutral(Color(0xFFB8B8B8), Color(0xFF474747))
+internal val StatsInkMuted  get() = bikiNeutral(Color(0xFF7A7A7A), Color(0xFF858585))
+private val Grid  get() = bikiNeutral(Color(0xFF242424), Color(0xFFDBDBDB))
+private val BarRest  get() = bikiNeutral(Color(0xFF3A3A3A), Color(0xFFC5C5C5))
+private val TooltipBg  get() = bikiNeutral(Color(0xFF2C2C2C), Color(0xFFD3D3D3))
 
 /** Categorical order for genres on the dark card (validated: CVD ΔE ≥ 8.4, normal ≥ 19.3 adjacent). */
 internal val GenreColors = listOf(Color(0xFF3987E5), Color(0xFFD95926), Color(0xFF199E70), Color(0xFFC98500), Color(0xFFD55181))
-internal val GenreOther = Color(0xFF5A5A5A)
+internal val GenreOther  get() = bikiNeutral(Color(0xFF5A5A5A), Color(0xFFA5A5A5))
 
 private val AxisStyleCache = com.mochyy.mochymusic.ui.theme.globalTextStyle(
     TextStyle(fontSize = 11.sp, color = StatsInkMuted),
@@ -159,7 +162,7 @@ internal fun ListeningLine(
         if (shown in values.indices && grow.value > 0.98f) {
             val p = pt(shown)
             if (touched >= 0) drawLine(StatsInkMuted, Offset(p.x, top), Offset(p.x, bottom), strokeWidth = 1.dp.toPx())
-            drawCircle(Color(0xFF0F0F0F), radius = 6.dp.toPx(), center = p)
+            drawCircle(bikiNeutral(Color(0xFF0F0F0F), Color(0xFFF0F0F0)), radius = 6.dp.toPx(), center = p)
             drawCircle(StatsAccent, radius = 4.dp.toPx(), center = p)
             drawTooltip(measurer, "${nameOf(shown)} · ${shortDuration(values[shown])}", p)
         }
@@ -263,8 +266,8 @@ internal fun RankList(
                         model = row.image?.resize(160, 160),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        placeholder = ColorPainter(Color(0xFF2A2A2A)),
-                        error = ColorPainter(Color(0xFF2A2A2A)),
+                        placeholder = ColorPainter(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))),
+                        error = ColorPainter(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5))),
                         modifier = Modifier
                             .size(40.dp)
                             .clip(if (circle) CircleShape else RoundedCornerShape(8.dp)),

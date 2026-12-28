@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
@@ -175,7 +178,7 @@ private fun ImportPromoBanner(onClick: () -> Unit, onDismiss: (() -> Unit)? = nu
                     .padding(10.dp)
                     .size(28.dp)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.55f))
+                    .background(BikiPaper.copy(alpha = 0.55f))
                     .clickable(role = Role.Button, onClick = onDismiss),
             ) {
                 Icon(
@@ -253,10 +256,10 @@ private fun ImportProgressBanner(progress: ImportProgress, onClick: () -> Unit) 
                 .fillMaxWidth()
                 .height(8.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(Color.White.copy(alpha = 0.14f))
+                .background(BikiInk.copy(alpha = 0.14f))
                 .drawBehind {
                     drawRoundRect(
-                        color = Color.White,
+                        color = BikiInk,
                         size = Size(size.width * fraction.value.coerceAtLeast(0.02f), size.height),
                         cornerRadius = CornerRadius(size.height / 2f),
                     )

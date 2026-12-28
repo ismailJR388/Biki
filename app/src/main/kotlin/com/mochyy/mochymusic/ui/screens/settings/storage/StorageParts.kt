@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.storage
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -63,13 +66,13 @@ import kotlin.math.roundToInt
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
-internal val StorageCard = Color(0xFF1C1C1E)
-internal val StorageTrack = Color(0xFF3A3A3C)
-internal val StorageMuted = Color(0xFF8E8E93)
+internal val StorageCard  get() = bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1))
+internal val StorageTrack  get() = bikiNeutral(Color(0xFF3A3A3C), Color(0xFFC5C5C3))
+internal val StorageMuted  get() = bikiNeutral(Color(0xFF8E8E93), Color(0xFF71716C))
 internal val StorageDanger = Color(0xFFF07A70)
 
 internal val MochyGreen = Color(0xFF86EF7F)
-internal val OthersGrey = Color(0xFF6E6E73)
+internal val OthersGrey  get() = bikiNeutral(Color(0xFF6E6E73), Color(0xFF91918C))
 internal val CacheOrange = Color(0xFFF5B26B)
 internal val DatabaseRed = Color(0xFFEE6E5E)
 internal val CoversYellow = Color(0xFFE9D86A)
@@ -82,7 +85,7 @@ private val SliderHeight = 32.dp
 internal fun storageText(
     size: Float,
     weight: FontWeight = FontWeight.Bold,
-    color: Color = Color.White,
+    color: Color = BikiInk,
     tracking: Float = -0.5f,
 ) = TextStyle(fontFamily = InterFontFamily, fontWeight = weight, fontSize = size.sp, letterSpacing = tracking.sp, color = color)
 
@@ -241,11 +244,11 @@ internal fun StepSlider(
                 val fill = pillPx + fraction * (size.width - pillPx)
                 val gripX = fill - pillPx / 2f
                 drawRoundRect(StorageTrack, Offset(0f, top), Size(size.width, height), round)
-                drawRoundRect(Color.White, Offset(0f, top), Size(fill, height), round)
+                drawRoundRect(BikiInk, Offset(0f, top), Size(fill, height), round)
                 // dots on the empty part only, so the stops read without cluttering the fill
                 for (i in steps.indices) {
                     val x = pillPx / 2f + i / last * (size.width - pillPx)
-                    if (x > gripX + pillPx * 0.5f) drawCircle(Color.White.copy(alpha = 0.35f), radius = 2.dp.toPx(), center = Offset(x, centerY))
+                    if (x > gripX + pillPx * 0.5f) drawCircle(BikiInk.copy(alpha = 0.35f), radius = 2.dp.toPx(), center = Offset(x, centerY))
                 }
                 val gripWidth = 3.dp.toPx()
                 val gripHeight = height * 0.42f
@@ -285,7 +288,7 @@ internal fun StorageActionButton(
     ) {
         Text(
             label,
-            style = storageText(15f, FontWeight.SemiBold, if (danger) StorageDanger else Color.White, -0.4f),
+            style = storageText(15f, FontWeight.SemiBold, if (danger) StorageDanger else BikiInk, -0.4f),
             textAlign = TextAlign.Center,
         )
         if (detail != null) {

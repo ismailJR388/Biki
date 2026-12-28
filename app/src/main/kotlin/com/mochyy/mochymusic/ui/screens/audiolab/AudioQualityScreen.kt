@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.net.ConnectivityManager
 import androidx.compose.animation.animateColorAsState
@@ -79,7 +83,7 @@ import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.AppManagerViewModel
 import com.mochyy.mochymusic.viewmodels.ModulesViewModel
 
-private val PlusButtonBg = Color(0xFF232327)
+private val PlusButtonBg  get() = bikiNeutral(Color(0xFF232327), Color(0xFFDCDCD8))
 
 @Composable
 fun AudioQualityScreen(
@@ -317,7 +321,7 @@ private fun ProviderOrderSection(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = Color.White,
+                    color = BikiInk,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
@@ -340,7 +344,7 @@ private fun ProviderOrderSection(
                 Icon(
                     painter = painterResource(R.drawable.add),
                     contentDescription = stringResource(R.string.aq_add_provider),
-                    tint = Color.White.copy(alpha = 0.90f),
+                    tint = BikiInk.copy(alpha = 0.90f),
                     modifier = Modifier.size(18.dp),
                 )
             }
@@ -371,7 +375,7 @@ internal fun providerLogo(id: String): Int? = when (id) {
 @Composable
 internal fun ProviderLogo(logo: Int?, size: Int, name: String? = null) {
     Box(
-        modifier = Modifier.size(size.dp).clip(RoundedCornerShape((size * 0.26f).dp)).background(Color(0xFFD9D9D9)),
+        modifier = Modifier.size(size.dp).clip(RoundedCornerShape((size * 0.26f).dp)).background(bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))),
         contentAlignment = Alignment.Center,
     ) {
         if (logo != null) {
@@ -387,7 +391,7 @@ internal fun ProviderLogo(logo: Int?, size: Int, name: String? = null) {
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = (size * 0.44f).sp,
-                color = Color.Black.copy(alpha = 0.7f),
+                color = BikiPaper.copy(alpha = 0.7f),
             )
         }
     }
@@ -395,7 +399,7 @@ internal fun ProviderLogo(logo: Int?, size: Int, name: String? = null) {
 
 @Composable
 internal fun QualityRow(title: String, description: String, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val bg by animateColorAsState(if (selected) Color(0xFF2A2A2E) else Color(0xFF111113), tween(200), label = "row")
+    val bg by animateColorAsState(if (selected) bikiNeutral(Color(0xFF2A2A2E), Color(0xFFD5D5D1)) else bikiNeutral(Color(0xFF111113), Color(0xFFEEEEEC)), tween(200), label = "row")
     val alpha by animateFloatAsState(if (enabled) 1f else 0.35f, tween(250), label = "enabled")
     val check by animateFloatAsState(if (selected) 1f else 0f, spring(dampingRatio = 0.5f, stiffness = 500f), label = "check")
     Row(
@@ -409,7 +413,7 @@ internal fun QualityRow(title: String, description: String, selected: Boolean, e
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
+            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = BikiInk)
             Text(description, fontFamily = InterFontFamily, fontSize = 11.sp, lineHeight = 14.sp, color = LabColors.Secondary)
         }
         Spacer(Modifier.width(10.dp))
@@ -417,7 +421,7 @@ internal fun QualityRow(title: String, description: String, selected: Boolean, e
             modifier = Modifier.size(22.dp).graphicsLayer { scaleX = check; scaleY = check; this.alpha = check },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(painterResource(R.drawable.check), null, tint = Color.White, modifier = Modifier.size(20.dp))
+            Icon(painterResource(R.drawable.check), null, tint = BikiInk, modifier = Modifier.size(20.dp))
         }
     }
 }

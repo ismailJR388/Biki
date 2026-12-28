@@ -83,6 +83,7 @@
     <string name="final_playlist_style_flow">Flow</string>
     <string name="final_playlist_style_minimal">Minimal</string>
     <string name="final_player_style_flagship">Flagship</string>
+    <string name="final_player_style_floating">Biki Floating</string>
     <string name="final_player_style_ipod">iPod</string>
     <string name="final_player_style_poster">Poster</string>
     <string name="final_player_style_timeline">Timeline</string>

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -99,7 +101,7 @@ fun ProxySettingsScreen(navController: NavController) {
         Text(
             text = stringResource(R.string.proxy_intro),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White.copy(alpha = 0.6f),
+            color = BikiInk.copy(alpha = 0.6f),
             modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 14.dp),
         )
 

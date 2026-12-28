@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -64,7 +68,7 @@ private val BannerShape = RoundedCornerShape(24.dp)
 private val CoverCardShape = RoundedCornerShape(14.dp)
 private val FallbackColorA = Color(0xFF537B8C)
 private val FallbackColorB = Color(0xFF2E4F5E)
-private val BackCoverBlank = Color(0xFFE5E3E1)
+private val BackCoverBlank  get() = bikiNeutral(Color(0xFFE5E3E1), Color(0xFF1A1C1E))
 private val FrontCoverBlank = Color(0xFFD5B9B9)
 
 // compact rewrap pill banner with 2-color animated sharp wavey gradient and peeking tilted covers
@@ -125,10 +129,10 @@ fun RewrapPillBanner(
                     val h = size.height
                     val t = time.value
 
-                    val deepA = lerp(colorA, Color.Black, 0.18f)
-                    val deepB = lerp(colorB, Color.Black, 0.24f)
-                    val brightA = lerp(colorA, Color.White, 0.14f)
-                    val brightB = lerp(colorB, Color.White, 0.10f)
+                    val deepA = lerp(colorA, BikiPaper, 0.18f)
+                    val deepB = lerp(colorB, BikiPaper, 0.24f)
+                    val brightA = lerp(colorA, BikiInk, 0.14f)
+                    val brightB = lerp(colorB, BikiInk, 0.10f)
 
                     // crisp diagonal base gradient between both cover tones
                     drawRect(
@@ -178,7 +182,7 @@ fun RewrapPillBanner(
                     // delicate crisp highlight tracing the first wave's crest
                     drawPath(
                         path = ridge,
-                        color = Color.White.copy(alpha = 0.12f),
+                        color = BikiInk.copy(alpha = 0.12f),
                         style = Stroke(width = 1.2.dp.toPx(), cap = StrokeCap.Round),
                     )
 
@@ -214,7 +218,7 @@ fun RewrapPillBanner(
                     // soft left scrim keeps title text crisp against bright covers
                     drawRect(
                         Brush.horizontalGradient(
-                            0f to Color.Black.copy(alpha = 0.16f),
+                            0f to BikiPaper.copy(alpha = 0.16f),
                             0.55f to Color.Transparent,
                         ),
                     )
@@ -274,7 +278,7 @@ fun RewrapPillBanner(
                     fontSize = 23.sp,
                     lineHeight = 25.sp,
                     letterSpacing = (-0.04).em,
-                    color = Color.White,
+                    color = BikiInk,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -287,7 +291,7 @@ fun RewrapPillBanner(
                     fontSize = 13.sp,
                     lineHeight = 16.sp,
                     letterSpacing = (-0.02).em,
-                    color = Color.White.copy(alpha = 0.80f),
+                    color = BikiInk.copy(alpha = 0.80f),
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

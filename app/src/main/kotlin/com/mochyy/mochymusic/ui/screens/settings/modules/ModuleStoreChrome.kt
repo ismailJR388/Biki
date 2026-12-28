@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.text.KeyboardActions
 import coil3.compose.AsyncImage
@@ -138,10 +141,10 @@ internal fun StoreChrome(
 internal fun StoreTitle(person: FeedPerson?, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().padding(horizontal = StorePadding).padding(bottom = 22.dp), verticalAlignment = Alignment.Bottom) {
         Column(Modifier.weight(1f)) {
-            Icon(painterResource(R.drawable.ic_mochy_mark), contentDescription = null, tint = Color.White, modifier = Modifier.size(34.dp))
+            Icon(painterResource(R.drawable.ic_mochy_mark), contentDescription = null, tint = BikiInk, modifier = Modifier.size(34.dp))
             Text(
                 stringResource(R.string.module_store_title),
-                color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 44.sp, lineHeight = 46.sp, letterSpacing = (-1.6).sp,
+                color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 44.sp, lineHeight = 46.sp, letterSpacing = (-1.6).sp,
             )
         }
         if (person != null && person.name.isNotBlank()) StoreAvatar(person)
@@ -156,7 +159,7 @@ private fun StoreAvatar(person: FeedPerson) {
         AsyncImage(model = person.avatar, contentDescription = description, modifier = Modifier.padding(bottom = 4.dp).size(50.dp).clip(CircleShape).background(BrowserCard))
     } else {
         Box(Modifier.padding(bottom = 4.dp).size(50.dp).clip(CircleShape).background(BrowserCard), contentAlignment = Alignment.Center) {
-            Text(person.name.take(1).uppercase(), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+            Text(person.name.take(1).uppercase(), color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp)
         }
     }
 }
@@ -178,16 +181,16 @@ internal fun StoreSearchField(query: String, onQuery: (String) -> Unit, modifier
                 value = query,
                 onValueChange = onQuery,
                 singleLine = true,
-                cursorBrush = SolidColor(Color.White),
+                cursorBrush = SolidColor(BikiInk),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
-                textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
+                textStyle = TextStyle(color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         if (query.isNotEmpty()) {
             Icon(
-                painterResource(R.drawable.close), stringResource(R.string.module_store_close_search), tint = Color.White,
+                painterResource(R.drawable.close), stringResource(R.string.module_store_close_search), tint = BikiInk,
                 modifier = Modifier.size(22.dp).clip(CircleShape).clickable { onQuery("") },
             )
         }
@@ -201,7 +204,7 @@ private fun StoreBlur(glass: GlassState, veil: State<Float>, height: Dp) {
         ProgressiveGlassBackground(
             state = glass,
             maxBlurRadius = { 40f * veil.value },
-            foundationColor = Color.Black.copy(alpha = 0.55f),
+            foundationColor = BikiPaper.copy(alpha = 0.55f),
             direction = BlurDirection.BottomToTop,
             steps = 3,
             modifier = Modifier.fillMaxSize(),
@@ -209,7 +212,7 @@ private fun StoreBlur(glass: GlassState, veil: State<Float>, height: Dp) {
         // the top darkens so the status bar and buttons stay readable over a bright banner
         Box(
             Modifier.fillMaxSize().drawWithCache {
-                val scrim = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.85f), 0.45f to Color.Black.copy(alpha = 0.35f), 1f to Color.Transparent)
+                val scrim = Brush.verticalGradient(0f to BikiPaper.copy(alpha = 0.85f), 0.45f to BikiPaper.copy(alpha = 0.35f), 1f to Color.Transparent)
                 onDrawBehind { drawRect(scrim) }
             },
         )
@@ -240,6 +243,6 @@ private fun StoreChip(label: String, on: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 15.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = if (on) Color.White else BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1)
+        Text(label, color = if (on) BikiInk else BrowserSoft, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1)
     }
 }

@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -43,7 +46,7 @@ import com.mochyy.mochymusic.ui.component.RemoteFocus
 
 /** the player's menu item label, exactly as its chevron menu sets it */
 private val MenuLabelStyleCache = com.mochyy.mochymusic.ui.theme.globalTextStyle(
-    TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Color.White, shadow = Shadow(color = Color.Black.copy(alpha = 0.75f), offset = Offset(0f, 2f), blurRadius = 8f)),
+    TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = BikiInk, shadow = Shadow(color = Color.Black.copy(alpha = 0.75f), offset = Offset(0f, 2f), blurRadius = 8f)),
 )
 private val MenuLabelStyle: TextStyle get() = MenuLabelStyleCache.current()
 
@@ -235,7 +238,7 @@ internal fun MiddleEditor(
             drawStill(capture.image, stage.camera, z, 1f)
             val soft = smoother((studio.middle.value - 0.25f) / 0.6f)
             if (soft > 0.003f) drawStill(capture.soft, stage.camera, z, soft)
-            drawRect(Color.Black.copy(alpha = 0.22f * soft))
+            drawRect(BikiPaper.copy(alpha = 0.22f * soft))
 
             // the editor's tiles from before, carried off by the camera as they fade
             withTransform({
@@ -333,8 +336,8 @@ private fun MenuItemButton(icon: Int, active: Boolean, badge: Boolean, center: (
     ) {
         PressScaleActionButton(
             icon = icon,
-            tint = if (active) Color.White else Color.White.copy(alpha = 0.85f),
-            containerColor = if (active) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.16f),
+            tint = if (active) BikiInk else BikiInk.copy(alpha = 0.85f),
+            containerColor = if (active) BikiInk.copy(alpha = 0.32f) else BikiInk.copy(alpha = 0.16f),
             onClick = {},
             hasShadow = false,
             badgeText = if (badge) "1" else null,
@@ -372,7 +375,7 @@ private fun MiddleLabel(text: String, style: TextStyle, x: Float, centerY: Float
     val density = LocalDensity.current
     Text(
         text = text,
-        color = Color.White,
+        color = BikiInk,
         style = style,
         maxLines = 2,
         modifier = Modifier.layout { measurable, constraints ->

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.widget.Toast
@@ -165,7 +168,7 @@ internal fun ServiceIntegrationPage(
                         .fillMaxWidth()
                         .height(48.dp)
                         .clip(CircleShape)
-                        .background(if (syncing) DiscordColors.FieldSelected else Color.White)
+                        .background(if (syncing) DiscordColors.FieldSelected else BikiInk)
                         .clickable(enabled = !syncing, onClick = viewModel::syncNow),
                 ) {
                     if (syncing) {
@@ -173,12 +176,12 @@ internal fun ServiceIntegrationPage(
                             CircularProgressIndicator(
                                 modifier = Modifier.size(16.dp),
                                 strokeWidth = 2.dp,
-                                color = Color.White,
+                                color = BikiInk,
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 text = state.syncStatus.label.ifBlank { stringResource(R.string.svc_integration_sync_now) },
-                                color = Color.White,
+                                color = BikiInk,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -188,13 +191,13 @@ internal fun ServiceIntegrationPage(
                             Icon(
                                 painter = painterResource(R.drawable.sync),
                                 contentDescription = null,
-                                tint = Color.Black,
+                                tint = BikiPaper,
                                 modifier = Modifier.size(18.dp),
                             )
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 text = stringResource(R.string.svc_integration_sync_now),
-                                color = Color.Black,
+                                color = BikiPaper,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -285,7 +288,7 @@ internal fun ServiceIntegrationPage(
                             CircularProgressIndicator(
                                 modifier = Modifier.size(18.dp),
                                 strokeWidth = 2.dp,
-                                color = Color.White,
+                                color = BikiInk,
                             )
                             Spacer(Modifier.width(12.dp))
                             Text(
@@ -438,12 +441,12 @@ private fun SignInPill(title: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(50.dp)
             .clip(CircleShape)
-            .background(Color.White)
+            .background(BikiInk)
             .clickable(onClick = onClick),
     ) {
         Text(
             text = stringResource(R.string.svc_integration_sign_in, title),
-            color = Color.Black,
+            color = BikiPaper,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
         )

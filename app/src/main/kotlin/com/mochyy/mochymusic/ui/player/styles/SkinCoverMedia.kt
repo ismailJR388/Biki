@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.net.Uri
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -103,7 +105,7 @@ internal fun SkinCoverMedia(
                     translationX = (offset ?: 0f) * size.width
                 },
             )
-            .drawBehind { if (backing.value > 0f) drawRect(Color.Black.copy(alpha = backing.value)) },
+            .drawBehind { if (backing.value > 0f) drawRect(BikiPaper.copy(alpha = backing.value)) },
     ) {
         val inner = Modifier
             .fillMaxSize()

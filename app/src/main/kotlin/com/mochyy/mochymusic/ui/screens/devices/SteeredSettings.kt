@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.devices
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -266,7 +268,7 @@ private fun SteeredChoiceSheet(
         ) {
             Text(
                 text = setting.title,
-                color = Color.White,
+                color = BikiInk,
                 fontFamily = InterFontFamily,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,

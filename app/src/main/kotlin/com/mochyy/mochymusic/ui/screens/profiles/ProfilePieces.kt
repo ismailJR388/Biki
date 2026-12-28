@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.profiles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -63,10 +66,10 @@ import kotlinx.coroutines.launch
 import kotlin.math.sin
 
 internal object ProfileLook {
-    val Circle = Color(0xFFD9D9D9)
-    val CircleInk = Color(0xFF1C1C1C)
-    val CodeBox = Color(0xFF4A4A4A)
-    val Pill = Color(0xFF2C2C2C)
+    val Circle = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
+    val CircleInk = bikiNeutral(Color(0xFF1C1C1C), Color(0xFFE3E3E3))
+    val CodeBox = bikiNeutral(Color(0xFF4A4A4A), Color(0xFFB5B5B5))
+    val Pill = bikiNeutral(Color(0xFF2C2C2C), Color(0xFFD3D3D3))
 }
 
 /** a profile's picture in a circle, or the first letter of their name when they have none */
@@ -109,7 +112,7 @@ internal fun ProfileCircle(
 internal fun ProfileTitle(text: String, modifier: Modifier = Modifier, center: Boolean = false) {
     Text(
         text,
-        color = Color.White,
+        color = BikiInk,
         fontSize = 30.sp,
         lineHeight = 34.sp,
         fontWeight = FontWeight.Bold,
@@ -130,7 +133,7 @@ internal fun OrPill(text: String, onClick: () -> Unit, modifier: Modifier = Modi
 }
 
 @Composable
-internal fun ProfilePill(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, textColor: Color = Color.White) {
+internal fun ProfilePill(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, textColor: Color = BikiInk) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(

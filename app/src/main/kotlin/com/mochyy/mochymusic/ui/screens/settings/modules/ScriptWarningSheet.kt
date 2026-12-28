@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -99,14 +102,14 @@ private fun ScriptWarningContent(
         WarningHeader(stringResource(if (isCodeModule) R.string.module_script_warn_code_title else R.string.module_script_warn_title))
         Spacer(Modifier.height(14.dp))
         Text(
-            targetName.take(100), color = Color.White, fontFamily = InterFontFamily,
+            targetName.take(100), color = BikiInk, fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold, fontSize = 16.sp, maxLines = 2,
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(16.dp))
         Text(
             stringResource(R.string.module_script_risks_body),
-            color = Color.White.copy(alpha = 0.88f), fontFamily = InterFontFamily,
+            color = BikiInk.copy(alpha = 0.88f), fontFamily = InterFontFamily,
             fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -116,7 +119,7 @@ private fun ScriptWarningContent(
                 title = stringResource(R.string.module_script_files_title),
                 body = scan.scriptNames.joinToString("\n") { "• $it" },
                 fill = LabColors.Card,
-                titleColor = Color.White,
+                titleColor = BikiInk,
             )
         }
 
@@ -187,7 +190,7 @@ internal fun BlockedModuleContent(
             text = reason,
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center,
-            color = Color.White.copy(alpha = 0.88f),
+            color = BikiInk.copy(alpha = 0.88f),
             fontFamily = InterFontFamily,
             fontSize = 14.sp,
             lineHeight = 20.sp,
@@ -198,7 +201,7 @@ internal fun BlockedModuleContent(
                 text = note,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
-                color = Color.White.copy(alpha = 0.88f),
+                color = BikiInk.copy(alpha = 0.88f),
                 fontFamily = InterFontFamily,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
@@ -230,7 +233,7 @@ private fun BlockedHelp(creator: String?, onOpenDevUrl: () -> Unit) {
         Spacer(Modifier.height(24.dp))
         Text(
             text = stringResource(R.string.modules_blocked_what_you_can_do),
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
@@ -239,7 +242,7 @@ private fun BlockedHelp(creator: String?, onOpenDevUrl: () -> Unit) {
         Spacer(Modifier.height(14.dp))
         Text(
             text = stringResource(R.string.modules_blocked_as_user),
-            color = Color.White.copy(alpha = 0.65f),
+            color = BikiInk.copy(alpha = 0.65f),
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 13.sp,
@@ -251,7 +254,7 @@ private fun BlockedHelp(creator: String?, onOpenDevUrl: () -> Unit) {
             } else {
                 stringResource(R.string.modules_blocked_contact_dev)
             },
-            color = Color.White.copy(alpha = 0.88f),
+            color = BikiInk.copy(alpha = 0.88f),
             fontFamily = InterFontFamily,
             fontSize = 14.sp,
             lineHeight = 20.sp,
@@ -260,7 +263,7 @@ private fun BlockedHelp(creator: String?, onOpenDevUrl: () -> Unit) {
         Spacer(Modifier.height(18.dp))
         Text(
             text = stringResource(R.string.modules_blocked_as_dev),
-            color = Color.White.copy(alpha = 0.65f),
+            color = BikiInk.copy(alpha = 0.65f),
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 13.sp,
@@ -268,14 +271,14 @@ private fun BlockedHelp(creator: String?, onOpenDevUrl: () -> Unit) {
         Spacer(Modifier.height(2.dp))
         Text(
             text = stringResource(R.string.modules_blocked_dev_update),
-            color = Color.White.copy(alpha = 0.88f),
+            color = BikiInk.copy(alpha = 0.88f),
             fontFamily = InterFontFamily,
             fontSize = 14.sp,
             lineHeight = 20.sp,
         )
         Text(
             text = stringResource(R.string.modules_blocked_dev_url),
-            color = Color.White.copy(alpha = 0.9f),
+            color = BikiInk.copy(alpha = 0.9f),
             fontFamily = InterFontFamily,
             fontSize = 14.sp,
             textDecoration = TextDecoration.Underline,
@@ -302,7 +305,7 @@ internal fun WarningHeader(title: String) {
             )
             Text(
                 text = "!",
-                color = Color(0xFF18181A),
+                color = bikiNeutral(Color(0xFF18181A), Color(0xFFE7E7E5)),
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Black,
                 fontSize = 30.sp,
@@ -311,7 +314,7 @@ internal fun WarningHeader(title: String) {
         Spacer(Modifier.height(14.dp))
         Text(
             text = title,
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 28.sp,
@@ -330,12 +333,12 @@ internal fun ModuleGoBackButton(onClick: () -> Unit, modifier: Modifier = Modifi
             .fillMaxWidth()
             .height(48.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.14f))
+            .background(BikiInk.copy(alpha = 0.14f))
             .clickable(onClick = onClick),
     ) {
         Text(
             text = stringResource(R.string.modules_go_back),
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
@@ -354,6 +357,6 @@ private fun SecurityInfoCard(title: String, body: String, fill: Color, titleColo
             .padding(16.dp),
     ) {
         Text(title, color = titleColor, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-        Text(body, color = Color.White.copy(alpha = 0.78f), fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp)
+        Text(body, color = BikiInk.copy(alpha = 0.78f), fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp)
     }
 }

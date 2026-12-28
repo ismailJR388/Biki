@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.webkit.CookieManager
@@ -248,7 +250,7 @@ fun YouTubeLoginWebContent(
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = 0.6f)),
+                        .background(BikiPaper.copy(alpha = 0.6f)),
             ) {
                 CircularProgressIndicator()
             }

@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.player.bedside
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -61,7 +65,7 @@ internal const val MusicPages = 2
 private val ThumbShape = RoundedCornerShape(8.dp)
 private val CardShape = RoundedCornerShape(26.dp)
 private val CardCoverShape = RoundedCornerShape(14.dp)
-private val CardFill = Color(0xFF1C1C1E)
+private val CardFill  get() = bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1))
 private val ButtonBox = 44.dp
 
 // one page of the music tile, all drawn plain white inside a night tint layer that colours and dims it at rest
@@ -97,9 +101,9 @@ private fun CoverPage(
             Modifier
                 .fillMaxSize()
                 .drawWithCache {
-                    val under = Brush.verticalGradient(0.3f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.88f))
+                    val under = Brush.verticalGradient(0.3f to Color.Transparent, 1f to BikiPaper.copy(alpha = 0.88f))
                     // sideways the tile fades into the clock beside it; upright the bottom fade already meets the tile under it
-                    val beside = Brush.horizontalGradient(0.5f to Color.Transparent, 1f to Color.Black)
+                    val beside = Brush.horizontalGradient(0.5f to Color.Transparent, 1f to BikiPaper)
                     onDrawBehind {
                         drawCover(painter, ink.greyFilter())
                         drawRect(under)
@@ -131,7 +135,7 @@ private fun CoverPage(
             Spacer(Modifier.height(12.dp))
             SongTimes(progress)
             Spacer(Modifier.height(6.dp))
-            ProgressLine(progress, { Color.White }, Modifier.fillMaxWidth().height(4.dp))
+            ProgressLine(progress, { BikiInk }, Modifier.fillMaxWidth().height(4.dp))
             Spacer(Modifier.height(10.dp))
             TileTransport(Modifier.align(Alignment.CenterHorizontally), gap = 36.dp)
         }
@@ -169,7 +173,7 @@ private fun CardPage(track: TrackInfo, carousel: SongCarousel?, progress: Bedsid
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ProgressTime(progress, total = false, size = 11.dp, colour = SoftWhiteInk)
                 Spacer(Modifier.width(10.dp))
-                ProgressLine(progress, { Color.White }, Modifier.weight(1f).height(4.dp))
+                ProgressLine(progress, { BikiInk }, Modifier.weight(1f).height(4.dp))
                 Spacer(Modifier.width(10.dp))
                 ProgressTime(progress, total = true, size = 11.dp, colour = SoftWhiteInk)
             }
@@ -205,7 +209,7 @@ private fun SmallCover(url: String?, ink: BedsideInk, modifier: Modifier, shape:
         modifier
             .clip(shape)
             .drawBehind {
-                drawRect(Color.White.copy(alpha = 0.12f))
+                drawRect(BikiInk.copy(alpha = 0.12f))
                 drawCover(painter, ink.greyFilter())
             },
     )
@@ -219,7 +223,7 @@ private fun LikeButton(liked: Boolean) {
         Icon(
             painter = painterResource(if (liked) R.drawable.favorite else R.drawable.favorite_border),
             contentDescription = null,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(22.dp),
         )
     }
@@ -242,7 +246,7 @@ private fun TileTransport(modifier: Modifier = Modifier, vertical: Boolean = fal
                 scope.launch { previous.step() }
                 connection.seekToPrevious()
             },
-        ) { AnimatedSkipGlyph(cycle = previous, backwards = true, color = Color.White, width = glyph * 1.2f) }
+        ) { AnimatedSkipGlyph(cycle = previous, backwards = true, color = BikiInk, width = glyph * 1.2f) }
         TileButton(
             onClick = {
                 if (transport.playbackState == Player.STATE_ENDED) {
@@ -252,14 +256,14 @@ private fun TileTransport(modifier: Modifier = Modifier, vertical: Boolean = fal
                     connection.togglePlayPause()
                 }
             },
-        ) { AnimatedPlayGlyph(playing = transport.isPlaying, color = Color.White, height = glyph) }
+        ) { AnimatedPlayGlyph(playing = transport.isPlaying, color = BikiInk, height = glyph) }
         TileButton(
             enabled = transport.canSkipNext,
             onClick = {
                 scope.launch { next.step() }
                 connection.seekToNext()
             },
-        ) { AnimatedSkipGlyph(cycle = next, backwards = false, color = Color.White, width = glyph * 1.2f) }
+        ) { AnimatedSkipGlyph(cycle = next, backwards = false, color = BikiInk, width = glyph * 1.2f) }
     }
     if (vertical) {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(gap), horizontalAlignment = Alignment.CenterHorizontally) { buttons() }
@@ -307,5 +311,5 @@ private fun TileButton(
     }
 }
 
-private val WhiteInk = androidx.compose.ui.graphics.ColorProducer { Color.White }
-private val SoftWhiteInk = androidx.compose.ui.graphics.ColorProducer { Color.White.copy(alpha = 0.6f) }
+private val WhiteInk = androidx.compose.ui.graphics.ColorProducer { BikiInk }
+private val SoftWhiteInk = androidx.compose.ui.graphics.ColorProducer { BikiInk.copy(alpha = 0.6f) }

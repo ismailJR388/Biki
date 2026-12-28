@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -77,8 +80,8 @@ import com.mochyy.mochymusic.ui.component.RemoteFocus
 private val TileSize = 66.dp
 // close to a launcher's squircle, so the tile reads as the icon it will be
 private val TileShape by squarable { RoundedCornerShape(TileSize * 0.27f) }
-private val TileRing = Color.White.copy(alpha = 0.12f)
-private val TileRingPicked = Color.White.copy(alpha = 0.9f)
+private val TileRing  get() = BikiInk.copy(alpha = 0.12f)
+private val TileRingPicked  get() = BikiInk.copy(alpha = 0.9f)
 
 // the custom colours sit in two rows of six, which fit across any phone
 private val SwatchSize = 30.dp
@@ -138,7 +141,7 @@ internal fun IconsSection() {
                 Text(
                     text = stringResource(R.string.customise_icons_caption),
                     style = CaptionStyle,
-                    color = Color.White.copy(alpha = 0.45f),
+                    color = BikiInk.copy(alpha = 0.45f),
                     modifier = Modifier.padding(start = CardTextInset, end = CardTextInset, top = 16.dp),
                 )
             }
@@ -167,7 +170,7 @@ private fun PickedIcon(icon: AppIcon, painter: Painter, expanded: Boolean, onTog
         Text(
             text = stringResource(R.string.customise_icons),
             style = CardLabelStyle,
-            color = Color.White.copy(alpha = 0.9f),
+            color = BikiInk.copy(alpha = 0.9f),
         )
         Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -177,7 +180,7 @@ private fun PickedIcon(icon: AppIcon, painter: Painter, expanded: Boolean, onTog
                 Text(
                     text = stringResource(icon.label),
                     style = CardLabelStyle,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -185,7 +188,7 @@ private fun PickedIcon(icon: AppIcon, painter: Painter, expanded: Boolean, onTog
                 Text(
                     text = stringResource(icon.family.title),
                     style = CaptionStyle,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = BikiInk.copy(alpha = 0.5f),
                 )
             }
             Box(
@@ -194,12 +197,12 @@ private fun PickedIcon(icon: AppIcon, painter: Painter, expanded: Boolean, onTog
                     .size(34.dp)
                     .pressBounce(interaction, pressedScale = 0.9f)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(BikiInk.copy(alpha = 0.08f)),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.expand_more),
                     contentDescription = stringResource(if (expanded) R.string.customise_icons_show_less else R.string.customise_icons_show_all),
-                    tint = Color.White.copy(alpha = 0.8f),
+                    tint = BikiInk.copy(alpha = 0.8f),
                     modifier = Modifier
                         .size(22.dp)
                         .graphicsLayer { rotationZ = turn.value },
@@ -224,7 +227,7 @@ private fun FamilyIcons(
     Text(
         text = stringResource(family.title),
         style = CaptionStyle,
-        color = Color.White.copy(alpha = 0.5f),
+        color = BikiInk.copy(alpha = 0.5f),
         modifier = Modifier.padding(horizontal = CardTextInset),
     )
     Spacer(Modifier.height(10.dp))
@@ -304,7 +307,7 @@ private fun TileLabel(text: String, picked: Boolean) {
     Text(
         text = text,
         style = CaptionStyle,
-        color = Color.White.copy(alpha = if (picked) 0.95f else 0.6f),
+        color = BikiInk.copy(alpha = if (picked) 0.95f else 0.6f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -313,12 +316,12 @@ private fun TileLabel(text: String, picked: Boolean) {
 // the pill under a custom tile that opens and closes its family's colours, filled while they're open
 @Composable
 private fun CustomizeButton(open: Boolean, onClick: () -> Unit) {
-    val fill by animateColorAsState(if (open) Color.White.copy(alpha = 0.9f) else Color.White.copy(alpha = 0.1f), tween(220), label = "customizeFill")
+    val fill by animateColorAsState(if (open) BikiInk.copy(alpha = 0.9f) else BikiInk.copy(alpha = 0.1f), tween(220), label = "customizeFill")
     val interaction = remember { MutableInteractionSource() }
     Text(
         text = stringResource(R.string.app_icon_customize),
         style = CaptionStyle,
-        color = if (open) Color.Black else Color.White.copy(alpha = 0.85f),
+        color = if (open) BikiPaper else BikiInk.copy(alpha = 0.85f),
         maxLines = 1,
         modifier = Modifier
             .pressBounce(interaction, pressedScale = 0.92f)

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -92,14 +95,14 @@ internal val CardTextInset = 22.dp
 // the cover corner in the rounding card: flush with its top right, this big
 private val SwatchWidth = 146.dp
 private val SwatchHeight = 135.dp
-private val SwatchColor = Color(0xFFD9D9D9)
+private val SwatchColor  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
 
 // the white arc sits this far off the corner, with straight ends this long
 private val ArcGap = 19.dp
 private val ArcTail = 12.dp
 
 // the outline round the style that's in use
-private val HighlightColor = Color.White.copy(alpha = 0.9f)
+private val HighlightColor  get() = BikiInk.copy(alpha = 0.9f)
 
 private val CardLabelStyleCache = com.mochyy.mochymusic.ui.theme.subheadingTextStyle(
     TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 14.sp, letterSpacing = (-0.03).em),
@@ -107,7 +110,7 @@ private val CardLabelStyleCache = com.mochyy.mochymusic.ui.theme.subheadingTextS
 internal val CardLabelStyle: TextStyle get() = CardLabelStyleCache.current()
 
 private val CardValueStyleCache = com.mochyy.mochymusic.ui.theme.headingTextStyle(
-    TextStyle(fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 34.sp, letterSpacing = (-0.045).em, color = Color.White),
+    TextStyle(fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 34.sp, letterSpacing = (-0.045).em, color = BikiInk),
 )
 internal val CardValueStyle: TextStyle get() = CardValueStyleCache.current()
 
@@ -180,12 +183,12 @@ fun CoverRoundingSection(
 internal fun CardTitle(title: String, canReset: Boolean, onReset: (() -> Unit)?) {
     val haptic = LocalHapticFeedback.current
     Row(modifier = Modifier.padding(start = CardTextInset, top = CardTextInset)) {
-        Text(text = title, style = CardLabelStyle, color = Color.White.copy(alpha = 0.9f))
+        Text(text = title, style = CardLabelStyle, color = BikiInk.copy(alpha = 0.9f))
         if (onReset != null) {
             Icon(
                 painter = painterResource(R.drawable.refresh),
                 contentDescription = stringResource(R.string.customise_reset),
-                tint = Color.White.copy(alpha = if (canReset) 0.8f else 0.25f),
+                tint = BikiInk.copy(alpha = if (canReset) 0.8f else 0.25f),
                 modifier = Modifier
                     // lifted so the icon sits on the title's first line, not below it
                     .offset(x = 2.dp, y = (-9).dp)
@@ -222,8 +225,8 @@ internal fun CustomiseSliderCard(
             .padding(start = CardTextInset, end = CardTextInset, top = 16.dp, bottom = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(text = title, style = SliderTitleStyle, color = Color.White, modifier = Modifier.weight(1f))
-            if (valueText != null) Text(text = valueText, style = SliderTitleStyle, color = Color.White.copy(alpha = 0.7f))
+            Text(text = title, style = SliderTitleStyle, color = BikiInk, modifier = Modifier.weight(1f))
+            if (valueText != null) Text(text = valueText, style = SliderTitleStyle, color = BikiInk.copy(alpha = 0.7f))
         }
         Spacer(Modifier.height(4.dp))
         BareSlider(fraction = fraction, onFractionChange = onFractionChange, enabled = enabled)
@@ -231,8 +234,8 @@ internal fun CustomiseSliderCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(startLabel, style = SmallLabelStyle, color = Color.White.copy(alpha = 0.5f))
-            Text(endLabel, style = SmallLabelStyle, color = Color.White.copy(alpha = 0.5f))
+            Text(startLabel, style = SmallLabelStyle, color = BikiInk.copy(alpha = 0.5f))
+            Text(endLabel, style = SmallLabelStyle, color = BikiInk.copy(alpha = 0.5f))
         }
     }
 }
@@ -275,7 +278,7 @@ private fun RoundingSwatch(radiusPx: Float, modifier: Modifier) {
             forceMoveTo = false,
         )
         path.lineTo(x + arcR + tail, y)
-        drawPath(path = path, color = Color.White, style = stroke)
+        drawPath(path = path, color = BikiInk, style = stroke)
     }
 }
 
@@ -315,8 +318,8 @@ private fun BareSlider(fraction: Float, onFractionChange: (Float) -> Unit, enabl
         val stroke = 3.dp.toPx()
         val start = stroke / 2f
         val end = size.width - stroke / 2f
-        drawLine(Color.White.copy(alpha = 0.2f), Offset(start, y), Offset(end, y), stroke, StrokeCap.Round)
-        drawLine(Color.White, Offset(start, y), Offset(start + (end - start) * shown, y), stroke, StrokeCap.Round)
+        drawLine(BikiInk.copy(alpha = 0.2f), Offset(start, y), Offset(end, y), stroke, StrokeCap.Round)
+        drawLine(BikiInk, Offset(start, y), Offset(start + (end - start) * shown, y), stroke, StrokeCap.Round)
     }
 }
 
@@ -384,7 +387,7 @@ private fun StyleCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = CaptionStyle,
-        color = Color.White.copy(alpha = 0.45f),
+        color = BikiInk.copy(alpha = 0.45f),
         modifier = modifier.padding(top = 10.dp),
     )
 }
@@ -416,7 +419,7 @@ private fun StyleCard(
         Text(
             text = category,
             style = CardLabelStyle,
-            color = Color.White.copy(alpha = 0.9f),
+            color = BikiInk.copy(alpha = 0.9f),
             modifier = Modifier.padding(start = CardTextInset, top = CardTextInset),
         )
         // a long name shrinks to fit beside the preview instead of breaking mid-word

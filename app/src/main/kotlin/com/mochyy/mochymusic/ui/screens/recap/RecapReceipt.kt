@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -71,9 +75,9 @@ private fun Modifier.fadingTopEdge(
                 brush = Brush.verticalGradient(
                     colorStops = arrayOf(
                         0f to Color.Transparent,
-                        (topF * 0.42f) to Color.Black.copy(alpha = 0.45f),
-                        topF to Color.Black,
-                        1f to Color.Black,
+                        (topF * 0.42f) to BikiPaper.copy(alpha = 0.45f),
+                        topF to BikiPaper,
+                        1f to BikiPaper,
                     ),
                 ),
                 blendMode = BlendMode.DstIn,
@@ -82,8 +86,8 @@ private fun Modifier.fadingTopEdge(
     }
 
 
-private val ReceiptPaper = Color(0xFFF2F0EA)
-private val ReceiptInk = Color(0xFF191919)
+private val ReceiptPaper  get() = bikiNeutral(Color(0xFFF2F0EA), Color(0xFF0D0F15))
+private val ReceiptInk  get() = bikiNeutral(Color(0xFF191919), Color(0xFFE6E6E6))
 private val ReceiptMonoStyle = TextStyle(
     fontFamily = FontFamily.Monospace,
     fontSize = 12.5.sp,
@@ -157,7 +161,7 @@ internal fun RecapReceiptScene(
             )
             Text(
                 text = "${bundle.story.monthName} · ${stringResource(R.string.rc_new_receipt_subtitle)}",
-                style = editorialText(13.5f, FontWeight.SemiBold, Color.White.copy(alpha = 0.68f)),
+                style = editorialText(13.5f, FontWeight.SemiBold, BikiInk.copy(alpha = 0.68f)),
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
@@ -289,7 +293,7 @@ internal fun RecapReceiptPaper(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = genre.name,
-                        style = editorialText(13f, FontWeight.SemiBold, Color(0xFF2E2E2E), trackingEm = -0.01f),
+                        style = editorialText(13f, FontWeight.SemiBold, bikiNeutral(Color(0xFF2E2E2E), Color(0xFFD1D1D1)), trackingEm = -0.01f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
@@ -404,19 +408,19 @@ private fun ReceiptEntryRow(
             url = url,
             decodePx = ArtSmall,
             shape = shape,
-            fallbackTint = Color(0xFFD6D3CB),
+            fallbackTint = bikiNeutral(Color(0xFFD6D3CB), Color(0xFF292C34)),
             modifier = Modifier.size(20.dp),
         )
         Text(
             text = label,
-            style = editorialText(13.5f, FontWeight.SemiBold, Color(0xFF2B2B2B), trackingEm = -0.01f),
+            style = editorialText(13.5f, FontWeight.SemiBold, bikiNeutral(Color(0xFF2B2B2B), Color(0xFFD4D4D4)), trackingEm = -0.01f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = value,
-            style = ReceiptMonoStyle.copy(textAlign = TextAlign.End, fontWeight = FontWeight.Bold, color = Color(0xFF3A3A3A)),
+            style = ReceiptMonoStyle.copy(textAlign = TextAlign.End, fontWeight = FontWeight.Bold, color = bikiNeutral(Color(0xFF3A3A3A), Color(0xFFC5C5C5))),
         )
     }
 }

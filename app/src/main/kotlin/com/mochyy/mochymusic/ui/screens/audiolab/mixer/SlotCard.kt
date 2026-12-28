@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab.mixer
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -151,7 +153,7 @@ private fun SlotHeader(
 ) {
     Row(Modifier.fillMaxWidth().padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(24.dp).clip(CircleShape).background(if (on) accent else LabColors.Row), contentAlignment = Alignment.Center) {
-            Text("${position + 1}", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = if (on) Color.Black else LabColors.Secondary)
+            Text("${position + 1}", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = if (on) BikiPaper else LabColors.Secondary)
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {

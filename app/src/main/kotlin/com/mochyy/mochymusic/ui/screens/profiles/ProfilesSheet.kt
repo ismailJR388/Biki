@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.profiles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -206,7 +209,7 @@ internal fun ProfilesSheetContent(
     ) {
         Text(
             stringResource(R.string.profiles_sheet_title),
-            color = Color.White,
+            color = BikiInk,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 2.dp, bottom = 14.dp),
@@ -321,13 +324,13 @@ internal fun ProfileRowFace(profile: MochyProfile, modifier: Modifier = Modifier
         Spacer(Modifier.width(16.dp))
         Box(contentAlignment = Alignment.Center) {
             ProfileCircle(profile, size = 50.dp, photo = photo)
-            if (busy) CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
+            if (busy) CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(20.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 profile.name.ifBlank { stringResource(R.string.profiles_unnamed) },
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -351,7 +354,7 @@ internal fun ProfileRowFace(profile: MochyProfile, modifier: Modifier = Modifier
             )
             Spacer(Modifier.width(12.dp))
         }
-        Box(Modifier.width(22.dp).fillMaxHeight().background(Color(0xFF4F4F4F)))
+        Box(Modifier.width(22.dp).fillMaxHeight().background(bikiNeutral(Color(0xFF4F4F4F), Color(0xFFB0B0B0))))
     }
 }
 
@@ -389,7 +392,7 @@ private fun ProfileRow(
 
 // the small pills under a row, the design's "ed" and "dl"
 @Composable
-private fun IconPill(@DrawableRes icon: Int, label: String, tint: Color = Color.White, enabled: Boolean = true, onClick: () -> Unit) {
+private fun IconPill(@DrawableRes icon: Int, label: String, tint: Color = BikiInk, enabled: Boolean = true, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -440,7 +443,7 @@ private fun ExportPill(profile: MochyProfile, enabled: Boolean) {
     val working = step is TransferStep.Working
     if (working) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(width = 42.dp, height = 30.dp).clip(CircleShape).background(ProfileLook.Pill)) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
+            CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
         }
     } else {
         IconPill(R.drawable.ios_share, stringResource(R.string.profiles_export_cd), enabled = enabled) {

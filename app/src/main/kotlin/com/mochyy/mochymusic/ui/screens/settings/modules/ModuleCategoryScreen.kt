@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -160,11 +163,11 @@ fun ModuleCategoryScreen(navController: NavController, category: ModuleCategory,
                     AnimatedVisibility(sorting && sort == ShelfSort.Yours, enter = fadeIn(), exit = fadeOut()) {
                         Text(
                             stringResource(R.string.done),
-                            fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Color.Black, maxLines = 1,
+                            fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = BikiPaper, maxLines = 1,
                             modifier = Modifier
                                 .padding(start = 10.dp, end = ShelfPadding)
                                 .clip(RoundedCornerShape(50))
-                                .background(Color.White)
+                                .background(BikiInk)
                                 .clickable { sorting = false }
                                 .padding(horizontal = 14.dp, vertical = 7.dp),
                         )
@@ -234,7 +237,7 @@ private fun ProviderRow(entry: ModuleEntry, onClick: () -> Unit) {
     ) {
         ModuleLogo(entry.id, entry.module.info.name, size = 28, art = entry.icon)
         Spacer(Modifier.width(10.dp))
-        Text(entry.module.info.name, fontFamily = InterFontFamily, fontSize = 14.sp, color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.weight(1f))
+        Text(entry.module.info.name, fontFamily = InterFontFamily, fontSize = 14.sp, color = BikiInk, modifier = Modifier.weight(1f))
         FlairRow(com.mochyy.mochymusic.modules.ModuleFlairs.of(entry).take(1), small = true)
     }
 }

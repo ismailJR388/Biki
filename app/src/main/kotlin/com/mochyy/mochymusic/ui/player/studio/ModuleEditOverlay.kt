@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -147,7 +151,7 @@ private fun androidx.compose.foundation.layout.BoxScope.PartPanel(
             val choice = part.choose?.let { key -> module.fields.firstOrNull { it.id == key && it.kind == FieldKind.Select } }
             if (choice != null) {
                 val picked = editor.overrides[choice.id] ?: module.values[choice.id] ?: choice.default
-                Text(choice.label, color = Color.White, style = studioText(StudioType.Subtitle, FontWeight.Bold))
+                Text(choice.label, color = BikiInk, style = studioText(StudioType.Subtitle, FontWeight.Bold))
                 Spacer(Modifier.height(10.dp))
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     choice.options.forEach { option ->
@@ -156,14 +160,14 @@ private fun androidx.compose.foundation.layout.BoxScope.PartPanel(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(if (lit) Color.White else Color.White.copy(alpha = 0.12f))
+                                .background(if (lit) BikiInk else BikiInk.copy(alpha = 0.12f))
                                 .clickable {
                                     editor.overrides[choice.id] = option.id
                                     setField(module.id, choice.id, option.id)
                                 }
                                 .padding(horizontal = 16.dp, vertical = 10.dp),
                         ) {
-                            Text(option.label, color = if (lit) Color.Black else Color.White, style = studioText(StudioType.Button), maxLines = 1)
+                            Text(option.label, color = if (lit) BikiPaper else BikiInk, style = studioText(StudioType.Button), maxLines = 1)
                         }
                     }
                 }
@@ -200,15 +204,15 @@ private fun LooseParts(parts: List<SkinEditPart>, visible: Boolean, alpha: () ->
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .background(Color.Black.copy(alpha = 0.55f))
+                        .background(BikiPaper.copy(alpha = 0.55f))
                         .clickable { onOpen(part) }
                         .padding(horizontal = 18.dp, vertical = 11.dp),
                 ) {
-                    Text(part.title, color = Color.White, style = studioText(StudioType.Button), maxLines = 1)
+                    Text(part.title, color = BikiInk, style = studioText(StudioType.Button), maxLines = 1)
                 }
             }
         }
     }
 }
 
-private val PanelColor = Color(0xE6121212)
+private val PanelColor  get() = bikiNeutral(Color(0xE6121212), Color(0xE6EDEDED))

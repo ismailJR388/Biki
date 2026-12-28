@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -61,7 +63,7 @@ private val PillHeight = 42.dp
 private val PillGap = 11.dp
 private val ChevronSize = 43.dp
 private val SideMargin = 30.dp
-private val PillFill = Color.White.copy(alpha = 0.08f)
+private val PillFill  get() = BikiInk.copy(alpha = 0.08f)
 /** between the stack and the title row, on top of the stack's own gap */
 private val TitleGap = 4.dp
 
@@ -169,7 +171,7 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
             val liked = track.liked
             PressScaleIcon(
                 icon = if (liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
-                tint = if (liked) Color.White else Color.White.copy(alpha = 0.85f),
+                tint = if (liked) BikiInk else BikiInk.copy(alpha = 0.85f),
                 onClick = {
                     if (likeBurst != null) likeBurst.likeFromButton(LikeSlot.PLAYER, liked, connection::toggleLike)
                     else connection.toggleLike()
@@ -183,7 +185,7 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
                 flagshipGlyph = true,
                 onClick = connection::seekToPrevious,
                 enabled = transport.canSkipPrevious,
-                tint = Color.White,
+                tint = BikiInk,
                 iconSize = 24.dp,
                 onHoldStart = { holdSpeed.start(HoldSlowFactor) },
                 onHoldEnd = holdSpeed::end,
@@ -205,7 +207,7 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
                         connection.togglePlayPause()
                     }
                 },
-                tint = Color.White,
+                tint = BikiInk,
                 // the skips' size, so play keeps the flagship's proportion to them
                 iconSize = 24.dp,
                 modifier = Modifier.fillMaxSize(),
@@ -217,7 +219,7 @@ fun TurntablePills(modifier: Modifier = Modifier, likeBurst: LikeBurstState? = n
                 flagshipGlyph = true,
                 onClick = connection::seekToNext,
                 enabled = transport.canSkipNext,
-                tint = Color.White,
+                tint = BikiInk,
                 iconSize = 24.dp,
                 onHoldStart = { holdSpeed.start(HoldFastFactor) },
                 onHoldEnd = holdSpeed::end,
@@ -294,7 +296,7 @@ private fun ChevronButton(open: () -> Boolean, hidden: () -> Boolean, onClick: (
             androidx.compose.foundation.Image(
                 painter = painterResource(R.drawable.expand_less),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(Color.White.copy(alpha = 0.9f)),
+                colorFilter = ColorFilter.tint(BikiInk.copy(alpha = 0.9f)),
                 modifier = Modifier
                     .size(20.dp)
                     .graphicsLayer { rotationZ = rotation },
@@ -349,7 +351,7 @@ private fun TitleLines(mediaId: String, title: String, artist: String, modifier:
                     lineHeight = 31.sp,
                     letterSpacing = (-0.035).em,
                 ),
-                color = Color.White,
+                color = BikiInk,
                 modifier = Modifier.weight(1f, fill = false),
             )
             if (badge != null) {
@@ -375,7 +377,7 @@ private fun TitleLines(mediaId: String, title: String, artist: String, modifier:
                     fontSize = 17.sp,
                     lineHeight = 20.sp,
                     letterSpacing = (-0.02).em,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                 ),
             )
         }

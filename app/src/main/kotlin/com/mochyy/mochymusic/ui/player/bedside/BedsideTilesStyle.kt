@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.bedside
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -61,7 +63,7 @@ fun BedsideTilesStyle(actions: StyleActions, modifier: Modifier = Modifier, prev
     val time = rememberBedsideTime(live)
     StyleStage(
         tones = tones,
-        background = { Spacer(Modifier.fillMaxSize().background(Color.Black)) },
+        background = { Spacer(Modifier.fillMaxSize().background(BikiPaper)) },
         modifier = modifier.then(if (preview) SwallowTouches else Modifier),
     ) { landscape ->
         TilesLayout(landscape, time, night, tones, actions, live)

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.bedside
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -66,7 +68,7 @@ import kotlinx.coroutines.flow.map
 
 private const val CoverPx = 1024
 private val CoverShape = RoundedCornerShape(22.dp)
-private val CoverBlank = Color.White.copy(alpha = 0.06f)
+private val CoverBlank  get() = BikiInk.copy(alpha = 0.06f)
 private const val ProgressTickMs = 1_000L
 
 // what the bedside shows of one song

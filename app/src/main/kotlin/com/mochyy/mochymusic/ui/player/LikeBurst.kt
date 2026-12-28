@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
@@ -223,7 +226,7 @@ private fun HeartFlight(
     // Curves one way or the other, so repeated hearts don't trace the same path.
     val side = remember { if (random.nextBoolean()) 1f else -1f }
     val particles = remember {
-        val palette = listOf(LikeRed, LikePink, Color.White)
+        val palette = listOf(LikeRed, LikePink, BikiInk)
         List(ParticleCount) { i ->
             val angle = i * 2f * PI.toFloat() / ParticleCount + (random.nextFloat() - 0.5f) * 0.5f
             Particle(
@@ -321,7 +324,7 @@ private fun HeartFlight(
         val sy = s * (1f - squash * 0.14f)
         val alpha = 1f - ((h - 0.84f) / 0.16f).coerceIn(0f, 1f)
         val red = redness.value
-        val color = lerp(Color.White, LikeRed, red)
+        val color = lerp(BikiInk, LikeRed, red)
 
         drawBurst(center, heartW, particles, particle, burst.value)
 
@@ -329,7 +332,7 @@ private fun HeartFlight(
             // A soft shadow so a white heart still reads over a bright cover, and a red glow at the thump.
             drawCircle(
                 brush = Brush.radialGradient(
-                    listOf(Color.Black.copy(alpha = 0.22f * alpha), Color.Transparent),
+                    listOf(BikiPaper.copy(alpha = 0.22f * alpha), Color.Transparent),
                     center = pos + Offset(0f, 8.dp.toPx() * s),
                     radius = heartW * 0.75f * s,
                 ),
@@ -376,7 +379,7 @@ private fun DrawScope.drawBurst(
     val fade = 1f - progress
 
     drawCircle(
-        color = lerp(LikeRed, Color.White, progress * 0.6f).copy(alpha = 0.7f * fade),
+        color = lerp(LikeRed, BikiInk, progress * 0.6f).copy(alpha = 0.7f * fade),
         radius = heartW * 0.5f * lerp(0.7f, 1.9f, out),
         center = center,
         style = Stroke(width = lerp(5.dp.toPx(), 0.5.dp.toPx(), progress)),

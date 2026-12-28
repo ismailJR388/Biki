@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.unit.em
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
@@ -72,7 +74,7 @@ internal fun SheetLabel(text: String, modifier: Modifier = Modifier) {
         text = text,
         fontSize = 17.sp,
         fontWeight = FontWeight.Bold,
-        color = Color.White,
+        color = BikiInk,
         modifier = modifier,
     )
 }
@@ -100,7 +102,7 @@ internal fun SheetTextField(
         keyboardActions = keyboardActions,
         visualTransformation = visualTransformation,
         textStyle = sheetFieldTextStyle(),
-        cursorBrush = SolidColor(Color.White),
+        cursorBrush = SolidColor(BikiInk),
         modifier = modifier.fillMaxWidth(),
         decorationBox = { inner -> SheetFieldBox(value.isEmpty(), placeholder, leading, inner) },
     )
@@ -123,7 +125,7 @@ internal fun SheetTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         textStyle = sheetFieldTextStyle(),
-        cursorBrush = SolidColor(Color.White),
+        cursorBrush = SolidColor(BikiInk),
         modifier = modifier.fillMaxWidth(),
         decorationBox = { inner -> SheetFieldBox(value.text.isEmpty(), placeholder, null, inner) },
     )
@@ -131,7 +133,7 @@ internal fun SheetTextField(
 
 // built each time, the app's font can change under it
 private fun sheetFieldTextStyle() = TextStyle(
-    color = Color.White,
+    color = BikiInk,
     fontFamily = InterFontFamily,
     fontSize = 15.sp,
     fontWeight = FontWeight.Medium,
@@ -165,7 +167,7 @@ private fun SheetFieldBox(
                     text = placeholder,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color.White.copy(alpha = 0.4f),
+                    color = BikiInk.copy(alpha = 0.4f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -210,7 +212,7 @@ internal fun SheetPillButton(
             .heightIn(min = ControlMinHeight)
             .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
             .clip(RoundedCornerShape(percent = 50))
-            .background(lerp(MenuRowSurface, Color.White, 0.22f))
+            .background(lerp(MenuRowSurface, BikiInk, 0.22f))
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -226,7 +228,7 @@ internal fun SheetPillButton(
             text = text,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -272,7 +274,7 @@ internal fun SheetOptionRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -281,7 +283,7 @@ internal fun SheetOptionRow(
             if (subtitle != null) {
                 Text(
                     text = subtitle,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     fontSize = 12.sp,
                     maxLines = subtitleLines,
                     overflow = TextOverflow.Ellipsis,
@@ -301,7 +303,7 @@ internal fun SheetIcon(
     icon: Int,
     modifier: Modifier = Modifier,
     size: Dp = SheetIconSize,
-    tint: Color = Color.White,
+    tint: Color = BikiInk,
 ) {
     Icon(
         painter = painterResource(icon),
@@ -385,7 +387,7 @@ private fun SheetHeaderRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -394,7 +396,7 @@ private fun SheetHeaderRow(
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = BikiInk.copy(alpha = 0.6f),
                     fontSize = 13.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -414,7 +416,7 @@ internal fun SheetHeaderButton(
     icon: Int,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    tint: Color = Color.White,
+    tint: Color = BikiInk,
 ) {
     Box(
         contentAlignment = Alignment.Center,
@@ -482,7 +484,7 @@ internal fun SheetActionCard(
 ) {
     val cardShape = RoundedCornerShape(18.dp)
     val cardBorder = com.mochyy.mochymusic.ui.theme.LookTheme.border
-    val cardInk = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White
+    val cardInk = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: BikiInk
     Column(
         verticalArrangement = Arrangement.SpaceBetween,
         modifier = modifier
@@ -531,7 +533,7 @@ internal fun SheetDownloadCard(
         Download.STATE_QUEUED, Download.STATE_DOWNLOADING -> SheetActionCard(
             icon = {
                 CircularProgressIndicator(
-                    color = Color.White,
+                    color = BikiInk,
                     strokeWidth = 2.dp,
                     modifier = Modifier.size(24.dp),
                 )
@@ -574,7 +576,7 @@ internal fun SheetSearchLauncher(
             text = placeholder,
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
-            color = Color.White.copy(alpha = 0.4f),
+            color = BikiInk.copy(alpha = 0.4f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

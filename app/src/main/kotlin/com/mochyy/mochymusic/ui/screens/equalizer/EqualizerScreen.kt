@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.equalizer
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -190,7 +192,7 @@ private fun Presets(
     val builtInPresetNames = EqPresets.BuiltIn.associate { it.id to builtInPresetName(it) }
     val chips = buildList {
         if (eq.presetId == null) add(LabChip("custom", customLabel))
-        presets.forEach { add(LabChip(it.id, it.name, dot = androidx.compose.ui.graphics.Color.White)) }
+        presets.forEach { add(LabChip(it.id, it.name, dot = BikiInk)) }
         EqPresets.BuiltIn.forEach { add(LabChip(it.id, builtInPresetNames.getValue(it.id))) }
     }
     LabChips(

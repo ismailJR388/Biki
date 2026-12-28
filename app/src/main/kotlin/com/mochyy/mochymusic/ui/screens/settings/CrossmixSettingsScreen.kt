@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -52,7 +54,7 @@ import kotlin.math.roundToInt
 private const val AutoCrossfadeDurationSeconds = 5f
 private const val ManualMinSeconds = 1f
 private const val ManualMaxSeconds = 20f
-private val HeadingColor = Color.White.copy(alpha = 0.82f)
+private val HeadingColor  get() = BikiInk.copy(alpha = 0.82f)
 
 @Composable
 fun CrossmixSettingsScreen(navController: NavController) {

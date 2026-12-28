@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -68,7 +71,7 @@ internal val FlagshipPillLook = PlayerCardLook(PillHeight / 2, 0f, 0f, 0f, 0f, 0
 internal val PillIconSize = 12.5.dp
 
 // the half whose page is open, a touch brighter
-private val PillLit = Color.White.copy(alpha = 0.2f)
+private val PillLit  get() = BikiInk.copy(alpha = 0.2f)
 
 // the button coming away from the pill runs on its own clock, the page's spring is far too quick at its start
 private val PillAwaySpec = tween<Float>(durationMillis = 180, easing = FastOutSlowInEasing)
@@ -163,7 +166,7 @@ internal fun PagesPill(
                     val line = 0.38f * (1f - split)
                     if (line > 0.002f) {
                         drawRect(
-                            color = Color.White.copy(alpha = line),
+                            color = BikiInk.copy(alpha = line),
                             topLeft = Offset((size.width - lineWidth) / 2f, (size.height - lineHeight) / 2f),
                             size = Size(lineWidth, lineHeight),
                         )
@@ -298,7 +301,7 @@ internal fun FlagshipPillMorphSurface(
                     val e = transition.headerProgress
                     val t = e.coerceIn(0f, 1f)
                     val dim = BehindDimPeak * kotlin.math.sin(Math.PI.toFloat() * t)
-                    if (dim > 0.002f) drawRect(Color.Black.copy(alpha = dim))
+                    if (dim > 0.002f) drawRect(BikiPaper.copy(alpha = dim))
 
                     val from = morph.cardRectOr(size.width, size.height, this)
                     val r = expandingCardRect(from, size.width, size.height, e)
@@ -308,7 +311,7 @@ internal fun FlagshipPillMorphSurface(
                     if (fill > 0.002f) {
                         // its inner side, square where it touched the other half, rounds off as it pulls away
                         path.setPillHalf(r, outer, outer * smoothstepF(t / 0.3f), pillHalfOnLeft(page, layoutDirection))
-                        drawPath(path, Color.White.copy(alpha = fill))
+                        drawPath(path, BikiInk.copy(alpha = fill))
                     }
 
                     val iconAlpha = 1f - smoothstepF(t / 0.5f)

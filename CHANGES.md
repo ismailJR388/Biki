@@ -70,3 +70,176 @@ Changes made on 2026-12-24 (biki(3), Alvi's customization list):
   GithubOwner/GithubRepo in core/updater/GithubUpdates.kt.
 - Upstream donate links/prompts and personal social links removed/blanked.
 - versionName stays 1.0, versionCode 102.
+
+Changes made on 2026-12-24 (biki(4), Developer Profile system):
+- Developer page is now live-synced from developer/profile.json in the
+  GitHub repo (ismailJR388/Biki): name, handle, title, bio, avatar,
+  Discord/GitHub links, optional announcement banner, and featured songs
+  (tap to search + play). Editing that one file on GitHub updates every
+  user's app with no app update. Cached copy shows offline; bundled seed
+  profile is the first-run fallback. Profile UI unchanged in style/layout.
+- App info developer row shows the same live name/handle/title/avatar
+  (whole picture inside the round frame, no crop).
+- developer/README.md explains how to edit profile.json.
+- versionName stays 1.0, versionCode 103.
+
+Changes made on 2026-12-24 (biki(5), developer avatar circle crop):
+- Developer avatar now fills the circular frame center-cropped
+  (ContentScale.Crop + circle clip), like a social-platform profile
+  picture, on the Developer page and the App info developer row.
+  Replaces the previous whole-picture fit-inside-circle style, at
+  Alvi's request, with his slightly expanded picture as the new
+  bundled fallback (dev_alvi.jpg). Live avatarUrl from profile.json
+  gets the same circle-crop treatment. Everything else unchanged.
+- versionName stays 1.0, versionCode 104.
+
+Changes made on 2026-12-24 (biki(6), cold-start fix):
+- Alvi reported ~6-7s blank/black screen before the launch animation even
+  appears. Causes found: (1) shipped builds were debuggable, so ART ignored
+  the baseline profile and JIT-compiled the huge Compose/Hilt graph on every
+  cold start; (2) none of the 50 launcher icon aliases carried the splash
+  theme, so the system showed a plain black window instead of the Biki mark
+  while the process started; (3) the intro waited up to 2.5s for
+  "essentials" including artwork palette loading; (4) storage cleanup ran
+  synchronously in Application.onCreate.
+- Fixes: debug build type is now non-debuggable + profileable (same .debug
+  package suffix and signing key, updates install in place); every launcher
+  alias gets Theme.App.Starting (anime aliases Theme.App.Starting.Icon) so
+  the logo splash shows immediately on tap; essentials timeout 2.5s -> 1s
+  and splash-gone timeout 1.5s -> 0.6s (animation itself unchanged);
+  dynamic-theme palette loading no longer gates the intro; storage cleanup
+  deferred until after the intro. Developer profile.json fetch was already
+  off the startup path (only on Developer page open, cached first).
+- versionCode 105, versionName stays 1.0.
+- biki(6) is additionally a release-variant build (R8 minify + resource
+  shrink, non-debuggable) signed with the same debug key and keeping the
+  .debug package suffix, so it installs as an update over biki(5) with data
+  intact while running at release speed like the original Mochy.
+- Launcher icon inverted (Alvi approved 2026-12-24): white Biki mark on
+  black background (adaptive foreground white, background #000000, legacy
+  mipmaps + play-store icon inverted), same proportions/safe-zone padding,
+  circle/squircle preview verified not cropped. In-app logos unchanged.
+
+Changes made on 2026-12-25 (biki(7), Biki Floating player):
+- New player style "Biki Floating", FIRST in the Styles selector (before
+  Flagship). It is the flagship player with every control untouched
+  (title/artist, heart + chevron, minimal progress line, plain white
+  prev/play/next, download/playlist actions) and only the cover changed:
+  a big floating rounded card (30dp corners, 20dp side inset) over a
+  near-black background with a soft, dimmed, blurred glow of the same
+  cover behind it. Existing styles unchanged.
+- Glow uses a pre-blurred cached bitmap and a transform-only layer, so
+  no per-frame blur; it crossfades/swipes with the cover carousel and
+  fades with sheet/lyrics progress. Pause shrink/settle, cover swipe,
+  canvas and zoom options behave like the Squared style.
+- versionCode 106, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(6).
+
+Changes made on 2026-12-25 (biki(8), Biki Floating corrections from Alvi's screenshots):
+- Background blur no longer ends abruptly near the progress/buttons: the
+  cover's dimmed blurred glow now covers the full screen height in the
+  player and the Styles preview, deepening into a smooth dark gradient
+  from the progress/button area down to the bottom edge.
+- Lyrics fixed: the glow stays up behind the lyrics (slightly stronger,
+  gradient eased) instead of fading to black, so resting/upcoming lines
+  soft-light onto the cover-colour backdrop and stay visible dimmed/
+  blurred with the sung line bright, like the other styles. Previously
+  the black backdrop made every non-active line invisible.
+- Edit enabled for Biki Floating like the other styles: it opens the
+  full editor (middle, menu, controls/transport, bottom bar customise
+  as the flagship's; cover page holds the floating card with its
+  zoom/canvas options, backdrop stays the cover glow).
+- versionCode 107, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(7).
+
+Changes made on 2026-12-25 (biki(9), profile fixes from Alvi's screenshots):
+- Scratch card foil text "SCRATCH · MOCHY" -> "SCRATCH · BIKI" (last visible
+  MOCHY text in profile/scratch surfaces; license/credits untouched).
+- Profile card tap no longer opens Socials: it opens the Edit profile sheet
+  (username / profile picture / passcode) instead. The Socials morph host
+  is no longer composed on the profile screen; long-press profile switching
+  and other navigation unchanged.
+- versionCode 108, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(8).
+- Home screen logo slightly smaller at Alvi's request: 34dp -> 30dp
+  (~12%), proportions/background unchanged.
+
+Changes made on 2026-12-25 (biki(10), Alvi's 3 issues):
+- Biki Floating cover size is now constant: it stays at the paused size
+  (0.94 scale) while playing too, no grow/shrink on play/pause.
+- Home logo slightly smaller again (in-app home mark 30dp -> 28dp, ~18%
+  under the original 34dp) and the launcher/home-screen icon mark scaled
+  to 88% (adaptive foreground/monochrome + legacy mipmaps), proportions
+  exact, after Alvi said biki(9)'s shrink was not visible.
+- Theme system: Settings grid gains a full-width Theme card under
+  App behaviour / Security & privacy (styled like Customisation) opening
+  Settings > Theme with readymade whole-app themes. Only Default ships
+  for now (current black-and-white look, selected). Architecture:
+  BikiThemeTokens palette + LocalBikiTheme + persisted appTheme choice;
+  MochyTheme applies the chosen tokens whole-app. Next theme (bright)
+  adds one token entry; switching never touches music/data.
+- versionCode 109, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(9).
+
+Changes made on 2026-12-25 (biki(11), Theme card design):
+- Theme settings card now has its own artwork (Alvi-approved mockup):
+  big fanned dark colour-swatch chips (slate blue, dark plum, dark amber,
+  deep teal, charcoal front chip with swatch hole) cropped by the card
+  edges, replacing the copied Customisation colour-dots artwork.
+- Small icon above "Theme" is now an overlapping swatch-tabs outline icon
+  (new drawable theme_swatches, same size/stroke style as other card
+  icons); settings category catalog uses it too. Customisation card
+  unchanged.
+- versionCode 110, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(10).
+
+Changes made on 2026-12-25 (biki(12), Light theme):
+- New readymade **Light** theme in Settings > Theme, below Default:
+  near-white background, black text, gray secondary, light cards/pills,
+  pastel settings artwork, bright mini player and bottom nav, dark
+  status-bar icons. No layout/placement/mechanism changes; Default
+  unchanged; switching is instant, persisted, data untouched.
+- Implementation: Light BikiThemeTokens (light Material scheme) plus a
+  snapshot palette state; legacy hardcoded monochrome colours across the
+  UI now read ink/paper/neutral helpers that reproduce Default exactly
+  and invert in Light. Shadow colours stay black so elevation reads on
+  white. Rewrap banner text turns black on its lightened gradient.
+- versionCode 111, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(11).
+
+Changes made on 2026-12-26 (biki(13), Light theme perfection):
+- Intro (Light only): backdrop gradients slowly black -> white and the
+  logo crossfades white -> black during it, then the intro animation runs
+  as before. Default intro unchanged.
+- Home hero/roll: Light scrim is a white blurry wash that mixes into the
+  page (no dark shade). Home cover cards get a minimal premium shadow.
+- Bottom chrome: black gradient behind the bar removed in Light (scrim
+  tint now follows the theme paper); the bar/mini player carry their own
+  soft shadow.
+- Playlists/collection pages: top dark gradient removed in Light, only
+  white; playlist covers get a soft shadow.
+- Library option boxes (Songs/Playlists/Albums/Artists/Recently added/
+  Liked/pinned) and Profile option boxes (settings, stats, version,
+  Biki bar, others) get minimal premium shadows in Light.
+- Progress line/dot get an exactly-aligned soft shadow in Light.
+- All shadows are one cheap dropShadow/drawLine, Light only; Default,
+  placement and mechanisms unchanged.
+- versionCode 112, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(12).
+
+Changes made on 2026-12-26 (biki(14), per-theme opening animation):
+- Light opening animation unchanged from biki(13): black -> white
+  gradient, logo crossfades white -> black, then intro as before.
+- Default/Dark opening animation restored to the exact pre-biki(13)
+  mechanism: black backdrop, white mark throughout (the biki(13) fade
+  colour was also applied in Default, turning the mark black on black);
+  no theme fade runs in Default. Nothing else changes.
+- versionCode 113, versionName stays 1.0. Same package/signer and
+  non-debuggable + profileable config as biki(13).
+- biki(14) also: Light playlist detail header cover gradient blends into
+  white (page background/accent white in Light, sampled dark cover colour
+  no longer sinks list area to gray/dark, scrolling brings no dark
+  gradient); home roll (gacha) top/bottom shades are white in Light
+  (top blur-like, bottom matching theme), black only in Default.
+
+- biki(14): permanent applicationId changed to com.alvi.biki (no .debug suffix), Alvi approved 2026-12-28; fresh install, old .debug app/data not carried over. Shortcuts targetPackage updated to match.

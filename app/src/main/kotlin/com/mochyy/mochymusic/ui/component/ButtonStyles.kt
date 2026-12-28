@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -58,10 +61,10 @@ enum class ButtonStyle(val displayName: String, @StringRes val labelRes: Int) {
 
 // colours for the drawn button styles, the defaults are the neutral white on glass look and the player passes an artwork derived palette so material 3 styles pick up the cover instead of the wallpaper
 data class TransportColors(
-    val accent: Color = Color.White,
-    val onAccent: Color = Color.Black,
-    val container: Color = Color.White.copy(alpha = 0.15f),
-    val onContainer: Color = Color.White,
+    val accent: Color = BikiInk,
+    val onAccent: Color = BikiPaper,
+    val container: Color = BikiInk.copy(alpha = 0.15f),
+    val onContainer: Color = BikiInk,
 )
 
 // a button that taps or when held does something for as long as it's held, hold start fires when the long press lands and hold end when the finger lifts or the gesture is cancelled, a tap never fires after a hold, without hold start a long press is just a tap, and it feeds the interaction source the same press and release a clickable would

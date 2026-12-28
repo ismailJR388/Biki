@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.ipod
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -257,7 +260,7 @@ fun IpodMenuList(
 private fun IpodMenuRow(row: IpodRow, art: Boolean, selected: Boolean, height: Dp, scale: IpodScale, marquee: Boolean) {
     val colors = LocalIpodLook.current.screen
     val ink = when {
-        selected -> Color.White
+        selected -> BikiInk
         row.pick == null -> colors.quietInk
         else -> colors.ink
     }
@@ -310,7 +313,7 @@ private fun IpodMenuRow(row: IpodRow, art: Boolean, selected: Boolean, height: D
             if (art && row.subtitle != null) {
                 Text(
                     text = row.subtitle,
-                    color = if (selected) Color.White.copy(alpha = 0.85f) else colors.softInk,
+                    color = if (selected) BikiInk.copy(alpha = 0.85f) else colors.softInk,
                     fontSize = scale.sp(15f),
                     fontWeight = FontWeight.Medium,
                     maxLines = 1,
@@ -405,4 +408,4 @@ private const val CoverFade = 0.18f
 // ipod.js's highlight, a touch brighter at the top than the mockup's
 internal val SelectionBrush = Brush.verticalGradient(listOf(Color(0xFF3CB8FF), Color(0xFF347AB5)))
 private val ThumbBrush = Brush.horizontalGradient(listOf(Color(0xFF6F7B88), Color(0xFFA9B4BF), Color(0xFF5B6673)))
-private val SidebarShadowBrush = Brush.horizontalGradient(listOf(Color(0x52000000), Color(0x1E000000), Color.Transparent))
+private val SidebarShadowBrush = Brush.horizontalGradient(listOf(bikiNeutral(Color(0x52000000), Color(0x52FFFFFF)), bikiNeutral(Color(0x1E000000), Color(0x1EFFFFFF)), Color.Transparent))

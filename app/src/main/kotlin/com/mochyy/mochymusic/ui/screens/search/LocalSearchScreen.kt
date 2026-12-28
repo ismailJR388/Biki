@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.search
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -118,7 +120,7 @@ fun LocalSearchScreen(
             .asPaddingValues(),
         modifier = Modifier
             .fillMaxSize()
-            .background(if (pureBlack) Color.Black else MaterialTheme.colorScheme.background)
+            .background(if (pureBlack) BikiPaper else MaterialTheme.colorScheme.background)
             .let { base ->
                 if (isLandscape) {
                     base.windowInsetsPadding(
@@ -131,7 +133,7 @@ fun LocalSearchScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(if (pureBlack) Color.Black else MaterialTheme.colorScheme.background)
+                    .background(if (pureBlack) BikiPaper else MaterialTheme.colorScheme.background)
             ) {
                 ChipsRow(
                     chips = listOf(

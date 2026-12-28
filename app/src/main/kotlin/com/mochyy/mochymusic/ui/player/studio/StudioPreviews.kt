@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.graphicsLayer
@@ -42,6 +44,7 @@ import com.mochyy.mochymusic.constants.FlagshipBottomBarStyleKey
 import com.mochyy.mochymusic.constants.FlagshipTransportLayout
 import com.mochyy.mochymusic.constants.FlagshipTransportLayoutKey
 import com.mochyy.mochymusic.ui.player.flagship.AmbientBackdrop
+import com.mochyy.mochymusic.ui.player.flagship.BlurredCoverPicture
 import com.mochyy.mochymusic.ui.player.flagship.FlagshipBottomBar
 import com.mochyy.mochymusic.ui.player.flagship.FlagshipTransportRow
 import com.mochyy.mochymusic.ui.player.flagship.FollowPicture
@@ -113,7 +116,7 @@ internal fun CoverArt(
         contentScale = ContentScale.Crop,
         modifier = modifier
             .fillMaxSize()
-            .then(if (style == PlayerCoverStyle.SQUARED) Modifier.clip(RoundedCornerShape(22.dp)) else Modifier)
+            .then(if (style == PlayerCoverStyle.SQUARED) Modifier.clip(RoundedCornerShape(22.dp)) else if (style == PlayerCoverStyle.FLOATING) Modifier.clip(RoundedCornerShape(30.dp)) else Modifier)
             .then(if (fadeBottom) Modifier.bottomEdgeFade() else Modifier),
     )
 }
@@ -129,7 +132,7 @@ private fun Modifier.bottomEdgeFade(): Modifier = this
         val stops = Array(steps + 1) { i ->
             val t = i / steps.toFloat()
             val eased = t * t * (3f - 2f * t)
-            t to Color.Black.copy(alpha = 1f - eased)
+            t to BikiPaper.copy(alpha = 1f - eased)
         }
         val mask = Brush.verticalGradient(*stops, startY = size.height * (1f - EdgeFadeShare), endY = size.height)
         onDrawWithContent {
@@ -146,13 +149,19 @@ internal fun FlagshipPreview(
     turntable: Boolean = false,
     // the new flagship: its own background and bar, its buttons, the cover melting into its colours
     flagship: Boolean = false,
+    // Biki Floating: the flagship's controls, the cover a big rounded card floating on near-black
+    floating: Boolean = false,
 ) {
     val connection = LocalPlayerConnection.current ?: return
     val track by connection.uiState.trackInfo.collectAsState()
     val transport by connection.uiState.transportState.collectAsState()
     val queue by connection.uiState.queueState.collectAsState()
     val flagshipCover by rememberEnumPreference(PlayerCoverStyleKey, DefaultPlayerCoverStyle)
-    val coverStyle = if (turntable) PlayerCoverStyle.TURNTABLE else flagshipCover
+    val coverStyle = when {
+        turntable -> PlayerCoverStyle.TURNTABLE
+        floating -> PlayerCoverStyle.FLOATING
+        else -> flagshipCover
+    }
     val backgroundStyle by rememberEnumPreference(
         if (flagship) FlagshipBackgroundStyleKey else PlayerBackgroundStyleKey,
         if (flagship) PlayerBackgroundStyle.AMBIENT else PlayerBackgroundStyle.COVER_GRADIENT,
@@ -171,7 +180,10 @@ internal fun FlagshipPreview(
     val showVolumeBar = barStyle == PlayerBottomBarStyle.VOLUME
     val showDeck = showBottomCard && barStyle == PlayerBottomBarStyle.STACK
     BoxWithConstraints(modifier = modifier.fillMaxSize().inert()) {
-        if (flagship && backgroundStyle == PlayerBackgroundStyle.AMBIENT) {
+        if (floating) {
+            // near-black, with the cover's own dimmed blur as the glow round the card
+            Box(modifier = Modifier.fillMaxSize().background(BikiPaper))
+        } else if (flagship && backgroundStyle == PlayerBackgroundStyle.AMBIENT) {
             // held still on the card, the live player's own clock isn't running here
             AmbientBackdrop(colors = ambient, time = { 0f }, modifier = Modifier.fillMaxSize())
         } else {
@@ -186,6 +198,31 @@ internal fun FlagshipPreview(
             )
         }
         val box = coverArtBox(coverStyle, maxWidth, maxHeight, statusTop)
+        if (floating && track.thumbnailUrl != null) {
+            // the live player's backdrop: the cover's dimmed blur over the whole card,
+            // deepening into a dark gradient from the progress area to the bottom
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = 0.58f },
+            ) {
+                BlurredCoverPicture(url = track.thumbnailUrl, modifier = Modifier.fillMaxSize())
+                Box(modifier = Modifier.fillMaxSize().background(BikiPaper.copy(alpha = 0.38f)))
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                0f to Color.Transparent,
+                                0.45f to BikiPaper.copy(alpha = 0.08f),
+                                0.68f to BikiPaper.copy(alpha = 0.38f),
+                                0.82f to BikiPaper.copy(alpha = 0.62f),
+                                1f to BikiPaper.copy(alpha = 0.82f),
+                            )
+                        )
+                )
+            }
+        }
         Box(
             modifier = Modifier
                 .offset(box.x, box.y)
@@ -203,8 +240,8 @@ internal fun FlagshipPreview(
                     .drawWithCache {
                         val shade = Brush.verticalGradient(
                             0f to Color.Transparent,
-                            0.46f to Color.Black.copy(alpha = 0.24f),
-                            1f to Color.Black.copy(alpha = 0.24f),
+                            0.46f to BikiPaper.copy(alpha = 0.24f),
+                            1f to BikiPaper.copy(alpha = 0.24f),
                         )
                         onDrawBehind { drawRect(shade) }
                     },

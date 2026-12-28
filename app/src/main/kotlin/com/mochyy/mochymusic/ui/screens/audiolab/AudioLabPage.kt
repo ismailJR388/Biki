@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.os.Build
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -73,8 +77,8 @@ import com.mochyy.mochymusic.ui.theme.squarable
 import com.mochyy.mochymusic.ui.utils.stableStatusBars
 
 /** the backdrop behind the sheet, and the sheet itself */
-private val PageBackdrop = Color(0xFF141416)
-private val SheetColor = Color.Black
+private val PageBackdrop  get() = bikiNeutral(Color(0xFF141416), Color(0xFFEBEBE9))
+private val SheetColor  get() = BikiPaper
 private val SheetCorner = 40.dp
 private val SheetShape by squarable { RoundedCornerShape(topStart = SheetCorner, topEnd = SheetCorner) }
 
@@ -115,7 +119,7 @@ fun AudioLabPage(
     SubcomposeLayout(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(BikiPaper),
     ) { constraints ->
         val maxWidth = constraints.maxWidth.toDp()
         val viewport = constraints.maxHeight.toDp()
@@ -233,13 +237,13 @@ fun LabSheetTitle(text: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         letterSpacing = (-0.02).em,
-        color = Color(0xFF8E8E93),
+        color = bikiNeutral(Color(0xFF8E8E93), Color(0xFF71716C)),
         modifier = modifier.padding(start = 4.dp, top = 6.dp, bottom = 12.dp),
     )
 }
 
 private val LabGroupShape = RoundedCornerShape(30.dp)
-private val TopScrimBrush = Brush.verticalGradient(listOf(Color.Black, Color.Black.copy(alpha = 0.85f), Color.Transparent))
+private val TopScrimBrush = Brush.verticalGradient(listOf(BikiPaper, BikiPaper.copy(alpha = 0.85f), Color.Transparent))
 
 /** the rounded group a section's rows sit in */
 @Composable
@@ -248,7 +252,7 @@ fun LabGroup(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
         modifier = modifier
             .fillMaxWidth()
             .clip(LabGroupShape)
-            .background(Color(0xFF1A1A1C))
+            .background(bikiNeutral(Color(0xFF1A1A1C), Color(0xFFE5E5E3)))
             .padding(12.dp),
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
         content = content,
@@ -278,7 +282,7 @@ private fun LabHeader(
             fontSize = title.firstSize * keep,
             lineHeight = title.firstSize * keep * 0.95f,
             letterSpacing = (-0.035).em,
-            color = if (title.firstDim) Color(0xFF8A8A8E) else Color.White,
+            color = if (title.firstDim) bikiNeutral(Color(0xFF8A8A8E), Color(0xFF757571)) else BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Clip,
             softWrap = false,
@@ -293,7 +297,7 @@ private fun LabHeader(
                     fontSize = title.secondSize * keep,
                     lineHeight = title.secondSize * keep * 0.92f,
                     letterSpacing = (-0.04).em,
-                    color = if (title.secondDim) Color(0xFF8A8A8E) else Color.White,
+                    color = if (title.secondDim) bikiNeutral(Color(0xFF8A8A8E), Color(0xFF757571)) else BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Clip,
                     softWrap = false,
@@ -312,7 +316,7 @@ private fun LabHeader(
                 fontFamily = FontFamily.Monospace,
                 fontSize = 10.sp,
                 letterSpacing = 0.06.em,
-                color = Color(0xFF8A8A8E),
+                color = bikiNeutral(Color(0xFF8A8A8E), Color(0xFF757571)),
                 maxLines = 2,
                 modifier = Modifier.widthIn(max = 220.dp),
             )
@@ -326,7 +330,7 @@ private fun LabBadge(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(Color(0xFF2C2C2E))
+            .background(bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1)))
             .border(1.5.dp, Color(0xFFFFF59D), RoundedCornerShape(50))
             .padding(horizontal = 12.dp, vertical = 3.dp),
     ) {
@@ -365,14 +369,14 @@ internal fun LabBackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
         modifier = modifier
             .size(BackSize)
             .clip(CircleShape)
-            .background(Color(0xFF5E5E62))
+            .background(bikiNeutral(Color(0xFF5E5E62), Color(0xFFA1A19D)))
             .clickable(onClick = onBack),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(R.drawable.arrow_back_ios),
             contentDescription = stringResource(R.string.lab_back),
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(15.dp),
         )
     }
@@ -383,7 +387,7 @@ private fun Modifier.dotGrid(): Modifier = drawWithCache {
     val step = 12.dp.toPx().roundToInt().coerceAtLeast(2)
     val tile = ImageBitmap(step, step)
     val paint = Paint().apply {
-        color = Color.White.copy(alpha = 0.06f)
+        color = BikiInk.copy(alpha = 0.06f)
         isAntiAlias = true
     }
     androidx.compose.ui.graphics.Canvas(tile).drawCircle(Offset(step / 2f, step / 2f), 0.9.dp.toPx(), paint)

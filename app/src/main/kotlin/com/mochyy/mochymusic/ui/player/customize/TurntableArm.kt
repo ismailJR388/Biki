@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.customize
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -166,7 +168,7 @@ fun TurntableArm(
             fontFamily = fontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 11.sp,
-            color = Color.White,
+            color = BikiInk,
         )
     }
     val currentConnection by rememberUpdatedState(connection)
@@ -367,7 +369,7 @@ private fun DrawScope.drawTimeArc(
     val start = StartDegrees + StylusDegrees
     val reach = (EndDegrees - StartDegrees) * grow.coerceIn(0f, 1f)
     drawArc(
-        color = Color.White.copy(alpha = 0.32f * alpha),
+        color = BikiInk.copy(alpha = 0.32f * alpha),
         startAngle = start,
         sweepAngle = reach.coerceAtLeast(0.01f),
         useCenter = false,
@@ -376,7 +378,7 @@ private fun DrawScope.drawTimeArc(
         style = Stroke(stroke, cap = StrokeCap.Round),
     )
     drawArc(
-        color = Color.White.copy(alpha = alpha),
+        color = BikiInk.copy(alpha = alpha),
         startAngle = start,
         sweepAngle = (degrees - StartDegrees).coerceIn(0.01f, reach.coerceAtLeast(0.01f)),
         useCenter = false,

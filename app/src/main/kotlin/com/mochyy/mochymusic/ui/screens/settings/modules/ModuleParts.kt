@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -52,11 +56,11 @@ import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 import java.io.File
 
 /** the darker card a module's row and the empty slots sit on, the mock's #131313 */
-internal val ModuleRowColor = Color(0xFF131314)
+internal val ModuleRowColor  get() = bikiNeutral(Color(0xFF131314), Color(0xFFECECEB))
 
 /** green on, grey off, amber when it needs something (signing in, a server that didn't answer) */
 internal val StatusOn = Color(0xFF30D158)
-internal val StatusOff = Color(0xFF5C5C63)
+internal val StatusOff  get() = bikiNeutral(Color(0xFF5C5C63), Color(0xFFA3A39C))
 internal val StatusTrouble = Color(0xFFFFB340)
 
 private fun logoFor(id: String): Int? = when (id) {
@@ -116,7 +120,7 @@ private fun LetterMark(name: String, size: Int) {
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = (size * 0.44f).sp,
-            color = Color.Black.copy(alpha = 0.72f),
+            color = BikiPaper.copy(alpha = 0.72f),
         )
     }
 }
@@ -256,7 +260,7 @@ internal fun ModuleSectionTitle(title: String, subtitle: String? = null, showDon
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 24.sp,
-                letterSpacing = (-0.6).sp, color = Color(0xFFB4B4B8), modifier = Modifier.weight(1f),
+                letterSpacing = (-0.6).sp, color = bikiNeutral(Color(0xFFB4B4B8), Color(0xFF4B4B47)), modifier = Modifier.weight(1f),
             )
             AnimatedVisibility(
                 showDone,
@@ -277,10 +281,10 @@ internal fun ModuleSectionTitle(title: String, subtitle: String? = null, showDon
 private fun DonePill(onClick: () -> Unit) {
     Text(
         stringResource(R.string.done), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp,
-        color = Color.Black, maxLines = 1,
+        color = BikiPaper, maxLines = 1,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(Color.White)
+            .background(BikiInk)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 6.dp),
     )
@@ -293,7 +297,7 @@ internal fun DashedSlot(text: String, onClick: () -> Unit, compact: Boolean = fa
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xFF1A1A1D))
+            .background(bikiNeutral(Color(0xFF1A1A1D), Color(0xFFE5E5E2)))
             .clickable(onClick = onClick)
             .padding(horizontal = 20.dp, vertical = if (compact) 14.dp else 22.dp),
     ) {
@@ -301,10 +305,10 @@ internal fun DashedSlot(text: String, onClick: () -> Unit, compact: Boolean = fa
             Row(verticalAlignment = Alignment.CenterVertically) {
                 PlusSquare(size = 38.dp)
                 Spacer(Modifier.width(14.dp))
-                Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = Color.White.copy(alpha = 0.88f))
+                Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = BikiInk.copy(alpha = 0.88f))
             }
         } else {
-            Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 18.sp, letterSpacing = (-0.3).sp, color = Color.White.copy(alpha = 0.88f))
+            Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 18.sp, letterSpacing = (-0.3).sp, color = BikiInk.copy(alpha = 0.88f))
             Spacer(Modifier.height(14.dp))
             PlusSquare(size = 48.dp)
         }
@@ -318,9 +322,9 @@ private fun PlusSquare(size: Dp) {
         modifier = Modifier
             .size(size)
             .clip(RoundedCornerShape(size * 0.28f))
-            .background(Color(0xFF28282D)),
+            .background(bikiNeutral(Color(0xFF28282D), Color(0xFFD7D7D2))),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(R.drawable.add), null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(size * 0.46f))
+        Icon(painterResource(R.drawable.add), null, tint = BikiInk.copy(alpha = 0.85f), modifier = Modifier.size(size * 0.46f))
     }
 }

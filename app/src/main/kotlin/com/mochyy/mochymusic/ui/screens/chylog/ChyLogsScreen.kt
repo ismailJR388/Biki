@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.screens.chylog
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -55,9 +59,9 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val LineColor = Color(0xFFBDBDBD)
-private val HeaderColor = Color(0xFFA3A3A3)
-private val DimColor = Color(0xFF5C5C5C)
+private val LineColor  get() = bikiNeutral(Color(0xFFBDBDBD), Color(0xFF424242))
+private val HeaderColor  get() = bikiNeutral(Color(0xFFA3A3A3), Color(0xFF5C5C5C))
+private val DimColor  get() = bikiNeutral(Color(0xFF5C5C5C), Color(0xFFA3A3A3))
 private val Gutter = 34.dp
 // the section's words sit a hair right of the title, like the design
 private val SectionIndent = 5.dp
@@ -105,7 +109,7 @@ fun ChyLogsScreen(onRestart: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(BikiPaper)
             .verticalScroll(rememberScrollState())
             .windowInsetsPadding(WindowInsets.systemBars)
             .padding(horizontal = Gutter),
@@ -113,7 +117,7 @@ fun ChyLogsScreen(onRestart: () -> Unit) {
         Spacer(Modifier.height(64.dp))
         Text(
             text = stringResource(R.string.chylog_title),
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 44.sp,
@@ -161,7 +165,7 @@ private fun NextLaunch(settings: ChyLogSettings, onChange: (ChyLogSettings) -> U
         ToggleLine(stringResource(R.string.chylog_playback), settings.playback) { onChange(settings.copy(playback = !settings.playback)) }
         ToggleLine(stringResource(R.string.chylog_whole_app), settings.app) { onChange(settings.copy(app = !settings.app)) }
         ToggleLine(stringResource(R.string.chylog_one_launch), settings.oneLaunch) { onChange(settings.copy(oneLaunch = !settings.oneLaunch)) }
-        TapLine(stringResource(R.string.chylog_restart), Color.White, onRestart)
+        TapLine(stringResource(R.string.chylog_restart), BikiInk, onRestart)
     }
 }
 
@@ -192,7 +196,7 @@ private fun SavedLogs(
             ) {
                 MonoText(shortDate(entry.at), LineColor)
                 Spacer(Modifier.width(12.dp))
-                MonoText(kindLabel(entry), Color.White, Modifier.weight(1f))
+                MonoText(kindLabel(entry), BikiInk, Modifier.weight(1f))
                 MonoText(trailing, DimColor)
             }
         }
@@ -237,7 +241,7 @@ private fun ToggleLine(label: String, on: Boolean, onToggle: () -> Unit) {
             .padding(vertical = 6.dp),
     ) {
         MonoText(label, LineColor, Modifier.weight(1f))
-        MonoText(stringResource(if (on) R.string.chylog_on else R.string.chylog_off), if (on) Color.White else DimColor)
+        MonoText(stringResource(if (on) R.string.chylog_on else R.string.chylog_off), if (on) BikiInk else DimColor)
     }
 }
 

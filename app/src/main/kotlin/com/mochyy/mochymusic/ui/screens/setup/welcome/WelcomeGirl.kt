@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.welcome
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -159,13 +163,13 @@ internal fun BoxScope.MochyPhoneScreen() {
     Box(
         modifier = Modifier
             .matchParentSize()
-            .background(Brush.verticalGradient(listOf(Color(0xFF5C5C5C), Color(0xFF3B3B3B)))),
+            .background(Brush.verticalGradient(listOf(bikiNeutral(Color(0xFF5C5C5C), Color(0xFFA3A3A3)), bikiNeutral(Color(0xFF3B3B3B), Color(0xFFC4C4C4))))),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painter = painterResource(R.drawable.ic_mochy_mark),
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.92f),
+            tint = BikiInk.copy(alpha = 0.92f),
             modifier = Modifier
                 .fillMaxWidth(0.42f)
                 .aspectRatio(128f / 139f),
@@ -199,9 +203,9 @@ private fun PhoneBody(motion: GirlMotion, seconds: FloatState, scale: Float, scr
                     translationY = (movedY - GirlArt.PhoneCenterY) * scale + (top - placed.y)
                     rotationZ = GirlArt.PhoneTilt + pose.phoneDeg
                 }
-                .background(Color.White, RoundedCornerShape(outer.toDp()))
+                .background(BikiInk, RoundedCornerShape(outer.toDp()))
                 .padding(border.toDp())
-                .background(Color.Black, RoundedCornerShape((outer - border).toDp()))
+                .background(BikiPaper, RoundedCornerShape((outer - border).toDp()))
                 .padding(bezel.toDp())
                 .clip(RoundedCornerShape((outer - border - bezel).coerceAtLeast(0f).toDp())),
             content = screen,

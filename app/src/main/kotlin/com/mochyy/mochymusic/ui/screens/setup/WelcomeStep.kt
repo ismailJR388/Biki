@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.setup
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -126,7 +129,7 @@ fun WelcomeStep(isHiding: Boolean, onNext: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.welcome_to),
-                color = Color(0xFFA7A7A7),
+                color = bikiNeutral(Color(0xFFA7A7A7), Color(0xFF585858)),
                 fontSize = (26f * u).sp,
                 lineHeight = (30f * u).sp,
                 fontWeight = FontWeight.SemiBold,
@@ -134,7 +137,7 @@ fun WelcomeStep(isHiding: Boolean, onNext: () -> Unit) {
             )
             Text(
                 text = stringResource(R.string.app_name),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = (58f * u).sp,
                 lineHeight = (60f * u).sp,
                 fontWeight = FontWeight.Bold,
@@ -151,7 +154,7 @@ fun WelcomeStep(isHiding: Boolean, onNext: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.welcome_lets_listen),
-                color = Color(0xFFD0D0D0),
+                color = bikiNeutral(Color(0xFFD0D0D0), Color(0xFF2F2F2F)),
                 fontSize = (23f * u).sp,
                 lineHeight = (27f * u).sp,
                 fontWeight = FontWeight.Bold,
@@ -159,7 +162,7 @@ fun WelcomeStep(isHiding: Boolean, onNext: () -> Unit) {
             )
             Text(
                 text = stringResource(R.string.welcome_tap_anywhere),
-                color = Color(0xFF8C8C8C),
+                color = bikiNeutral(Color(0xFF8C8C8C), Color(0xFF737373)),
                 fontSize = (14f * u).sp,
                 lineHeight = (18f * u).sp,
                 fontWeight = FontWeight.SemiBold,

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.settings
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -227,7 +229,7 @@ private fun FadeCurvePicture(enabled: Boolean, seconds: Float, effect: Transport
             }
             drawCurve(scratchPath, left, right, nudge, EffectRed.copy(alpha = redOn * swap.value), curveStroke) { yOf(redShape(shown, u(it), white(it))) }
         }
-        drawCurve(scratchPath, left, right, Offset.Zero, Color.White, curveStroke) { yOf(white(it)) }
+        drawCurve(scratchPath, left, right, Offset.Zero, BikiInk, curveStroke) { yOf(white(it)) }
 
         // a playhead riding the fade, with the red layer's own dot beside it
         if (enabled) {
@@ -235,8 +237,8 @@ private fun FadeCurvePicture(enabled: Boolean, seconds: Float, effect: Transport
             val p = (time.value % loop) / loop
             val x = left + width * p
             val y = yOf(white(x))
-            drawLine(Color.White.copy(alpha = 0.14f), Offset(x, top - 14.dp.toPx()), Offset(x, bottom + 14.dp.toPx()), 1.dp.toPx())
-            drawCircle(Color.White, 3.dp.toPx(), Offset(x, y))
+            drawLine(BikiInk.copy(alpha = 0.14f), Offset(x, top - 14.dp.toPx()), Offset(x, bottom + 14.dp.toPx()), 1.dp.toPx())
+            drawCircle(BikiInk, 3.dp.toPx(), Offset(x, y))
             if (redOn > 0.01f) {
                 val ry = yOf(redShape(shown, u(x), white(x)))
                 drawCircle(EffectRed.copy(alpha = redOn), 2.5.dp.toPx(), Offset(x, ry) + nudge)

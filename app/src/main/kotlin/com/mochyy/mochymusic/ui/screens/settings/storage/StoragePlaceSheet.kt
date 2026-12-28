@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.storage
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -243,7 +246,7 @@ private fun AccessCard(folder: String, onAllow: () -> Unit) {
     ) {
         Text(
             stringResource(R.string.storage_place_access_needed, folder),
-            style = storageText(13f, FontWeight.Medium, Color.White, -0.1f),
+            style = storageText(13f, FontWeight.Medium, BikiInk, -0.1f),
         )
         Box(
             contentAlignment = Alignment.Center,
@@ -252,14 +255,14 @@ private fun AccessCard(folder: String, onAllow: () -> Unit) {
                 .fillMaxWidth()
                 .height(42.dp)
                 .clip(CircleShape)
-                .background(Color.White)
+                .background(BikiInk)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = RemoteFocus,
                     onClick = onAllow,
                 ),
         ) {
-            Text(stringResource(R.string.storage_place_allow_access), style = storageText(14f, FontWeight.SemiBold, Color.Black, -0.2f))
+            Text(stringResource(R.string.storage_place_allow_access), style = storageText(14f, FontWeight.SemiBold, BikiPaper, -0.2f))
         }
     }
 }
@@ -271,9 +274,9 @@ private fun PlaceIcon(painter: Painter) {
         modifier = Modifier
             .size(38.dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.1f)),
+            .background(BikiInk.copy(alpha = 0.1f)),
     ) {
-        Icon(painter, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painter, contentDescription = null, tint = BikiInk, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -285,7 +288,7 @@ private fun PlaceRow(place: StoragePlace, selected: Boolean, isCurrent: Boolean,
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .background(MenuRowSurface)
-            .border(1.5.dp, if (selected) Color.White.copy(alpha = 0.8f) else Color.Transparent, RoundedCornerShape(20.dp))
+            .border(1.5.dp, if (selected) BikiInk.copy(alpha = 0.8f) else Color.Transparent, RoundedCornerShape(20.dp))
             .clickable(
                 enabled = fits,
                 interactionSource = remember { MutableInteractionSource() },

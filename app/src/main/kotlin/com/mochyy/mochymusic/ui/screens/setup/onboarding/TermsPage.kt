@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
@@ -212,7 +215,7 @@ private fun TermsText(scroll: ScrollState, bottomRoom: Dp) {
             .padding(horizontal = 24.dp)
             .padding(top = 26.dp, bottom = bottomRoom),
     ) {
-        Text(stringResource(R.string.onb_terms_updated, updated), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.onb_terms_updated, updated), color = BikiInk, fontSize = 13.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.terms_of_use_body),
@@ -245,7 +248,7 @@ private fun AgreeTick(checked: Boolean, onToggle: () -> Unit) {
             modifier = Modifier
                 .size(24.dp)
                 .clip(CircleShape)
-                .border(1.6.dp, Color.White.copy(alpha = 0.55f), CircleShape),
+                .border(1.6.dp, BikiInk.copy(alpha = 0.55f), CircleShape),
         ) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -257,13 +260,13 @@ private fun AgreeTick(checked: Boolean, onToggle: () -> Unit) {
                         scaleY = fill
                     }
                     .clip(CircleShape)
-                    .background(Color.White),
+                    .background(BikiInk),
             ) {
-                Icon(painterResource(R.drawable.check), contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
+                Icon(painterResource(R.drawable.check), contentDescription = null, tint = BikiPaper, modifier = Modifier.size(16.dp))
             }
         }
         Spacer(Modifier.width(12.dp))
-        Text(stringResource(R.string.onb_terms_agree), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.onb_terms_agree), color = BikiInk, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations.discord
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
@@ -220,7 +222,7 @@ private fun AccountButton(
     ) {
         Text(
             text = text,
-            color = if (action != null) Color.White else DiscordColors.Secondary,
+            color = if (action != null) BikiInk else DiscordColors.Secondary,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
         )

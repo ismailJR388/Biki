@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -127,7 +130,7 @@ fun rememberRewrapHero(): RewrapHeroCard? {
 
 // the concept's wash: teal on the left, warm peach at the top right, settling to near black
 private val RewrapHeroPalette = MonthlyFluidPalette(
-    deep = Color(0xFF12191C),
+    deep = bikiNeutral(Color(0xFF12191C), Color(0xFFEDE6E3)),
     mid = Color(0xFF2E6168),
     glow = Color(0xFFD69A62),
     secondary = Color(0xFF6A4630),
@@ -140,7 +143,7 @@ private val RewrapYearBrush = Brush.linearGradient(listOf(Color(0xFFA9E1E6).copy
 // the cover staircase: each step's top-left as shares of the card, stepping down to the left
 private val StairSteps = arrayOf(floatArrayOf(0.90f, 0.23f), floatArrayOf(0.75f, 0.33f), floatArrayOf(0.55f, 0.45f), floatArrayOf(0.38f, 0.58f))
 private const val StairShare = 0.62f
-private val StairBlank = Color(0xFFD9D9D9)
+private val StairBlank  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
 
 @Composable
 internal fun RewrapHeroPage(
@@ -172,7 +175,7 @@ internal fun RewrapHeroPage(
                 .pageTextDrift(pageOffset, peek),
         ) {
             Column(Modifier.align(Alignment.BottomStart).padding(start = HomeContentInset, end = HomeContentInset, bottom = 64.dp)) {
-                Text(text = stringResource(R.string.rw_hero_title), style = HomeTitleStyle, color = Color.White, maxLines = 2)
+                Text(text = stringResource(R.string.rw_hero_title), style = HomeTitleStyle, color = BikiInk, maxLines = 2)
                 Spacer(Modifier.height(11.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     HeroPill(kind = HeroPillKind.View, onClick = onView)

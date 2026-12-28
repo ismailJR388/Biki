@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -48,9 +51,9 @@ import java.text.DateFormat
 import java.util.Date
 
 /** a card on a module's page: a lighter wash over whatever colour the page took, so it reads on any banner */
-internal val PageCardColor = Color.White.copy(alpha = 0.10f)
+internal val PageCardColor  get() = BikiInk.copy(alpha = 0.10f)
 internal val PageCardShape by squarable { RoundedCornerShape(22.dp) }
-internal val PageSoftText = Color.White.copy(alpha = 0.62f)
+internal val PageSoftText  get() = BikiInk.copy(alpha = 0.62f)
 
 @Composable
 internal fun PageCard(modifier: Modifier = Modifier, padding: Int = 16, content: @Composable ColumnScope.() -> Unit) {
@@ -88,15 +91,15 @@ internal fun EnableCard(entry: ModuleEntry, onChange: (Boolean) -> Unit) {
             modifier = Modifier.clickable(enabled = signedIn) { onChange(!on) },
         ) {
             Box(
-                Modifier.size(24.dp).clip(CircleShape).background(Color.White.copy(alpha = if (on) 0.9f else 0.35f)),
+                Modifier.size(24.dp).clip(CircleShape).background(BikiInk.copy(alpha = if (on) 0.9f else 0.35f)),
                 contentAlignment = Alignment.Center,
             ) {
-                if (on) Icon(painterResource(R.drawable.check), null, tint = Color.Black, modifier = Modifier.size(15.dp))
+                if (on) Icon(painterResource(R.drawable.check), null, tint = BikiPaper, modifier = Modifier.size(15.dp))
             }
             Spacer(Modifier.width(12.dp))
             Text(
                 stringResource(R.string.module_enable), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp, color = Color.White, modifier = Modifier.weight(1f),
+                fontSize = 15.sp, color = BikiInk, modifier = Modifier.weight(1f),
             )
             AppSwitch(checked = on, onCheckedChange = onChange, enabled = signedIn)
         }
@@ -172,8 +175,8 @@ private fun GlassNote(entry: ModuleEntry) {
 @Composable
 private fun InfoLine(label: String, value: String) {
     Row(Modifier.padding(vertical = 2.dp)) {
-        Text("$label ", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
-        Text(value, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = Color.White.copy(alpha = 0.8f))
+        Text("$label ", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = BikiInk)
+        Text(value, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, color = BikiInk.copy(alpha = 0.8f))
     }
 }
 
@@ -219,11 +222,11 @@ internal fun DataSaverCard(entry: ModuleEntry) {
     Spacer(Modifier.height(10.dp))
     PageCard(padding = 14) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(24.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.speed), null, tint = Color.Black, modifier = Modifier.size(14.dp))
+            Box(Modifier.size(24.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
+                Icon(painterResource(R.drawable.speed), null, tint = BikiPaper, modifier = Modifier.size(14.dp))
             }
             Spacer(Modifier.width(12.dp))
-            Text(stringResource(R.string.module_data_saver_on), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White)
+            Text(stringResource(R.string.module_data_saver_on), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk)
         }
         Spacer(Modifier.height(8.dp))
         Text(
@@ -239,13 +242,13 @@ internal fun LocalNetworkCard(on: Boolean, onChange: (Boolean) -> Unit) {
     Spacer(Modifier.height(10.dp))
     PageCard(padding = 14) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { onChange(!on) }) {
-            Box(Modifier.size(24.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.network_node), null, tint = Color.Black, modifier = Modifier.size(14.dp))
+            Box(Modifier.size(24.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) {
+                Icon(painterResource(R.drawable.network_node), null, tint = BikiPaper, modifier = Modifier.size(14.dp))
             }
             Spacer(Modifier.width(12.dp))
             Text(
                 stringResource(R.string.module_local_network), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp, color = Color.White, modifier = Modifier.weight(1f),
+                fontSize = 15.sp, color = BikiInk, modifier = Modifier.weight(1f),
             )
             AppSwitch(checked = on, onCheckedChange = onChange)
         }
@@ -272,14 +275,14 @@ internal fun PillButton(
             .fillMaxWidth()
             .height(46.dp)
             .clip(RoundedCornerShape(23.dp))
-            .background(if (filled && enabled) Color.White else PageCardColor)
+            .background(if (filled && enabled) BikiInk else PageCardColor)
             .clickable(enabled = enabled && !busy, onClick = onClick)
             .padding(horizontal = 16.dp),
     ) {
         val ink = when {
-            !enabled -> Color.White.copy(alpha = 0.35f)
-            filled -> Color.Black
-            else -> Color.White
+            !enabled -> BikiInk.copy(alpha = 0.35f)
+            filled -> BikiPaper
+            else -> BikiInk
         }
         if (busy) {
             CircularProgressIndicator(color = ink, strokeWidth = 2.dp, modifier = Modifier.size(15.dp))
@@ -296,7 +299,7 @@ internal fun PillButton(
 @Composable
 internal fun PageSectionTitle(text: String, subtitle: String? = null) {
     Spacer(Modifier.height(26.dp))
-    Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.4).sp, color = Color.White)
+    Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.4).sp, color = BikiInk)
     subtitle?.let {
         Spacer(Modifier.height(2.dp))
         Text(it, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 17.sp, color = PageSoftText)
@@ -320,7 +323,7 @@ internal fun UpdateCard(entry: ModuleEntry, updating: Boolean, checking: Boolean
     PageCard(padding = 16) {
         Text(stringResource(R.string.module_update_title), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, color = PageSoftText)
         Spacer(Modifier.height(6.dp))
-        Text(headline, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, color = Color.White)
+        Text(headline, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, color = BikiInk)
         Spacer(Modifier.height(2.dp))
         Text(stringResource(R.string.module_update_from, source.label), fontFamily = InterFontFamily, fontSize = 12.sp, color = PageSoftText)
         Spacer(Modifier.height(12.dp))

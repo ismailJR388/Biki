@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -164,7 +166,7 @@ private fun ProviderQualitySheetBody(
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 20.sp,
-            color = Color.White,
+            color = BikiInk,
             textAlign = TextAlign.Center,
         )
         Text(
@@ -214,7 +216,7 @@ private fun ProviderQualitySheetBody(
                     Icon(
                         painter = painterResource(R.drawable.navigate_next),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.45f),
+                        tint = BikiInk.copy(alpha = 0.45f),
                         modifier = Modifier.size(18.dp),
                     )
                 },
@@ -277,7 +279,7 @@ internal fun PopupSheetState.showAddProviderSheet(
                             Icon(
                                 painter = painterResource(R.drawable.add),
                                 contentDescription = null,
-                                tint = Color.White.copy(alpha = 0.70f),
+                                tint = BikiInk.copy(alpha = 0.70f),
                                 modifier = Modifier.size(18.dp),
                             )
                         },
@@ -297,7 +299,7 @@ internal fun PopupSheetState.showAddProviderSheet(
                     Icon(
                         painter = painterResource(R.drawable.navigate_next),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.45f),
+                        tint = BikiInk.copy(alpha = 0.45f),
                         modifier = Modifier.size(18.dp),
                     )
                 },

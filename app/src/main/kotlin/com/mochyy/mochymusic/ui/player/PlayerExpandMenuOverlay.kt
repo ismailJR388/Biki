@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -185,7 +188,7 @@ internal fun ExpandMenuOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .drawBehind { drawRect(Color.Black, alpha = bgAlpha.value) }
+            .drawBehind { drawRect(BikiPaper, alpha = bgAlpha.value) }
             .pointerInput(Unit) {
                 detectTapGestures(onTap = { onDismiss() })
             },
@@ -251,7 +254,7 @@ internal fun ExpandMenuOverlay(
                             val label: @Composable () -> Unit = {
                                 Text(
                                     text = labelText,
-                                    style = chevronMenuLabelStyle(Color.White, 14.sp),
+                                    style = chevronMenuLabelStyle(BikiInk, 14.sp),
                                     modifier = Modifier.padding(
                                         start = if (fromLeft) 4.dp else 0.dp,
                                         end = if (fromLeft) 0.dp else 4.dp,
@@ -259,8 +262,8 @@ internal fun ExpandMenuOverlay(
                                 )
                             }
 
-                            val iconTint = if (isToggled) Color.White else Color.White.copy(alpha = 0.85f)
-                            val containerColor = if (isToggled) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.16f)
+                            val iconTint = if (isToggled) BikiInk else BikiInk.copy(alpha = 0.85f)
+                            val containerColor = if (isToggled) BikiInk.copy(alpha = 0.32f) else BikiInk.copy(alpha = 0.16f)
 
                             if (!fromLeft) label()
                             PressScaleActionButton(
@@ -323,12 +326,12 @@ private fun OverlayChevron(open: Boolean, onClick: () -> Unit, size: Dp) {
         animationSpec = spring(dampingRatio = 0.55f, stiffness = 380f),
     )
     val overlayChevronBgColor by animateColorAsState(
-        targetValue = if (open) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.15f),
+        targetValue = if (open) BikiInk.copy(alpha = 0.32f) else BikiInk.copy(alpha = 0.15f),
         label = "overlayChevronBgColor",
         animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
     )
     val overlayChevronTint by animateColorAsState(
-        targetValue = if (open) Color.White else Color.White.copy(alpha = 0.90f),
+        targetValue = if (open) BikiInk else BikiInk.copy(alpha = 0.90f),
         label = "overlayChevronTint",
         animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
     )

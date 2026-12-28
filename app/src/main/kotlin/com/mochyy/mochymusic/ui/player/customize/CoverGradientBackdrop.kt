@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.customize
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -215,7 +217,7 @@ fun CoverGradientBackdrop(
         Box(
             modifier = Modifier
                 .requiredSize(width, height)
-                .background(Color.Black.copy(alpha = 0.22f))
+                .background(BikiPaper.copy(alpha = 0.22f))
         )
     }
 }

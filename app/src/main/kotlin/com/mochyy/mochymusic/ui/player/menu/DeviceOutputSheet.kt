@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.media.AudioManager
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
@@ -331,7 +335,7 @@ private fun AudioOutputs.Kind.icon(): ImageVector =
 private fun SectionLabel(text: String) {
     Text(
         text = text,
-        color = Color(0xFF8A8A8A),
+        color = bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575)),
         fontSize = 13.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = 10.dp),
@@ -354,11 +358,11 @@ internal fun VolumeCard(
                 .padding(horizontal = 14.dp, vertical = 14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SheetIcon(icon, tint = Color.White)
+            SheetIcon(icon, tint = BikiInk)
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 text = title,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -373,7 +377,7 @@ internal fun VolumeCard(
             Icon(
                 painter = painterResource(R.drawable.volume_down),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = BikiInk.copy(alpha = 0.7f),
                 modifier = Modifier.size(16.dp),
             )
             LineSlider(
@@ -384,7 +388,7 @@ internal fun VolumeCard(
             Icon(
                 painter = painterResource(R.drawable.volume_up),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = BikiInk.copy(alpha = 0.7f),
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -407,19 +411,19 @@ internal fun DeviceRow(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (selected || playing) Color.White.copy(alpha = 0.10f) else MenuRowSurface)
+                .background(if (selected || playing) BikiInk.copy(alpha = 0.10f) else MenuRowSurface)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = RemoteFocus,
                     onClick = onClick,
                 ).padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = BikiInk, modifier = Modifier.size(22.dp))
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -430,7 +434,7 @@ internal fun DeviceRow(
                 // a dac's line (kind, rates, bit depth, passthrough) runs long: it wraps instead of losing its end
                 Text(
                     text = detail,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = BikiInk.copy(alpha = 0.5f),
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                 )
@@ -443,9 +447,9 @@ internal fun DeviceRow(
                     .size(22.dp)
                     .graphicsLayer { alpha = checkAlpha }
                     .clip(CircleShape)
-                    .background(Color.White),
+                    .background(BikiInk),
         ) {
-            Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(15.dp))
+            Icon(Icons.Rounded.Check, contentDescription = null, tint = BikiPaper, modifier = Modifier.size(15.dp))
         }
     }
 }

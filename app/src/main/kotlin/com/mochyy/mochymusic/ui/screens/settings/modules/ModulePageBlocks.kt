@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -135,7 +138,7 @@ private fun SongRow(index: Int, song: MediaMetadata, block: PageBlock.Songs, act
         Column(Modifier.weight(1f)) {
             Text(
                 song.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
-                color = if (active) accent else Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                color = if (active) accent else BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Text(
                 song.artists.joinToString(", ") { it.name }, fontFamily = InterFontFamily, fontSize = 12.sp,
@@ -211,7 +214,7 @@ private fun PagePlayer(block: PageBlock.Player, page: PageContext) {
             Modifier
                 .size(screenWidth * scale, screenHeight * scale)
                 .clip(RoundedCornerShape(block.corner))
-                .background(Color.Black),
+                .background(BikiPaper),
             contentAlignment = Alignment.Center,
         ) {
             // laid out at the screen's own size, then shrunk, so the preview is the real layout and not a squeezed one
@@ -241,14 +244,14 @@ private fun PageStyles(page: PageContext) {
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(if (lit) Color.White else LabColors.Card)
+                    .background(if (lit) BikiInk else LabColors.Card)
                     .clickable {
                         ActiveSkin.pick(style.key)
                         playerStyle = PlayerStyle.MODULE
                     }
                     .padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
-                Text(style.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = if (lit) Color.Black else Color.White, maxLines = 1)
+                Text(style.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = if (lit) BikiPaper else BikiInk, maxLines = 1)
             }
         }
     }

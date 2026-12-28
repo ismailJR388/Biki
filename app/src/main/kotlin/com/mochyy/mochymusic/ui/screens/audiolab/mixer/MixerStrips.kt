@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab.mixer
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -250,7 +254,7 @@ private fun Fader(db: Float, accent: Color, description: String, onChange: (Floa
         drawRoundRect(LabColors.Stage, Offset(x - track / 2, 0f), Size(track, h), r)
         val ty = y(faderPosition(db))
         drawRoundRect(accent.copy(alpha = 0.85f), Offset(x - track / 2, ty), Size(track, h - ty), r)
-        drawRoundRect(Color(0xFF3A3A40), Offset(0f, ty - thumbH / 2), Size(w, thumbH), CornerRadius(5.dp.toPx(), 5.dp.toPx()))
+        drawRoundRect(bikiNeutral(Color(0xFF3A3A40), Color(0xFFC5C5BF)), Offset(0f, ty - thumbH / 2), Size(w, thumbH), CornerRadius(5.dp.toPx(), 5.dp.toPx()))
         drawLine(accent, Offset(w * 0.2f, ty), Offset(w * 0.8f, ty), strokeWidth = 2.5.dp.toPx(), cap = StrokeCap.Round)
     }
 }
@@ -320,7 +324,7 @@ private fun PanDial(pan: Float, accent: Color, description: String, onChange: (F
         if (abs(sweep) > 0.5f) drawArc(accent, 270f, sweep, false, Offset(inset, inset), Size(size.width - inset * 2, size.height - inset * 2), style = Stroke(stroke, cap = StrokeCap.Round))
         val angle = Math.toRadians((270f + 135f * pan).toDouble())
         val r = size.minDimension / 2 - inset * 2.5f
-        drawCircle(Color.White, 2.5.dp.toPx(), Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
+        drawCircle(BikiInk, 2.5.dp.toPx(), Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
     }
 }
 
@@ -338,7 +342,7 @@ private fun RoundToggle(text: String, description: String, on: Boolean, color: C
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = if (on) Color.Black else LabColors.Secondary)
+        Text(text, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = if (on) BikiPaper else LabColors.Secondary)
     }
 }
 

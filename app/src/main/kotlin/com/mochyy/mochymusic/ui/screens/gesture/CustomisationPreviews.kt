@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,13 +43,13 @@ import com.mochyy.mochymusic.ui.theme.squarable
 internal val PreviewWidth = 133.dp
 
 private val FrameShape by squarable { RoundedCornerShape(topStart = 15.dp, topEnd = 15.dp) }
-internal val FrameFill = Color(0xFF2B2B2D)
-internal val ArtFill = Brush.verticalGradient(listOf(Color(0xFF636365), Color(0xFF3F3F41)))
-private val SoftArtFill = Brush.verticalGradient(listOf(Color(0xFF545456), FrameFill))
-private val ArtLight = Color(0xFF7C7C7E)
-internal val Ink = Color.White.copy(alpha = 0.92f)
-internal val Bone = Color.White.copy(alpha = 0.2f)
-internal val BoneDim = Color.White.copy(alpha = 0.1f)
+internal val FrameFill  get() = bikiNeutral(Color(0xFF2B2B2D), Color(0xFFD4D4D2))
+internal val ArtFill = Brush.verticalGradient(listOf(bikiNeutral(Color(0xFF636365), Color(0xFF9C9C9A)), bikiNeutral(Color(0xFF3F3F41), Color(0xFFC0C0BE))))
+private val SoftArtFill = Brush.verticalGradient(listOf(bikiNeutral(Color(0xFF545456), Color(0xFFABABA9)), FrameFill))
+private val ArtLight  get() = bikiNeutral(Color(0xFF7C7C7E), Color(0xFF838381))
+internal val Ink  get() = BikiInk.copy(alpha = 0.92f)
+internal val Bone  get() = BikiInk.copy(alpha = 0.2f)
+internal val BoneDim  get() = BikiInk.copy(alpha = 0.1f)
 private val Pill by squarable { RoundedCornerShape(50) }
 
 // the little phone screen peeking up from a style card's bottom right, sinking into the card at its foot
@@ -128,7 +132,7 @@ internal fun PlayerStylePreview(style: PlayerStyle) {
         PlayerStyle.BEDSIDE -> Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-            modifier = Modifier.fillMaxSize().background(Color.Black),
+            modifier = Modifier.fillMaxSize().background(BikiPaper),
         ) {
             Bar(46.dp, 5.dp, BoneDim)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -138,7 +142,7 @@ internal fun PlayerStylePreview(style: PlayerStyle) {
             }
         }
         // the cover on one side, a stacked clock on black on the other
-        PlayerStyle.BEDSIDE_TILES -> Column(Modifier.fillMaxSize().background(Color.Black)) {
+        PlayerStyle.BEDSIDE_TILES -> Column(Modifier.fillMaxSize().background(BikiPaper)) {
             Box(Modifier.fillMaxWidth().weight(1f).background(ArtFill)) {
                 Column(Modifier.align(Alignment.BottomStart).padding(start = 12.dp, bottom = 10.dp)) {
                     Bar(64.dp, 7.dp)
@@ -229,7 +233,7 @@ private fun IpodPreview() {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxSize().padding(12.dp),
     ) {
-        Box(Modifier.fillMaxWidth().height(58.dp).background(Color.White.copy(alpha = 0.85f), RoundedCornerShape(6.dp)))
+        Box(Modifier.fillMaxWidth().height(58.dp).background(BikiInk.copy(alpha = 0.85f), RoundedCornerShape(6.dp)))
         Spacer(Modifier.height(12.dp))
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(70.dp).background(Bone, CircleShape)) {
             Box(Modifier.size(24.dp).background(FrameFill, CircleShape))

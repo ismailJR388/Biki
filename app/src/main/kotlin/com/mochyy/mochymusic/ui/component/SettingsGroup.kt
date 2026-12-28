@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -178,7 +180,7 @@ private fun ClusterRows(cluster: ItemCluster) {
     }
     val hasVisibleSubs = cluster.subs.any { it.isVisible != false }
     val pillProgress = animateFloatOnChange(if (hasVisibleSubs) 1f else 0f, ClusterPillSpec)
-    val pillBase = LookTheme.cardFill(Color(0xFF282830))
+    val pillBase = LookTheme.cardFill(bikiNeutral(Color(0xFF282830), Color(0xFFD7D7CF)))
 
     Box(
         modifier = Modifier
@@ -269,7 +271,7 @@ private fun SettingsItemRow(
                 modifier = Modifier
                     .size(32.dp)
                     .clip(com.mochyy.mochymusic.ui.theme.CircleShape)
-                    .background(Color(0xFFE5E5EA)),
+                    .background(bikiNeutral(Color(0xFFE5E5EA), Color(0xFF1A1A15))),
                 contentAlignment = Alignment.Center
             ) {
                 if (item.showBadge) {
@@ -285,9 +287,9 @@ private fun SettingsItemRow(
                                 painter = icon,
                                 contentDescription = null,
                                 tint = if (!item.enabled)
-                                    Color(0xFF1C1C1E).copy(alpha = 0.38f)
+                                    bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1)).copy(alpha = 0.38f)
                                 else
-                                    Color(0xFF1C1C1E),
+                                    bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1)),
                                 modifier = Modifier.size(20.dp)
                             )
                         } else {
@@ -305,9 +307,9 @@ private fun SettingsItemRow(
                             painter = icon,
                             contentDescription = null,
                             tint = if (!item.enabled)
-                                Color(0xFF1C1C1E).copy(alpha = 0.38f)
+                                bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1)).copy(alpha = 0.38f)
                             else
-                                Color(0xFF1C1C1E),
+                                bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1)),
                             modifier = Modifier.size(16.dp)
                         )
                     } else {

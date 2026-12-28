@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -177,7 +180,7 @@ internal fun SocialProfileContent(
 
     SocialPage(transparent = morphState != null) {
         when (val state = load) {
-            ProfileLoad.Loading -> CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.align(Alignment.Center).size(30.dp))
+            ProfileLoad.Loading -> CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.align(Alignment.Center).size(30.dp))
             ProfileLoad.Missing -> Message(stringResource(R.string.social_not_found))
             ProfileLoad.Offline -> Message(stringResource(R.string.socials_offline), onClick = viewModel::load)
             ProfileLoad.Unofficial -> Message(stringResource(R.string.socials_unofficial))
@@ -290,7 +293,7 @@ private fun PhoneProfile(
                     if (liveRoom != null && openRoom != null) {
                         ActiveRoomCard(room = liveRoom, myAvatarFallback = displayAvatar, onClick = openRoom)
                     } else if (listen != null) {
-                        SocialText(stringResource(R.string.social_actions), 15.sp, color = Color(0xFFDADADF))
+                        SocialText(stringResource(R.string.social_actions), 15.sp, color = bikiNeutral(Color(0xFFDADADF), Color(0xFF252520)))
                         Spacer(Modifier.height(10.dp))
                         ActionTiles(listen)
                     }
@@ -367,10 +370,10 @@ private fun MoreButton(onClick: () -> Unit) {
         modifier = Modifier
             .size(34.dp)
             .clip(CircleShape)
-            .background(Color(0xFF5E5E62).copy(alpha = 0.85f))
+            .background(bikiNeutral(Color(0xFF5E5E62), Color(0xFFA1A19D)).copy(alpha = 0.85f))
             .clickable(onClick = onClick),
     ) {
-        Icon(painterResource(R.drawable.more_horiz), contentDescription = stringResource(R.string.social_more), tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painterResource(R.drawable.more_horiz), contentDescription = stringResource(R.string.social_more), tint = BikiInk, modifier = Modifier.size(20.dp))
     }
 }
 

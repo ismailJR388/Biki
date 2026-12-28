@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.bedside
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -265,7 +267,7 @@ internal fun AnalogDial(time: BedsideTime, ink: BedsideInk, modifier: Modifier, 
             }
             if (!ring) {
                 drawCircle(colour, r * 0.045f, c)
-                drawCircle(Color.Black, r * 0.018f, c)
+                drawCircle(BikiPaper, r * 0.018f, c)
             }
         }
     })
@@ -294,7 +296,7 @@ private fun CoverFace(time: BedsideTime, ink: BedsideInk, cover: Painter, modifi
                         onDrawBehind {
                             drawRect(ink.ink())
                             drawCover(cover, ink.coverFilter())
-                            drawText(layout, color = Color.Black, topLeft = topLeft, blendMode = BlendMode.DstIn)
+                            drawText(layout, color = BikiPaper, topLeft = topLeft, blendMode = BlendMode.DstIn)
                         }
                     },
             )

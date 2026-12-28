@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.profiles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -163,9 +166,9 @@ class ProfileSheetController {
 val LocalProfileSheet = staticCompositionLocalOf { ProfileSheetController() }
 
 // the id card's own charcoal, which the sheet's rows share so the flying card never changes colour
-internal val ProfileRowSurface = Color(0xFF171717)
-private val CardStripColor = Color(0xFF222222)
-private val RowStripColor = Color(0xFF383838)
+internal val ProfileRowSurface  get() = bikiNeutral(Color(0xFF171717), Color(0xFFE8E8E8))
+private val CardStripColor  get() = bikiNeutral(Color(0xFF222222), Color(0xFFDDDDDD))
+private val RowStripColor  get() = bikiNeutral(Color(0xFF383838), Color(0xFFC7C7C7))
 private val CardCorner = 24.dp
 
 // overlay drawn above the popup host whlie the profile sheet opens or closes, it morphs the mochy page's id card with its frame, circular photo, username, right strip and 3d lean straight into the active profile's row inside the sheet and plays the reverse when the sheet dismisses
@@ -309,7 +312,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
             ) {
                 MarqueeStrip(
                     text = "BIKI",
-                    color = Color(0xFFDCDCDC),
+                    color = bikiNeutral(Color(0xFFDCDCDC), Color(0xFF232323)),
                     background = Color.Transparent,
                     fontSizeSp = unitDp.value * 16.5f,
                     running = { false },
@@ -387,7 +390,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
         ) {
             Text(
                 text = rowDisplayName,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,

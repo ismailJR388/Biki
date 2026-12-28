@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -78,7 +81,7 @@ internal fun SkinBlurBlock(block: SkinBlock.Blur, context: SkinContext, modifier
                 )
                 SkinBlurDirection.Radial -> {
                     val radialMask = remember {
-                        Brush.radialGradient(0f to Color.Black, 0.72f to Color.Black, 1f to Color.Transparent)
+                        Brush.radialGradient(0f to BikiPaper, 0.72f to BikiPaper, 1f to Color.Transparent)
                     }
                     GlassPillBackground(
                         state = glass,
@@ -138,7 +141,7 @@ internal fun SkinBox(block: SkinBlock.Box, context: SkinContext, modifier: Modif
             }
             val radialMask = remember(cfg.progressive) {
                 if (cfg.progressive == SkinBlurDirection.Radial) {
-                    Brush.radialGradient(0f to Color.Black, 0.72f to Color.Black, 1f to Color.Transparent)
+                    Brush.radialGradient(0f to BikiPaper, 0.72f to BikiPaper, 1f to Color.Transparent)
                 } else null
             }
             GlassPillBackground(
@@ -160,7 +163,7 @@ internal fun SkinBox(block: SkinBlock.Box, context: SkinContext, modifier: Modif
             }
             if (colors.size > 1) Box(Modifier.matchParentSize().background(gradient(colors, block.gradient)))
             if (cfg.outline && block.stroke == null) {
-                Box(Modifier.matchParentSize().border(1.dp, Color.White.copy(alpha = 0.22f), shape))
+                Box(Modifier.matchParentSize().border(1.dp, BikiInk.copy(alpha = 0.22f), shape))
             }
         } else if (colors.isNotEmpty() || cfg != null) {
             // where there's no glass to be had (the small preview, a tones background) a frosted box still reads as a panel
@@ -231,4 +234,4 @@ internal fun SkinVector(block: SkinBlock.Vector, context: SkinContext, modifier:
     )
 }
 
-private val GlassStandIn = Color.White.copy(alpha = 0.10f)
+private val GlassStandIn  get() = BikiInk.copy(alpha = 0.10f)

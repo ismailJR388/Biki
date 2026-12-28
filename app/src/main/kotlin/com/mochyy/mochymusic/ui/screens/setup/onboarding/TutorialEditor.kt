@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -72,7 +75,7 @@ internal fun TutorialEditor(songs: List<TutorialSong>, holding: Boolean, onHeld:
     val density = LocalDensity.current
     val statusTop = WindowInsets.stableStatusBars.asPaddingValues().calculateTopPadding()
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize().background(BikiPaper)) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
         val gap = with(density) { CardGap.toPx() }
@@ -115,7 +118,7 @@ internal fun TutorialEditor(songs: List<TutorialSong>, holding: Boolean, onHeld:
                     val cx = geometry.centerX(column, e)
                     val cy = geometry.centerY(e)
                     drawRoundRect(
-                        color = Color.White.copy(alpha = 0.16f * e),
+                        color = BikiInk.copy(alpha = 0.16f * e),
                         topLeft = Offset(cx - cardW / 2f + stroke / 2f, cy - cardH / 2f + stroke / 2f),
                         size = Size(cardW - stroke, cardH - stroke),
                         cornerRadius = CornerRadius(CardCorner.toPx() * e),
@@ -129,7 +132,7 @@ internal fun TutorialEditor(songs: List<TutorialSong>, holding: Boolean, onHeld:
                     .fillMaxSize()
                     .drawWithCache {
                         val from = restingBottom + 2.dp.toPx()
-                        val scrim = Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.9f), startY = from, endY = from + 64.dp.toPx())
+                        val scrim = Brush.verticalGradient(0f to Color.Transparent, 1f to BikiPaper.copy(alpha = 0.9f), startY = from, endY = from + 64.dp.toPx())
                         onDrawBehind { drawRect(scrim, topLeft = Offset(0f, from), alpha = open.value.coerceIn(0f, 1f)) }
                     },
             )
@@ -192,18 +195,18 @@ private fun EditorHeader(statusTop: Dp, progress: () -> Float) {
                 .align(Alignment.CenterStart)
                 .size(30.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.12f)),
+                .background(BikiInk.copy(alpha = 0.12f)),
         ) {
             Icon(
                 painter = painterResource(R.drawable.arrow_back_ios),
                 contentDescription = null,
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(15.dp).offset(x = (-0.5).dp),
             )
         }
         Column(modifier = Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.ps_studio_styles), color = Color.White, style = studioText(StudioType.Title, FontWeight.Bold))
-            Text(stringResource(PlayerStyle.FLAGSHIP.selectorNameRes), color = Color.White.copy(alpha = 0.6f), style = studioText(StudioType.Subtitle, FontWeight.Medium))
+            Text(stringResource(R.string.ps_studio_styles), color = BikiInk, style = studioText(StudioType.Title, FontWeight.Bold))
+            Text(stringResource(PlayerStyle.FLAGSHIP.selectorNameRes), color = BikiInk.copy(alpha = 0.6f), style = studioText(StudioType.Subtitle, FontWeight.Medium))
         }
     }
 }
@@ -233,7 +236,7 @@ private fun EditorFooter(restingBottom: Float, progress: () -> Float) {
             val start = (size.width - (columns - 1) * step - dot) / 2f
             repeat(columns) { i ->
                 drawCircle(
-                    color = Color.White.copy(alpha = if (i == 0) 1f else 0.32f),
+                    color = BikiInk.copy(alpha = if (i == 0) 1f else 0.32f),
                     radius = dot / 2f,
                     center = Offset(start + i * step + dot / 2f, size.height / 2f),
                 )
@@ -257,8 +260,8 @@ private fun EditorButton(label: String, modifier: Modifier) {
         modifier = modifier
             .height(40.dp)
             .clip(RoundedCornerShape(50))
-            .background(Color.White.copy(alpha = 0.15f)),
+            .background(BikiInk.copy(alpha = 0.15f)),
     ) {
-        Text(label, color = Color.White, style = studioText(StudioType.Button))
+        Text(label, color = BikiInk, style = studioText(StudioType.Button))
     }
 }

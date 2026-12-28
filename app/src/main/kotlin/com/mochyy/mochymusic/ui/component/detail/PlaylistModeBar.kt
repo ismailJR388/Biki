@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component.detail
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloatAsState
@@ -83,7 +85,7 @@ sealed interface PlaylistModeBar {
     ) : PlaylistModeBar
 }
 
-private val ModeButtonFill = Color.White.copy(alpha = 0.24f)
+private val ModeButtonFill  get() = BikiInk.copy(alpha = 0.24f)
 private val ModePillShape by squarable { RoundedCornerShape(17.dp) }
 
 /** the row inside the top bar while a mode is on. sits on the same frost as the normal bar */
@@ -190,7 +192,7 @@ private fun SelectTitle(count: Int, modifier: Modifier = Modifier) {
         Text(
             text = if (shown == 0) stringResource(R.string.pc_mode_select) else stringResource(R.string.pc_mode_n_selected, shown),
             style = PlaylistTitleStyle,
-            color = Color.White,
+            color = BikiInk,
             maxLines = 1,
         )
     }
@@ -221,7 +223,7 @@ private fun SelectAllPill(allSelected: Boolean, onClick: () -> Unit) {
             Text(
                 text = stringResource(if (all) R.string.pc_mode_deselect_all else R.string.pc_mode_select_all),
                 style = PillLabelStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
             )
         }
@@ -257,7 +259,7 @@ private fun ModeCircleButton(
         Icon(
             painter = painterResource(icon),
             contentDescription = contentDescription,
-            tint = if (filled) PillContent else Color.White,
+            tint = if (filled) PillContent else BikiInk,
             modifier = Modifier.size(if (filled) 17.dp else 18.dp),
         )
     }
@@ -269,7 +271,7 @@ private fun BoxScope.EditOrderGlass(glassState: GlassState, tint: State<Color>) 
     GlassPillBackground(
         state = glassState,
         blurRadius = { 28f },
-        tint = Color.White.copy(alpha = 0.12f),
+        tint = BikiInk.copy(alpha = 0.12f),
         foundationColor = tint.value,
         shape = ModePillShape,
         modifier = Modifier.matchParentSize(),
@@ -277,7 +279,7 @@ private fun BoxScope.EditOrderGlass(glassState: GlassState, tint: State<Color>) 
     Box(
         modifier = Modifier
             .matchParentSize()
-            .border(1.dp, Color.White.copy(alpha = 0.12f), ModePillShape)
+            .border(1.dp, BikiInk.copy(alpha = 0.12f), ModePillShape)
     )
 }
 
@@ -323,7 +325,7 @@ private fun EditOrderPill(
             Text(
                 text = label,
                 style = PillLabelStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 modifier = Modifier.padding(start = if (accentDot != null) 6.dp else 9.dp),
             )
@@ -351,12 +353,12 @@ fun PlaylistSelectTick(checked: Boolean, modifier: Modifier = Modifier) {
                     val p = progress.coerceIn(0f, 1f)
                     val ring = 1.5.dp.toPx()
                     drawCircle(
-                        color = Color.White.copy(alpha = 0.55f * (1f - p)),
+                        color = BikiInk.copy(alpha = 0.55f * (1f - p)),
                         radius = (size.minDimension - ring) / 2f,
                         style = Stroke(ring),
                     )
                     // the spring overshoots, so the disc swells a hair past its size and settles
-                    drawCircle(color = Color.White, radius = size.minDimension / 2f * progress.coerceAtLeast(0f))
+                    drawCircle(color = BikiInk, radius = size.minDimension / 2f * progress.coerceAtLeast(0f))
                 },
         ) {
             Icon(
@@ -382,7 +384,7 @@ internal fun Modifier.selectedRowBand(progress: () -> Float): Modifier = drawBeh
     if (p <= 0f) return@drawBehind
     val inset = 14.dp.toPx()
     drawRoundRect(
-        color = Color.White.copy(alpha = 0.08f * p.coerceAtMost(1f)),
+        color = BikiInk.copy(alpha = 0.08f * p.coerceAtMost(1f)),
         topLeft = Offset(inset, 0f),
         size = Size(size.width - inset * 2f, size.height),
         cornerRadius = CornerRadius(14.dp.toPx()),

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -413,7 +415,7 @@ private fun AddToPlaylistContent(
                 item(key = "empty") {
                     Text(
                         text = stringResource(if (sections.searching) R.string.pc_no_playlists_found else R.string.pc_no_playlists_yet),
-                        color = Color.White.copy(alpha = 0.55f),
+                        color = BikiInk.copy(alpha = 0.55f),
                         fontSize = 14.sp,
                         textAlign = TextAlign.Center,
                         modifier =
@@ -464,7 +466,7 @@ private fun PlaylistPickRow(
                 Icon(
                     painter = painterResource(R.drawable.queue_music),
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.7f),
+                    tint = BikiInk.copy(alpha = 0.7f),
                     modifier = Modifier.size(24.dp),
                 )
             },
@@ -474,7 +476,7 @@ private fun PlaylistPickRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = playlist.playlist.name,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -482,7 +484,7 @@ private fun PlaylistPickRow(
             )
             Text(
                 text = pluralStringResource(R.plurals.n_song, count, count),
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

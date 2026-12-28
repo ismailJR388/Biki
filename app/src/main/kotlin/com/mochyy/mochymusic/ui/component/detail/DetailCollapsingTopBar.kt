@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component.detail
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -173,14 +176,14 @@ fun DetailCollapsingTopBar(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.3f * (1f - 0.5f * morphProgress)))
+                    .background(BikiPaper.copy(alpha = 0.3f * (1f - 0.5f * morphProgress)))
                     .combinedClickable(onClick = onBackClick, onLongClick = onBackLongClick),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(R.drawable.arrow_back_ios),
                     contentDescription = stringResource(R.string.back_button_desc),
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -206,7 +209,7 @@ fun DetailCollapsingTopBar(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -214,7 +217,7 @@ fun DetailCollapsingTopBar(
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.7f),
+                        color = BikiInk.copy(alpha = 0.7f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )

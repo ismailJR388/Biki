@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.appmanager
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -306,7 +309,7 @@ private fun TopBar(template: String, dimmed: Boolean, onBack: () -> Unit, onTemp
             Modifier.align(Alignment.TopCenter).padding(top = top + 12.dp).graphicsLayer { alpha = barAlpha }.clip(CircleShape).clickable(enabled = !dimmed, onClick = onTemplates).padding(horizontal = 14.dp, vertical = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(stringResource(R.string.app_manager), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 21.sp, color = Color.White)
+            Text(stringResource(R.string.app_manager), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 21.sp, color = BikiInk)
             Text(stringResource(R.string.graph_template_label, template), fontFamily = InterFontFamily, fontSize = 12.sp, color = GraphColors.Soft)
         }
         RoundButton(R.drawable.add, stringResource(R.string.graph_add_node), onAdd, enabled = !dimmed, modifier = Modifier.align(Alignment.TopEnd).padding(top = top + 14.dp, end = 18.dp).graphicsLayer { alpha = barAlpha })
@@ -316,9 +319,9 @@ private fun TopBar(template: String, dimmed: Boolean, onBack: () -> Unit, onTemp
 @Composable
 private fun RoundButton(icon: Int, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     Box(
-        modifier.size(40.dp).clip(CircleShape).background(Color(0xFF1F1F23)).clickable(enabled = enabled, onClick = onClick),
+        modifier.size(40.dp).clip(CircleShape).background(bikiNeutral(Color(0xFF1F1F23), Color(0xFFE0E0DC))).clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(icon), description, tint = Color.White, modifier = Modifier.size(18.dp))
+        Icon(painterResource(icon), description, tint = BikiInk, modifier = Modifier.size(18.dp))
     }
 }

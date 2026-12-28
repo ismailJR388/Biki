@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.info.analysis
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,7 +47,7 @@ private const val ReferenceLufs = -18f
 
 /** the big number with its unit beside it, the way meters show their headline reading */
 @Composable
-private fun Headline(value: String, unit: String, caption: String, color: Color = Color.White) {
+private fun Headline(value: String, unit: String, caption: String, color: Color = BikiInk) {
     Column {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(text = value, color = color, fontSize = 34.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.03).em)
@@ -90,7 +93,7 @@ internal fun LoudnessCard(loudness: Loudness, levels: Levels) {
                 stringResource(R.string.aa_dbtp, if (levels.truePeakDb.isInfinite()) level(levels.truePeakDb) else signed(levels.truePeakDb, 2)),
                 Modifier.weight(1f),
                 sub = stringResource(R.string.aa_at, clock(levels.truePeakAtMs, tenths = true)),
-                valueColor = if (levels.truePeakDb > 0f) AnalysisColors.Bad else Color.White,
+                valueColor = if (levels.truePeakDb > 0f) AnalysisColors.Bad else BikiInk,
             )
             Stat(stringResource(R.string.aa_plr), stringResource(R.string.aa_db, level(levels.truePeakDb - loudness.integratedLufs)), Modifier.weight(1f))
             Stat(
@@ -137,7 +140,7 @@ private fun LoudnessCurve(loudness: Loudness) {
                 onDrawBehind {
                     drawPath(area, brush)
                     drawPath(line, AnalysisColors.Accent, style = Stroke(width = 1.5.dp.toPx()))
-                    drawLine(Color.White.copy(alpha = 0.55f), Offset(0f, integrated), Offset(size.width, integrated), strokeWidth = 1.dp.toPx(), pathEffect = dash)
+                    drawLine(BikiInk.copy(alpha = 0.55f), Offset(0f, integrated), Offset(size.width, integrated), strokeWidth = 1.dp.toPx(), pathEffect = dash)
                 }
             },
     )
@@ -186,14 +189,14 @@ internal fun DynamicsCard(levels: Levels) {
                 stringResource(R.string.aa_clipping),
                 if (clipped == 0) stringResource(R.string.aa_clipping_none) else pluralStringResource(R.plurals.aa_clipped_runs, clipped, numbers.format(clipped)),
                 Modifier.weight(1f),
-                valueColor = if (clipped > 0) AnalysisColors.Bad else Color.White,
+                valueColor = if (clipped > 0) AnalysisColors.Bad else BikiInk,
                 sub = if (overs > 0) pluralStringResource(R.plurals.aa_decoder_overs, overs.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), numbers.format(overs)) else null,
             )
             Stat(
                 stringResource(R.string.aa_overs),
                 numbers.format(levels.interSampleOvers),
                 Modifier.weight(1f),
-                valueColor = if (levels.interSampleOvers > 0) AnalysisColors.Warn else Color.White,
+                valueColor = if (levels.interSampleOvers > 0) AnalysisColors.Warn else BikiInk,
             )
             Stat(
                 stringResource(R.string.aa_dc),
@@ -224,7 +227,7 @@ internal fun DynamicsCard(levels: Levels) {
 @Composable
 internal fun StereoCard(stereo: Stereo) {
     val (description, color) = when {
-        stereo.effectivelyMono || stereo.correlation > 0.95f -> R.string.aa_corr_mono to Color.White
+        stereo.effectivelyMono || stereo.correlation > 0.95f -> R.string.aa_corr_mono to BikiInk
         stereo.correlation >= 0.3f -> R.string.aa_corr_safe to AnalysisColors.Good
         stereo.correlation >= 0f -> R.string.aa_corr_wide to AnalysisColors.Warn
         else -> R.string.aa_corr_phase to AnalysisColors.Bad
@@ -251,7 +254,7 @@ internal fun StereoCard(stereo: Stereo) {
                 stringResource(R.string.aa_out_of_phase),
                 stringResource(R.string.aa_seconds, stereo.outOfPhaseSeconds.toString()),
                 Modifier.weight(1f),
-                valueColor = if (stereo.outOfPhaseSeconds > 0) AnalysisColors.Warn else Color.White,
+                valueColor = if (stereo.outOfPhaseSeconds > 0) AnalysisColors.Warn else BikiInk,
             )
         }
     }
@@ -269,17 +272,17 @@ private fun CorrelationMeter(correlation: Float) {
             val barHeight = 6.dp.toPx()
             val top = (size.height - barHeight) / 2f
             drawRoundRect(
-                brush = Brush.horizontalGradient(listOf(AnalysisColors.Bad, AnalysisColors.Warn, AnalysisColors.Good, Color.White)),
+                brush = Brush.horizontalGradient(listOf(AnalysisColors.Bad, AnalysisColors.Warn, AnalysisColors.Good, BikiInk)),
                 topLeft = Offset(0f, top),
                 size = Size(size.width, barHeight),
                 cornerRadius = CornerRadius(barHeight / 2f),
                 alpha = 0.75f,
             )
-            drawLine(Color.Black.copy(alpha = 0.5f), Offset(size.width / 2f, top), Offset(size.width / 2f, top + barHeight), strokeWidth = 1.dp.toPx())
+            drawLine(BikiPaper.copy(alpha = 0.5f), Offset(size.width / 2f, top), Offset(size.width / 2f, top + barHeight), strokeWidth = 1.dp.toPx())
             val r = size.height / 2f
             val x = size.width * (correlation.coerceIn(-1f, 1f) + 1f) / 2f
             val cx = if (size.width >= size.height) x.coerceIn(r, size.width - r) else size.width / 2f
-            drawCircle(Color.White, radius = r, center = Offset(cx, r))
+            drawCircle(BikiInk, radius = r, center = Offset(cx, r))
         }
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.artist
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -98,7 +101,7 @@ internal fun ArtistSubpageHeader(
                 Text(
                     text = title,
                     style = PlaylistTitleStyle,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -115,7 +118,7 @@ internal fun ArtistSubpageHeader(
                 Text(
                     text = subtitle,
                     style = PlaylistStatsStyle,
-                    color = Color.White.copy(alpha = 0.62f),
+                    color = BikiInk.copy(alpha = 0.62f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -127,11 +130,11 @@ internal fun ArtistSubpageHeader(
 @Composable
 private fun LayoutToggle(icon: Int, selected: Boolean, description: String, onClick: () -> Unit) {
     val fill by animateColorAsState(
-        if (selected) PillFill else Color.White.copy(alpha = 0.16f),
+        if (selected) PillFill else BikiInk.copy(alpha = 0.16f),
         tween(200),
         label = "layoutToggle",
     )
-    val tint by animateColorAsState(if (selected) PillContent else Color.White, tween(200), label = "layoutToggleTint")
+    val tint by animateColorAsState(if (selected) PillContent else BikiInk, tween(200), label = "layoutToggleTint")
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -217,7 +220,7 @@ internal fun SubpageSquareCell(
         Text(
             text = title,
             style = TrackTitleStyle.copy(fontSize = 14.sp),
-            color = Color.White.copy(alpha = 0.94f),
+            color = BikiInk.copy(alpha = 0.94f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (round) TextAlign.Center else TextAlign.Start,
@@ -226,7 +229,7 @@ internal fun SubpageSquareCell(
             Text(
                 text = subtitle,
                 style = TrackSubtitleStyle,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -277,7 +280,7 @@ internal fun SubpageVideoCell(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.1f), Color.Black.copy(alpha = 0.45f))))
+                        .background(Brush.verticalGradient(listOf(BikiPaper.copy(alpha = 0.1f), BikiPaper.copy(alpha = 0.45f))))
                 )
                 com.mochyy.mochymusic.ui.component.PlayingIndicatorBox(
                     isActive = true,
@@ -291,7 +294,7 @@ internal fun SubpageVideoCell(
         Text(
             text = title,
             style = TrackTitleStyle.copy(fontSize = 13.sp),
-            color = Color.White.copy(alpha = 0.94f),
+            color = BikiInk.copy(alpha = 0.94f),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
@@ -299,7 +302,7 @@ internal fun SubpageVideoCell(
             Text(
                 text = subtitle,
                 style = TrackSubtitleStyle,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

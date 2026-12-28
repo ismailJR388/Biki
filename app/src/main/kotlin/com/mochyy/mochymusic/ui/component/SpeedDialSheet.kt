@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -81,7 +83,7 @@ private val AvatarSize = 52.dp
 
 private val OwnerStyle: TextStyle
     get() = HomeTitleStyle.copy(fontSize = 34.sp, lineHeight = 38.sp)
-private val EmptySlot = Color.White.copy(alpha = 0.04f)
+private val EmptySlot  get() = BikiInk.copy(alpha = 0.04f)
 
 /** your speed dial in a sheet: nine tiles a page, sliding on to the next page when there are more */
 @Composable
@@ -215,7 +217,7 @@ private fun SpeedDialHeader(
                     Icon(
                         painter = painterResource(R.drawable.person),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.8f),
+                        tint = BikiInk.copy(alpha = 0.8f),
                         modifier = Modifier.size(28.dp)
                     )
                 }
@@ -225,14 +227,14 @@ private fun SpeedDialHeader(
                 text = ownerName?.let { stringResource(R.string.speed_dial_owner, it) }
                     ?: stringResource(R.string.speed_dial_owner_you),
                 style = OwnerStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = stringResource(R.string.speed_dial_label),
                 style = HomeLabelStyle,
-                color = Color.White.copy(alpha = 0.69f),
+                color = BikiInk.copy(alpha = 0.69f),
             )
         }
         if (pill != null) {

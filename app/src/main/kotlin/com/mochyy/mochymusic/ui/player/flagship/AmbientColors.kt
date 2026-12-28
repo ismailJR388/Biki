@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.util.LruCache
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -62,13 +65,13 @@ private const val GlareLuma = 194
 private const val GlareFrom = 0.35f
 private const val GlareTo = 0.75f
 
-private val Start = Color(0xFF2B2A2D)
+private val Start  get() = bikiNeutral(Color(0xFF2B2A2D), Color(0xFFD4D5D2))
 
 // the four colours the flagship's backdrop drifts between (the cover's bottom edge left and right, a deep one and an accent), plus how glaring the picture is under the text
 @Stable
 class AmbientColors internal constructor(private val scope: CoroutineScope) {
     // what everything draws with, handed out at most 30 times a second while it fades, so a fade never redraws the player every frame
-    private var shownTones by mutableStateOf(List(ToneCount) { if (it == ToneGlare) Color.Black else Start })
+    private var shownTones by mutableStateOf(List(ToneCount) { if (it == ToneGlare) BikiPaper else Start })
     private var target: List<Color>? = null
     private var picture: List<Color>? = null
 
@@ -219,7 +222,7 @@ internal fun ambientTones(pixels: IntArray, width: Int, height: Int, insetX: Flo
             }
             y += step
         }
-        if (n == 0) return Color.Black
+        if (n == 0) return BikiPaper
         return Color(red = (r / n).toInt(), green = (g / n).toInt(), blue = (b / n).toInt())
     }
 
@@ -240,7 +243,7 @@ internal fun ambientTones(pixels: IntArray, width: Int, height: Int, insetX: Flo
             }
             y += step
         }
-        if (n == 0) return Color.Black
+        if (n == 0) return BikiPaper
         val level = ((bright.toFloat() / n - GlareFrom) / (GlareTo - GlareFrom)).coerceIn(0f, 1f)
         return Color(level, level, level)
     }

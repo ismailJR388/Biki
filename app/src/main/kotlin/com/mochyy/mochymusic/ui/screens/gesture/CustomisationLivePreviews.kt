@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.graphics.Shader
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -103,7 +107,7 @@ internal fun BlurPreview() {
             state = glass,
             maxBlurRadius = { 24f },
             foundationColor = FrameFill,
-            tint = Color.Black.copy(alpha = 0.12f),
+            tint = BikiPaper.copy(alpha = 0.12f),
             direction = BlurDirection.BottomToTop,
             steps = 3,
             obscured = { held.value },
@@ -209,7 +213,7 @@ internal fun ElementBlurPreview() {
                     // reads the element blur switch while drawing, so flipping it shows straight away
                     renderEffect = BlurEffectCache.element((1f - f) * 10.dp.toPx(), Shader.TileMode.CLAMP)
                 }
-                .drawBehind { drawCircle(Color.White, radius = PreviewDot.toPx() / 2f) },
+                .drawBehind { drawCircle(BikiInk, radius = PreviewDot.toPx() / 2f) },
         )
     }
 }
@@ -248,7 +252,7 @@ internal fun AnimationPreview() {
                     IntOffset((10.dp.toPx() + travel.value * span).roundToInt(), (-14).dp.roundToPx())
                 }
                 .size(PreviewDot)
-                .background(Color.White, CircleShape),
+                .background(BikiInk, CircleShape),
         )
     }
 }
@@ -310,7 +314,7 @@ internal fun LyricsStylePreview(style: LyricsMotionStyle) {
                     translationY = 16.dp.toPx() - scroll.value * LyricsPreviewScale
                 },
         ) {
-            CompositionLocalProvider(LocalContentColor provides Color.White) {
+            CompositionLocalProvider(LocalContentColor provides BikiInk) {
                 Column(verticalArrangement = Arrangement.Top) {
                     PreviewLyrics.forEachIndexed { index, (entry, alignment) ->
                         val distance = index - current
@@ -391,7 +395,7 @@ internal fun NavBarPreview(shown: Boolean) {
             .drawWithCache {
                 val stripHeight = 21.dp.toPx()
                 val lip = 2.dp.toPx()
-                val strip = Brush.verticalGradient(listOf(Color(0xFF707072), Color(0xFF505052)), startY = 0f, endY = stripHeight)
+                val strip = Brush.verticalGradient(listOf(bikiNeutral(Color(0xFF707072), Color(0xFF8F8F8D)), bikiNeutral(Color(0xFF505052), Color(0xFFAFAFAD))), startY = 0f, endY = stripHeight)
                 val centerY = stripHeight / 2f
                 val spacing = 38.dp.toPx()
                 val recentsX = size.width / 2f - spacing
@@ -414,8 +418,8 @@ internal fun NavBarPreview(shown: Boolean) {
                     translate(top = size.height - stripHeight - lip + (1f - shownBy) * 8.dp.toPx()) {
                         drawRect(strip, size = Size(size.width, stripHeight), alpha = shownBy)
                         drawRect(NavPreviewLip, topLeft = Offset(0f, stripHeight), size = Size(size.width, lip), alpha = shownBy)
-                        drawLine(Color.White, Offset(recentsX - lineHalf, centerY - lineGap), Offset(recentsX + lineHalf, centerY - lineGap), strokeWidth = lineWidth, alpha = shownBy)
-                        drawLine(Color.White, Offset(recentsX - lineHalf, centerY + lineGap), Offset(recentsX + lineHalf, centerY + lineGap), strokeWidth = lineWidth, alpha = shownBy)
+                        drawLine(BikiInk, Offset(recentsX - lineHalf, centerY - lineGap), Offset(recentsX + lineHalf, centerY - lineGap), strokeWidth = lineWidth, alpha = shownBy)
+                        drawLine(BikiInk, Offset(recentsX - lineHalf, centerY + lineGap), Offset(recentsX + lineHalf, centerY + lineGap), strokeWidth = lineWidth, alpha = shownBy)
                         drawCircle(NavPreviewIcon, radius = 5.dp.toPx(), center = Offset(size.width / 2f, centerY), alpha = shownBy)
                         drawPath(back, NavPreviewIcon, alpha = shownBy)
                         drawPath(back, NavPreviewIcon, alpha = shownBy, style = roundedTip)
@@ -426,6 +430,6 @@ internal fun NavBarPreview(shown: Boolean) {
 }
 
 // the player's screen in the bottom bar preview, shaded under where the phone's top edge would be
-private val NavPreviewScreen = Brush.verticalGradient(0f to FrameFill, 0.13f to Color(0xFF545456))
-private val NavPreviewLip = Color(0xFF414143)
-private val NavPreviewIcon = Color(0xFFD9D9D9)
+private val NavPreviewScreen = Brush.verticalGradient(0f to FrameFill, 0.13f to bikiNeutral(Color(0xFF545456), Color(0xFFABABA9)))
+private val NavPreviewLip  get() = bikiNeutral(Color(0xFF414143), Color(0xFFBEBEBC))
+private val NavPreviewIcon  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))

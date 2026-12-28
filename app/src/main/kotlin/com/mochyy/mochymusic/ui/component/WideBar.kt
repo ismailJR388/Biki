@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -303,7 +305,7 @@ private fun RowScope.WideBarToggle(icon: Int, on: Boolean, label: String, onClic
         Icon(
             painter = painterResource(icon),
             contentDescription = label,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier
                 .size(21.dp)
                 .graphicsLayer { alpha = 0.5f + 0.5f * lit },
@@ -318,7 +320,7 @@ private fun RowScope.WideBarToggle(icon: Int, on: Boolean, label: String, onClic
                     scaleX = lit
                     scaleY = lit
                 }
-                .background(Color.White, CircleShape),
+                .background(BikiInk, CircleShape),
         )
     }
 }

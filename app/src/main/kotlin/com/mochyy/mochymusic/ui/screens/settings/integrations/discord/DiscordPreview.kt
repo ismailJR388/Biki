@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations.discord
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -212,7 +215,7 @@ private fun Avatar(
                 .background(DiscordColors.Banner)
                 .padding(AvatarRing)
                 .clip(CircleShape)
-                .background(Color(0xFFD9D9D9)),
+                .background(bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))),
     ) {
         if (url != null) {
             AsyncImage(
@@ -342,13 +345,13 @@ private fun Times(
                 .padding(horizontal = 8.dp)
                 .height(3.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.2f)),
+                .background(BikiInk.copy(alpha = 0.2f)),
         ) {
             Box(
                 Modifier
                     .fillMaxWidth(elapsed.toFloat() / total)
                     .height(3.dp)
-                    .background(Color.White),
+                    .background(BikiInk),
             )
         }
         Text(clock(total), color = DiscordColors.Secondary, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
@@ -406,7 +409,7 @@ private fun PictureView(picture: PresencePicture) {
         }
 
         PresencePicture.Logo -> {
-            Box(fill.background(Color(0xFF1A1A1A))) {
+            Box(fill.background(bikiNeutral(Color(0xFF1A1A1A), Color(0xFFE5E5E5)))) {
                 Image(
                     painter = painterResource(R.drawable.ic_launcher_mark),
                     contentDescription = stringResource(R.string.app_name),
@@ -443,14 +446,14 @@ private fun StatusBadge(
 ) {
     Canvas(modifier) {
         val s = size.minDimension
-        drawCircle(Color(0xFF1E1F22))
+        drawCircle(bikiNeutral(Color(0xFF1E1F22), Color(0xFFE1E0DD)))
         val stroke = s * 0.085f
         val inset = s * 0.16f + stroke / 2
         val arcSize = Size(s - inset * 2, s - inset * 2)
-        drawArc(Color.White.copy(alpha = 0.22f), 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(stroke))
+        drawArc(BikiInk.copy(alpha = 0.22f), 0f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(stroke))
         val sweep = 360f * status.step / PresenceImages.StatusSteps
         if (sweep > 0f) {
-            drawArc(Color.White, -90f, sweep, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
+            drawArc(BikiInk, -90f, sweep, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
         }
         val glyph = s * 0.30f
         val cx = s / 2
@@ -464,13 +467,13 @@ private fun StatusBadge(
                     lineTo(left + glyph * 0.9f, cy)
                     close()
                 }
-            drawPath(triangle, Color.White)
+            drawPath(triangle, BikiInk)
         } else {
             val bar = glyph * 0.3f
             val gap = glyph * 0.26f
             listOf(cx - gap / 2 - bar, cx + gap / 2).forEach { x ->
                 drawRoundRect(
-                    Color.White,
+                    BikiInk,
                     topLeft = Offset(x, cy - glyph / 2),
                     size = Size(bar, glyph),
                     cornerRadius = CornerRadius(bar / 2),
@@ -525,7 +528,7 @@ internal fun DiscordFloatingPreview(
             modifier =
                 Modifier
                     .shadow(elevation = 18.dp, shape = RoundedCornerShape(14.dp))
-                    .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(14.dp)),
+                    .border(1.dp, BikiInk.copy(alpha = 0.06f), RoundedCornerShape(14.dp)),
         )
     }
 }

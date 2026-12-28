@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -221,7 +224,7 @@ internal fun BarEditor(
             val leaving = leavingSoft.value
             if (leaving != null) drawStill(leaving, camera, z, softness)
             drawStill(shownSoft.value, camera, z, softness * (if (leaving != null) softSwap.value else 1f))
-            drawRect(Color.Black.copy(alpha = 0.22f * softness))
+            drawRect(BikiPaper.copy(alpha = 0.22f * softness))
 
             // the editor's tiles from before, carried off by the camera as they fade
             withTransform({
@@ -275,7 +278,7 @@ internal fun BarEditor(
                 }
             },
         ) {
-            Text(stringResource(R.string.ps_studio_card_style), color = Color.White, style = studioText(StudioType.Title, FontWeight.Bold))
+            Text(stringResource(R.string.ps_studio_card_style), color = BikiInk, style = studioText(StudioType.Title, FontWeight.Bold))
             AnimatedContent(
                 targetState = barTitles.getOrNull(focused).orEmpty(),
                 transitionSpec = {
@@ -284,7 +287,7 @@ internal fun BarEditor(
                 },
                 label = "barStyleName",
             ) { name ->
-                Text(name, color = Color.White.copy(alpha = 0.6f), style = studioText(StudioType.Subtitle, FontWeight.Medium))
+                Text(name, color = BikiInk.copy(alpha = 0.6f), style = studioText(StudioType.Subtitle, FontWeight.Medium))
             }
         }
     }

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import com.mochyy.mochymusic.modules.ModuleFlairs
 import com.mochyy.mochymusic.ui.screens.settings.integrations.rememberImportSyncGuard
 import com.mochyy.mochymusic.ui.screens.settings.appmanager.title
@@ -104,7 +107,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(BikiPaper)
             .coverTintBackground(art, seed = id),
     ) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -116,7 +119,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
             Column(Modifier.padding(horizontal = 20.dp)) {
                 ModuleHeader(entry)
                 Spacer(Modifier.height(20.dp))
-                Box(Modifier.fillMaxWidth().padding(horizontal = 4.dp).height(1.dp).background(Color.White.copy(alpha = 0.3f)))
+                Box(Modifier.fillMaxWidth().padding(horizontal = 4.dp).height(1.dp).background(BikiInk.copy(alpha = 0.3f)))
                 Spacer(Modifier.height(20.dp))
                 EnableCard(entry) { turningOn ->
                     fun switch() {
@@ -187,7 +190,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
                     Spacer(Modifier.height(14.dp))
                     Text(
                         stringResource(R.string.module_apple_limits), fontFamily = InterFontFamily, fontSize = 12.sp,
-                        lineHeight = 17.sp, color = Color.White.copy(alpha = 0.5f), modifier = Modifier.padding(horizontal = 6.dp),
+                        lineHeight = 17.sp, color = BikiInk.copy(alpha = 0.5f), modifier = Modifier.padding(horizontal = 6.dp),
                     )
                 }
                 Spacer(Modifier.height(bottom + 40.dp))
@@ -200,7 +203,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
 /** the module's banner, or its icon blown up and blurred when it has none, fading into the page */
 @Composable
 internal fun ModuleBanner(banner: String?, icon: String?) {
-    val fade = Brush.verticalGradient(0f to Color.Black, 0.55f to Color.Black, 1f to Color.Transparent)
+    val fade = Brush.verticalGradient(0f to BikiPaper, 0.55f to BikiPaper, 1f to Color.Transparent)
     Box(
         Modifier
             .fillMaxWidth()
@@ -242,7 +245,7 @@ private fun ModuleHeader(entry: ModuleEntry) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 info.name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 32.sp,
-                letterSpacing = (-1).sp, lineHeight = 36.sp, color = Color.White, modifier = Modifier.weight(1f, fill = false),
+                letterSpacing = (-1).sp, lineHeight = 36.sp, color = BikiInk, modifier = Modifier.weight(1f, fill = false),
             )
             Spacer(Modifier.width(12.dp))
             StatusDot(statusColor(entry), size = 18.dp)
@@ -253,7 +256,7 @@ private fun ModuleHeader(entry: ModuleEntry) {
         // one line about it; what it adds says the rest
         Text(
             builtInModuleDescription(entry), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
-            lineHeight = 20.sp, color = Color.White.copy(alpha = 0.92f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            lineHeight = 20.sp, color = BikiInk.copy(alpha = 0.92f), maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
         Spacer(Modifier.height(8.dp))
         FeatureChips(entry.module.adds)
@@ -274,13 +277,13 @@ internal fun BackButton(onClick: () -> Unit) {
         modifier = Modifier
             .padding(top = top + 14.dp, start = 18.dp)
             .size(40.dp)
-            .background(Color.Black.copy(alpha = 0.35f), CircleShape)
+            .background(BikiPaper.copy(alpha = 0.35f), CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             painterResource(R.drawable.arrow_back_ios), stringResource(R.string.back_content_desc),
-            tint = Color.White, modifier = Modifier.size(18.dp),
+            tint = BikiInk, modifier = Modifier.size(18.dp),
         )
     }
 }
@@ -293,14 +296,14 @@ private fun SupportMonochromeCard() {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.White.copy(alpha = 0.1f), com.mochyy.mochymusic.ui.theme.RoundedCornerShape(22.dp))
+            .background(BikiInk.copy(alpha = 0.1f), com.mochyy.mochymusic.ui.theme.RoundedCornerShape(22.dp))
             .clickable { com.mochyy.mochymusic.modules.MonochromeSupport.asked.value = true }
             .padding(horizontal = 18.dp, vertical = 14.dp),
     ) {
         Icon(
             painterResource(R.drawable.monochrome_mark),
             contentDescription = null,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(18.dp),
         )
         Spacer(Modifier.width(12.dp))
@@ -309,7 +312,7 @@ private fun SupportMonochromeCard() {
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 15.sp,
-            color = Color.White,
+            color = BikiInk,
             modifier = Modifier.weight(1f),
         )
     }
@@ -322,14 +325,14 @@ private fun OpenIntegrationCard(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.White.copy(alpha = 0.1f), com.mochyy.mochymusic.ui.theme.RoundedCornerShape(22.dp))
+            .background(BikiInk.copy(alpha = 0.1f), com.mochyy.mochymusic.ui.theme.RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 14.dp),
     ) {
         Icon(
             painterResource(R.drawable.integration),
             contentDescription = null,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(20.dp),
         )
         Spacer(Modifier.width(12.dp))
@@ -339,21 +342,21 @@ private fun OpenIntegrationCard(onClick: () -> Unit) {
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 15.sp,
-                color = Color.White,
+                color = BikiInk,
             )
             Text(
                 stringResource(R.string.svc_integration_open_integration_desc),
                 fontFamily = InterFontFamily,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
-                color = Color.White.copy(alpha = 0.65f),
+                color = BikiInk.copy(alpha = 0.65f),
             )
         }
         Spacer(Modifier.width(8.dp))
         Icon(
             painterResource(R.drawable.ic_chevron_right),
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.7f),
+            tint = BikiInk.copy(alpha = 0.7f),
             modifier = Modifier.size(18.dp),
         )
     }
@@ -403,12 +406,12 @@ private fun UsedInCard(id: String, onOpen: (com.mochyy.mochymusic.modules.graph.
     ) {
         used.forEach { slot ->
             Row(
-                Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.1f)).clickable { onOpen(slot) }.padding(horizontal = 12.dp, vertical = 7.dp),
+                Modifier.clip(CircleShape).background(BikiInk.copy(alpha = 0.1f)).clickable { onOpen(slot) }.padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(8.dp).clip(CircleShape).background(com.mochyy.mochymusic.ui.screens.settings.appmanager.GraphColors.of(slot)))
                 Spacer(Modifier.width(7.dp))
-                Text(stringResource(slot.title), fontFamily = InterFontFamily, fontSize = 13.sp, color = Color.White)
+                Text(stringResource(slot.title), fontFamily = InterFontFamily, fontSize = 13.sp, color = BikiInk)
             }
         }
     }

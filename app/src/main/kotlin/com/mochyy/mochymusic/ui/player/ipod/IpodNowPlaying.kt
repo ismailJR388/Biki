@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.ipod
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -309,5 +311,5 @@ private val FillBrush = Brush.verticalGradient(
     0.52f to Color(0xFF3E87DB),
     1f to Color(0xFF7DC0FA),
 )
-private val DiamondBrush = Brush.verticalGradient(listOf(Color(0xFFF4F4F4), Color(0xFF9A9A9A)))
-private val DiamondEdge = Color(0xFF4A4A4A)
+private val DiamondBrush = Brush.verticalGradient(listOf(bikiNeutral(Color(0xFFF4F4F4), Color(0xFF0B0B0B)), bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565))))
+private val DiamondEdge  get() = bikiNeutral(Color(0xFF4A4A4A), Color(0xFFB5B5B5))

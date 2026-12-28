@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab.mixer
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -400,7 +402,7 @@ fun busLabel(bus: MixBus): String = when {
 
 fun busColor(bus: MixBus) = if (bus.isMaster) MasterColor else LabColors.node(bus.color)
 
-val MasterColor = Color(0xFFF2F2F7)
+val MasterColor  get() = bikiNeutral(Color(0xFFF2F2F7), Color(0xFF0D0D08))
 
 fun focusLabel(focus: BusFocus): Int = when (focus) {
     BusFocus.All -> R.string.mixer_focus_all

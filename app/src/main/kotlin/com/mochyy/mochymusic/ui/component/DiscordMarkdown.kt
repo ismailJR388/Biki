@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Text
@@ -38,9 +40,9 @@ class DiscordText(val text: AnnotatedString, val emoji: Map<String, String>)
 private val LinkColor = Color(0xFF8AB4FF)
 private val MentionColor = Color(0xFFC9CDFB)
 private val MentionBackground = Color(0x335865F2)
-private val CodeBackground = Color.White.copy(alpha = 0.12f)
-private val QuoteBar = Color.White.copy(alpha = 0.35f)
-private val Dim = Color.White.copy(alpha = 0.55f)
+private val CodeBackground  get() = BikiInk.copy(alpha = 0.12f)
+private val QuoteBar  get() = BikiInk.copy(alpha = 0.35f)
+private val Dim  get() = BikiInk.copy(alpha = 0.55f)
 private val CodeStyle = SpanStyle(fontFamily = FontFamily.Monospace, background = CodeBackground)
 private val LinkStyles = TextLinkStyles(SpanStyle(color = LinkColor, textDecoration = TextDecoration.Underline))
 
@@ -105,7 +107,7 @@ private fun AnnotatedString.Builder.blockLine(line: String, emoji: MutableMap<St
                 2 -> 1.25.em
                 else -> 1.1.em
             }
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = size, color = Color.White)) { inline(heading.groupValues[2], emoji) }
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = size, color = BikiInk)) { inline(heading.groupValues[2], emoji) }
         }
         line.startsWith("-# ") -> withStyle(SpanStyle(fontSize = 0.85.em, color = Dim)) { inline(line.removePrefix("-# "), emoji) }
         line.startsWith("> ") || line == ">" -> {
@@ -247,7 +249,7 @@ private fun styleOf(pair: String): SpanStyle = when (pair) {
     "__" -> SpanStyle(textDecoration = TextDecoration.Underline)
     "~~" -> SpanStyle(textDecoration = TextDecoration.LineThrough)
     // a spoiler shows on a dim block instead of hiding, there's no tap to reveal here
-    "||" -> SpanStyle(background = Color.White.copy(alpha = 0.18f))
+    "||" -> SpanStyle(background = BikiInk.copy(alpha = 0.18f))
     else -> SpanStyle(fontStyle = FontStyle.Italic)
 }
 

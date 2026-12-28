@@ -175,16 +175,27 @@ internal fun PlayerStudioOverlays(
 
     if (playerStyle.flagshipFamily) {
         val (showBigDiscStyles) = rememberPreference(ShowBigDiscStylesKey, defaultValue = false)
-        val coverStyles = remember(showBigDiscStyles, coverStyle) {
-            PlayerCoverStyle.entries
-                .filter { it != PlayerCoverStyle.TURNTABLE }
-                .filter { style ->
-                    showBigDiscStyles ||
-                        !(style == PlayerCoverStyle.DISC_BIG_FULL || style == PlayerCoverStyle.DISC_BIG_LABEL) ||
-                        style == coverStyle
-                }
+        // Biki Floating edits like the flagship, but its cover is always the floating card
+        // and its backdrop always the cover's own glow, so those two pages hold just the
+        // one choice (its zoom/canvas options live in the sheets); middle, menu, controls
+        // and bottom bar customise exactly as the flagship's
+        val floating = playerStyle == PlayerStyle.FLOATING
+        val coverStyles = remember(showBigDiscStyles, coverStyle, floating) {
+            if (floating) {
+                listOf(PlayerCoverStyle.FLOATING)
+            } else {
+                PlayerCoverStyle.entries
+                    .filter { it != PlayerCoverStyle.TURNTABLE }
+                    .filter { style ->
+                        showBigDiscStyles ||
+                            !(style == PlayerCoverStyle.DISC_BIG_FULL || style == PlayerCoverStyle.DISC_BIG_LABEL) ||
+                            style == coverStyle
+                    }
+            }
         }
-        val backgroundStyles = remember { PlayerBackgroundStyle.entries.toList() }
+        val backgroundStyles = remember(floating, backgroundStyle) {
+            if (floating) listOf(backgroundStyle) else PlayerBackgroundStyle.entries.toList()
+        }
         var seekBarStyle by rememberEnumPreference(SeekBarStyleKey, SeekBarStyle.DEFAULT)
         var buttonStyle by rememberEnumPreference(ButtonStyleKey, ButtonStyle.DEFAULT)
         val endTimestamp by rememberEnumPreference(PlayerEndTimestampKey, PlayerEndTimestamp.END_TIME)
@@ -200,8 +211,8 @@ internal fun PlayerStudioOverlays(
                 glassState = morphingGlassState,
                 capture = studioCapture,
                 coverStyles = coverStyles,
-                coverStyle = coverStyle,
-                onCoverStyle = onCoverStyle,
+                coverStyle = if (floating) PlayerCoverStyle.FLOATING else coverStyle,
+                onCoverStyle = { if (!floating) onCoverStyle(it) },
                 backgroundStyles = backgroundStyles,
                 backgroundStyle = backgroundStyle,
                 onBackgroundStyle = onBackgroundStyle,
@@ -222,7 +233,7 @@ internal fun PlayerStudioOverlays(
             seekBarStyle = seekBarStyle,
             onSeekBarStyle = { seekBarStyle = it },
             menuLayout = menuLayout,
-            transportLayout = if (isFlagship) transportLayout else null,
+            transportLayout = if (isFlagship || floating) transportLayout else null,
             onTransportLayout = onTransportLayout,
             transportColors = TransportColors(
                 accent = artworkPalette.accent,

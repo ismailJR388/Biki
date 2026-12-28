@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.video
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -122,13 +125,13 @@ internal fun VideoModeMenu(
                         modifier = Modifier
                             .size(52.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color.White.copy(alpha = 0.08f)),
+                            .background(BikiInk.copy(alpha = 0.08f)),
                     )
                     Spacer(modifier = Modifier.width(14.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = track.title,
-                            color = Color.White,
+                            color = BikiInk,
                             fontFamily = InterFontFamily,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
@@ -137,7 +140,7 @@ internal fun VideoModeMenu(
                         )
                         Text(
                             text = track.artist,
-                            color = Color(0xFFB3B3B3),
+                            color = bikiNeutral(Color(0xFFB3B3B3), Color(0xFF4C4C4C)),
                             fontFamily = InterFontFamily,
                             fontSize = 12.sp,
                             maxLines = 1,
@@ -147,8 +150,8 @@ internal fun VideoModeMenu(
                     Spacer(modifier = Modifier.width(10.dp))
                     PressScaleActionButton(
                         icon = if (track.liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
-                        tint = Color.White,
-                        containerColor = Color.White.copy(alpha = if (track.liked) 0.3f else 0.15f),
+                        tint = BikiInk,
+                        containerColor = BikiInk.copy(alpha = if (track.liked) 0.3f else 0.15f),
                         onClick = connection::toggleLike,
                     )
                 }
@@ -260,7 +263,7 @@ internal fun VideoModeMenu(
 internal fun TrailingValue(text: String) {
     Text(
         text = text,
-        color = Color(0xFF9A9A9A),
+        color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
         fontSize = 12.sp,
         fontWeight = FontWeight.SemiBold,
     )
@@ -300,7 +303,7 @@ internal fun VideoQualitySheet(session: YouTubeVideoSession?, onDismiss: () -> U
         ) {
             Text(
                 text = stringResource(R.string.video_quality),
-                color = Color.White,
+                color = BikiInk,
                 fontFamily = InterFontFamily,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
@@ -330,7 +333,7 @@ internal fun VideoQualitySheet(session: YouTubeVideoSession?, onDismiss: () -> U
             if (sizes.isEmpty()) {
                 Text(
                     text = stringResource(R.string.video_quality_not_loaded),
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = BikiInk.copy(alpha = 0.5f),
                     fontSize = 12.sp,
                     modifier = Modifier.padding(start = 4.dp, top = 4.dp),
                 )
@@ -358,14 +361,14 @@ internal fun QualityRow(title: String, description: String?, selected: Boolean, 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
             )
             if (description != null) {
                 Text(
                     text = description,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     modifier = Modifier.padding(top = 2.dp),
@@ -377,7 +380,7 @@ internal fun QualityRow(title: String, description: String?, selected: Boolean, 
             Icon(
                 painter = painterResource(R.drawable.check),
                 contentDescription = null,
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier.size(20.dp),
             )
         }

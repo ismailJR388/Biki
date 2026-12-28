@@ -1,6 +1,9 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -73,7 +76,7 @@ import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.AudioLabViewModel
 import kotlin.math.sin
 
-private val Sketch = Color(0xFF6A6A70)
+private val Sketch  get() = bikiNeutral(Color(0xFF6A6A70), Color(0xFF95958F))
 
 @Composable
 fun AudioLabScreen(
@@ -216,7 +219,7 @@ private fun BigHubCard(
             Text(
                 title,
                 fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 30.sp,
-                letterSpacing = (-0.03).em, color = Color.White,
+                letterSpacing = (-0.03).em, color = BikiInk,
             )
         }
     }
@@ -241,10 +244,10 @@ private fun SmallHubCard(
     ) {
         Box(Modifier.matchParentSize()) { sketch() }
         Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp).fillMaxWidth(0.62f)) {
-            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color.White)
+            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = BikiInk)
             Text(
                 status.uppercase(),
-                fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = Color(0xFF8A8A8E),
+                fontFamily = FontFamily.Monospace, fontSize = 9.sp, color = bikiNeutral(Color(0xFF8A8A8E), Color(0xFF757571)),
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -254,14 +257,14 @@ private fun SmallHubCard(
 @Composable
 private fun StatusLine(status: String, on: Boolean, modifier: Modifier = Modifier) {
     val dot by androidx.compose.animation.animateColorAsState(
-        if (on) Color(0xFF8BE07A) else Color(0xFF5C5C63), tween(300), label = "dot",
+        if (on) Color(0xFF8BE07A) else bikiNeutral(Color(0xFF5C5C63), Color(0xFFA3A39C)), tween(300), label = "dot",
     )
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(dot))
         Spacer(Modifier.width(8.dp))
         Text(
             status,
-            fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = Color(0xFF8A8A8E),
+            fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = bikiNeutral(Color(0xFF8A8A8E), Color(0xFF757571)),
             maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }
@@ -308,7 +311,7 @@ private fun BoxScope.EqualizerSketch(eq: EqSettings) {
             val halfSpan = (bottom - top) / 2f
             val lineW = 4.dp.toPx()
             val knobR = 11.dp.toPx()
-            val knobColor = if (eq.enabled) Color(0xFF9A9AA0) else Sketch
+            val knobColor = if (eq.enabled) bikiNeutral(Color(0xFF9A9AA0), Color(0xFF65655F)) else Sketch
             for (i in 0..2) {
                 val gain = when (i) {
                     0 -> low.value
@@ -354,7 +357,7 @@ private fun BoxScope.FxSketch(active: Boolean) {
                         drawText(
                             layout,
                             brush = Brush.horizontalGradient(
-                                listOf(Color.Transparent, Color.White.copy(alpha = 0.85f * g), Color.Transparent),
+                                listOf(Color.Transparent, BikiInk.copy(alpha = 0.85f * g), Color.Transparent),
                                 startX = x - halfBand, endX = x + halfBand,
                             ),
                             topLeft = topLeft,

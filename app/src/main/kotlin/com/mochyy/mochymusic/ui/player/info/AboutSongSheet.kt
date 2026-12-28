@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -180,7 +182,7 @@ private fun SourceChip(source: AboutSource, onClick: () -> Unit) {
         modifier = Modifier
             .height(26.dp)
             .clip(shape)
-            .border(1.dp, Color.White.copy(alpha = 0.3f), shape)
+            .border(1.dp, BikiInk.copy(alpha = 0.3f), shape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = RemoteFocus,
@@ -188,9 +190,9 @@ private fun SourceChip(source: AboutSource, onClick: () -> Unit) {
             )
             .padding(horizontal = 11.dp),
     ) {
-        Text(text = source.label, color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = source.label, color = BikiInk.copy(alpha = 0.7f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.width(6.dp))
-        Icon(Icons.Rounded.SwapVert, contentDescription = stringResource(R.string.pc_about_change_source), tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
+        Icon(Icons.Rounded.SwapVert, contentDescription = stringResource(R.string.pc_about_change_source), tint = BikiInk.copy(alpha = 0.7f), modifier = Modifier.size(14.dp))
     }
 }
 
@@ -219,7 +221,7 @@ private fun AboutCard(about: SongAbout, source: AboutSource, onSwitch: (AboutSou
                         }
                         shownText != null -> Text(
                             text = shownText,
-                            color = Color.White,
+                            color = BikiInk,
                             fontSize = 14.sp,
                             lineHeight = 20.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -314,7 +316,7 @@ private fun ArtistRow(artists: List<AboutArtist>, onOpenArtist: (String) -> Unit
                     Icon(
                         painter = painterResource(R.drawable.person),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.3f),
+                        tint = BikiInk.copy(alpha = 0.3f),
                         modifier = Modifier.size(36.dp),
                     )
                     if (artist.imageUrl != null) {
@@ -329,7 +331,7 @@ private fun ArtistRow(artists: List<AboutArtist>, onOpenArtist: (String) -> Unit
                 Spacer(Modifier.height(10.dp))
                 Text(
                     text = artist.name,
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
@@ -360,7 +362,7 @@ private fun StoreRow(links: List<StoreLink>) = BoxWithConstraints(Modifier.fillM
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = link.service.label,
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2,

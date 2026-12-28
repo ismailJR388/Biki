@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.bedside
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
@@ -181,7 +183,7 @@ internal class BedsideInk(
     fun ink(): Color {
         val sleep = rest.sleep.value
         val tint = tint.value
-        val colour = if (tint == null) Color.White else lerp(Color.White, tint, sleep)
+        val colour = if (tint == null) BikiInk else lerp(BikiInk, tint, sleep)
         return colour.copy(alpha = brightness(sleep, InkDim))
     }
 
@@ -202,7 +204,7 @@ internal class BedsideInk(
         if (amount == 0f) return null
         if (amount == greyAmount) return grey
         greyAmount = amount
-        return ColorFilter.colorMatrix(tintMatrix(Color.White, amount, 1f)).also { grey = it }
+        return ColorFilter.colorMatrix(tintMatrix(BikiInk, amount, 1f)).also { grey = it }
     }
 
     // the last filter built, so a still cover doesn't make a new one every time it's drawn
@@ -221,7 +223,7 @@ internal class BedsideInk(
         builtAmount = amount
         builtBright = bright
         builtTint = tint
-        return ColorFilter.colorMatrix(tintMatrix(tint ?: Color.White, amount, bright)).also { built = it }
+        return ColorFilter.colorMatrix(tintMatrix(tint ?: BikiInk, amount, bright)).also { built = it }
     }
 }
 

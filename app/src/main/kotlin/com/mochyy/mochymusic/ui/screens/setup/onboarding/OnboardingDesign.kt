@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.ui.unit.em
 import androidx.compose.foundation.background
@@ -57,17 +60,17 @@ import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
 internal object Onb {
-    val Page = Color(0xFF1C1C1C)
-    val Card = Color(0xFF2C2C2C)
-    val CardPressed = Color(0xFF353535)
-    val Field = Color(0xFF2C2C2C)
-    val Title = Color.White
-    val Subtitle = Color(0xFFBDBDBD)
-    val Muted = Color(0xFF8C8C8C)
-    val Faint = Color(0xFF6A6A6A)
-    val ButtonPrimary = Color(0xFF5E5E5E)
-    val ButtonSecondary = Color(0xFF353535)
-    val Badge = Color(0xFFD9D9D9)
+    val Page = bikiNeutral(Color(0xFF1C1C1C), Color(0xFFE3E3E3))
+    val Card = bikiNeutral(Color(0xFF2C2C2C), Color(0xFFD3D3D3))
+    val CardPressed = bikiNeutral(Color(0xFF353535), Color(0xFFCACACA))
+    val Field = bikiNeutral(Color(0xFF2C2C2C), Color(0xFFD3D3D3))
+    val Title = BikiInk
+    val Subtitle = bikiNeutral(Color(0xFFBDBDBD), Color(0xFF424242))
+    val Muted = bikiNeutral(Color(0xFF8C8C8C), Color(0xFF737373))
+    val Faint = bikiNeutral(Color(0xFF6A6A6A), Color(0xFF959595))
+    val ButtonPrimary = bikiNeutral(Color(0xFF5E5E5E), Color(0xFFA1A1A1))
+    val ButtonSecondary = bikiNeutral(Color(0xFF353535), Color(0xFFCACACA))
+    val Badge = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
 
     /** wider than this and pages stop growing, centred, so a tablet doesn't get 1000dp lines */
     val MaxContentWidth = 560.dp
@@ -163,7 +166,7 @@ internal fun PageBadge(icon: Painter, size: Dp = 40.dp) {
             .background(Onb.Badge),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = Color(0xFF1C1C1C), modifier = Modifier.size(size * 0.52f))
+        Icon(icon, contentDescription = null, tint = bikiNeutral(Color(0xFF1C1C1C), Color(0xFFE3E3E3)), modifier = Modifier.size(size * 0.52f))
     }
 }
 
@@ -199,7 +202,7 @@ internal fun OnbButton(
     ) {
         Text(
             text = text,
-            color = if (style == OnbButtonStyle.Primary) Color.White else Onb.Muted,
+            color = if (style == OnbButtonStyle.Primary) BikiInk else Onb.Muted,
             fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
@@ -223,8 +226,8 @@ internal fun OnbTextField(
         value = value,
         onValueChange = onValueChange,
         singleLine = true,
-        textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.03).em),
-        cursorBrush = SolidColor(Color.White),
+        textStyle = TextStyle(color = BikiInk, fontFamily = InterFontFamily, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.03).em),
+        cursorBrush = SolidColor(BikiInk),
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Done),
         keyboardActions = if (onDone != null) KeyboardActions(onDone = { onDone() }) else KeyboardActions.Default,
         modifier = modifier,
@@ -299,7 +302,7 @@ internal fun OnbToggleCard(
                     Spacer(Modifier.width(14.dp))
                 }
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text(title, color = BikiInk, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     if (description.isNotEmpty()) {
                         Spacer(Modifier.height(3.dp))
                         Text(description, color = Onb.Muted, fontSize = 11.sp, lineHeight = 14.sp)

@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.appmanager
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -231,7 +235,7 @@ private fun StackRowView(
         Box(Modifier.graphicsLayer { alpha = if (dim) 0.45f else 1f }) { StackIconView(row.icon, row.name, if (compact) 26 else 36) }
         Spacer(Modifier.width(if (compact) 9.dp else 12.dp))
         Column(Modifier.weight(1f).graphicsLayer { alpha = if (dim) 0.55f else 1f }) {
-            Text(row.name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = if (compact) 13.sp else 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(row.name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = if (compact) 13.sp else 15.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val caption = when {
                 row.paused -> stringResource(R.string.stack_paused)
                 row.needsSignIn -> stringResource(R.string.flair_sign_in)
@@ -261,7 +265,7 @@ private fun StackRowView(
             Canvas(Modifier.size(44.dp).then(dragHandle)) {
                 val w = 22.dp.toPx()
                 val x0 = (size.width - w) / 2
-                val c = Color.White.copy(alpha = 0.85f)
+                val c = BikiInk.copy(alpha = 0.85f)
                 drawLine(c, Offset(x0, size.height / 2 - 4.dp.toPx()), Offset(x0 + w, size.height / 2 - 4.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
                 drawLine(c, Offset(x0, size.height / 2 + 4.dp.toPx()), Offset(x0 + w, size.height / 2 + 4.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
             }
@@ -285,7 +289,7 @@ private fun PriorityBadge(position: Int, dim: Boolean, size: Dp) {
             },
             label = "priority",
         ) { n ->
-            Text("$n", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = Color.Black)
+            Text("$n", fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = BikiPaper)
         }
     }
 }
@@ -319,17 +323,17 @@ fun StackIconView(icon: StackIcon, name: String, size: Int) {
             Modifier.size(size.dp).clip(RoundedCornerShape((size * 0.26f).dp)).background(LabColors.node(name.hashCode())),
             contentAlignment = Alignment.Center,
         ) {
-            Text(name.trim().take(1).uppercase(), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = (size * 0.44f).sp, color = Color.Black.copy(alpha = 0.72f))
+            Text(name.trim().take(1).uppercase(), fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = (size * 0.44f).sp, color = BikiPaper.copy(alpha = 0.72f))
         }
     }
 }
 
 internal object StackColors {
-    val Row = Color(0xFF161618)
-    val CompactRow = Color(0xFF262628)
-    val Badge = Color(0xFFE9E9EC)
-    val BadgeOff = Color(0xFF5C5C63)
-    val Soft = Color(0xFF8A8A8E)
-    val Track = Color(0xFF2A2A2E)
+    val Row = bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7))
+    val CompactRow = bikiNeutral(Color(0xFF262628), Color(0xFFD9D9D7))
+    val Badge = bikiNeutral(Color(0xFFE9E9EC), Color(0xFF161613))
+    val BadgeOff = bikiNeutral(Color(0xFF5C5C63), Color(0xFFA3A39C))
+    val Soft = bikiNeutral(Color(0xFF8A8A8E), Color(0xFF757571))
+    val Track = bikiNeutral(Color(0xFF2A2A2E), Color(0xFFD5D5D1))
     val Hit = Color(0xFF7ADFA0)
 }

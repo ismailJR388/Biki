@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -217,7 +219,7 @@ fun LyricsInterludeDots(
                         // read in draw so the per-frame fill never recomposes the row
                         .drawBehind {
                             val fill = fills[index].floatValue
-                            drawCircle(Color.White.copy(alpha = 0.75f + 0.25f * fill), size.minDimension / 2f)
+                            drawCircle(BikiInk.copy(alpha = 0.75f + 0.25f * fill), size.minDimension / 2f)
                         }
                 )
                 if (index < DotCount - 1) Spacer(modifier = Modifier.size(DotGap))

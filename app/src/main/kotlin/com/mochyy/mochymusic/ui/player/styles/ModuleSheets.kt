@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animate
@@ -205,7 +207,7 @@ private fun OwnSheet(request: ModuleSheetRequest, sheet: SkinSheet, module: Acti
             Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = shown.value.coerceIn(0f, 1f) }
-                .background(Color.Black.copy(alpha = sheet.dim))
+                .background(BikiPaper.copy(alpha = sheet.dim))
                 .pointerInput(dismiss) { detectTapGestures { dismiss() } },
         )
         Box(

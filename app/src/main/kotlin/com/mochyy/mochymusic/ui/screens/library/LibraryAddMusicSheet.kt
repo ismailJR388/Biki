@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -319,12 +322,12 @@ private fun PickerCheckbox(checked: Boolean) {
             .size(18.dp)
             .clip(RoundedCornerShape(5.dp))
             // read in the draw pass, so the tick animating doesn't recompose the row
-            .drawBehind { drawRect(lerp(Color.White.copy(alpha = 0.2f), Color.White, fill)) },
+            .drawBehind { drawRect(lerp(BikiInk.copy(alpha = 0.2f), BikiInk, fill)) },
     ) {
         Icon(
             painter = painterResource(R.drawable.check),
             contentDescription = null,
-            tint = Color.Black,
+            tint = BikiPaper,
             modifier = Modifier
                 .size(14.dp)
                 .graphicsLayer {

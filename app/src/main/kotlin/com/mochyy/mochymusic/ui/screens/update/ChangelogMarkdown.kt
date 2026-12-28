@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.update
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -181,7 +184,7 @@ private fun AnnotatedString.Builder.appendInline(text: String, strong: SpanStyle
                 appendInline(g[3], strong, link)
             }
             g[4].isNotEmpty() -> withStyle(
-                SpanStyle(fontFamily = FontFamily.Monospace, background = Color.White.copy(alpha = 0.08f))
+                SpanStyle(fontFamily = FontFamily.Monospace, background = BikiInk.copy(alpha = 0.08f))
             ) { append(g[4]) }
             g[5].isNotEmpty() -> withLink(LinkAnnotation.Url(g[6], TextLinkStyles(style = link))) {
                 appendInline(g[5], strong, link)
@@ -207,8 +210,8 @@ private fun inline(text: String, strongColor: Color): AnnotatedString = buildAnn
 fun ChangelogMarkdown(
     markdown: String,
     modifier: Modifier = Modifier,
-    color: Color = Color(0xFF9A9A9A),
-    strongColor: Color = Color.White,
+    color: Color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
+    strongColor: Color = BikiInk,
     fontSize: TextUnit = 12.sp,
     lineHeight: TextUnit = 17.sp,
     emptyText: String = stringResource(R.string.sweep2_changelog_empty),
@@ -285,7 +288,7 @@ fun ChangelogMarkdown(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color.White.copy(alpha = 0.06f))
+                        .background(BikiInk.copy(alpha = 0.06f))
                         .padding(10.dp),
                 )
 

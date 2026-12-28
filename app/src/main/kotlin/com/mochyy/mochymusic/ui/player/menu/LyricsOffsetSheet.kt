@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -119,7 +121,7 @@ fun LyricsOffsetSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.ps_offset_title),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -196,14 +198,14 @@ private fun AutoSyncStatus(state: LyricsAutoSync.State?, timed: Boolean, onUndo:
     }
     Text(
         text = text,
-        color = Color.White.copy(alpha = 0.6f),
+        color = BikiInk.copy(alpha = 0.6f),
         fontSize = 13.sp,
         lineHeight = 18.sp,
     )
     if (state is LyricsAutoSync.State.Synced && state.previousOffsetMs != state.offsetMs) {
         Text(
             text = stringResource(R.string.undo),
-            color = Color.White,
+            color = BikiInk,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -251,11 +253,11 @@ private fun OffsetValueBox(
             onValueChange = onTextChange,
             singleLine = true,
             textStyle = TextStyle(
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 44.sp,
                 fontWeight = FontWeight.Bold,
             ),
-            cursorBrush = SolidColor(Color.White),
+            cursorBrush = SolidColor(BikiInk),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
             // Sized to the digits, otherwise the box jumps around as numbers come and go.
             modifier = Modifier
@@ -265,7 +267,7 @@ private fun OffsetValueBox(
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = "ms",
-            color = Color.White,
+            color = BikiInk,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 6.dp),
@@ -277,7 +279,7 @@ private fun OffsetValueBox(
 private fun NudgeLabel(symbol: String, onClick: () -> Unit) {
     Text(
         text = symbol,
-        color = Color.White,
+        color = BikiInk,
         fontSize = 26.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier
@@ -323,14 +325,14 @@ private fun OffsetTrack(offset: Int, onOffsetChange: (Int) -> Unit) {
                 .fillMaxWidth()
                 .height(12.dp)
                 .clip(RoundedCornerShape(50))
-                .background(Color.White.copy(alpha = 0.18f))
+                .background(BikiInk.copy(alpha = 0.18f))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(fraction)
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White)
+                    .background(BikiInk)
             )
         }
     }

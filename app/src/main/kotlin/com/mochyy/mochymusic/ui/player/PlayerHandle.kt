@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -164,7 +167,7 @@ fun PlayerHandle(
     val targetBounds = remember { FloatArray(4) }
     val onLight by rememberOnLightBehind(sheet, targetBounds)
     val color by animateColorAsState(
-        targetValue = if (onLight) Color.Black else Color.White,
+        targetValue = if (onLight) BikiPaper else BikiInk,
         animationSpec = tween(durationMillis = 300),
         label = "playerHandleColor",
     )

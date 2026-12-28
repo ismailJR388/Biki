@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
@@ -336,8 +338,8 @@ internal fun DrawScope.drawTiles(parts: StudioParts) {
     val landscape = parts.width > parts.height
     if (l.fullCover && landscape) {
         val hBrush = Brush.horizontalGradient(
-            0f to Color.White.copy(alpha = ink.top * a),
-            0.65f to Color.White.copy(alpha = ink.bottom * 0.9f * a),
+            0f to BikiInk.copy(alpha = ink.top * a),
+            0.65f to BikiInk.copy(alpha = ink.bottom * 0.9f * a),
             1f to Color.Transparent,
             startX = r.left,
             endX = r.right,
@@ -351,8 +353,8 @@ internal fun DrawScope.drawTiles(parts: StudioParts) {
         drawPath(path, hBrush, style = Stroke(width = stroke, cap = StrokeCap.Round))
     } else {
         val brush = Brush.verticalGradient(
-            0f to Color.White.copy(alpha = ink.top * a),
-            0.62f to Color.White.copy(alpha = ink.bottom * 0.9f * a),
+            0f to BikiInk.copy(alpha = ink.top * a),
+            0.62f to BikiInk.copy(alpha = ink.bottom * 0.9f * a),
             1f to Color.Transparent,
             startY = r.top,
             endY = r.bottom,
@@ -419,7 +421,7 @@ private fun DrawScope.drawChevron(center: Offset, up: Boolean, alpha: Float) {
     }
     drawPath(
         path,
-        Color.White.copy(alpha = alpha.coerceIn(0f, 1f)),
+        BikiInk.copy(alpha = alpha.coerceIn(0f, 1f)),
         style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
     )
 }
@@ -438,8 +440,8 @@ internal fun DrawScope.drawTileOutline(rect: Rect, alpha: Float, ink: TileInk = 
     if (alpha <= 0.01f) return
     drawRoundRect(
         Brush.verticalGradient(
-            0f to Color.White.copy(alpha = ink.top * alpha),
-            1f to Color.White.copy(alpha = ink.bottom * alpha),
+            0f to BikiInk.copy(alpha = ink.top * alpha),
+            1f to BikiInk.copy(alpha = ink.bottom * alpha),
             startY = rect.top,
             endY = rect.bottom,
         ),

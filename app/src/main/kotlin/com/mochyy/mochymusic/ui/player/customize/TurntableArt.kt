@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.customize
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -25,7 +29,7 @@ import kotlin.math.sin
 /** where the gaps between tracks fall, as fractions of the record's radius */
 private val VinylTrackGaps = floatArrayOf(0.665f, 0.745f, 0.83f, 0.905f)
 
-private val VinylBlack = Color(0xFF09090A)
+private val VinylBlack  get() = bikiNeutral(Color(0xFF09090A), Color(0xFFF6F6F5))
 
 private fun hash(i: Int): Float {
     val s = sin(i * 12.9898f + 78.233f) * 43758.547f
@@ -38,7 +42,7 @@ private fun sheenBrush(center: Offset, peak: Float, power: Double, floor: Float 
     val stops = Array(steps + 1) { i ->
         val f = i / steps.toFloat()
         val c = abs(cos(f * 2.0 * Math.PI)).pow(power).toFloat()
-        f to Color.White.copy(alpha = floor + (peak - floor) * c)
+        f to BikiInk.copy(alpha = floor + (peak - floor) * c)
     }
     return Brush.sweepGradient(*stops, center = center)
 }
@@ -52,7 +56,7 @@ private fun grooveBands(center: Offset, radius: Float, from: Float, to: Float, b
         val fine = hash(i)
         val slow = 0.5f + 0.5f * sin(i * 0.23f + 1.7f * sin(i * 0.043f))
         val dark = (0.04f + 0.18f * fine * fine + 0.14f * slow).coerceAtMost(0.4f)
-        stops += (from + (to - from) * i / n) to Color.Black.copy(alpha = dark)
+        stops += (from + (to - from) * i / n) to BikiPaper.copy(alpha = dark)
     }
     stops += 1f to Color.Transparent
     return Brush.radialGradient(*stops.toTypedArray(), center = center, radius = radius.coerceAtLeast(1f))
@@ -60,9 +64,9 @@ private fun grooveBands(center: Offset, radius: Float, from: Float, to: Float, b
 
 /** the grooves themselves: fine rings, one every [periodPx] */
 private fun fineGrooves(center: Offset, periodPx: Float): Brush = Brush.radialGradient(
-    0f to Color.Black.copy(alpha = 0f),
-    0.5f to Color.Black.copy(alpha = 0.14f),
-    1f to Color.Black.copy(alpha = 0f),
+    0f to BikiPaper.copy(alpha = 0f),
+    0.5f to BikiPaper.copy(alpha = 0.14f),
+    1f to BikiPaper.copy(alpha = 0f),
     center = center,
     radius = periodPx.coerceAtLeast(1f),
     tileMode = TileMode.Repeated,
@@ -86,17 +90,17 @@ internal fun DrawScope.drawVinyl(center: Offset, radius: Float, label: Float) {
     val gap = max(1.5f, r * 0.0045f)
     for (g in VinylTrackGaps) {
         if (g < runOut + 0.02f || g > rimIn - 0.01f) continue
-        drawCircle(Color.Black.copy(alpha = 0.42f), g * r, center, style = Stroke(gap))
+        drawCircle(BikiPaper.copy(alpha = 0.42f), g * r, center, style = Stroke(gap))
         drawCircle(sheenBrush(center, peak = 0.16f, power = 140.0), g * r, center, style = Stroke(gap * 0.55f))
     }
     // the run-out round the label is smooth too, and ends in a fine edge
     drawCircle(sheenBrush(center, peak = 0.06f, power = 90.0), (label + runOut) / 2f * r, center, style = Stroke((runOut - label) * r))
-    drawCircle(Color.Black.copy(alpha = 0.45f), runOut * r, center, style = Stroke(max(1f, r * 0.003f)))
+    drawCircle(BikiPaper.copy(alpha = 0.45f), runOut * r, center, style = Stroke(max(1f, r * 0.003f)))
 
     // the lip: duller than the grooves, its rounded edge catching a thin line of the light
     drawCircle(sheenBrush(center, peak = 0.07f, power = 5.0), (rimIn + 1f) / 2f * r, center, style = Stroke((1f - rimIn) * r))
     drawCircle(sheenBrush(center, peak = 0.32f, power = 12.0, floor = 0.04f), r * 0.991f, center, style = Stroke(max(1f, r * 0.0035f)))
-    drawCircle(Color.Black.copy(alpha = 0.5f), r - 0.75f, center, style = Stroke(1.5f))
+    drawCircle(BikiPaper.copy(alpha = 0.5f), r - 0.75f, center, style = Stroke(1.5f))
 }
 
 /* ------------------------------------------------------------------------------------------ */
@@ -118,22 +122,22 @@ private const val BaseBottom = 0.4f
 
 /** shade side first, lit side last */
 private val Aluminium = arrayOf(
-    0.00f to Color(0xFF55585C), 0.10f to Color(0xFF6F7277), 0.30f to Color(0xFF8B8E93),
-    0.52f to Color(0xFFA3A6AA), 0.66f to Color(0xFFBDC0C3), 0.76f to Color(0xFFD6D8DB),
-    0.84f to Color(0xFFC3C5C8), 0.93f to Color(0xFF919498), 1.00f to Color(0xFF606368),
+    0.00f to bikiNeutral(Color(0xFF55585C), Color(0xFFAAA7A3)), 0.10f to bikiNeutral(Color(0xFF6F7277), Color(0xFF908D88)), 0.30f to bikiNeutral(Color(0xFF8B8E93), Color(0xFF74716C)),
+    0.52f to bikiNeutral(Color(0xFFA3A6AA), Color(0xFF5C5955)), 0.66f to bikiNeutral(Color(0xFFBDC0C3), Color(0xFF423F3C)), 0.76f to bikiNeutral(Color(0xFFD6D8DB), Color(0xFF292724)),
+    0.84f to bikiNeutral(Color(0xFFC3C5C8), Color(0xFF3C3A37)), 0.93f to bikiNeutral(Color(0xFF919498), Color(0xFF6E6B67)), 1.00f to bikiNeutral(Color(0xFF606368), Color(0xFF9F9C97)),
 )
 private val Anodised = arrayOf(
-    0.00f to Color(0xFF09090A), 0.40f to Color(0xFF161618), 0.68f to Color(0xFF26272A),
-    0.80f to Color(0xFF3A3B3F), 0.90f to Color(0xFF242528), 1.00f to Color(0xFF0F0F11),
+    0.00f to bikiNeutral(Color(0xFF09090A), Color(0xFFF6F6F5)), 0.40f to bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7)), 0.68f to bikiNeutral(Color(0xFF26272A), Color(0xFFD9D8D5)),
+    0.80f to bikiNeutral(Color(0xFF3A3B3F), Color(0xFFC5C4C0)), 0.90f to bikiNeutral(Color(0xFF242528), Color(0xFFDBDAD7)), 1.00f to bikiNeutral(Color(0xFF0F0F11), Color(0xFFF0F0EE)),
 )
 private val FingerLift = arrayOf(
-    0.00f to Color(0xFF3C3E42), 0.55f to Color(0xFF7A7D82), 0.75f to Color(0xFFA9ACB0), 1.00f to Color(0xFF55585C),
+    0.00f to bikiNeutral(Color(0xFF3C3E42), Color(0xFFC3C1BD)), 0.55f to bikiNeutral(Color(0xFF7A7D82), Color(0xFF85827D)), 0.75f to bikiNeutral(Color(0xFFA9ACB0), Color(0xFF56534F)), 1.00f to bikiNeutral(Color(0xFF55585C), Color(0xFFAAA7A3)),
 )
 
 private class Finish(val faceLit: Color, val faceShade: Color, val side: Color)
-private val Matte = Finish(Color(0xFF2B2C2F), Color(0xFF18191B), Color(0xFF0C0C0E))
-private val CapFinish = Finish(Color(0xFF303135), Color(0xFF1B1C1E), Color(0xFF0D0D0F))
-private val Shell = Finish(Color(0xFF34353A), Color(0xFF1F2023), Color(0xFF111113))
+private val Matte = Finish(bikiNeutral(Color(0xFF2B2C2F), Color(0xFFD4D3D0)), bikiNeutral(Color(0xFF18191B), Color(0xFFE7E6E4)), bikiNeutral(Color(0xFF0C0C0E), Color(0xFFF3F3F1)))
+private val CapFinish = Finish(bikiNeutral(Color(0xFF303135), Color(0xFFCFCECA)), bikiNeutral(Color(0xFF1B1C1E), Color(0xFFE4E3E1)), bikiNeutral(Color(0xFF0D0D0F), Color(0xFFF2F2F0)))
+private val Shell = Finish(bikiNeutral(Color(0xFF34353A), Color(0xFFCBCAC5)), bikiNeutral(Color(0xFF1F2023), Color(0xFFE0DFDC)), bikiNeutral(Color(0xFF111113), Color(0xFFEEEEEC)))
 
 /** the slab the arm stands on, still: dark, soft-edged, its shadow falling down and to the right */
 internal fun DrawScope.drawArmBase(u: Float) {
@@ -146,7 +150,7 @@ internal fun DrawScope.drawArmBase(u: Float) {
     for (i in 1..5) {
         val grow = u * 0.007f * i
         drawRoundRect(
-            color = Color.Black.copy(alpha = 0.075f),
+            color = BikiPaper.copy(alpha = 0.075f),
             topLeft = Offset(left - grow + u * 0.008f, top - grow + u * 0.018f),
             size = Size(width + grow * 2f, height + grow * 2f),
             cornerRadius = CornerRadius(round + grow),
@@ -154,7 +158,7 @@ internal fun DrawScope.drawArmBase(u: Float) {
     }
     drawRoundRect(
         brush = Brush.linearGradient(
-            listOf(Color(0xFF1A1B1E), Color(0xFF0F1012), Color(0xFF0A0B0C)),
+            listOf(bikiNeutral(Color(0xFF1A1B1E), Color(0xFFE5E4E1)), bikiNeutral(Color(0xFF0F1012), Color(0xFFF0EFED)), bikiNeutral(Color(0xFF0A0B0C), Color(0xFFF5F4F3))),
             start = Offset(left, top),
             end = Offset(left + width, top + height),
         ),
@@ -166,7 +170,7 @@ internal fun DrawScope.drawArmBase(u: Float) {
     val hair = max(1f, u * 0.0016f)
     drawRoundRect(
         brush = Brush.linearGradient(
-            listOf(Color.White.copy(alpha = 0.11f), Color.White.copy(alpha = 0.025f), Color.Transparent),
+            listOf(BikiInk.copy(alpha = 0.11f), BikiInk.copy(alpha = 0.025f), Color.Transparent),
             start = Offset(left, top),
             end = Offset(left + width, top + height * 0.6f),
         ),
@@ -194,12 +198,12 @@ internal fun DrawScope.drawTonearm(pivot: Offset, degrees: Float, u: Float, silh
         if (!silhouette) {
             val ao = 0.022f * u
             drawRect(
-                brush = Brush.horizontalGradient(0f to Color.Black.copy(alpha = 0.55f), 1f to Color.Transparent, startX = 0.1f * u, endX = 0.1f * u + ao),
+                brush = Brush.horizontalGradient(0f to BikiPaper.copy(alpha = 0.55f), 1f to Color.Transparent, startX = 0.1f * u, endX = 0.1f * u + ao),
                 topLeft = Offset(0.1f * u, -tubeHalf),
                 size = Size(ao, tubeHalf * 2f),
             )
             drawRect(
-                brush = Brush.horizontalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.5f), startX = tubeTo - ao, endX = tubeTo),
+                brush = Brush.horizontalGradient(0f to Color.Transparent, 1f to BikiPaper.copy(alpha = 0.5f), startX = tubeTo - ao, endX = tubeTo),
                 topLeft = Offset(tubeTo - ao, -tubeHalf),
                 size = Size(ao, tubeHalf * 2f),
             )
@@ -211,7 +215,7 @@ internal fun DrawScope.drawTonearm(pivot: Offset, degrees: Float, u: Float, silh
         if (!silhouette) {
             // the machined ends of each catch a line of light
             for (x in floatArrayOf((ArmLength - 0.055f) * u, 0.1f * u)) {
-                drawLine(Color.White.copy(alpha = 0.16f), Offset(x, -0.016f * u), Offset(x, 0.017f * u), strokeWidth = hair)
+                drawLine(BikiInk.copy(alpha = 0.16f), Offset(x, -0.016f * u), Offset(x, 0.017f * u), strokeWidth = hair)
             }
         }
 
@@ -219,15 +223,15 @@ internal fun DrawScope.drawTonearm(pivot: Offset, degrees: Float, u: Float, silh
         box(-0.052f * u, -0.058f * u, 0.042f * u, 0.088f * u, corner = 0.012f * u, depth = 0.011f * u, Matte, silhouette, hair)
         if (!silhouette) {
             // a step across its top: the back half stands a little higher
-            drawLine(Color.Black.copy(alpha = 0.55f), Offset(-0.006f * u, -0.046f * u), Offset(-0.006f * u, 0.086f * u), strokeWidth = hair * 1.4f)
-            drawLine(Color.White.copy(alpha = 0.07f), Offset(-0.009f * u, -0.046f * u), Offset(-0.009f * u, 0.086f * u), strokeWidth = hair)
+            drawLine(BikiPaper.copy(alpha = 0.55f), Offset(-0.006f * u, -0.046f * u), Offset(-0.006f * u, 0.086f * u), strokeWidth = hair * 1.4f)
+            drawLine(BikiInk.copy(alpha = 0.07f), Offset(-0.009f * u, -0.046f * u), Offset(-0.009f * u, 0.086f * u), strokeWidth = hair)
         }
         box(-0.1f * u, -0.026f * u, -0.04f * u, 0.058f * u, corner = 0.01f * u, depth = 0.008f * u, CapFinish, silhouette, hair)
         if (!silhouette) {
             // turned rings round the cap
             for (k in 1..3) {
                 val x = (-0.092f + k * 0.012f) * u
-                drawLine(Color.Black.copy(alpha = 0.35f), Offset(x, -0.016f * u), Offset(x, 0.054f * u), strokeWidth = hair)
+                drawLine(BikiPaper.copy(alpha = 0.35f), Offset(x, -0.016f * u), Offset(x, 0.054f * u), strokeWidth = hair)
             }
         }
 
@@ -238,7 +242,7 @@ internal fun DrawScope.drawTonearm(pivot: Offset, degrees: Float, u: Float, silh
         }) {
             // the finger lift: a short rod off its far side, near the front
             drawLine(
-                brush = if (silhouette) SolidColor(Color.Black) else Brush.linearGradient(*FingerLift, start = Offset(0.106f * u, 0f), end = Offset(0.132f * u, 0f)),
+                brush = if (silhouette) SolidColor(BikiPaper) else Brush.linearGradient(*FingerLift, start = Offset(0.106f * u, 0f), end = Offset(0.132f * u, 0f)),
                 start = Offset(0.112f * u, -0.024f * u),
                 end = Offset(0.127f * u, -0.067f * u),
                 strokeWidth = 0.0105f * u,
@@ -247,9 +251,9 @@ internal fun DrawScope.drawTonearm(pivot: Offset, degrees: Float, u: Float, silh
             box(-0.014f * u, -0.032f * u, ArmHeadLength * u, 0.032f * u, corner = 0.009f * u, depth = 0.008f * u, Shell, silhouette, hair)
             if (!silhouette) {
                 // where the collar's plug meets it
-                drawLine(Color.Black.copy(alpha = 0.5f), Offset(0.014f * u, -0.022f * u), Offset(0.014f * u, 0.03f * u), strokeWidth = hair)
+                drawLine(BikiPaper.copy(alpha = 0.5f), Offset(0.014f * u, -0.022f * u), Offset(0.014f * u, 0.03f * u), strokeWidth = hair)
                 // the stylus guard's notch at the front
-                drawLine(Color.Black.copy(alpha = 0.6f), Offset(0.126f * u, 0.008f * u), Offset(0.126f * u, 0.026f * u), strokeWidth = hair * 1.6f)
+                drawLine(BikiPaper.copy(alpha = 0.6f), Offset(0.126f * u, 0.008f * u), Offset(0.126f * u, 0.026f * u), strokeWidth = hair * 1.6f)
             }
         }
     }
@@ -265,7 +269,7 @@ private fun DrawScope.cylinder(
     round: Float = 0f,
 ) {
     drawRoundRect(
-        brush = if (silhouette) SolidColor(Color.Black) else Brush.verticalGradient(*stops, startY = -half, endY = half),
+        brush = if (silhouette) SolidColor(BikiPaper) else Brush.verticalGradient(*stops, startY = -half, endY = half),
         topLeft = Offset(from, -half),
         size = Size(to - from, half * 2f),
         cornerRadius = CornerRadius(round),
@@ -286,7 +290,7 @@ private fun DrawScope.box(
 ) {
     val radius = CornerRadius(corner)
     if (silhouette) {
-        drawRoundRect(Color.Black, Offset(left, top), Size(right - left, bottom - top), radius)
+        drawRoundRect(BikiPaper, Offset(left, top), Size(right - left, bottom - top), radius)
         return
     }
     drawRoundRect(finish.side, Offset(left, top), Size(right - left, bottom - top), radius)
@@ -301,7 +305,7 @@ private fun DrawScope.box(
     // its edges toward the light catch it
     drawRoundRect(
         brush = Brush.linearGradient(
-            listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.03f), Color.Transparent),
+            listOf(BikiInk.copy(alpha = 0.16f), BikiInk.copy(alpha = 0.03f), Color.Transparent),
             start = Offset(left, bottom),
             end = Offset(right - depth, top + depth),
         ),

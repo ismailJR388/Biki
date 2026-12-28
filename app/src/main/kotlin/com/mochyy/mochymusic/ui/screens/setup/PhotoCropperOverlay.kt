@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.screens.setup
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
@@ -125,7 +129,7 @@ fun PhotoCropperContainer(
             .fillMaxSize()
             .drawBehind {
                 if (effectiveProgress > 0.001f) {
-                    drawRect(Color.Black.copy(alpha = effectiveProgress.coerceIn(0f, 1f)))
+                    drawRect(BikiPaper.copy(alpha = effectiveProgress.coerceIn(0f, 1f)))
                 }
             }
     ) {
@@ -153,7 +157,7 @@ fun PhotoCropperContainer(
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer { alpha = effectiveProgress.coerceIn(0f, 1f) }
-                    .background(Color.Black.copy(alpha = 0.7f * effectiveProgress))
+                    .background(BikiPaper.copy(alpha = 0.7f * effectiveProgress))
                     .backdropClick()
             )
 
@@ -172,7 +176,7 @@ fun PhotoCropperContainer(
                     .fillMaxSize()
                     .padding(top = 48.dp)
                     .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
-                    .background(Color(0xFF121212))
+                    .background(bikiNeutral(Color(0xFF121212), Color(0xFFEDEDED)))
             ) {
 
                 // the cropper can't be pulled away, so its bar stays a line
@@ -250,11 +254,11 @@ fun PhotoCropperContainer(
                             addOval(Rect(cropCenter, cropRadius))
                             fillType = PathFillType.EvenOdd
                         },
-                        color = Color.Black.copy(alpha = 0.7f)
+                        color = BikiPaper.copy(alpha = 0.7f)
                     )
 
                     drawCircle(
-                        color = Color.White,
+                        color = BikiInk,
                         radius = cropRadius,
                         center = cropCenter,
                         style = Stroke(width = 2.dp.toPx())
@@ -265,7 +269,7 @@ fun PhotoCropperContainer(
 
         Text(
             text = stringResource(R.string.onb_adjust_photo),
-            color = Color.White,
+            color = BikiInk,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
             modifier = Modifier
@@ -284,13 +288,13 @@ fun PhotoCropperContainer(
 
         Button(
             onClick = onSelectNewImage,
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF222222)),
+            colors = ButtonDefaults.buttonColors(containerColor = bikiNeutral(Color(0xFF222222), Color(0xFFDDDDDD))),
             shape = RoundedCornerShape(24.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
         ) {
-            Text(stringResource(R.string.onb_select_new_image), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Text(stringResource(R.string.onb_select_new_image), color = BikiInk, fontWeight = FontWeight.Bold, fontSize = 16.sp)
         }
 
         Button(
@@ -332,13 +336,13 @@ fun PhotoCropperContainer(
                     }
                 }
             },
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF333333)),
+            colors = ButtonDefaults.buttonColors(containerColor = bikiNeutral(Color(0xFF333333), Color(0xFFCCCCCC))),
             shape = RoundedCornerShape(24.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
         ) {
-            Text(stringResource(R.string.onb_done), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Text(stringResource(R.string.onb_done), color = BikiInk, fontWeight = FontWeight.Bold, fontSize = 16.sp)
         }
         }
     }

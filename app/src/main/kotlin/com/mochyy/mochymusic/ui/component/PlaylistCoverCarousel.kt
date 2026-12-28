@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -176,7 +179,7 @@ internal fun PlaylistCoverCarousel(
                         .padding(horizontal = 4.dp)
                         .size(7.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = alpha)),
+                        .background(BikiInk.copy(alpha = alpha)),
                 )
             }
         }
@@ -241,12 +244,12 @@ private fun CoverCard(
                     .align(Alignment.Center)
                     .size(size * 0.28f)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = if (model != null) 0.45f else 0.6f)),
+                    .background(BikiPaper.copy(alpha = if (model != null) 0.45f else 0.6f)),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.insert_photo),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(size * 0.13f),
                 )
             }

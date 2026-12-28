@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -178,7 +181,7 @@ private fun PackRow(pack: EssentialPack, busy: Boolean, done: Boolean, dimmed: B
             PackIcon(pack.icon)
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(pack.name.replace("Mochy", "Biki"), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(pack.name.replace("Mochy", "Biki"), color = BikiInk, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val by = when {
                     done -> stringResource(R.string.essentials_installed)
                     busy -> stringResource(R.string.essentials_installing)
@@ -201,7 +204,7 @@ private fun PackRow(pack: EssentialPack, busy: Boolean, done: Boolean, dimmed: B
                 label = "packState",
             ) { state ->
                 when (state) {
-                    1 -> CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White)
+                    1 -> CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = BikiInk)
                     2 -> DoneCheck()
                     else -> Spacer(Modifier.size(24.dp))
                 }
@@ -222,7 +225,7 @@ private fun PreinstalledRow(pack: InstalledPackInfo) {
             PackIcon(icon)
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(pack.name.replace("Mochy", "Biki"), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(pack.name.replace("Mochy", "Biki"), color = BikiInk, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(stringResource(R.string.essentials_preinstalled), color = Onb.Muted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(stringResource(R.string.essentials_preinstalled_note), color = Onb.Subtitle, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
@@ -236,9 +239,9 @@ private fun PreinstalledRow(pack: InstalledPackInfo) {
 private fun DoneCheck() {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.size(24.dp).clip(CircleShape).background(Color.White),
+        modifier = Modifier.size(24.dp).clip(CircleShape).background(BikiInk),
     ) {
-        Icon(painterResource(R.drawable.check), contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
+        Icon(painterResource(R.drawable.check), contentDescription = null, tint = BikiPaper, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -267,7 +270,7 @@ private fun PackIcon(icon: Any?) {
 private fun Notice(text: String, loading: Boolean = false, problem: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp)) {
         if (loading) {
-            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = Color.White)
+            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = BikiInk)
             Spacer(Modifier.width(12.dp))
         }
         Text(text, color = if (problem) OnbError else Onb.Subtitle, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)

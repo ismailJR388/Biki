@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
@@ -105,7 +107,7 @@ internal fun ModuleChromeGlass(
     val blurPx = with(density) { glass.blurDp.dp.toPx() } * (if (low) 0.7f else 1f)
     // the shader may read this far past the bar, and the blur needs room past that so the edge isn't made up
     val margin = ceil(with(density) { glass.marginDp.dp.toPx() } + blurPx * 2f + 2f).toInt()
-    val chrome = (if (pureBlack) Color.Black else GlassChromeColor).toArgb()
+    val chrome = (if (pureBlack) BikiPaper else GlassChromeColor).toArgb()
     var relPosition by remember(state) { mutableStateOf(Offset.Zero) }
     val ownCoords = remember { arrayOfNulls<LayoutCoordinates>(1) }
     val currentObscured by rememberUpdatedState(obscured)

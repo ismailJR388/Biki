@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.profile
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -82,7 +86,7 @@ private const val RevealRowStep = 0.08f
 private const val RevealCardStep = 0.03f
 private const val RevealLength = 0.5f
 
-private val ProfileDots = Color(0xFF181818)
+private val ProfileDots  get() = bikiNeutral(Color(0xFF181818), Color(0xFFE7E7E7))
 
 private val SocialFlyingNameStyle = TextStyle(
     fontFamily = InterFontFamily,
@@ -90,7 +94,7 @@ private val SocialFlyingNameStyle = TextStyle(
     fontSize = 34.sp,
     lineHeight = 34.sp * 1.12f,
     letterSpacing = (-0.045).em,
-    color = Color.White,
+    color = BikiInk,
 )
 
 @Stable
@@ -347,7 +351,7 @@ private fun ProfileBackdrop(state: ProfileMorphState, dots: Boolean) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .drawBehind { drawRect(Color.Black, alpha = state.backdrop.value) }
+            .drawBehind { drawRect(BikiPaper, alpha = state.backdrop.value) }
             .then(
                 if (dots) Modifier.recapDots(color = { ProfileDots }, alpha = { state.backdrop.value * state.backdrop.value })
                 else Modifier,

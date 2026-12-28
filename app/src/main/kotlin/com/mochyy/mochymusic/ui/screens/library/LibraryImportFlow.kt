@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -304,7 +306,7 @@ private fun LibraryImportFlow(onClose: () -> Unit) {
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer { alpha = browserPresence.value }
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(BikiPaper.copy(alpha = 0.45f))
                     .backdropClick(::closeBrowser),
             )
             OnboardingBrowserSheet(

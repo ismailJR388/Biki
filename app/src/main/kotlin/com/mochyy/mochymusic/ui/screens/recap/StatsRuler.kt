@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -73,8 +76,8 @@ private val BigLabel: TextStyle get() = BigLabelCache.current()
 // the other names are the same text drawn at this share of the size
 private const val SmallLabelScale = 0.48f
 
-private val GreyLabel = Color(0xFF474747)
-private val GreyLabelLit = Color(0xFF6E6E6E)
+private val GreyLabel  get() = bikiNeutral(Color(0xFF474747), Color(0xFFB8B8B8))
+private val GreyLabelLit  get() = bikiNeutral(Color(0xFF6E6E6E), Color(0xFF919191))
 
 @Composable
 internal fun StatsRuler(
@@ -198,7 +201,7 @@ internal fun StatsRuler(
                 val a = (if (open) (if (major) 0.9f else 0.58f) else (if (major) 0.3f else 0.18f)) * edge(x)
                 if (a <= 0.01f) continue
                 drawLine(
-                    Color.White.copy(alpha = a),
+                    BikiInk.copy(alpha = a),
                     Offset(x, cy - h / 2f),
                     Offset(x, cy + h / 2f),
                     strokeWidth = (if (major) 2.dp else 1.3.dp).toPx(),
@@ -230,7 +233,7 @@ internal fun StatsRuler(
         val lit = items[under] in available
         val hh = HighlightTick.toPx()
         drawLine(
-            if (lit) Color.White else GreyLabelLit,
+            if (lit) BikiInk else GreyLabelLit,
             Offset(anchor, cy - hh / 2f),
             Offset(anchor, cy + hh / 2f),
             strokeWidth = 3.dp.toPx(),

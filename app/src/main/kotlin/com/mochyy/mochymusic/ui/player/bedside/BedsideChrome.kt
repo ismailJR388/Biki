@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.bedside
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.Context
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.TargetedFlingBehavior
@@ -106,7 +108,7 @@ internal fun PageDots(count: Int, position: () -> Float, vertical: Boolean, rest
                     val near = (1f - abs(at - i)).coerceIn(0f, 1f)
                     val along = radius + i * step
                     drawCircle(
-                        color = Color.White.copy(alpha = shown * (0.3f + 0.7f * near)),
+                        color = BikiInk.copy(alpha = shown * (0.3f + 0.7f * near)),
                         radius = radius,
                         center = if (vertical) Offset(radius, along) else Offset(along, radius),
                     )
@@ -128,12 +130,12 @@ internal fun BedsideHandle(locked: Boolean, rest: BedsideRest, onClose: () -> Un
         contentAlignment = Alignment.Center,
     ) {
         if (locked) {
-            Icon(painterResource(R.drawable.lock), null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+            Icon(painterResource(R.drawable.lock), null, tint = BikiInk.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
         } else {
             Spacer(
                 Modifier
                     .size(40.dp, 4.dp)
-                    .drawBehind { drawRoundRect(Color.White.copy(alpha = 0.45f), size = Size(size.width, size.height), cornerRadius = CornerRadius(size.height / 2f)) },
+                    .drawBehind { drawRoundRect(BikiInk.copy(alpha = 0.45f), size = Size(size.width, size.height), cornerRadius = CornerRadius(size.height / 2f)) },
             )
         }
     }

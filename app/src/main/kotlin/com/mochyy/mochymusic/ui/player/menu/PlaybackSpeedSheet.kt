@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -120,7 +124,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
             Spacer(modifier = Modifier.height(22.dp))
             Text(
                 text = stringResource(R.string.ps_speed_title),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -159,7 +163,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
             ) {
                 Text(
                     text = stringResource(R.string.ps_speed_reset),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -179,7 +183,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Color.White)
+                    .background(BikiInk)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = RemoteFocus,
@@ -189,7 +193,7 @@ fun PlaybackSpeedSheet(onDismiss: () -> Unit) {
             ) {
                 Text(
                     text = stringResource(android.R.string.ok),
-                    color = Color.Black,
+                    color = BikiPaper,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -219,14 +223,14 @@ private fun OnlyThisSongRow(checked: Boolean, songTitle: String?, enabled: Boole
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.speed_only_this_song),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
             )
             if (!songTitle.isNullOrBlank()) {
                 Text(
                     text = stringResource(R.string.speed_only_this_song_detail, songTitle),
-                    color = Color(0xFFB3B3B3),
+                    color = bikiNeutral(Color(0xFFB3B3B3), Color(0xFF4C4C4C)),
                     fontSize = 12.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -250,14 +254,14 @@ private fun ValueSlider(label: String, value: Float, onValueChange: (Float) -> U
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = label,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = String.format("%.2f×", value),
-                color = Color(0xFFB3B3B3),
+                color = bikiNeutral(Color(0xFFB3B3B3), Color(0xFF4C4C4C)),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
             )

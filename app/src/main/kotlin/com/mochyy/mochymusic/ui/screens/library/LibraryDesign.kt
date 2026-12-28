@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.bikiSoftShadow
 import androidx.compose.ui.res.stringResource
 import com.mochyy.mochymusic.ui.component.containerTransformSource
 import androidx.compose.animation.core.Animatable
@@ -146,6 +147,7 @@ fun LibraryPinnedTile(
         modifier = modifier
             .aspectRatio(1f)
             .containerTransformSource(key = sharedElementKey, cornerRadius = 18.dp, coverUrl = thumbnailUrl)
+            .bikiSoftShadow(RoundedCornerShape(18.dp))
             .clip(RoundedCornerShape(18.dp))
             .background(SearchColors.TileHigh)
             .combinedClickable(
@@ -280,6 +282,7 @@ fun LibraryCategoryCard(
     Box(
         modifier = modifier
             .height(78.dp)
+            .bikiSoftShadow(RoundedCornerShape(16.dp))
             .clip(RoundedCornerShape(16.dp))
             .background(SearchColors.Tile)
             .clickable(onClick = onClick),
@@ -333,6 +336,7 @@ fun LibraryWideCard(
                 cornerRadius = 18.dp,
                 coverUrl = covers.firstOrNull { it != null },
             )
+            .bikiSoftShadow(RoundedCornerShape(18.dp))
             .clip(RoundedCornerShape(18.dp))
             .background(SearchColors.Tile)
             .clickable(onClick = onClick),

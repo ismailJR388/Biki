@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.graphics.Shader
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -128,7 +130,7 @@ private fun PeekPage(pageOffset: () -> Float, modifier: Modifier, content: @Comp
             .drawWithContent {
                 drawContent()
                 val d = abs(pageOffset()).coerceAtMost(1f)
-                if (d > PageWipeSettled) drawRect(Color.Black.copy(alpha = PeekDim * d))
+                if (d > PageWipeSettled) drawRect(BikiPaper.copy(alpha = PeekDim * d))
             },
         content = content,
     )
@@ -226,9 +228,9 @@ private fun PageWipeCopy(
         if (maskRight > maskLeft) {
             val center = Offset(edge.centerX, edge.centerY)
             val stops = if (edge.incoming) {
-                featherStops(edge.inner / edge.outer, inside = Color.Transparent, outside = Color.Black)
+                featherStops(edge.inner / edge.outer, inside = Color.Transparent, outside = BikiPaper)
             } else {
-                featherStops(edge.inner / edge.outer, inside = Color.Black, outside = Color.Transparent)
+                featherStops(edge.inner / edge.outer, inside = BikiPaper, outside = Color.Transparent)
             }
             drawRect(
                 brush = Brush.radialGradient(*stops, center = center, radius = edge.outer),

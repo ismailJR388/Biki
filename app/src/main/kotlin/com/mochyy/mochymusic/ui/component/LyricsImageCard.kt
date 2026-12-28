@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -169,11 +173,11 @@ fun LyricsImageCard(
     val padding = 28.dp
     val coverArtSize = 64.dp
 
-    val defaultBgColor = if (darkBackground) Color(0xFF121212) else Color(0xFFF5F5F5)
+    val defaultBgColor = if (darkBackground) bikiNeutral(Color(0xFF121212), Color(0xFFEDEDED)) else bikiNeutral(Color(0xFFF5F5F5), Color(0xFF0A0A0A))
     val backgroundSolidColor = backgroundColor ?: defaultBgColor
 
-    val mainTextColor = textColor ?: if (darkBackground) Color.White else Color.Black
-    val secondaryColor = secondaryTextColor ?: if (darkBackground) Color.White.copy(alpha = 0.7f) else Color.Black.copy(alpha = 0.7f)
+    val mainTextColor = textColor ?: if (darkBackground) BikiInk else BikiPaper
+    val secondaryColor = secondaryTextColor ?: if (darkBackground) BikiInk.copy(alpha = 0.7f) else BikiPaper.copy(alpha = 0.7f)
 
     val painter = rememberAsyncImagePainter(
         ImageRequest.Builder(context)
@@ -218,7 +222,7 @@ fun LyricsImageCard(
 
     Box(
         modifier = Modifier
-            .background(Color.Black)
+            .background(BikiPaper)
             .fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
@@ -238,7 +242,7 @@ fun LyricsImageCard(
                         modifier = Modifier
                             .fillMaxSize()
                             .blur(50.dp)
-                            .background(Color.Black.copy(alpha = 0.3f))
+                            .background(BikiPaper.copy(alpha = 0.3f))
                     )
                 }
                 LyricsBackgroundStyle.GRADIENT -> {
@@ -270,7 +274,7 @@ fun LyricsImageCard(
                         modifier = Modifier
                             .fillMaxSize()
                             .blur(50.dp)
-                            .background(Color.Black.copy(alpha = 0.3f))
+                            .background(BikiPaper.copy(alpha = 0.3f))
                     )
                 }
                 LyricsBackgroundStyle.GRADIENT -> {

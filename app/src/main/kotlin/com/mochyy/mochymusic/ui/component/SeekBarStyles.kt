@@ -230,6 +230,10 @@ private fun heldStroke(open: Float): Dp = (4f + 2f * open).dp
 private fun DrawScope.drawDefaultTrack(fraction: Float, open: Float, activeColor: Color, inactiveColor: Color) {
     val h = defaultBarThickness(open).toPx()
     val y = size.height / 2f
+    if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) {
+        // exactly-aligned soft shadow under the whole line
+        drawLine(color = Color.Black.copy(alpha = 0.14f), start = Offset(h / 2f, y + 2.dp.toPx()), end = Offset(size.width - h / 2f, y + 2.dp.toPx()), strokeWidth = h, cap = StrokeCap.Round)
+    }
     drawLine(
         color = inactiveColor,
         start = Offset(h / 2f, y),
@@ -255,6 +259,10 @@ private fun DrawScope.drawPlainTrack(fraction: Float, open: Float, activeColor: 
     val inset = 8.dp.toPx().coerceAtMost(size.width * 0.5f)
     val endX = (size.width - inset).coerceAtLeast(inset)
     val x = inset + (endX - inset) * fraction
+    if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) {
+        drawLine(color = Color.Black.copy(alpha = 0.14f), start = Offset(inset, y + 2.dp.toPx()), end = Offset(endX, y + 2.dp.toPx()), strokeWidth = stroke, cap = StrokeCap.Round)
+        drawCircle(color = Color.Black.copy(alpha = 0.14f), radius = thumbRadius, center = Offset(x, y + 2.dp.toPx()))
+    }
     drawLine(
         color = inactiveColor,
         start = Offset(inset, y),

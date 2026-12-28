@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -230,7 +234,7 @@ private fun ModuleCard(entry: ModuleEntry, lifted: Boolean, updating: Boolean, o
             .fillMaxWidth()
             .fillMaxHeight()
             .clip(RoundedCornerShape(26.dp))
-            .background(if (lifted) Color(0xFF222225) else ModuleRowColor)
+            .background(if (lifted) bikiNeutral(Color(0xFF222225), Color(0xFFDDDDDA)) else ModuleRowColor)
             .clickable(onClick = onClick)
             // after the click, so a hold that lets go without moving eats the release instead of opening the module
             .then(hold)
@@ -243,14 +247,14 @@ private fun ModuleCard(entry: ModuleEntry, lifted: Boolean, updating: Boolean, o
                 Column(Modifier.weight(1f)) {
                     Text(
                         info.name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp,
-                        letterSpacing = (-0.6).sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        letterSpacing = (-0.6).sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         StatusDot(statusColor(entry), size = 7.dp)
                         Spacer(Modifier.width(6.dp))
                         Text(
                             moduleStatus(entry), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp,
-                            color = Color.White.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            color = BikiInk.copy(alpha = 0.85f), maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -270,21 +274,21 @@ private fun UpdatePill(updating: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .padding(start = 8.dp)
             .clip(RoundedCornerShape(50))
-            .background(Color.White)
+            .background(BikiInk)
             .clickable(enabled = !updating, onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
         if (updating) {
-            androidx.compose.material3.CircularProgressIndicator(color = Color.Black, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
+            androidx.compose.material3.CircularProgressIndicator(color = BikiPaper, strokeWidth = 1.5.dp, modifier = Modifier.size(11.dp))
         } else {
             androidx.compose.material3.Icon(
-                androidx.compose.ui.res.painterResource(R.drawable.download), null, tint = Color.Black, modifier = Modifier.size(12.dp),
+                androidx.compose.ui.res.painterResource(R.drawable.download), null, tint = BikiPaper, modifier = Modifier.size(12.dp),
             )
         }
         Spacer(Modifier.width(5.dp))
         Text(
             stringResource(if (updating) R.string.module_updating else R.string.module_update),
-            fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = Color.Black, maxLines = 1,
+            fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = BikiPaper, maxLines = 1,
         )
     }
 }
@@ -296,7 +300,7 @@ private fun DragHandle(modifier: Modifier, visibility: () -> Float) {
         val w = 22.dp.toPx()
         val x0 = size.width - w - 2.dp.toPx()
         val gap = 7.dp.toPx()
-        val c = Color.White.copy(alpha = 0.55f * visibility().coerceIn(0f, 1f))
+        val c = BikiInk.copy(alpha = 0.55f * visibility().coerceIn(0f, 1f))
         for (i in -1..1) {
             val y = size.height / 2 + i * gap
             drawLine(c, Offset(x0, y), Offset(x0 + w, y), 1.6.dp.toPx(), StrokeCap.Round)

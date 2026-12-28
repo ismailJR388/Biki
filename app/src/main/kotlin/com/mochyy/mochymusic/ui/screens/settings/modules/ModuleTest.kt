@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -128,7 +130,7 @@ internal fun ModuleTest(entry: ModuleEntry, viewModel: ModulesViewModel) {
                 if (!testing && steps.all { it.ok == true }) {
                     Text(
                         stringResource(R.string.module_test_passed, entry.module.info.name),
-                        fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp, color = Color.White,
+                        fontFamily = InterFontFamily, fontSize = 13.sp, lineHeight = 18.sp, color = BikiInk,
                         modifier = Modifier.padding(top = 12.dp),
                     )
                 }
@@ -152,21 +154,21 @@ private fun SearchPill(query: String, searching: Boolean, onChange: (String) -> 
             if (query.isEmpty()) {
                 Text(
                     stringResource(R.string.module_test_search), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold,
-                    fontSize = 13.sp, color = Color.White.copy(alpha = 0.45f),
+                    fontSize = 13.sp, color = BikiInk.copy(alpha = 0.45f),
                 )
             }
             BasicTextField(
                 value = query,
                 onValueChange = onChange,
                 singleLine = true,
-                textStyle = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White),
-                cursorBrush = SolidColor(Color.White),
+                textStyle = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = BikiInk),
+                cursorBrush = SolidColor(BikiInk),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (searching) CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
+        if (searching) CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(14.dp))
     }
 }
 
@@ -182,16 +184,16 @@ private fun ResultRow(song: TestSong, running: Boolean, enabled: Boolean, onTest
             .clickable(enabled = enabled, onClick = onTest)
             .padding(vertical = 8.dp, horizontal = 2.dp),
     ) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.18f))) {
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(BikiInk.copy(alpha = 0.18f))) {
             song.cover?.let { AsyncImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(44.dp)) }
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(song.track.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(song.track.title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(song.subtitle, fontFamily = InterFontFamily, fontSize = 12.sp, color = PageSoftText, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (running) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(10.dp))
         }
         Box {
@@ -199,7 +201,7 @@ private fun ResultRow(song: TestSong, running: Boolean, enabled: Boolean, onTest
                 Modifier.size(36.dp).clip(CircleShape).clickable { menu = true },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(painterResource(R.drawable.more_horiz), null, tint = Color.White, modifier = Modifier.size(20.dp))
+                Icon(painterResource(R.drawable.more_horiz), null, tint = BikiInk, modifier = Modifier.size(20.dp))
             }
             com.mochyy.mochymusic.ui.component.LookDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(
@@ -229,14 +231,14 @@ private fun StepRow(step: DiagnosticStep) {
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
         Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
             when (step.ok) {
-                null -> CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(15.dp))
+                null -> CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(15.dp))
                 true -> Icon(painterResource(R.drawable.check), null, tint = StatusOn, modifier = Modifier.size(18.dp))
                 false -> Icon(painterResource(R.drawable.close), null, tint = Color(0xFFFF8A80), modifier = Modifier.size(18.dp))
             }
         }
         Spacer(Modifier.width(10.dp))
         Column {
-            Text(step.name, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White)
+            Text(step.name, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = BikiInk)
             Text(step.detail, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp, color = PageSoftText)
         }
     }

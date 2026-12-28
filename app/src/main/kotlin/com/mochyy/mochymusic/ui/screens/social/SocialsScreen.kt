@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -240,14 +244,14 @@ private fun DiscordCard(connecting: Boolean, onClick: () -> Unit, modifier: Modi
             .fillMaxWidth()
             .height(78.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFF232325))
+            .background(bikiNeutral(Color(0xFF232325), Color(0xFFDCDCDA)))
             .clickable(enabled = !connecting, onClick = onClick)
             .padding(horizontal = 26.dp),
     ) {
         if (connecting) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.size(28.dp))
+            CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.size(28.dp))
         } else {
-            Icon(painterResource(R.drawable.discord), contentDescription = null, tint = Color.White, modifier = Modifier.size(36.dp))
+            Icon(painterResource(R.drawable.discord), contentDescription = null, tint = BikiInk, modifier = Modifier.size(36.dp))
         }
         SocialText(stringResource(if (connecting) R.string.socials_connecting else R.string.socials_login_discord), 15.sp)
     }
@@ -260,7 +264,7 @@ private fun SocialForkCard(onGetOfficial: () -> Unit, modifier: Modifier = Modif
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xFF232325))
+            .background(bikiNeutral(Color(0xFF232325), Color(0xFFDCDCDA)))
             .padding(20.dp),
     ) {
         Row(
@@ -275,13 +279,13 @@ private fun SocialForkCard(onGetOfficial: () -> Unit, modifier: Modifier = Modif
             )
             SocialText(stringResource(R.string.socials_fork_title), 18.sp, weight = FontWeight.Bold)
         }
-        SocialText(stringResource(R.string.socials_unofficial), 13.sp, color = Color(0xFFB4B4BA), weight = FontWeight.Medium, maxLines = 3)
+        SocialText(stringResource(R.string.socials_unofficial), 13.sp, color = bikiNeutral(Color(0xFFB4B4BA), Color(0xFF4B4B45)), weight = FontWeight.Medium, maxLines = 3)
         SocialPill(
             text = stringResource(R.string.module_store_fork_get),
             onClick = onGetOfficial,
             icon = null,
-            color = Color.White,
-            ink = Color.Black,
+            color = BikiInk,
+            ink = BikiPaper,
         )
     }
 }

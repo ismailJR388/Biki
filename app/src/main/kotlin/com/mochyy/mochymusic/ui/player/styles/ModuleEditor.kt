@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -147,7 +149,7 @@ internal fun ModuleEditTiles(context: SkinContext, editor: ModuleEditorState?) {
             // with a part open the rest of the player steps back, so it's clear what's being changed
             if (openRect != null) {
                 val hole = Path().apply { addRoundRect(RoundRect(openRect.inflate(6.dp.toPx()), CornerRadius(18.dp.toPx()))) }
-                clipPath(hole, clipOp = ClipOp.Difference) { drawRect(Color.Black.copy(alpha = 0.5f * e)) }
+                clipPath(hole, clipOp = ClipOp.Difference) { drawRect(BikiPaper.copy(alpha = 0.5f * e)) }
             }
             for (part in parts) {
                 val rect = editor.rectOf(part.id) ?: continue

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.os.Build
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -280,8 +282,8 @@ internal fun FlowLyricsView(
 
 private val FlowEdgeFadeBrush = Brush.verticalGradient(
     0f to Color.Transparent,
-    0.16f to Color.Black,
-    0.84f to Color.Black,
+    0.16f to BikiPaper,
+    0.84f to BikiPaper,
     1f to Color.Transparent,
 )
 

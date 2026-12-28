@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.text.format.Formatter
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.spring
@@ -190,7 +192,7 @@ private fun ProviderRow(
             ) {
                 Text(
                     text = from.name,
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 18.sp,
                     lineHeight = 22.sp,
                     fontWeight = FontWeight.Bold,
@@ -204,12 +206,12 @@ private fun ProviderRow(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(Color.White.copy(alpha = 0.14f))
+                            .background(BikiInk.copy(alpha = 0.14f))
                             .padding(horizontal = 8.dp, vertical = 2.dp),
                     ) {
                         Text(
                             text = quality,
-                            color = Color.White.copy(alpha = 0.85f),
+                            color = BikiInk.copy(alpha = 0.85f),
                             fontSize = 11.sp,
                             lineHeight = 14.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -258,7 +260,7 @@ internal fun StatCardView(card: StatCard) {
     InfoCard(modifier = Modifier.animateContentSize(spring(stiffness = 500f))) {
         Text(
             text = card.title,
-            color = Color.White,
+            color = BikiInk,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.02).em,

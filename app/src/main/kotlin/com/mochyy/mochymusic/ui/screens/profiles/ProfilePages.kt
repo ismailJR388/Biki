@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.profiles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -205,7 +207,7 @@ internal fun CreateProfilePage(
                 contentAlignment = Alignment.Center,
             ) {
                 if (busy) {
-                    CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.padding(8.dp))
+                    CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.padding(8.dp))
                 } else {
                     OrPill(
                         text = stringResource(R.string.profiles_create_button),
@@ -296,7 +298,7 @@ internal fun DeletePage(profile: MochyProfile, isLast: Boolean, onCancel: () -> 
         )
         Spacer(Modifier.height(22.dp))
         if (confirmed) {
-            CircularProgressIndicator(color = Color.White, strokeWidth = 2.5.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
+            CircularProgressIndicator(color = BikiInk, strokeWidth = 2.5.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
             return@Column
         }
         if (profile.hasPasscode) {

@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.ClipboardManager
 import android.content.Context
 import android.net.Uri
@@ -224,7 +228,7 @@ private fun EditSocialProfileBody(
                         Column(Modifier.weight(1f)) {
                             BannerBox(me?.banner, onClick = openBannerSheet, onRemove = { save { put("bannerUrl", "") } })
                             Spacer(Modifier.height(18.dp))
-                            SocialText(stringResource(R.string.social_profile_name), 15.sp, color = Color(0xFFDADADF))
+                            SocialText(stringResource(R.string.social_profile_name), 15.sp, color = bikiNeutral(Color(0xFFDADADF), Color(0xFF252520)))
                             Spacer(Modifier.height(8.dp))
                             NameField(name, onChange = { name = it.take(40) }, onDone = { commitName(name) })
                         }
@@ -241,7 +245,7 @@ private fun EditSocialProfileBody(
                 } else {
                     BannerBox(me?.banner, onClick = openBannerSheet, onRemove = { save { put("bannerUrl", "") } })
                     Spacer(Modifier.height(22.dp))
-                    SocialText(stringResource(R.string.social_profile_name), 15.sp, color = Color(0xFFDADADF))
+                    SocialText(stringResource(R.string.social_profile_name), 15.sp, color = bikiNeutral(Color(0xFFDADADF), Color(0xFF252520)))
                     Spacer(Modifier.height(8.dp))
                     NameField(name, onChange = { name = it.take(40) }, onDone = { commitName(name) })
                     Spacer(Modifier.height(20.dp))
@@ -278,13 +282,13 @@ private fun BannerLinkSheetContent(current: String?, onSave: (String?) -> Unit) 
             value = text,
             onValueChange = { text = it.take(600) },
             singleLine = true,
-            textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
-            cursorBrush = SolidColor(Color.White),
+            textStyle = TextStyle(color = BikiInk, fontFamily = InterFontFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold),
+            cursorBrush = SolidColor(BikiInk),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { if (valid) onSave(text.trim()) }),
             decorationBox = { field ->
                 Box {
-                    if (text.isEmpty()) SocialText(stringResource(R.string.social_banner_placeholder), 15.sp, color = Color(0xFF8A8A90))
+                    if (text.isEmpty()) SocialText(stringResource(R.string.social_banner_placeholder), 15.sp, color = bikiNeutral(Color(0xFF8A8A90), Color(0xFF75756F)))
                     field()
                 }
             },
@@ -319,7 +323,7 @@ private fun BannerLinkSheetContent(current: String?, onSave: (String?) -> Unit) 
                 text = stringResource(R.string.social_banner_save),
                 icon = R.drawable.check,
                 enabled = valid,
-                color = if (valid) Color(0xFF4A4A4F) else Color(0xFF2B2B2E),
+                color = if (valid) bikiNeutral(Color(0xFF4A4A4F), Color(0xFFB5B5B0)) else bikiNeutral(Color(0xFF2B2B2E), Color(0xFFD4D4D1)),
                 onClick = { if (valid) onSave(text.trim()) },
             )
         }
@@ -335,7 +339,7 @@ private fun BannerBox(banner: String?, onClick: () -> Unit, onRemove: () -> Unit
             .fillMaxWidth()
             .height(156.dp)
             .clip(RoundedCornerShape(18.dp))
-            .background(Color(0xFF28282B))
+            .background(bikiNeutral(Color(0xFF28282B), Color(0xFFD7D7D4)))
             .clickable(onClick = onClick),
     ) {
         if (banner != null) {
@@ -347,14 +351,14 @@ private fun BannerBox(banner: String?, onClick: () -> Unit, onRemove: () -> Unit
                     .padding(10.dp)
                     .size(30.dp)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.55f))
+                    .background(BikiPaper.copy(alpha = 0.55f))
                     .clickable(onClick = onRemove),
             ) {
-                Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.social_banner_remove), tint = Color.White, modifier = Modifier.size(16.dp))
+                Icon(painterResource(R.drawable.close), contentDescription = stringResource(R.string.social_banner_remove), tint = BikiInk, modifier = Modifier.size(16.dp))
             }
         } else {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(painterResource(R.drawable.add), contentDescription = null, tint = Color.White, modifier = Modifier.size(34.dp))
+                Icon(painterResource(R.drawable.add), contentDescription = null, tint = BikiInk, modifier = Modifier.size(34.dp))
                 Spacer(Modifier.height(6.dp))
                 SocialText(stringResource(R.string.social_banner_hint), 12.sp, color = SocialColors.Faint, weight = FontWeight.Medium)
             }
@@ -369,8 +373,8 @@ private fun NameField(name: String, onChange: (String) -> Unit, onDone: () -> Un
         value = name,
         onValueChange = onChange,
         singleLine = true,
-        textStyle = TextStyle(color = Color.White, fontFamily = InterFontFamily, fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
-        cursorBrush = SolidColor(Color.White),
+        textStyle = TextStyle(color = BikiInk, fontFamily = InterFontFamily, fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
+        cursorBrush = SolidColor(BikiInk),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = {
             onDone()
@@ -393,7 +397,7 @@ private fun AvatarRow(localPhoto: String?, discordAvatar: String?, onPick: () ->
             modifier = Modifier
                 .size(92.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF28282B))
+                .background(bikiNeutral(Color(0xFF28282B), Color(0xFFD7D7D4)))
                 .clickable(onClick = onPick),
         ) {
             val preview = localPhoto?.let(ProfileStore::toCoilModel) ?: discordAvatar
@@ -402,13 +406,13 @@ private fun AvatarRow(localPhoto: String?, discordAvatar: String?, onPick: () ->
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = 0.28f)),
+                        .background(BikiPaper.copy(alpha = 0.28f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(painterResource(R.drawable.add), contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
+                    Icon(painterResource(R.drawable.add), contentDescription = null, tint = BikiInk, modifier = Modifier.size(28.dp))
                 }
             } else {
-                Icon(painterResource(R.drawable.add), contentDescription = null, tint = Color.White, modifier = Modifier.size(34.dp))
+                Icon(painterResource(R.drawable.add), contentDescription = null, tint = BikiInk, modifier = Modifier.size(34.dp))
             }
         }
         if (localPhoto != null) {
@@ -425,7 +429,7 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFF262629))
+            .background(bikiNeutral(Color(0xFF262629), Color(0xFFD9D9D6)))
             .clickable { onChange(!checked) }
             .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {

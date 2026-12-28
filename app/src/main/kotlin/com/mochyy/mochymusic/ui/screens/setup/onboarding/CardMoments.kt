@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.ui.res.stringResource
 import com.mochyy.mochymusic.ui.component.rememberDeviceTilt
 import android.os.Build
@@ -108,7 +111,7 @@ internal fun HelloCardStep(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.radialGradient(listOf(Color(0xFF2A2A2A), Color(0xFF0E0E0E)), radius = 1400f))
+            .background(Brush.radialGradient(listOf(bikiNeutral(Color(0xFF2A2A2A), Color(0xFFD5D5D5)), bikiNeutral(Color(0xFF0E0E0E), Color(0xFFF1F1F1))), radius = 1400f))
             .pointerInput(Unit) {
                 detectDragGestures(
                     onDragEnd = {
@@ -141,7 +144,7 @@ internal fun HelloCardStep(
                 for (i in 0 until 4) {
                     val a = time * (0.6f + i * 0.17f) + i * 1.7f
                     drawCircle(
-                        color = Color(0xFFD7D9DE).copy(alpha = 0.22f - i * 0.04f),
+                        color = bikiNeutral(Color(0xFFD7D9DE), Color(0xFF282621)).copy(alpha = 0.22f - i * 0.04f),
                         radius = size.width * (0.28f + 0.05f * i),
                         center = c + Offset(cos(a) * size.width * 0.12f, sin(a * 1.3f) * size.width * 0.1f),
                     )
@@ -154,11 +157,11 @@ internal fun HelloCardStep(
             val c = Offset(size.width / 2f, size.height * cardCenterFromTop)
             val far = hypot(size.width, size.height)
             val p = easeOut((time / 0.9f).coerceIn(0f, 1f))
-            if (p < 1f) drawCircle(Color.White.copy(alpha = 0.10f * (1f - p)), radius = far * p, center = c)
+            if (p < 1f) drawCircle(BikiInk.copy(alpha = 0.10f * (1f - p)), radius = far * p, center = c)
             val ring = easeOut(((time - 0.12f) / 1.1f).coerceIn(0f, 1f))
             if (ring in 0.001f..0.999f) {
                 drawCircle(
-                    Color.White.copy(alpha = 0.35f * (1f - ring)),
+                    BikiInk.copy(alpha = 0.35f * (1f - ring)),
                     radius = far * 0.75f * ring,
                     center = c,
                     style = Stroke(width = 3.dp.toPx() * (1f - ring) + 1f),
@@ -205,8 +208,8 @@ internal fun HelloCardStep(
                     translationY = (1f - p) * 40.dp.toPx()
                 },
         ) {
-            Text(stringResource(R.string.onb_hello), color = Color.White, fontSize = 64.sp, lineHeight = 66.sp, fontWeight = FontWeight.Bold, letterSpacing = (-2).sp)
-            Text(stringResource(R.string.onb_welcome_to_mochy), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.onb_hello), color = BikiInk, fontSize = 64.sp, lineHeight = 66.sp, fontWeight = FontWeight.Bold, letterSpacing = (-2).sp)
+            Text(stringResource(R.string.onb_welcome_to_mochy), color = BikiInk, fontSize = 15.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -235,7 +238,7 @@ internal fun DoneStep(card: CardInfo, onFinished: () -> Unit) {
             val ring = easeOut(((time - 0.1f) / 1.0f).coerceIn(0f, 1f))
             if (ring in 0.001f..0.999f) {
                 drawCircle(
-                    Color.White.copy(alpha = 0.22f * (1f - ring)),
+                    BikiInk.copy(alpha = 0.22f * (1f - ring)),
                     radius = size.width * 0.9f * ring,
                     center = Offset(size.width / 2f, size.height / 2f),
                     style = Stroke(width = 2.dp.toPx()),
@@ -259,7 +262,7 @@ internal fun DoneStep(card: CardInfo, onFinished: () -> Unit) {
                     .background(Onb.Badge),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(painterResource(R.drawable.check), contentDescription = null, tint = Color(0xFF1C1C1C), modifier = Modifier.size(34.dp))
+                Icon(painterResource(R.drawable.check), contentDescription = null, tint = bikiNeutral(Color(0xFF1C1C1C), Color(0xFFE3E3E3)), modifier = Modifier.size(34.dp))
             }
             Spacer(Modifier.height(18.dp))
             Text(
@@ -338,12 +341,12 @@ private class Confetti private constructor(private val pieces: List<Piece>) {
 
     companion object {
         private val palette = listOf(
-            Color.White,
-            Color(0xFFE9EAEE),
-            Color(0xFFC4C6CC),
-            Color(0xFF9EA1A8),
-            Color(0xFFF5F5F7),
-            Color(0xFF7D8088),
+            BikiInk,
+            bikiNeutral(Color(0xFFE9EAEE), Color(0xFF161511)),
+            bikiNeutral(Color(0xFFC4C6CC), Color(0xFF3B3933)),
+            bikiNeutral(Color(0xFF9EA1A8), Color(0xFF615E57)),
+            bikiNeutral(Color(0xFFF5F5F7), Color(0xFF0A0A08)),
+            bikiNeutral(Color(0xFF7D8088), Color(0xFF827F77)),
         )
 
         fun burst(count: Int, seed: Int): Confetti {

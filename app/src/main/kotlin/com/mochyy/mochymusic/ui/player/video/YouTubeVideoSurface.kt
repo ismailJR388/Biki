@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.video
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.graphics.SurfaceTexture
 import android.os.SystemClock
 import android.view.TextureView
@@ -347,7 +349,7 @@ internal fun edgeColors(pixels: IntArray, size: Int, insetX: Float, insetY: Floa
                 count++
             }
         }
-        if (count == 0) return Color.Black
+        if (count == 0) return BikiPaper
         return Color(red = (r / count).toInt(), green = (g / count).toInt(), blue = (b / count).toInt())
     }
     return VideoAmbient(left = average(left, left + band), right = average(right - band, right))

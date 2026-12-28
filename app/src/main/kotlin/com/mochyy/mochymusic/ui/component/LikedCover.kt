@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.RadialGradient
@@ -211,7 +214,7 @@ fun LikedCover(
         Icon(
             painter = painterResource(R.drawable.favorite_border),
             contentDescription = null,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier
                 .fillMaxWidth(heartSize)
                 .aspectRatio(1f),
@@ -250,7 +253,7 @@ private class LikedCoverPaints(corners: List<Color>, width: Float, height: Float
             width / 2f,
             height / 2f,
             maxOf(width, height) * 0.78f,
-            intArrayOf(0, 0, Color.Black.copy(alpha = 0.22f).toArgb()),
+            intArrayOf(0, 0, BikiPaper.copy(alpha = 0.22f).toArgb()),
             floatArrayOf(0f, 0.4f, 1f),
             Shader.TileMode.CLAMP,
         )

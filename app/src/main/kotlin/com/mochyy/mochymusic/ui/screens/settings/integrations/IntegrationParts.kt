@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.text.format.DateUtils
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -106,12 +109,12 @@ internal fun PackMissingHeroCard(
                 .fillMaxWidth()
                 .height(46.dp)
                 .clip(CircleShape)
-                .background(Color.White)
+                .background(BikiInk)
                 .clickable(onClick = onOpenModules),
         ) {
             Text(
                 text = stringResource(R.string.svc_pack_install_button),
-                color = Color.Black,
+                color = BikiPaper,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -228,7 +231,7 @@ internal fun ServiceAccountHeroCard(
                 dotColor = when {
                     signedIn -> ConnectedGreen
                     expired != null -> WarningAmber
-                    else -> Color.White.copy(alpha = 0.3f)
+                    else -> BikiInk.copy(alpha = 0.3f)
                 },
             )
             profile?.planLabel?.takeIf { signedIn }?.let { plan ->
@@ -250,7 +253,7 @@ internal fun ServiceAccountHeroCard(
             ) {
                 Text(
                     text = stringResource(R.string.svc_integration_module_settings),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -258,7 +261,7 @@ internal fun ServiceAccountHeroCard(
                 Icon(
                     painter = painterResource(R.drawable.ic_chevron_right),
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.7f),
+                    tint = BikiInk.copy(alpha = 0.7f),
                     modifier = Modifier.size(13.dp),
                 )
             }
@@ -301,7 +304,7 @@ internal fun CompactPillAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     loading: Boolean = false,
-    textColor: Color = Color.White,
+    textColor: Color = BikiInk,
 ) {
     Box(
         contentAlignment = Alignment.Center,
@@ -316,7 +319,7 @@ internal fun CompactPillAction(
             CircularProgressIndicator(
                 modifier = Modifier.size(15.dp),
                 strokeWidth = 2.dp,
-                color = Color.White,
+                color = BikiInk,
             )
         } else {
             Text(
@@ -375,7 +378,7 @@ internal fun ServiceLinkPasteCard(
             ) {
                 Text(
                     text = stringResource(R.string.svc_integration_paste_button),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -387,19 +390,19 @@ internal fun ServiceLinkPasteCard(
                     .weight(1f)
                     .height(38.dp)
                     .clip(CircleShape)
-                    .background(if (canImport) Color.White else DiscordColors.FieldSelected)
+                    .background(if (canImport) BikiInk else DiscordColors.FieldSelected)
                     .clickable(enabled = canImport, onClick = onImport),
             ) {
                 if (resolving) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(16.dp),
                         strokeWidth = 2.dp,
-                        color = Color.White,
+                        color = BikiInk,
                     )
                 } else {
                     Text(
                         text = stringResource(R.string.svc_integration_import_button),
-                        color = if (canImport) Color.Black else DiscordColors.Secondary,
+                        color = if (canImport) BikiPaper else DiscordColors.Secondary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
@@ -109,7 +111,7 @@ private val FlagshipBarBottomGap = 8.dp
 private val BarInset = 18.dp
 
 // barely there, so the picture behind shows through
-internal val PillFill = Color.White.copy(alpha = 0.1f)
+internal val PillFill  get() = BikiInk.copy(alpha = 0.1f)
 
 // the volume line at rest and while it's held, and how far past its end it can be stretched
 private val TrackThin = 6.5.dp
@@ -121,7 +123,7 @@ private val SpeakerGap = 10.dp
 private val VolumeGlide = spring<Float>(dampingRatio = 1f, stiffness = 400f)
 
 private val PillTextCache = com.mochyy.mochymusic.ui.theme.globalTextStyle(
-    TextStyle(fontWeight = FontWeight.Bold, fontSize = 9.5.sp, letterSpacing = (-0.03).em, color = Color.White),
+    TextStyle(fontWeight = FontWeight.Bold, fontSize = 9.5.sp, letterSpacing = (-0.03).em, color = BikiInk),
 )
 private val PillText: TextStyle get() = PillTextCache.current()
 
@@ -276,11 +278,11 @@ private fun AppleVolume(listening: Boolean) {
                     val thickness = (TrackThin.toPx() + (TrackThick.toPx() - TrackThin.toPx()) * h) * (1f - 0.18f * pull)
                     val radius = CornerRadius(thickness / 2f)
                     val top = cy - thickness / 2f
-                    drawRoundRect(Color.White.copy(alpha = 0.22f + 0.08f * h), Offset(left, top), Size(right - left, thickness), radius)
+                    drawRoundRect(BikiInk.copy(alpha = 0.22f + 0.08f * h), Offset(left, top), Size(right - left, thickness), radius)
                     val level = if (volume.isDragging) volume.shown else line.value
                     val filled = (right - left) * level.coerceIn(0f, 1f)
                     if (filled > 0.5f) {
-                        drawRoundRect(Color.White, Offset(left, top), Size(filled.coerceAtLeast(thickness), thickness), radius)
+                        drawRoundRect(BikiInk, Offset(left, top), Size(filled.coerceAtLeast(thickness), thickness), radius)
                     }
                     val alpha = 0.6f + 0.4f * h.coerceAtMost(1f)
                     drawQuietSpeaker(
@@ -345,7 +347,7 @@ private fun OutputPill(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 .background(PillFill)
                 .padding(horizontal = 11.dp),
         ) {
-            Icon(painter = painter, contentDescription = null, tint = Color.White, modifier = Modifier.size(11.5.dp))
+            Icon(painter = painter, contentDescription = null, tint = BikiInk, modifier = Modifier.size(11.5.dp))
             Spacer(Modifier.width(5.dp))
             Text(text = label, style = PillText, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

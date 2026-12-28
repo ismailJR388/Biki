@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.appmanager
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -66,7 +70,7 @@ internal fun TopDeleteBar(
     val dragging = state.draggingNode != null && targetId == state.draggingNode
     val hot = dragging && state.overDeleteZone
     val fill by animateColorAsState(if (hot) GraphColors.DeleteHot else GraphColors.Delete, tween(150), label = "delBg")
-    val ink by animateColorAsState(if (hot) Color.White else GraphColors.DeleteInk, tween(150), label = "delInk")
+    val ink by animateColorAsState(if (hot) BikiInk else GraphColors.DeleteInk, tween(150), label = "delInk")
     val scale by animateFloatAsState(if (hot) 1.08f else 1f, spring(dampingRatio = 0.7f, stiffness = 500f), label = "delScale")
 
     AnimatedVisibility(
@@ -107,8 +111,8 @@ internal fun ViewToolButtons(state: GraphEditorState, onFrameAll: () -> Unit, on
         ToolButton(stringResource(R.string.graph_preview), lit = state.showMinimap, onClick = { state.showMinimap = !state.showMinimap }) {
             // a small map: a frame with a lit window inside
             val s = 2.dp.toPx()
-            drawRoundRect(Color.White, Offset(s, s * 2), Size(size.width - s * 2, size.height - s * 4), CornerRadius(4.dp.toPx()), style = Stroke(s))
-            drawRoundRect(Color.White, Offset(size.width * 0.42f, size.height * 0.4f), Size(size.width * 0.34f, size.height * 0.26f), CornerRadius(2.dp.toPx()))
+            drawRoundRect(BikiInk, Offset(s, s * 2), Size(size.width - s * 2, size.height - s * 4), CornerRadius(4.dp.toPx()), style = Stroke(s))
+            drawRoundRect(BikiInk, Offset(size.width * 0.42f, size.height * 0.4f), Size(size.width * 0.34f, size.height * 0.26f), CornerRadius(2.dp.toPx()))
         }
         Box(Modifier.width(10.dp))
         ToolButton(stringResource(R.string.graph_frame_all), lit = false, onClick = onFrameAll) {
@@ -119,8 +123,8 @@ internal fun ViewToolButtons(state: GraphEditorState, onFrameAll: () -> Unit, on
             val h = size.height
             listOf(Offset(0f, 0f) to Offset(1f, 1f), Offset(w, 0f) to Offset(-1f, 1f), Offset(0f, h) to Offset(1f, -1f), Offset(w, h) to Offset(-1f, -1f)).forEach { (c, dir) ->
                 val corner = Offset(c.x + dir.x * s, c.y + dir.y * s)
-                drawLine(Color.White, corner, Offset(corner.x + dir.x * l, corner.y), s, StrokeCap.Round)
-                drawLine(Color.White, corner, Offset(corner.x, corner.y + dir.y * l), s, StrokeCap.Round)
+                drawLine(BikiInk, corner, Offset(corner.x + dir.x * l, corner.y), s, StrokeCap.Round)
+                drawLine(BikiInk, corner, Offset(corner.x, corner.y + dir.y * l), s, StrokeCap.Round)
             }
         }
         Box(Modifier.width(10.dp))
@@ -128,9 +132,9 @@ internal fun ViewToolButtons(state: GraphEditorState, onFrameAll: () -> Unit, on
             // two neat columns of rounded blocks representing a tidy layout
             val r = CornerRadius(2.dp.toPx())
             val w = size.width * 0.36f
-            drawRoundRect(Color.White, Offset(size.width * 0.08f, size.height * 0.14f), Size(w, size.height * 0.72f), r)
-            drawRoundRect(Color.White, Offset(size.width * 0.56f, size.height * 0.14f), Size(w, size.height * 0.30f), r)
-            drawRoundRect(Color.White, Offset(size.width * 0.56f, size.height * 0.56f), Size(w, size.height * 0.30f), r)
+            drawRoundRect(BikiInk, Offset(size.width * 0.08f, size.height * 0.14f), Size(w, size.height * 0.72f), r)
+            drawRoundRect(BikiInk, Offset(size.width * 0.56f, size.height * 0.14f), Size(w, size.height * 0.30f), r)
+            drawRoundRect(BikiInk, Offset(size.width * 0.56f, size.height * 0.56f), Size(w, size.height * 0.30f), r)
         }
     }
 }
@@ -141,7 +145,7 @@ private fun ToolButton(label: String, lit: Boolean, onClick: () -> Unit, icon: a
         Modifier
             .size(46.dp)
             .clip(CircleShape)
-            .background(if (lit) Color(0xFF303036) else Color(0xFF1A1A1E))
+            .background(if (lit) bikiNeutral(Color(0xFF303036), Color(0xFFCFCFC9)) else bikiNeutral(Color(0xFF1A1A1E), Color(0xFFE5E5E1)))
             .clickable(onClickLabel = label, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -162,7 +166,7 @@ internal fun GraphMinimap(state: GraphEditorState, wide: Boolean, modifier: Modi
             Modifier
                 .size(if (wide) 200.dp else 150.dp, if (wide) 132.dp else 100.dp)
                 .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xFF141416))
+                .background(bikiNeutral(Color(0xFF141416), Color(0xFFEBEBE9)))
                 .damageBoundary()
                 .pointerInput(Unit) {
                     awaitEachGesture {
@@ -192,14 +196,14 @@ internal fun GraphMinimap(state: GraphEditorState, wide: Boolean, modifier: Modi
                     val oy = (size.height - bounds.height * scale) / 2f - bounds.top * scale
                     state.nodeSpots.forEach { (id, spot) ->
                         val s = state.nodeSizes[id] ?: return@forEach
-                        val color = SplitNodes.slotOf(id)?.let(GraphColors::of)?.copy(alpha = 0.42f) ?: Color(0xFF2C2C30)
+                        val color = SplitNodes.slotOf(id)?.let(GraphColors::of)?.copy(alpha = 0.42f) ?: bikiNeutral(Color(0xFF2C2C30), Color(0xFFD3D3CF))
                         drawRoundRect(color, Offset(ox + spot.x * scale, oy + spot.y * scale), Size(s.width * scale, s.height * scale), CornerRadius(3.dp.toPx()))
                     }
                     // the window onto the canvas
                     val topLeft = state.screenToWorld(Offset.Zero)
                     val bottomRight = state.screenToWorld(Offset(state.viewport.width.toFloat(), state.viewport.height.toFloat()))
                     drawRoundRect(
-                        Color.White.copy(alpha = 0.34f),
+                        BikiInk.copy(alpha = 0.34f),
                         Offset(ox + topLeft.x * scale, oy + topLeft.y * scale),
                         Size((bottomRight.x - topLeft.x) * scale, (bottomRight.y - topLeft.y) * scale),
                         CornerRadius(6.dp.toPx()),
@@ -231,12 +235,12 @@ internal fun UndoPill(visible: Boolean, onUndo: () -> Unit, modifier: Modifier =
             Modifier
                 .height(44.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFE9E9EC))
+                .background(bikiNeutral(Color(0xFFE9E9EC), Color(0xFF161613)))
                 .clickable(onClick = onUndo)
                 .padding(horizontal = 22.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(stringResource(R.string.graph_undo), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.Black)
+            Text(stringResource(R.string.graph_undo), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = BikiPaper)
         }
     }
 }

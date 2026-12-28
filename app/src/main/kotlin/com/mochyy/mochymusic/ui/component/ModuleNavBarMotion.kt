@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.Animatable
@@ -44,7 +47,7 @@ import kotlinx.coroutines.launch
 internal fun BarShader(active: ActiveBar, pill: NavPillState, tabCount: Int, accent: Color, pureBlack: Boolean, obscured: () -> Boolean) {
     val program = active.program ?: return
     val source = active.bar.shader ?: return
-    val chrome = if (pureBlack) Color.Black else Color(0xFF131313)
+    val chrome = if (pureBlack) BikiPaper else bikiNeutral(Color(0xFF131313), Color(0xFFECECEC))
     if (program.isNative && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         NativeBarShader(program, source, pill, tabCount, accent, chrome, obscured)
         return

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -226,7 +228,7 @@ private fun AddFolderCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-private val AddFolderOutline = Color(0xFF2E2E31)
+private val AddFolderOutline  get() = bikiNeutral(Color(0xFF2E2E31), Color(0xFFD1D1CE))
 
 /** a folder's name as people know it: the drive's own name at the top of a drive, other files for those with no known place */
 @Composable

@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.screens.update
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -120,7 +123,7 @@ fun UpdatePromptSheet(
                 Icon(
                     painter = painterResource(R.drawable.ic_mochy_mark),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(52.dp),
                 )
             }
@@ -129,7 +132,7 @@ fun UpdatePromptSheet(
 
             Text(
                 text = if (userName.isBlank()) stringResource(R.string.update_available_title) else stringResource(R.string.supplemental_update_personal, userName),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 2,
@@ -147,7 +150,7 @@ fun UpdatePromptSheet(
             ) {
                 Text(
                     text = stringResource(R.string.supplemental_update_changes, release.version),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -159,7 +162,7 @@ fun UpdatePromptSheet(
 
             Text(
                 text = stringResource(R.string.supplemental_update_install_target),
-                color = Color(0xFF8A8A8A),
+                color = bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575)),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -183,7 +186,7 @@ fun UpdatePromptSheet(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = release.apkName ?: "mochy.apk",
-                        color = Color.White,
+                        color = BikiInk,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -191,7 +194,7 @@ fun UpdatePromptSheet(
                     )
                     Text(
                         text = "${BuildConfig.APPLICATION_ID} · ${formatBytes(release.apkSizeBytes, stringResource(R.string.final_unknown_size))}",
-                        color = Color(0xFF9A9A9A),
+                        color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
                         fontSize = 11.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -294,12 +297,12 @@ private fun PromptButton(
                     .align(Alignment.CenterStart)
                     .fillMaxHeight()
                     .fillMaxWidth(fraction = progress)
-                    .background(Color(0xFF444444))
+                    .background(bikiNeutral(Color(0xFF444444), Color(0xFFBBBBBB)))
             )
         }
         Text(
             text = label,
-            color = Color.White.copy(alpha = if (dimmed) 0.5f else 1f),
+            color = BikiInk.copy(alpha = if (dimmed) 0.5f else 1f),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
         )

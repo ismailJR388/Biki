@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.graphics.ExperimentalAnimationGraphicsApi
 import androidx.compose.animation.graphics.res.animatedVectorResource
 import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
@@ -186,7 +189,7 @@ fun PlayerTransportRow(
                 icon = R.drawable.avd_skip_previous,
                 onClick = playerConnection::seekToPrevious,
                 enabled = transportState.canSkipPrevious,
-                tint = Color.White,
+                tint = BikiInk,
                 iconSize = iconSize,
                 onHoldStart = hold.onPreviousHoldStart,
                 onHoldEnd = hold.onHoldEnd,
@@ -207,7 +210,7 @@ fun PlayerTransportRow(
                         playerConnection.togglePlayPause()
                     }
                 },
-                tint = Color.White,
+                tint = BikiInk,
                 iconSize = iconSize,
                 flagshipGlyph = flagshipGlyph,
                 modifier = Modifier.size(buttonSize)
@@ -217,7 +220,7 @@ fun PlayerTransportRow(
                 icon = R.drawable.avd_skip_next,
                 onClick = playerConnection::seekToNext,
                 enabled = transportState.canSkipNext,
-                tint = Color.White,
+                tint = BikiInk,
                 iconSize = iconSize,
                 onHoldStart = hold.onNextHoldStart,
                 onHoldEnd = hold.onHoldEnd,
@@ -317,7 +320,7 @@ internal fun AnimatedPressScaleSkipButton(
         if (holdLabel != null && showBadge) {
             androidx.compose.material3.Text(
                 text = holdLabel,
-                color = Color.Black,
+                color = BikiPaper,
                 fontSize = androidx.compose.ui.unit.TextUnit(13f, androidx.compose.ui.unit.TextUnitType.Sp),
                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                 modifier = Modifier
@@ -331,7 +334,7 @@ internal fun AnimatedPressScaleSkipButton(
                         translationY = -(10.dp.toPx() + 12.dp.toPx() * b)
                     }
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.92f))
+                    .background(BikiInk.copy(alpha = 0.92f))
                     .padding(horizontal = 9.dp, vertical = 2.dp),
             )
         }

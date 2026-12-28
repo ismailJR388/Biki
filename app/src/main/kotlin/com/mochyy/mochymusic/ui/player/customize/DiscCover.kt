@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.customize
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -157,7 +161,7 @@ fun discGeometryFor(style: PlayerCoverStyle): DiscGeometry = when (style) {
         centerYByWidth = 0.703f,
     )
 
-    PlayerCoverStyle.EDGE_TO_EDGE, PlayerCoverStyle.SQUARED -> DiscGeometry(
+    PlayerCoverStyle.EDGE_TO_EDGE, PlayerCoverStyle.SQUARED, PlayerCoverStyle.FLOATING -> DiscGeometry(
         diameter = 0.86f,
         centerX = 0.5f,
         centerY = 0.5f,
@@ -170,8 +174,8 @@ fun discGeometryFor(style: PlayerCoverStyle): DiscGeometry = when (style) {
     )
 }
 
-private val PlatterBlack = Color(0xFF0B0B0D)
-private val PlatterEdge = Color(0xFF2A2830)
+private val PlatterBlack  get() = bikiNeutral(Color(0xFF0B0B0D), Color(0xFFF4F4F2))
+private val PlatterEdge  get() = bikiNeutral(Color(0xFF2A2830), Color(0xFFD5D7CF))
 /** under the label's picture until it loads */
 private val LabelFallback = Color(0xFF27303B)
 
@@ -222,7 +226,7 @@ fun DiscCover(
                 val center = Offset(size.width / 2f, size.height / 2f)
                 drawCircle(
                     brush = Brush.radialGradient(
-                        0.86f to Color.Black.copy(alpha = 0.55f),
+                        0.86f to BikiPaper.copy(alpha = 0.55f),
                         1f to Color.Transparent,
                         center = center + Offset(0f, r * 0.035f),
                         radius = r * 1.09f,
@@ -304,7 +308,7 @@ fun DiscCover(
                 if (labelR <= 0f) return@Canvas
                 drawCircle(
                     brush = Brush.radialGradient(
-                        0f to Color.White.copy(alpha = 0.10f),
+                        0f to BikiInk.copy(alpha = 0.10f),
                         1f to Color.Transparent,
                         center = center + Offset(-labelR * 0.35f, -labelR * 0.45f),
                         radius = labelR * 1.1f,
@@ -315,7 +319,7 @@ fun DiscCover(
                 drawCircle(
                     brush = Brush.radialGradient(
                         0.82f to Color.Transparent,
-                        1f to Color.Black.copy(alpha = 0.45f),
+                        1f to BikiPaper.copy(alpha = 0.45f),
                         center = center,
                         radius = labelR,
                     ),
@@ -382,7 +386,7 @@ private fun BoxScope.DiscNamePlate(
         fontWeight = FontWeight.SemiBold,
         fontSize = fontSize,
         letterSpacing = 0.22.em,
-        color = Color.White,
+        color = BikiInk,
     )
     Canvas(Modifier.matchParentSize()) {
         val center = Offset(size.width / 2f, size.height / 2f)
@@ -390,7 +394,7 @@ private fun BoxScope.DiscNamePlate(
         if (discName.isBlank()) {
             // editing, nothing chosen yet: where the name will go
             drawCircle(
-                color = Color.White.copy(alpha = 0.28f),
+                color = BikiInk.copy(alpha = 0.28f),
                 radius = ringR,
                 center = center,
                 style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f))),
@@ -421,8 +425,8 @@ private fun BoxScope.DiscNamePlate(
 }
 
 /** the printed name: a faint plain pass so it reads on the darkest vinyl, then the ink, overlaid */
-private val PrintBase = Color.White.copy(alpha = 0.18f)
-private val PrintInk = Color.White.copy(alpha = 0.7f)
+private val PrintBase  get() = BikiInk.copy(alpha = 0.18f)
+private val PrintInk  get() = BikiInk.copy(alpha = 0.7f)
 
 // where a style's record sits in a box as centre and radius in pixels exactly as the disc cover lays it out, including a record wider than the box being centred on it
 internal fun discCircleIn(style: PlayerCoverStyle, size: Size): Pair<Offset, Float> {
@@ -480,7 +484,7 @@ fun DiscTonearm(
     }
 }
 
-private val ArmMetal = Color(0xFFCFCBD3)
-private val HeadBlack = Color(0xFF17161A)
+private val ArmMetal  get() = bikiNeutral(Color(0xFFCFCBD3), Color(0xFF30342C))
+private val HeadBlack  get() = bikiNeutral(Color(0xFF17161A), Color(0xFFE8E9E5))
 private const val TonearmRestDegrees = 168f
 private const val TonearmLiftDegrees = 196f

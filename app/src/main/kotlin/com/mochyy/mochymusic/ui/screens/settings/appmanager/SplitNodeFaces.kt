@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.appmanager
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import com.mochyy.mochymusic.modules.graph.AudioStage
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.background
@@ -98,7 +100,7 @@ internal fun SourceNodeFace(
                 StackIconView(row.icon, row.name, 28)
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(row.name, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(row.name, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(status, fontFamily = InterFontFamily, fontSize = 10.sp, color = GraphColors.Soft, maxLines = 1)
                 }
             }
@@ -163,7 +165,7 @@ internal fun AudioLabNodeFace(
                         onValueChange = { onRoute(stage, it) })
                     .padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(label), fontSize = 12.sp, fontFamily = InterFontFamily, maxLines = 1,
-                        color = if (enabled && routed) Color.White else GraphColors.Soft, modifier = Modifier.weight(1f))
+                        color = if (enabled && routed) BikiInk else GraphColors.Soft, modifier = Modifier.weight(1f))
                     Box(Modifier.size(9.dp).clip(CircleShape).background(if (enabled && routed) color else GraphColors.PortDock))
                 }
             }
@@ -214,7 +216,7 @@ private fun QualityOptionRow(option: QualityPick, selected: Boolean, tint: Color
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(option.label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = if (selected) Color.White else GraphColors.Soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(option.label, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = if (selected) BikiInk else GraphColors.Soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (option.description.isNotBlank()) {
                 Text(option.description, fontFamily = InterFontFamily, fontSize = 10.sp, color = GraphColors.Soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

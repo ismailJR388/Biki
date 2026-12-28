@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.text.format.DateUtils
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
@@ -301,7 +303,7 @@ internal fun CollectionItemCard(
                 Icon(
                     painter = painterResource(R.drawable.playlist_add),
                     contentDescription = stringResource(R.string.svc_integration_import_playlist),
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -336,7 +338,7 @@ internal fun ArtworkTile(
             Icon(
                 painter = painterResource(fallbackIcon),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.75f),
+                tint = BikiInk.copy(alpha = 0.75f),
                 modifier = Modifier.size((sizeDp * 0.45f).dp),
             )
         }

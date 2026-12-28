@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -135,7 +138,7 @@ private fun RewarpIntroScene(bundle: RewarpBundle, m: Mock, seconds: () -> Float
             }
         }
 
-        RwText(year, yearStyle.copy(color = Color.White.copy(alpha = row.alpha))) {
+        RwText(year, yearStyle.copy(color = BikiInk.copy(alpha = row.alpha))) {
             val s = seconds()
             val shown = if (i == 0) inAt(s, 0.3f, 1.0f) else inAt(s, fanAt, 0.6f)
             val x = leftAt(s)
@@ -159,9 +162,9 @@ private fun RewarpIntroScene(bundle: RewarpBundle, m: Mock, seconds: () -> Float
             }
             .fillMaxWidth()
             .height(with(density) { m.y(230f).toDp() })
-            .background(Color.White),
+            .background(BikiInk),
     ) {
-        RwText(stringResource(R.string.rw_brand_name), m.type(234f, density, color = Color(0xFF8C8C8C))) {
+        RwText(stringResource(R.string.rw_brand_name), m.type(234f, density, color = bikiNeutral(Color(0xFF8C8C8C), Color(0xFF737373)))) {
             val s = seconds()
             translationX = m.x(30f - 440f * seg(s, 5.6f, 9.6f))
             translationY = m.y(198f)
@@ -185,7 +188,7 @@ private fun HeroMark(m: Mock, density: Density, seconds: () -> Float, enterAt: F
     Icon(
         painter = painterResource(R.drawable.ic_mochy_mark),
         contentDescription = null,
-        tint = Color.White.copy(alpha = 0.62f),
+        tint = BikiInk.copy(alpha = 0.62f),
         modifier = Modifier
             .placeOrigin()
             .graphicsLayer {
