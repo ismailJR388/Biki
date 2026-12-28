@@ -114,8 +114,53 @@ val LightBikiTheme = BikiThemeTokens(
     line = Color(0xFFECEEF1),
 )
 
+
+/** Fluid motion: Claude liquid-glass design - deep violet-black page, matte
+ * frosted glass surfaces (white .17 -> .045 -> .085), violet accent, soft rim.
+ * Placement/mechanism unchanged; only the material layer changes. */
+val FluidBikiTheme = BikiThemeTokens(
+    id = "fluid",
+    nameRes = R.string.theme_fluid,
+    descriptionRes = R.string.theme_fluid_desc,
+    dark = true,
+    colorScheme = darkColorScheme(
+        primary = Color(0xFFC4B5FD),
+        onPrimary = Color(0xFF1B1440),
+        primaryContainer = Color(0xFF2A2145),
+        onPrimaryContainer = Color.White,
+        secondary = Color(0xFFF9A8D4),
+        onSecondary = Color(0xFF2A1215),
+        secondaryContainer = Color(0xFF33202E),
+        onSecondaryContainer = Color.White,
+        background = Color(0xFF05040B),
+        onBackground = Color.White,
+        surface = Color(0xFF0A0812),
+        onSurface = Color.White,
+        surfaceVariant = Color(0xFF1C1828),
+        onSurfaceVariant = Color(0xFFC9C4D8),
+        surfaceTint = Color(0xFF05040B),
+        outline = Color(0x33FFFFFF),
+        outlineVariant = Color(0x1FFFFFFF),
+        surfaceContainerLowest = Color(0xFF05040B),
+        surfaceContainerLow = Color(0xFF100D1C),
+        surfaceContainer = Color(0xFF161225),
+        surfaceContainerHigh = Color(0xFF1C1828),
+        surfaceContainerHighest = Color(0xFF241E36),
+        inverseSurface = Color.White,
+        inverseOnSurface = Color(0xFF111318),
+        scrim = Color.Black,
+    ),
+    background = Color(0xFF05040B),
+    surface = Color(0xFF0A0812),
+    card = Color(0xFF1C1828),
+    ink = Color.White,
+    muted = Color(0xFFB8B2CC),
+    accent = Color(0xFFA78BFA),
+    line = Color(0x24FFFFFF),
+)
+
 /** Readymade themes shown in Settings > Theme, in display order. */
-val BikiThemes: List<BikiThemeTokens> = listOf(DefaultBikiTheme, LightBikiTheme)
+val BikiThemes: List<BikiThemeTokens> = listOf(DefaultBikiTheme, LightBikiTheme, FluidBikiTheme)
 
 fun bikiThemeById(id: String?): BikiThemeTokens =
     BikiThemes.firstOrNull { it.id == id } ?: DefaultBikiTheme
@@ -131,16 +176,23 @@ val LocalBikiTheme = staticCompositionLocalOf { DefaultBikiTheme }
  */
 object BikiPaletteState {
     var light by mutableStateOf(false)
+    var fluid by mutableStateOf(false)
 }
 
 /** White in Default, near-black ink in Light (text/icons/controls). */
 val BikiInk: Color get() = if (BikiPaletteState.light) Color(0xFF111318) else Color.White
 
 /** Black in Default, near-white paper in Light (backgrounds/scrims). */
-val BikiPaper: Color get() = if (BikiPaletteState.light) Color(0xFFFAFAFB) else Color.Black
+val BikiPaper: Color get() = when { BikiPaletteState.light -> Color(0xFFFAFAFB); BikiPaletteState.fluid -> Color(0xFF05040B); else -> Color.Black }
 
 /** A neutral colour and its Light-theme counterpart. */
-fun bikiNeutral(dark: Color, light: Color): Color = if (BikiPaletteState.light) light else dark
+fun bikiNeutral(dark: Color, light: Color): Color = when {
+    BikiPaletteState.light -> light
+    // Fluid: lift neutral surfaces toward violet glass, keep text colours
+    BikiPaletteState.fluid && dark.red < 0.35f && dark.green < 0.35f && dark.blue < 0.4f ->
+        Color(0xFF1C1828).copy(alpha = dark.alpha)
+    else -> dark
+}
 
 /** Dark artwork colour in Default, soft pastel version in Light. */
 /** Minimal premium soft shadow, Light only; Default look untouched. Cheap: one dropShadow, no blur pass. */

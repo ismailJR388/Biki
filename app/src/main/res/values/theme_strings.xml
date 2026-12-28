@@ -8,4 +8,6 @@
     <string name="theme_light">Light</string>
     <string name="theme_light_desc">Bright white look with soft shadows.</string>
     <string name="theme_applied">Applied</string>
+    <string name="theme_fluid">Fluid motion</string>
+    <string name="theme_fluid_desc">Liquid glass look with soft frosted surfaces.</string>
 </resources>
