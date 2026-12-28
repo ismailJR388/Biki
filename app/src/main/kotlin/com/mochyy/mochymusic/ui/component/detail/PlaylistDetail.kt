@@ -178,7 +178,7 @@ import com.mochyy.mochymusic.ui.component.RemoteFocus
 internal val PlaylistInset = 36.dp
 internal val PlaylistTracking = (-0.06).em
 internal val PillContent  get() = bikiNeutral(Color(0xFF2F2F2F), Color(0xFFD0D0D0))
-internal val PillFill  get() = BikiInk.copy(alpha = 0.64f)
+internal val PillFill  get() = Color.White.copy(alpha = 0.64f)
 internal val TrackShape by squarable { RoundedCornerShape(9.dp) }
 // matches the 47dp pill's 17dp corner around the 37dp mini cover (5dp vertical inset)
 internal val PillCoverShape by squarable { RoundedCornerShape(12.dp) }
@@ -437,9 +437,9 @@ fun PlaylistDetailScaffold(
                     // pinned to the screen not the list, modulated at draw time so palette fades allocate no new gradients
                     Modifier.drawWithCache {
                         val mask = Brush.verticalGradient(
-                            0f to BikiInk,
-                            0.34f to BikiInk.copy(alpha = 0.86f),
-                            0.78f to BikiInk.copy(alpha = 0.18f),
+                            0f to Color.White,
+                            0.34f to Color.White.copy(alpha = 0.86f),
+                            0.78f to Color.White.copy(alpha = 0.18f),
                             1f to Color.Transparent,
                         )
                         onDrawBehind {
@@ -625,8 +625,8 @@ private fun PlaylistCoverBackdrop(
                     )
                     val bottomMask = Brush.verticalGradient(
                         0.56f to Color.Transparent,
-                        0.84f to BikiInk.copy(alpha = 0.78f),
-                        1f to BikiInk,
+                        0.84f to Color.White.copy(alpha = 0.78f),
+                        1f to Color.White,
                     )
                     onDrawBehind {
                         drawRect(top, size = Size(size.width, size.height * 0.24f))
@@ -708,10 +708,10 @@ private fun PlaylistClassicBackdrop(
                     )
                     // tinted a touch all the way down so the sharp square stands off it, then sinking into the page
                     val bottomMask = Brush.verticalGradient(
-                        0f to BikiInk.copy(alpha = 0.18f),
-                        0.5f to BikiInk.copy(alpha = 0.4f),
-                        0.85f to BikiInk.copy(alpha = 0.92f),
-                        1f to BikiInk,
+                        0f to Color.White.copy(alpha = 0.18f),
+                        0.5f to Color.White.copy(alpha = 0.4f),
+                        0.85f to Color.White.copy(alpha = 0.92f),
+                        1f to Color.White,
                     )
                     onDrawBehind {
                         drawRect(
@@ -863,7 +863,7 @@ private fun PlaylistNormalBarRow(
                             Modifier.drawBehind {
                                 val m = morph().coerceIn(0f, 1f)
                                 drawCircle(BikiPaper.copy(alpha = 0.28f * (1f - m)))
-                                drawCircle(BikiInk.copy(alpha = 0.18f * m))
+                                drawCircle(Color.White.copy(alpha = 0.18f * m))
                             }
                         }
                     )
@@ -952,7 +952,7 @@ private fun BackPill(
                         val top = (size.height - h) * 0.5f
                         val radius = if (round) (h - stroke) * 0.5f else minOf(17.dp.toPx(), (h - stroke) * 0.5f)
                         drawRoundRect(
-                            color = BikiInk.copy(alpha = 0.12f),
+                            color = Color.White.copy(alpha = 0.12f),
                             topLeft = Offset(half, top + half),
                             size = Size((w - stroke).coerceAtLeast(1f), (h - stroke).coerceAtLeast(1f)),
                             cornerRadius = CornerRadius(radius.coerceAtLeast(0f)),
@@ -1047,7 +1047,7 @@ private fun BoxScope.BackPillGlass(glassState: GlassState, tint: State<Color>) {
     GlassPillBackground(
         state = glassState,
         blurRadius = { 28f },
-        tint = BikiInk.copy(alpha = 0.12f),
+        tint = Color.White.copy(alpha = 0.12f),
         foundationColor = tint.value,
         modifier = Modifier.matchParentSize()
     )
@@ -1083,7 +1083,7 @@ fun PlaylistHeader(
     val useMinimal = compact || LookTheme.detailLayout == ThemeDetailLayout.Compact || (!sideBySide && !useTerminal && playlistStyle == PlaylistStyle.MINIMAL)
     val useClassic = !sideBySide && !compact && !useTerminal && !useMinimal && playlistStyle == PlaylistStyle.CLASSIC
     val titleInk = LookTheme.ink ?: BikiInk
-    val statsInk = LookTheme.muted ?: BikiInk.copy(alpha = 0.62f)
+    val statsInk = LookTheme.muted ?: Color.White.copy(alpha = 0.62f)
 
     val body: @Composable () -> Unit = {
         Column(
@@ -1286,7 +1286,7 @@ internal fun PlaylistDescription(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = PlaylistStatsStyle.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium),
-        color = BikiInk.copy(alpha = 0.74f),
+        color = Color.White.copy(alpha = 0.74f),
         maxLines = if (expanded) Int.MAX_VALUE else 2,
         overflow = TextOverflow.Ellipsis,
         onTextLayout = { if (!expanded) overflows = it.hasVisualOverflow },
@@ -1479,7 +1479,7 @@ private fun CreatorRow(creators: List<CreatorUi>, onClick: ((CreatorUi) -> Unit)
                 )
             },
             style = PlaylistCreatorStyle,
-            color = BikiInk.copy(alpha = 0.88f),
+            color = Color.White.copy(alpha = 0.88f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -1498,8 +1498,8 @@ private fun CreatorAvatar(creator: CreatorUi, size: Dp, modifier: Modifier = Mod
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(BikiInk.copy(alpha = 0.28f))
-            .border(1.dp, BikiInk.copy(alpha = 0.7f), CircleShape)
+            .background(Color.White.copy(alpha = 0.28f))
+            .border(1.dp, Color.White.copy(alpha = 0.7f), CircleShape)
     ) {
         if (url != null) {
             AsyncImage(
@@ -1539,7 +1539,7 @@ fun <T : Enum<T>> PlaylistSortControl(
                 .padding(vertical = 4.dp)
         ) {
             val sortInk = LookTheme.ink ?: BikiInk
-            val sortMuted = LookTheme.muted ?: BikiInk.copy(alpha = 0.72f)
+            val sortMuted = LookTheme.muted ?: Color.White.copy(alpha = 0.72f)
             Text(
                 text = label(current).lowercase(),
                 style = PlaylistStatsStyle.copy(fontSize = 12.sp),
@@ -1553,7 +1553,7 @@ fun <T : Enum<T>> PlaylistSortControl(
         }
         if (expanded) {
             val menuInk = LookTheme.ink ?: BikiInk
-            val menuMuted = LookTheme.muted ?: BikiInk.copy(alpha = 0.7f)
+            val menuMuted = LookTheme.muted ?: Color.White.copy(alpha = 0.7f)
             LookDropdownMenu(
                 expanded = true,
                 onDismissRequest = { expanded = false },
@@ -1677,12 +1677,12 @@ fun PlaylistTrackRow(
                 text = title,
                 songId = songId,
                 style = TrackTitleStyle,
-                color = BikiInk.copy(alpha = if (isActive) 1f else 0.94f),
+                color = Color.White.copy(alpha = if (isActive) 1f else 0.94f),
             )
             Text(
                 text = subtitle,
                 style = TrackSubtitleStyle,
-                color = BikiInk.copy(alpha = 0.55f),
+                color = Color.White.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1701,7 +1701,7 @@ fun PlaylistTrackRow(
                 Icon(
                     painter = painterResource(if (liked) R.drawable.favorite else R.drawable.favorite_border),
                     contentDescription = stringResource(if (liked) R.string.action_remove_like else R.string.action_like),
-                    tint = if (liked) MaterialTheme.colorScheme.error else BikiInk.copy(alpha = 0.65f),
+                    tint = if (liked) MaterialTheme.colorScheme.error else Color.White.copy(alpha = 0.65f),
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -1722,7 +1722,7 @@ fun PlaylistTrackRow(
                 Icon(
                     painter = painterResource(R.drawable.more_horiz),
                     contentDescription = stringResource(R.string.more_options),
-                    tint = BikiInk.copy(alpha = 0.78f),
+                    tint = Color.White.copy(alpha = 0.78f),
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -1774,14 +1774,14 @@ fun PlaylistEndOfLine(
             Text(
                 text = pluralStringResource(R.plurals.pc_detail_songs, songCount, songCount).uppercase(),
                 style = ReceiptSmallStyle,
-                color = BikiInk.copy(alpha = 0.6f),
+                color = Color.White.copy(alpha = 0.6f),
                 maxLines = 1,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = stringResource(R.string.pc_detail_end_of_line),
                 style = ReceiptCenterStyle,
-                color = BikiInk.copy(alpha = 0.78f),
+                color = Color.White.copy(alpha = 0.78f),
                 maxLines = 1,
                 textAlign = TextAlign.Center,
             )
@@ -1789,7 +1789,7 @@ fun PlaylistEndOfLine(
             Text(
                 text = pluralStringResource(R.plurals.pc_detail_minutes, minutes, minutes).uppercase(),
                 style = ReceiptSmallStyle,
-                color = BikiInk.copy(alpha = 0.6f),
+                color = Color.White.copy(alpha = 0.6f),
                 maxLines = 1,
                 textAlign = TextAlign.End,
                 modifier = Modifier.weight(1f),
@@ -1807,7 +1807,7 @@ private fun ReceiptRule() {
             .height(1.dp)
             .drawBehind {
                 drawLine(
-                    color = BikiInk.copy(alpha = 0.24f),
+                    color = Color.White.copy(alpha = 0.24f),
                     start = Offset(0f, size.height / 2f),
                     end = Offset(size.width, size.height / 2f),
                     strokeWidth = 0.75.dp.toPx(),
@@ -1838,7 +1838,7 @@ fun PlaylistSectionTitle(
             Icon(
                 painter = painterResource(R.drawable.ic_chevron_right),
                 contentDescription = null,
-                tint = BikiInk.copy(alpha = 0.6f),
+                tint = Color.White.copy(alpha = 0.6f),
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -1891,7 +1891,7 @@ fun FeaturedArtistsRow(
                             Icon(
                                 painter = painterResource(R.drawable.person),
                                 contentDescription = null,
-                                tint = BikiInk.copy(alpha = 0.6f),
+                                tint = Color.White.copy(alpha = 0.6f),
                                 modifier = Modifier.size(38.dp),
                             )
                         }
@@ -1900,7 +1900,7 @@ fun FeaturedArtistsRow(
                     Text(
                         text = artist.name,
                         style = TrackTitleStyle.copy(fontSize = 13.sp),
-                        color = BikiInk.copy(alpha = 0.88f),
+                        color = Color.White.copy(alpha = 0.88f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
