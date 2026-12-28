@@ -108,6 +108,7 @@ fun LibraryGridArtwork(
 ) {
     Box(
         modifier = modifier
+            .bikiCardEffect(if (round) CircleShape else RoundedCornerShape(corner))
             .clip(if (round) CircleShape else RoundedCornerShape(corner))
             .background(SearchColors.TileHigh),
         contentAlignment = Alignment.Center,
@@ -234,7 +235,7 @@ private fun LibraryCardLabel(text: String, modifier: Modifier = Modifier, color:
         text = text,
         color = color,
         fontSize = 15.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.Bold,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier,
@@ -246,7 +247,7 @@ private fun LibraryCount(count: Int, color: Color = SearchColors.Secondary) {
     Text(
         text = count.toString(),
         color = color,
-        style = LibraryCountStyle,
+        style = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) LibraryCountStyle.copy(fontWeight = FontWeight.Black, fontSize = 39.sp) else LibraryCountStyle,
         maxLines = 1,
     )
 }
@@ -282,9 +283,9 @@ fun LibraryCategoryCard(
     Box(
         modifier = modifier
             .height(78.dp)
-            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(16.dp)))
-            .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(16.dp)))
-            .background(com.mochyy.mochymusic.ui.theme.bikiCardColor(title.hashCode(), SearchColors.Tile))
+            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(title, RoundedCornerShape(16.dp)))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(title, RoundedCornerShape(16.dp)))
+            .background(com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor(title, SearchColors.Tile))
             .clickable(onClick = onClick),
     ) {
         // the covers sit flush in the corner and run past the card's edge, the clip above crops them which gives the tucked in look instead of a floating thumbnail
@@ -306,9 +307,9 @@ fun LibraryCategoryCard(
                     icon()
                     Spacer(modifier = Modifier.width(6.dp))
                 }
-                LibraryCardLabel(title, color = com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), SearchColors.Primary))
+                LibraryCardLabel(title, color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, SearchColors.Primary))
             }
-            LibraryCount(count, com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), SearchColors.Secondary))
+            LibraryCount(count, com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, SearchColors.Secondary))
         }
     }
 }
@@ -336,9 +337,9 @@ fun LibraryWideCard(
                 cornerRadius = 18.dp,
                 coverUrl = covers.firstOrNull { it != null },
             )
-            .bikiSoftShadow(RoundedCornerShape(18.dp))
-            .clip(RoundedCornerShape(18.dp))
-            .background(com.mochyy.mochymusic.ui.theme.bikiCardColor(title.hashCode(), SearchColors.Tile))
+            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(title, RoundedCornerShape(18.dp)))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(title, RoundedCornerShape(18.dp)))
+            .background(com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor(title, SearchColors.Tile))
             .clickable(onClick = onClick),
     ) {
         LibraryCoverStack(
@@ -355,8 +356,8 @@ fun LibraryWideCard(
                 .align(Alignment.BottomStart)
                 .padding(start = 14.dp, bottom = 14.dp, end = 110.dp),
         ) {
-            LibraryCardLabel(title)
-            if (count != null) LibraryCount(count)
+            LibraryCardLabel(title, color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, SearchColors.Primary))
+            if (count != null) LibraryCount(count, if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial && title.contains("Recently")) Color(0xFFD0BCFF) else com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, SearchColors.Secondary))
         }
     }
 }

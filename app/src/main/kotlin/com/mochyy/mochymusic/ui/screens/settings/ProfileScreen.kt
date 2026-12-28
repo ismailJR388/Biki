@@ -248,7 +248,7 @@ private object MochyGreeting {
 /** Where the header is in its pull-down / scratch / recap life. */
 private enum class HeaderStage { Collapsed, Pulling, Expanding, Expanded, Scanning, Invalid, Story }
 
-private val PageCard  get() = com.mochyy.mochymusic.ui.theme.bikiCardColor(2, bikiNeutral(Color(0xFF131313), Color(0xFFECECEC)))
+private val PageCard  get() = com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor("modules", bikiNeutral(Color(0xFF131313), Color(0xFFECECEC)))
 private val HeaderSurfaceDark  get() = bikiNeutral(Color(0xFF0A0A0A), Color(0xFFF5F5F5))
 private val HeaderSurfaceDots  get() = bikiNeutral(Color(0xFF161616), Color(0xFFE9E9E9))
 private val HeaderSurfaceText  get() = bikiNeutral(Color(0xFF121212), Color(0xFFEDEDED))
@@ -1217,14 +1217,17 @@ private fun SectionHeading(text: String) {
         text = text,
         style = TextStyle(
             fontFamily = InterFontFamily,
-            fontWeight = FontWeight.Bold,
+            fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.Bold,
             fontSize = 20.sp,
             letterSpacing = (-0.5).sp,
-            color = bikiNeutral(Color(0xFFD6D6D6), Color(0xFF292929)),
+            color = if (com.mochyy.mochymusic.ui.theme.BikiIsPop) Color(0xFFFFD23F) else bikiNeutral(Color(0xFFD6D6D6), Color(0xFF292929)),
         ),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(start = 2.dp, bottom = 14.dp),
+        modifier = Modifier.padding(start = 2.dp, bottom = 14.dp)
+            .then(if (com.mochyy.mochymusic.ui.theme.BikiIsPop)
+                Modifier.background(Color(0xFF111111), RoundedCornerShape(50))
+                    .padding(horizontal = 14.dp, vertical = 5.dp) else Modifier),
     )
 }
 
@@ -1241,26 +1244,45 @@ private fun ActionTile(
         modifier = modifier
             .height(114.dp)
             .tactilePressScale(interaction)
-            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiCardShape(label.hashCode(), ProfileCardShape))
-            .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(label.hashCode(), ProfileCardShape))
-            .background(com.mochyy.mochymusic.ui.theme.bikiCardColor(label.hashCode(), PageCard))
+            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(label, ProfileCardShape))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(label, ProfileCardShape))
+            .background(com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor(label, PageCard))
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 18.dp),
     ) {
-        Icon(
-            painter = painterResource(iconRes),
-            contentDescription = null,
-            tint = com.mochyy.mochymusic.ui.theme.bikiCardInk(label.hashCode(), bikiNeutral(Color(0xFFD8D8D8), Color(0xFF272727))),
-            modifier = Modifier.size(24.dp),
-        )
+        val tileInk = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(label, bikiNeutral(Color(0xFFD8D8D8), Color(0xFF272727)))
+        Box(
+            modifier = Modifier.size(46.dp)
+                .then(when {
+                    com.mochyy.mochymusic.ui.theme.BikiIsMaterial ->
+                        Modifier.background(tileInk, com.mochyy.mochymusic.ui.theme.BikiScallopShape)
+                    com.mochyy.mochymusic.ui.theme.BikiIsPop ->
+                        Modifier.background(Color.White, RoundedCornerShape(12.dp))
+                            .border(2.2.dp, Color(0xFF111111), RoundedCornerShape(12.dp))
+                    else -> Modifier
+                }),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                tint = when {
+                    com.mochyy.mochymusic.ui.theme.BikiIsMaterial ->
+                        com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor(label, PageCard)
+                    com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111)
+                    else -> tileInk
+                },
+                modifier = Modifier.size(24.dp),
+            )
+        }
         Text(
             text = label,
             style = TextStyle(
                 fontFamily = InterFontFamily,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.SemiBold,
                 fontSize = 16.sp,
                 letterSpacing = (-0.3).sp,
-                color = bikiNeutral(Color(0xFFEAEAEA), Color(0xFF151515)),
+                color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(label, bikiNeutral(Color(0xFFEAEAEA), Color(0xFF151515))),
             ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1283,8 +1305,8 @@ private fun MascotBannerCard(
             .fillMaxWidth()
             .height(94.dp)
             .tactilePressScale(interaction)
-            .bikiSoftShadow(ProfileCardShape)
-            .clip(ProfileCardShape)
+            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiSemanticShape("modules", ProfileCardShape))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiSemanticShape("modules", ProfileCardShape))
             .background(PageCard)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
             .padding(start = 16.dp, end = 20.dp),
@@ -1320,7 +1342,7 @@ private fun MascotBannerCard(
                 text = title,
                 style = TextStyle(
                     fontFamily = InterFontFamily,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.Bold,
                     fontSize = 22.sp,
                     lineHeight = 25.sp,
                     letterSpacing = (-0.6).sp,
@@ -1372,9 +1394,9 @@ private fun VersionCard(
         modifier = Modifier
             .fillMaxWidth()
             .tactilePressScale(interaction)
-            .bikiSoftShadow(ProfileCardShape)
-            .clip(ProfileCardShape)
-            .background(PageCard)
+            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiSemanticShape("version", ProfileCardShape))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiSemanticShape("version", ProfileCardShape))
+            .background(com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor("version", PageCard))
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onCardClick)
             .clipToBounds(),
     ) {
@@ -1393,7 +1415,7 @@ private fun VersionCard(
                             fontWeight = FontWeight.Black,
                             fontSize = watermarkSizeSp,
                             letterSpacing = (-10f * k).sp,
-                            color = BikiInk.copy(alpha = 0.055f),
+                            color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk("version", BikiInk).copy(alpha = 0.10f),
                             platformStyle = PlatformTextStyle(includeFontPadding = false),
                         ),
                         softWrap = false,
@@ -1414,7 +1436,7 @@ private fun VersionCard(
                     Icon(
                         painter = painterResource(R.drawable.ic_mochy_mark),
                         contentDescription = null,
-                        tint = bikiNeutral(Color(0xFFA0A0A0), Color(0xFF5F5F5F)),
+                        tint = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk("version", bikiNeutral(Color(0xFFA0A0A0), Color(0xFF5F5F5F))),
                         modifier = Modifier.size(width = 17.5.dp, height = 17.5.dp),
                     )
                     Spacer(Modifier.width(8.dp))
@@ -1425,7 +1447,7 @@ private fun VersionCard(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp,
                             letterSpacing = (-0.2).sp,
-                            color = bikiNeutral(Color(0xFFA0A0A0), Color(0xFF5F5F5F)),
+                            color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk("version", bikiNeutral(Color(0xFFA0A0A0), Color(0xFF5F5F5F))),
                         ),
                     )
                 }
@@ -1439,7 +1461,7 @@ private fun VersionCard(
                             fontSize = figureSp(44f * k),
                             lineHeight = figureSp(44f * k),
                             letterSpacing = (-1.9).sp,
-                            color = BikiInk,
+                            color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk("version", BikiInk),
                             platformStyle = PlatformTextStyle(includeFontPadding = false),
                         ),
                         maxLines = 1,

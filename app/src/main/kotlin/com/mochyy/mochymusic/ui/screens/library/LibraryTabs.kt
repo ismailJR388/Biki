@@ -3,6 +3,7 @@
 package com.mochyy.mochymusic.ui.screens.library
 
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -52,8 +53,8 @@ enum class LibraryTab(val labelRes: Int, val shelf: LibraryShelfKind? = null) {
 }
 
 internal val ChipTrack  get() = bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7))
-internal val Chip  get() = bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9))
-internal val ChipSelected  get() = bikiNeutral(Color(0xFF3D3D41), Color(0xFFC2C2BE))
+internal val Chip  get() = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF37333D); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White; else -> bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9)) }
+internal val ChipSelected  get() = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFD0BCFF); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFF7A59); else -> bikiNeutral(Color(0xFF3D3D41), Color(0xFFC2C2BE)) }
 
 private val ChipTrackPadding = 3.dp
 private val ChipGap = 4.dp
@@ -130,6 +131,7 @@ private fun LibraryTabChip(tab: LibraryTab, isSelected: Boolean, onSelect: (Libr
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
+            .bikiCardEffect(RoundedCornerShape(percent = 50))
             .clip(RoundedCornerShape(percent = 50))
             .background(background)
             .clickable(
@@ -146,9 +148,9 @@ private fun LibraryTabChip(tab: LibraryTab, isSelected: Boolean, onSelect: (Libr
     ) {
         Text(
             text = stringResource(tab.labelRes),
-            color = if (isSelected) SearchColors.Primary else SearchColors.Primary.copy(alpha = 0.72f),
+            color = when { isSelected && com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF3C0091); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111); isSelected -> SearchColors.Primary; else -> SearchColors.Primary.copy(alpha = 0.72f) },
             fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.SemiBold,
         )
     }
 }

@@ -81,12 +81,16 @@ import com.mochyy.mochymusic.modules.skin.ActiveSkin
 // Biki(16): a dialogue sheet wears the page background colour itself (Fluid
 // Base / Default black / Light paper) so it reads as part of the page, not a
 // grey box melting into it; the rim stroke in PopupSheet keeps it distinct.
-val MenuSurface: Color get() =
-    if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) com.mochyy.mochymusic.ui.theme.FluidMotion.Base
-    else com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(bikiNeutral(Color(0xFF0B0B0C), Color(0xFFF4F4F3)))
-val MenuRowSurface: Color get() =
-    if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) Color(0xFF1C1828)
-    else com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(bikiNeutral(Color(0xFF161619), Color(0xFFE9E9E6)))
+val MenuSurface: Color get() = when {
+    com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF211E27)
+    com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF6FE3A5)
+    com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid -> com.mochyy.mochymusic.ui.theme.FluidMotion.Base
+    else -> com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(bikiNeutral(Color(0xFF0B0B0C), Color(0xFFF4F4F3))) }
+val MenuRowSurface: Color get() = when {
+    com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF2C2832)
+    com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White
+    com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid -> Color(0xFF1C1828)
+    else -> com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(bikiNeutral(Color(0xFF161619), Color(0xFFE9E9E6))) }
 
 /** resolved sheet surface/row/dim/corner colours from an active look module, clamped so sheets always stay readable */
 @Composable

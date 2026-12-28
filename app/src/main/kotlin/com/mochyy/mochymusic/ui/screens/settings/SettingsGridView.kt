@@ -612,11 +612,17 @@ private fun SettingsGridSectionTitle(
     Text(
         text = text,
         fontFamily = InterFontFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
+        fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.Medium,
+        fontSize = 15.sp,
         lineHeight = 18.sp,
-        color = SettingsSectionLabelColor,
-        modifier = Modifier.padding(top = topPadding, bottom = 10.dp),
+        color = when {
+            com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFD0BCFF)
+            com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFFD23F)
+            else -> SettingsSectionLabelColor },
+        modifier = Modifier.padding(top = topPadding, bottom = 10.dp)
+            .then(if (com.mochyy.mochymusic.ui.theme.BikiIsPop)
+                Modifier.background(Color(0xFF111111), RoundedCornerShape(50))
+                    .padding(horizontal = 12.dp, vertical = 4.dp) else Modifier),
     )
 }
 
@@ -630,7 +636,7 @@ private fun GridRecommendationsCard(
             .fillMaxWidth()
             .bikiCardEffect(SettingsGridCardShape)
             .clip(SettingsGridCardShape)
-            .background(bikiCardColor(1, SettingsGridCardColor)),
+            .background(com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor("customisation", SettingsGridCardColor)),
     ) {
         recommendations.forEachIndexed { index, recommendation ->
             if (index > 0) {
@@ -698,7 +704,7 @@ internal fun SettingsGridCard(
     artwork: @Composable BoxScope.() -> Unit,
 ) {
     val haptics = com.mochyy.mochymusic.ui.component.LocalMochyHaptics.current
-    val bgColor = bikiCardColor(title.hashCode(), if (selected) SettingsGridCardSelectedColor else SettingsGridCardColor)
+    val bgColor = com.mochyy.mochymusic.ui.theme.bikiSemanticCardColor(title, if (selected) SettingsGridCardSelectedColor else SettingsGridCardColor)
     Box(
         modifier = modifier
             .height(SettingsCardHeight)
@@ -712,8 +718,8 @@ internal fun SettingsGridCard(
                     Modifier
                 },
             )
-            .bikiCardEffect(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), SettingsGridCardShape))
-            .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), SettingsGridCardShape))
+            .bikiCardEffect(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(title, SettingsGridCardShape))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiSemanticShape(title, SettingsGridCardShape))
             .background(bgColor)
             .then(
                 if (selected) {
@@ -733,20 +739,35 @@ internal fun SettingsGridCard(
                 .align(Alignment.BottomStart)
                 .padding(start = 16.dp, end = 16.dp, bottom = 15.dp),
         ) {
-            Icon(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                tint = com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), BikiInk),
-                modifier = Modifier.size(19.dp),
-            )
+            val chipInk = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, BikiInk)
+            Box(
+                modifier = Modifier.size(38.dp).then(when {
+                    com.mochyy.mochymusic.ui.theme.BikiIsMaterial ->
+                        Modifier.background(chipInk, com.mochyy.mochymusic.ui.theme.BikiScallopShape)
+                    com.mochyy.mochymusic.ui.theme.BikiIsPop ->
+                        Modifier.background(Color.White, RoundedCornerShape(11.dp))
+                            .border(2.2.dp, Color(0xFF111111), RoundedCornerShape(11.dp))
+                    else -> Modifier }),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = when {
+                        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> bgColor
+                        com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111)
+                        else -> chipInk },
+                    modifier = Modifier.size(19.dp),
+                )
+            }
             Spacer(modifier = Modifier.height(7.dp))
             Text(
                 text = title,
                 fontFamily = InterFontFamily,
-                fontWeight = FontWeight.Medium,
-                fontSize = 14.5.sp,
+                fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.Medium,
+                fontSize = 15.sp,
                 lineHeight = 18.sp,
-                color = com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), BikiInk).copy(alpha = 0.94f),
+                color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, BikiInk),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

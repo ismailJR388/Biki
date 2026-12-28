@@ -48,10 +48,15 @@ private val ChromeOutlineColor  get() = BikiInk.copy(alpha = 0.05f)
 private val ChromeOutlineStroke = Stroke(ChromeOutlineWidthPx)
 
 /** Lifts the chrome off a light page without looking like a dark halo on a black one. */
-val ChromeShadow: Shadow get() = Shadow(radius = 10.dp, color = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) Color.Black.copy(alpha = 0.14f) else BikiPaper.copy(alpha = 0.12f), spread = 1.dp)
+val ChromeShadow: Shadow get() = when {
+    // Claude: M3 mini/dock black shadow 0 8px 22px rgba(0,0,0,.34); Pop hard shadow via card effect
+    com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Shadow(radius = 8.dp, color = Color.Black.copy(alpha = 0.34f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 3.dp))
+    com.mochyy.mochymusic.ui.theme.BikiIsPop -> Shadow(radius = 0.dp, color = Color.Transparent)
+    com.mochyy.mochymusic.ui.theme.BikiPaletteState.light -> Shadow(radius = 10.dp, color = Color.Black.copy(alpha = 0.14f), spread = 1.dp)
+    else -> Shadow(radius = 10.dp, color = BikiPaper.copy(alpha = 0.12f), spread = 1.dp) }
 
 /** The lit tab's pill in the nav bar, and the round press behind the mini player's buttons. */
-val ChromeHighlightColor: Color get() = if (LookTheme.pureOutline || LookTheme.noGrey) Color.Transparent else BikiInk.copy(alpha = 0.1f)
+val ChromeHighlightColor: Color get() = com.mochyy.mochymusic.ui.theme.BikiDockSelected ?: if (LookTheme.pureOutline || LookTheme.noGrey) Color.Transparent else BikiInk.copy(alpha = 0.1f)
 
 // a faint grain over the glass, a dark blur only has a few shades to work with so without it the glass shows bands, this breaks them up and is too faint to see as grain
 private const val FrostGrainAlpha = 0.035f
@@ -86,6 +91,15 @@ fun FrostedChromeGlass(
     // lets chrome bars outside LocalAppContentObscured pause fallback captures behind the open player
     obscured: (() -> Boolean)? = null,
 ) {
+    // Claude Material/Pop chrome is solid, no frost/accent wash (blue cover wash was leaking)
+    val solidChrome = when (surface) {
+        ChromeSurface.MiniPlayer -> com.mochyy.mochymusic.ui.theme.BikiMiniColor
+        else -> com.mochyy.mochymusic.ui.theme.BikiDockColor
+    }
+    if (solidChrome != null) {
+        Box(modifier = modifier.fillMaxSize().background(solidChrome))
+        return
+    }
     if (LookTheme.noBlur) {
         Box(modifier = modifier.fillMaxSize().background(LookTheme.cardFill(BikiPaper)))
         return

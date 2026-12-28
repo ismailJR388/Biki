@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 
 import kotlinx.coroutines.delay
 
@@ -65,13 +66,16 @@ fun DefaultDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Surface(
-            modifier = Modifier.padding(24.dp),
+            modifier = Modifier.padding(24.dp).then(if (com.mochyy.mochymusic.ui.theme.BikiIsPop) Modifier.bikiCardEffect(AlertDialogDefaults.shape) else Modifier),
             shape = AlertDialogDefaults.shape,
             // Biki(16): dialogue background = page background colour
-            color = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) MaterialTheme.colorScheme.background
-                else com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(AlertDialogDefaults.containerColor),
+            color = when {
+                com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> androidx.compose.ui.graphics.Color(0xFF211E27)
+                com.mochyy.mochymusic.ui.theme.BikiIsPop -> androidx.compose.ui.graphics.Color.White
+                com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid -> MaterialTheme.colorScheme.background
+                else -> com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(AlertDialogDefaults.containerColor) },
             tonalElevation = if (com.mochyy.mochymusic.ui.theme.LookTheme.noGrey) 0.dp else AlertDialogDefaults.TonalElevation,
-            border = com.mochyy.mochymusic.ui.theme.LookTheme.border,
+            border = if (com.mochyy.mochymusic.ui.theme.BikiIsPop) androidx.compose.foundation.BorderStroke(2.5.dp, androidx.compose.ui.graphics.Color(0xFF111111)) else com.mochyy.mochymusic.ui.theme.LookTheme.border,
         ) {
             Column(
                 horizontalAlignment = horizontalAlignment,
@@ -192,7 +196,7 @@ fun ListDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Surface(
-            modifier = Modifier.padding(24.dp),
+            modifier = Modifier.padding(24.dp).then(if (com.mochyy.mochymusic.ui.theme.BikiIsPop) Modifier.bikiCardEffect(AlertDialogDefaults.shape) else Modifier),
             shape = AlertDialogDefaults.shape,
             color = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) MaterialTheme.colorScheme.background
                 else AlertDialogDefaults.containerColor,

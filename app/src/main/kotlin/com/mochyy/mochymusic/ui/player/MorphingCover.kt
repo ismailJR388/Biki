@@ -1483,7 +1483,7 @@ fun MorphingCover(
                         playerConnection?.togglePlayPause()
                     },
                 ) {
-                    val tint = if (FluidMotion.on) FluidMotion.Base else MaterialTheme.colorScheme.onSurface
+                    val tint = if (FluidMotion.on) FluidMotion.Base else com.mochyy.mochymusic.ui.theme.BikiMiniInk ?: MaterialTheme.colorScheme.onSurface
                     // replay pops in for a finished song; play and pause swap with the flagship's squash
                     AnimatedContent(
                         targetState = playbackState == Player.STATE_ENDED,
@@ -1533,7 +1533,7 @@ fun MorphingCover(
                         }
                     },
                 ) {
-                    AnimatedSkipGlyph(cycle = skipCycle, backwards = false, color = MaterialTheme.colorScheme.onSurface, width = MiniSkipWidth)
+                    AnimatedSkipGlyph(cycle = skipCycle, backwards = false, color = com.mochyy.mochymusic.ui.theme.BikiMiniInk ?: MaterialTheme.colorScheme.onSurface, width = MiniSkipWidth)
                 }
             }
         }
@@ -1568,7 +1568,7 @@ private fun MiniPreviousButton(progressProvider: () -> Float, endpointsPx: Morph
                 playerConnection?.seekToPrevious()
             },
         ) {
-            AnimatedSkipGlyph(cycle = cycle, backwards = true, color = MaterialTheme.colorScheme.onSurface, width = MiniSkipWidth)
+            AnimatedSkipGlyph(cycle = cycle, backwards = true, color = com.mochyy.mochymusic.ui.theme.BikiMiniInk ?: MaterialTheme.colorScheme.onSurface, width = MiniSkipWidth)
         }
     }
 }
@@ -1681,8 +1681,8 @@ private fun MiniSongLines(title: String, artist: String, album: String, modifier
         Text(
             text = title,
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
+            fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiMiniInk != null) FontWeight.Black else FontWeight.SemiBold,
+            color = com.mochyy.mochymusic.ui.theme.BikiMiniInk ?: MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             softWrap = false,
         )
@@ -1695,7 +1695,7 @@ private fun MiniSongLines(title: String, artist: String, album: String, modifier
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = (com.mochyy.mochymusic.ui.theme.BikiMiniInk ?: MaterialTheme.colorScheme.onSurfaceVariant).copy(alpha = if (com.mochyy.mochymusic.ui.theme.BikiMiniInk != null) 0.78f else 1f),
                 maxLines = 1,
                 softWrap = false,
             )

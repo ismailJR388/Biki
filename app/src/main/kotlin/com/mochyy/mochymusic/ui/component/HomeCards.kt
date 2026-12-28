@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -71,7 +72,7 @@ private val HomeTracking = (-0.06).em
 private val HomeLabelStyleCache = subheadingTextStyle(
     TextStyle(fontWeight = FontWeight.Bold, fontSize = 16.sp, lineHeight = 19.sp, letterSpacing = HomeTracking),
 )
-val HomeLabelStyle: TextStyle get() = HomeLabelStyleCache.current()
+val HomeLabelStyle: TextStyle get() = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) HomeLabelStyleCache.current().copy(fontWeight = FontWeight.Black, fontSize = 18.sp) else HomeLabelStyleCache.current()
 
 private val HomeTitleStyleCache = headingTextStyle(
     TextStyle(fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 28.sp, letterSpacing = HomeTracking),
@@ -81,7 +82,7 @@ val HomeTitleStyle: TextStyle get() = HomeTitleStyleCache.current()
 private val HomeCardTitleStyleCache = globalTextStyle(
     TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 17.sp, letterSpacing = (-0.03).em),
 )
-private val HomeCardTitleStyle: TextStyle get() = HomeCardTitleStyleCache.current()
+private val HomeCardTitleStyle: TextStyle get() = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) HomeCardTitleStyleCache.current().copy(fontWeight = FontWeight.Black) else HomeCardTitleStyleCache.current()
 
 private val HomeCardSubtitleStyleCache = globalTextStyle(
     TextStyle(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 15.sp, letterSpacing = (-0.02).em),
@@ -93,7 +94,10 @@ private val HomeRankStyleCache = headingTextStyle(
 )
 private val HomeRankStyle: TextStyle get() = HomeRankStyleCache.current()
 
-private val SectionLabelColor  get() = BikiInk.copy(alpha = 0.69f)
+private val SectionLabelColor  get() = when {
+    com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFE7E0ED)
+    com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFFD23F)
+    else -> BikiInk.copy(alpha = 0.69f) }
 private val HomeRowShape by squarable { RoundedCornerShape(14.dp) }
 val HomeRowHeight = 54.dp
 
@@ -174,6 +178,9 @@ fun HomeSectionTitle(
                 text = title,
                 style = HomeLabelStyle,
                 color = SectionLabelColor,
+                modifier = if (com.mochyy.mochymusic.ui.theme.BikiIsPop)
+                    Modifier.background(Color(0xFF111111), RoundedCornerShape(50))
+                        .padding(horizontal = 14.dp, vertical = 4.dp) else Modifier,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -187,12 +194,23 @@ fun HomeSectionTitle(
 
 @Composable
 private fun SectionChevron() {
-    Icon(
-        painter = painterResource(R.drawable.ic_chevron_right),
-        contentDescription = null,
-        tint = BikiInk.copy(alpha = 0.55f),
-        modifier = Modifier.size(18.dp),
-    )
+    Box(
+        modifier = Modifier.size(24.dp).then(when {
+            com.mochyy.mochymusic.ui.theme.BikiIsMaterial ->
+                Modifier.background(Color(0xFF37333D), CircleShape)
+            com.mochyy.mochymusic.ui.theme.BikiIsPop ->
+                Modifier.background(Color.White, CircleShape)
+                    .border(2.dp, Color(0xFF111111), CircleShape)
+            else -> Modifier }),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) BikiInk else BikiInk.copy(alpha = 0.55f),
+            modifier = Modifier.size(16.dp),
+        )
+    }
 }
 
 /** square (or round, for artists) cover with two lines under it. no outline, on purpose. */
@@ -227,7 +245,7 @@ fun HomeCoverCard(
     cover: (@Composable (Dp) -> Unit)? = null,
 ) {
     val size = homeCardSize()
-    val shape = if (circular) CircleShape else RoundedCornerShape(HomeCardCornerRadius)
+    val shape = if (circular) CircleShape else if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(HomeCardCornerRadius)) else if (com.mochyy.mochymusic.ui.theme.BikiIsPop) RoundedCornerShape(14.4.dp) else RoundedCornerShape(HomeCardCornerRadius)
 
     Column(modifier = modifier.width(size)) {
         Box(
@@ -254,7 +272,7 @@ fun HomeCoverCard(
         Text(
             text = title,
             style = HomeCardTitleStyle,
-            color = BikiInk.copy(alpha = 0.92f),
+            color = BikiInk,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (circular) TextAlign.Center else TextAlign.Start,
@@ -266,7 +284,7 @@ fun HomeCoverCard(
                 Text(
                     text = subtitle,
                     style = HomeCardSubtitleStyle,
-                    color = BikiInk.copy(alpha = 0.5f),
+                    color = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFCBC3D7); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF3D3D3D); else -> BikiInk.copy(alpha = 0.5f) },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

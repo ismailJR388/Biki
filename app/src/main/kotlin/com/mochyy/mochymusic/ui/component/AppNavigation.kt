@@ -10,6 +10,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -362,7 +363,8 @@ private fun TabIcons(
     iconSize: androidx.compose.ui.unit.Dp,
     lit: () -> Float,
 ) {
-    Box(contentAlignment = Alignment.Center) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+      Box(contentAlignment = Alignment.Center) {
         Icon(
             painter = unlitIcon,
             contentDescription = stringResource(screen.titleId),
@@ -377,7 +379,7 @@ private fun TabIcons(
         Icon(
             painter = litIcon,
             contentDescription = null,
-            tint = BikiInk,
+            tint = com.mochyy.mochymusic.ui.theme.BikiDockSelectedInk ?: BikiInk,
             modifier = Modifier
                 .size(iconSize)
                 .graphicsLayer {
@@ -385,5 +387,17 @@ private fun TabIcons(
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
         )
+      }
+      // Claude M3 selected pill carries icon + label; Pop is icon-only
+      if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) {
+          androidx.compose.material3.Text(
+              text = stringResource(screen.titleId),
+              color = com.mochyy.mochymusic.ui.theme.BikiDockSelectedInk ?: BikiInk,
+              fontSize = 13.sp,
+              fontWeight = androidx.compose.ui.text.font.FontWeight.Black,
+              maxLines = 1,
+              modifier = Modifier.padding(start = 5.dp).graphicsLayer { alpha = lit() },
+          )
+      }
     }
 }

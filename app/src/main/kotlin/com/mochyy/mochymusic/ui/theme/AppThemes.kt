@@ -281,8 +281,8 @@ fun Modifier.bikiSoftShadow(shape: Shape, radius: Dp = 14.dp, alpha: Float = 0.1
 fun bikiCardColor(seed: Int = 0, fallback: Color): Color {
     val i = ((seed % 6) + 6) % 6
     return when {
-        BikiPaletteState.pop -> listOf(Color.White, Color(0xFF8ED0FF), Color(0xFFB79CFF),
-            Color(0xFF7FE3B1), Color(0xFFFFB3C7), Color(0xFFFF9E7A))[i]
+        BikiPaletteState.pop -> listOf(Color.White, Color(0xFFFF7A59), Color(0xFFA98BF5),
+            Color(0xFF6FE3A5), Color(0xFF7CC8F8), Color(0xFFFF9BD0))[i]
         // Claude M3 exact card sequence (HTML): dark tonal, violet container,
         // bright violet, dark, orange, dark — asymmetric corners below
         BikiPaletteState.material -> listOf(Color(0xFF2C2832), Color(0xFF513E7F),
@@ -304,9 +304,12 @@ fun bikiCardInk(seed: Int = 0, fallback: Color): Color {
 
 /** Claude M3 asymmetric corners: one 32dp corner rotating by seed, rest 14dp. */
 fun bikiCardShape(seed: Int, base: Shape): Shape {
+    if (BikiPaletteState.pop)
+        return androidx.compose.foundation.shape.RoundedCornerShape(14.4.dp)
     if (!BikiPaletteState.material) return base
-    val big = androidx.compose.foundation.shape.CornerSize(32.dp)
-    val small = androidx.compose.foundation.shape.CornerSize(14.dp)
+    // Claude canvas 1080 -> 390dp: 96px=34.6dp, 36px=13dp
+    val big = androidx.compose.foundation.shape.CornerSize(34.6.dp)
+    val small = androidx.compose.foundation.shape.CornerSize(13.dp)
     return when (((seed % 4) + 4) % 4) {
         0 -> androidx.compose.foundation.shape.RoundedCornerShape(big, small, small, small)
         1 -> androidx.compose.foundation.shape.RoundedCornerShape(small, big, small, small)
@@ -331,35 +334,167 @@ fun Modifier.bikiCardEffect(shape: Shape): Modifier = when {
     BikiPaletteState.pop -> this
         .drawBehind {
             val path = outlinePath(shape, size, layoutDirection, this)
-            translate(4.dp.toPx(), 4.dp.toPx()) { drawPath(path, Color(0xFF111111)) }
+            translate(4.3.dp.toPx(), 4.3.dp.toPx()) { drawPath(path, Color(0xFF111111)) }
         }
         .drawWithContent {
             drawContent()
             drawPath(outlinePath(shape, size, layoutDirection, this),
                 Color(0xFF111111), style = Stroke(2.5.dp.toPx()))
         }
+    // Claude M3 cards are flat: no shadow, no rim/glow (biki20 blue neon was wrong)
     BikiPaletteState.material -> this
-        .dropShadow(shape, Shadow(radius = 18.dp,
-            color = BikiPaletteState.accent.copy(alpha = 0.35f), offset = DpOffset(0.dp, 6.dp)))
-        .drawWithContent {
-            drawContent()
-            drawPath(outlinePath(shape, size, layoutDirection, this),
-                BikiPaletteState.accent.copy(alpha = 0.30f), style = Stroke(1.dp.toPx()))
-        }
     else -> this
 }
 
-/** Pop dotted page texture (Claude design); no-op in other themes. */
-fun Modifier.bikiPageDots(): Modifier =
-    if (!BikiPaletteState.pop) this else drawBehind {
-        val step = 18.dp.toPx(); val r = 1.6.dp.toPx()
-        var y = step / 2
-        while (y < size.height) { var x = step / 2
-            while (x < size.width) { drawCircle(Color(0xFF111111).copy(alpha = 0.14f), r, Offset(x, y)); x += step }
-            y += step }
+/** Claude Pop page is flat Lemon (no dotted texture in design); kept as no-op. */
+fun Modifier.bikiPageDots(): Modifier = this
+
+/** Claude semantic card assignment (page/component exact, not hash cycle).
+ *  Keys are normalised English titles/labels from the design boards. */
+private fun bikiKey(key: String) = key.lowercase().replace(Regex("[^a-z]"), "")
+
+fun bikiSemanticCardColor(key: String, fallback: Color): Color {
+    val k = bikiKey(key)
+    return when {
+        BikiPaletteState.material -> when (k) {
+            "songs" -> Color(0xFFA078FF); "playlists" -> Color(0xFF513E7F)
+            "albums" -> Color(0xFF2C2832); "artists" -> Color(0xFFCA801E)
+            "recentlyadded" -> Color(0xFF2C2832); "liked" -> Color(0xFF37333D)
+            "opensettings" -> Color(0xFF513E7F); "listeningstats" -> Color(0xFFCA801E)
+            "modules" -> Color(0xFF37333D); "version" -> Color(0xFFCA801E)
+            "audiolab" -> Color(0xFF2C2832); "playback" -> Color(0xFF513E7F)
+            "audioquality" -> Color(0xFFA078FF); "customisation", "customization" -> Color(0xFF2C2832)
+            "nowplaying" -> Color(0xFF2C2832); "appmanager" -> Color(0xFFCA801E)
+            "appbehaviour", "appbehavior" -> Color(0xFF513E7F)
+            "securityprivacy" -> Color(0xFF2C2832); "theme" -> Color(0xFF211E27)
+            "chill" -> Color(0xFF3A7CA5); "commute" -> Color(0xFFE6B422)
+            "energize" -> Color(0xFFFFB020); "feelgood" -> Color(0xFF10B981)
+            "focus" -> Color(0xFF8292A3); "gaming" -> Color(0xFFA078FF)
+            "party" -> Color(0xFFE879F9); "romance" -> Color(0xFFFF8FA3)
+            "sad" -> Color(0xFF9CA3AF); "sleep" -> Color(0xFF8083FF)
+            "workout" -> Color(0xFFFF7F6E)
+            else -> fallback
+        }
+        BikiPaletteState.pop -> when (k) {
+            "songs" -> Color.White; "playlists" -> Color(0xFFFF7A59)
+            "albums" -> Color(0xFFA98BF5); "artists" -> Color(0xFF6FE3A5)
+            "recentlyadded" -> Color.White; "liked" -> Color(0xFFFF9BD0)
+            "opensettings" -> Color.White; "listeningstats" -> Color(0xFFFF7A59)
+            "modules" -> Color.White; "version" -> Color(0xFF7CC8F8)
+            "audiolab" -> Color.White; "playback" -> Color(0xFFA98BF5)
+            "audioquality" -> Color(0xFF7CC8F8); "customisation", "customization" -> Color.White
+            "nowplaying" -> Color(0xFF6FE3A5); "appmanager" -> Color.White
+            "appbehaviour", "appbehavior" -> Color(0xFFFF9BD0)
+            "securityprivacy" -> Color(0xFFFF7A59); "theme" -> Color.White
+            "chill" -> Color(0xFF7CC8F8); "commute" -> Color.White
+            "energize" -> Color(0xFFFF7A59); "feelgood" -> Color(0xFF6FE3A5)
+            "focus" -> Color.White; "gaming" -> Color(0xFFA98BF5)
+            "party" -> Color(0xFFFF9BD0); "romance" -> Color(0xFFFF7A59)
+            "sad" -> Color.White; "sleep" -> Color(0xFFA98BF5)
+            "workout" -> Color(0xFF6FE3A5)
+            else -> fallback
+        }
+        else -> fallback
     }
+}
+
+fun bikiSemanticCardInk(key: String, fallback: Color): Color {
+    val k = bikiKey(key)
+    return when {
+        BikiPaletteState.pop -> Color(0xFF111111)
+        BikiPaletteState.material -> when (k) {
+            "songs", "gaming", "audioquality" -> Color(0xFF14003B)
+            "playlists", "opensettings", "playback", "appbehaviour", "appbehavior" -> Color(0xFFC3ADF7)
+            "artists", "listeningstats", "appmanager", "version" -> Color(0xFF190B00)
+            "chill" -> Color(0xFFFFFEFF); "commute" -> Color(0xFF5F4700)
+            "energize" -> Color(0xFF6B4600); "feelgood" -> Color(0xFF00422B)
+            "focus" -> Color(0xFF051622); "party" -> Color(0xFF68007B)
+            "romance" -> Color(0xFF782539); "sad" -> Color(0xFF323943)
+            "sleep" -> Color(0xFF01002B); "workout" -> Color(0xFF731710)
+            else -> Color(0xFFE7E0ED)
+        }
+        else -> fallback
+    }
+}
+
+/** Big-corner position per Claude board (0=TL,1=TR,2=BR,3=BL). */
+fun bikiSemanticShape(key: String, base: Shape): Shape {
+    if (BikiPaletteState.pop)
+        return androidx.compose.foundation.shape.RoundedCornerShape(14.4.dp)
+    if (!BikiPaletteState.material) return base
+    val corner = when (bikiKey(key)) {
+        "songs", "opensettings", "audiolab", "appbehaviour", "appbehavior", "chill", "focus", "sad" -> 0
+        "playlists", "listeningstats", "playback", "securityprivacy", "commute", "gaming", "sleep" -> 1
+        "artists", "appmanager", "feelgood", "romance", "workout" -> 2
+        "albums", "nowplaying", "energize", "party" -> 3
+        "recentlyadded", "liked", "modules" ->
+            return androidx.compose.foundation.shape.RoundedCornerShape(28.9.dp)
+        "version", "audioquality" -> return androidx.compose.foundation.shape.RoundedCornerShape(
+            androidx.compose.foundation.shape.CornerSize(28.9.dp),
+            androidx.compose.foundation.shape.CornerSize(13.dp),
+            androidx.compose.foundation.shape.CornerSize(28.9.dp),
+            androidx.compose.foundation.shape.CornerSize(13.dp))
+        "customisation", "customization" -> return androidx.compose.foundation.shape.RoundedCornerShape(
+            androidx.compose.foundation.shape.CornerSize(13.dp),
+            androidx.compose.foundation.shape.CornerSize(34.6.dp),
+            androidx.compose.foundation.shape.CornerSize(13.dp),
+            androidx.compose.foundation.shape.CornerSize(34.6.dp))
+        else -> return base
+    }
+    return bikiCardShape(corner, base)
+}
+
+/** Claude M3 scallop/badge shape (12-lobe wavy disc) for icon chips/avatar. */
+val BikiScallopShape: Shape = androidx.compose.foundation.shape.GenericShape { size, _ ->
+    val cx = size.width / 2f; val cy = size.height / 2f
+    val r = minOf(cx, cy)
+    val lobes = 12; val steps = 144
+    for (i in 0..steps) {
+        val a = (i.toFloat() / steps) * 2f * Math.PI.toFloat()
+        val rr = r * (0.92f + 0.08f * kotlin.math.cos(a * lobes))
+        val x = cx + rr * kotlin.math.cos(a); val y = cy + rr * kotlin.math.sin(a)
+        if (i == 0) moveTo(x, y) else lineTo(x, y)
+    }
+    close()
+}
+
+val BikiIsMaterial: Boolean get() = BikiPaletteState.material
+val BikiIsPop: Boolean get() = BikiPaletteState.pop
+/** Mini-player / dock solid colours (Claude): M3 mini violet, dock tonal; Pop white. */
+val BikiMiniColor: Color? get() = when {
+    BikiPaletteState.material -> Color(0xFFA078FF)
+    BikiPaletteState.pop -> Color.White
+    else -> null
+}
+val BikiDockColor: Color? get() = when {
+    BikiPaletteState.material -> Color(0xFF37333D)
+    BikiPaletteState.pop -> Color.White
+    else -> null
+}
+val BikiMiniInk: Color? get() = when {
+    BikiPaletteState.material -> Color(0xFF14003B)
+    BikiPaletteState.pop -> Color(0xFF111111)
+    else -> null
+}
+val BikiDockSelected: Color? get() = when {
+    BikiPaletteState.material -> Color(0xFFD0BCFF)
+    BikiPaletteState.pop -> Color(0xFFFF7A59)
+    else -> null
+}
+val BikiDockSelectedInk: Color? get() = when {
+    BikiPaletteState.material -> Color(0xFF3C0091)
+    BikiPaletteState.pop -> Color(0xFF111111)
+    else -> null
+}
+
 
 fun bikiTint(dark: Color): Color {
+    if (BikiPaletteState.material || BikiPaletteState.pop) {
+        // Claude artwork is vivid, never muted leftover: lift toward white
+        val f = if (BikiPaletteState.material) 0.45f else 0.25f
+        return Color(dark.red + (1f - dark.red) * f, dark.green + (1f - dark.green) * f,
+            dark.blue + (1f - dark.blue) * f, dark.alpha)
+    }
     if (!BikiPaletteState.light) return dark
     fun mix(c: Float) = c + (1f - c) * 0.72f
     return Color(mix(dark.red), mix(dark.green), mix(dark.blue), dark.alpha)

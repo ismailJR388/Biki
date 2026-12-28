@@ -5,6 +5,7 @@ package com.mochyy.mochymusic.ui.component
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -97,8 +98,17 @@ fun RewrapPillBanner(
         value = c1 to c2
     }
 
-    val colorA by animateColorAsState(colors.first, tween(480), label = "rewrapBannerA")
-    val colorB by animateColorAsState(colors.second, tween(480), label = "rewrapBannerB")
+    // Claude: M3 Rewrap solid orange #CA801E, Pop solid blue #7CC8F8 (no cover gradient)
+    val themeBanner = when {
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFCA801E)
+        com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF7CC8F8)
+        else -> null }
+    val colorA by animateColorAsState(themeBanner ?: colors.first, tween(480), label = "rewrapBannerA")
+    val colorB by animateColorAsState(themeBanner ?: colors.second, tween(480), label = "rewrapBannerB")
+    val bannerInk = when {
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF190B00)
+        com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111)
+        else -> BikiInk }
 
     // pauses frame ticks automatically whenever scrolled off screen or app is in background
     val onScreen = rememberOnScreen()
@@ -114,7 +124,8 @@ fun RewrapPillBanner(
             .fillMaxWidth()
             .height(94.dp)
             .pressBounce(interaction, pressedScale = 0.97f)
-            .clip(BannerShape)
+            .then(if (themeBanner != null) Modifier.bikiCardEffect(if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) RoundedCornerShape(topStart = 28.9.dp, topEnd = 13.dp, bottomEnd = 28.9.dp, bottomStart = 13.dp) else RoundedCornerShape(17.3.dp)) else Modifier)
+            .clip(if (themeBanner != null && com.mochyy.mochymusic.ui.theme.BikiIsMaterial) RoundedCornerShape(topStart = 28.9.dp, topEnd = 13.dp, bottomEnd = 28.9.dp, bottomStart = 13.dp) else if (themeBanner != null) RoundedCornerShape(17.3.dp) else BannerShape)
             .trackOnScreen(onScreen)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
             .drawWithCache {
@@ -274,11 +285,11 @@ fun RewrapPillBanner(
                 text = stringResource(R.string.rw_banner_title, shortYear),
                 style = TextStyle(
                     fontFamily = InterFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 23.sp,
+                    fontWeight = if (themeBanner != null) FontWeight.Black else FontWeight.Bold,
+                    fontSize = 25.sp,
                     lineHeight = 25.sp,
                     letterSpacing = (-0.04).em,
-                    color = BikiInk,
+                    color = bannerInk,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -287,11 +298,11 @@ fun RewrapPillBanner(
                 text = stringResource(R.string.rw_banner_subtitle),
                 style = TextStyle(
                     fontFamily = InterFontFamily,
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 13.sp,
+                    fontWeight = if (themeBanner != null) FontWeight.ExtraBold else FontWeight.Medium,
+                    fontSize = 13.7.sp,
                     lineHeight = 16.sp,
                     letterSpacing = (-0.02).em,
-                    color = BikiInk.copy(alpha = 0.80f),
+                    color = bannerInk.copy(alpha = 0.85f),
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
