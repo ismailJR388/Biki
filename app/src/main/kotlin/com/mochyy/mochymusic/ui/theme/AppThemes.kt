@@ -177,16 +177,22 @@ val LocalBikiTheme = staticCompositionLocalOf { DefaultBikiTheme }
 object BikiPaletteState {
     var light by mutableStateOf(false)
     var fluid by mutableStateOf(false)
+    // Surface/palette tokens when active; null = classic Default/Light/Fluid
+    var surfaceInk by mutableStateOf<Color?>(null)
+    var surfacePaper by mutableStateOf<Color?>(null)
+    var surfaceCard by mutableStateOf<Color?>(null)
 }
 
 /** White in Default, near-black ink in Light (text/icons/controls). */
-val BikiInk: Color get() = if (BikiPaletteState.light) Color(0xFF111318) else Color.White
+val BikiInk: Color get() = BikiPaletteState.surfaceInk ?: if (BikiPaletteState.light) Color(0xFF111318) else Color.White
 
 /** Black in Default, near-white paper in Light (backgrounds/scrims). */
-val BikiPaper: Color get() = when { BikiPaletteState.light -> Color(0xFFFAFAFB); BikiPaletteState.fluid -> Color(0xFF05040B); else -> Color.Black }
+val BikiPaper: Color get() = BikiPaletteState.surfacePaper ?: when { BikiPaletteState.light -> Color(0xFFFAFAFB); BikiPaletteState.fluid -> Color(0xFF05040B); else -> Color.Black }
 
 /** A neutral colour and its Light-theme counterpart. */
 fun bikiNeutral(dark: Color, light: Color): Color = when {
+    BikiPaletteState.surfaceCard != null && dark.red < 0.35f && dark.green < 0.35f && dark.blue < 0.4f ->
+        BikiPaletteState.surfaceCard!!.copy(alpha = dark.alpha)
     BikiPaletteState.light -> light
     // Fluid: lift neutral surfaces toward violet glass, keep text colours
     BikiPaletteState.fluid && dark.red < 0.35f && dark.green < 0.35f && dark.blue < 0.4f ->

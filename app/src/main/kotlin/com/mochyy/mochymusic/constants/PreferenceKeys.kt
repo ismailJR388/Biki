@@ -29,6 +29,14 @@ val DarkModeKey = stringPreferencesKey("darkMode")
 val PureBlackKey = booleanPreferencesKey("pureBlack")
 // Biki whole-app theme id (Settings > Theme); "default" is the current look, future themes (bright) change the whole app, data untouched
 val AppThemeKey = stringPreferencesKey("appTheme")
+// Divine Surface theme + Color palette (biki18); AppThemeKey="surface" activates
+val SurfaceThemeKey = stringPreferencesKey("surfaceTheme")
+val ColorPaletteKey = stringPreferencesKey("colorPalette")
+val AppearanceModeKey = stringPreferencesKey("appearanceMode")
+val MaterialAccentKey = stringPreferencesKey("materialAccent")
+val MaterialDarkKey = booleanPreferencesKey("materialDark")
+val PopThemeKey = stringPreferencesKey("popTheme")
+val PopFollowSystemKey = booleanPreferencesKey("popFollowSystem")
 val PureBlackMiniPlayerKey = booleanPreferencesKey("pureBlackMiniPlayer")
 val Enable26RecapKey = booleanPreferencesKey("enable26Recap")
 /** Opens the monthly recap even before the 3rd or with fewer than 10 songs played (Experimental). */

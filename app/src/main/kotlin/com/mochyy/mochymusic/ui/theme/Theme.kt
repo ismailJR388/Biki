@@ -30,6 +30,19 @@ import com.materialkolor.score.Score
 import com.mochyy.mochymusic.modules.skin.ActiveSkin
 import com.mochyy.mochymusic.modules.skin.ActiveTheme
 import com.mochyy.mochymusic.constants.AppThemeKey
+import com.mochyy.mochymusic.constants.AppearanceModeKey
+import com.mochyy.mochymusic.constants.ColorPaletteKey
+import com.mochyy.mochymusic.constants.MaterialAccentKey
+import com.mochyy.mochymusic.constants.MaterialDarkKey
+import com.mochyy.mochymusic.constants.PopFollowSystemKey
+import com.mochyy.mochymusic.constants.PopThemeKey
+import com.mochyy.mochymusic.constants.SurfaceThemeKey
+import com.mochyy.mochymusic.ui.theme.surfacepalette.AppearanceMode
+import com.mochyy.mochymusic.ui.theme.surfacepalette.SurfacePaletteSettings
+import com.mochyy.mochymusic.ui.theme.surfacepalette.SurfaceTheme
+import com.mochyy.mochymusic.ui.theme.surfacepalette.colorPaletteById
+import com.mochyy.mochymusic.ui.theme.surfacepalette.resolveSurfaceTokens
+import com.mochyy.mochymusic.ui.theme.surfacepalette.toBikiThemeTokens
 import com.mochyy.mochymusic.ui.component.FlickerTap
 import com.mochyy.mochymusic.utils.rememberPreference
 
@@ -85,10 +98,26 @@ fun MochyTheme(
     // look; a future theme (bright) supplies its own tokens/scheme here and
     // re-skins the whole app without touching any data.
     val (appThemeId) = rememberPreference(AppThemeKey, defaultValue = "default")
-    val appTheme = bikiThemeById(appThemeId)
+    val (surfaceId) = rememberPreference(SurfaceThemeKey, defaultValue = "dot")
+    val (paletteId) = rememberPreference(ColorPaletteKey, defaultValue = "divine")
+    val (modeId) = rememberPreference(AppearanceModeKey, defaultValue = "dark")
+    val (materialAccentId) = rememberPreference(MaterialAccentKey, defaultValue = "green")
+    val (materialDark) = rememberPreference(MaterialDarkKey, defaultValue = true)
+    val (popThemeId) = rememberPreference(PopThemeKey, defaultValue = "paper")
+    val (popFollow) = rememberPreference(PopFollowSystemKey, defaultValue = false)
+    val systemDark = isSystemInDarkTheme()
+    val surfaceActive = appThemeId == "surface"
+    val surfaceTokens = if (surfaceActive) resolveSurfaceTokens(
+        SurfacePaletteSettings(SurfaceTheme.byId(surfaceId), paletteId, AppearanceMode.byId(modeId),
+            materialAccentId, materialDark, popThemeId, popFollow), systemDark) else null
+    val appTheme = surfaceTokens?.toBikiThemeTokens(SurfaceTheme.byId(surfaceId), colorPaletteById(paletteId))
+        ?: bikiThemeById(appThemeId)
     BikiPaletteState.light = !appTheme.dark
-    BikiPaletteState.fluid = appTheme.id == "fluid"
-    FluidMotion.on = appTheme.id == "fluid"
+    BikiPaletteState.fluid = appTheme.id == "fluid" || surfaceTokens?.glassMaterial == true
+    BikiPaletteState.surfaceInk = if (surfaceActive) appTheme.ink else null
+    BikiPaletteState.surfacePaper = if (surfaceActive) appTheme.background else null
+    BikiPaletteState.surfaceCard = if (surfaceActive) appTheme.card else null
+    FluidMotion.on = BikiPaletteState.fluid
     val baseColorScheme = if (appTheme.id == DefaultBikiTheme.id) {
         if (darkTheme) DarkBaseColorScheme else LightBaseColorScheme
     } else {

@@ -35,6 +35,17 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.AppThemeKey
+import com.mochyy.mochymusic.constants.AppearanceModeKey
+import com.mochyy.mochymusic.constants.ColorPaletteKey
+import com.mochyy.mochymusic.constants.MaterialAccentKey
+import com.mochyy.mochymusic.constants.MaterialDarkKey
+import com.mochyy.mochymusic.constants.PopThemeKey
+import com.mochyy.mochymusic.constants.SurfaceThemeKey
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.surfacepalette.AppearanceMode
+import com.mochyy.mochymusic.ui.theme.surfacepalette.SurfacePaletteSection
+import com.mochyy.mochymusic.ui.theme.surfacepalette.SurfacePaletteSettings
+import com.mochyy.mochymusic.ui.theme.surfacepalette.SurfaceTheme
 import com.mochyy.mochymusic.ui.component.SubSettingsScaffold
 import com.mochyy.mochymusic.ui.theme.BikiThemeTokens
 import com.mochyy.mochymusic.ui.theme.BikiThemes
@@ -47,6 +58,12 @@ const val ThemeSettingsRoute = "theme_settings"
 @Composable
 fun ThemeSettingsScreen(navController: NavController) {
     val (themeId, setThemeId) = rememberPreference(AppThemeKey, defaultValue = "default")
+    val (surfaceId, setSurfaceId) = rememberPreference(SurfaceThemeKey, defaultValue = "dot")
+    val (paletteId, setPaletteId) = rememberPreference(ColorPaletteKey, defaultValue = "divine")
+    val (modeId, setModeId) = rememberPreference(AppearanceModeKey, defaultValue = "dark")
+    val (materialAccentId, setMaterialAccentId) = rememberPreference(MaterialAccentKey, defaultValue = "green")
+    val (materialDark, setMaterialDark) = rememberPreference(MaterialDarkKey, defaultValue = true)
+    val (popThemeId, setPopThemeId) = rememberPreference(PopThemeKey, defaultValue = "paper")
 
     SubSettingsScaffold(
         title = stringResource(R.string.settings_theme),
@@ -71,6 +88,26 @@ fun ThemeSettingsScreen(navController: NavController) {
                     onClick = { setThemeId(theme.id) },
                 )
             }
+        }
+        Spacer(Modifier.height(28.dp))
+        Column(modifier = Modifier.padding(horizontal = 20.dp)) {
+            SurfacePaletteSection(
+                settings = SurfacePaletteSettings(
+                    surface = SurfaceTheme.byId(surfaceId),
+                    colorPaletteId = paletteId,
+                    mode = AppearanceMode.byId(modeId),
+                    materialAccentId = materialAccentId,
+                    materialDark = materialDark,
+                    popThemeId = popThemeId,
+                ),
+                onSurface = { setSurfaceId(it.id); setThemeId("surface") },
+                onPalette = { setPaletteId(it.id); setThemeId("surface") },
+                onMode = { setModeId(it.id); setThemeId("surface") },
+                onMaterialAccent = { setMaterialAccentId(it.id); setThemeId("surface") },
+                onMaterialDark = { setMaterialDark(it); setThemeId("surface") },
+                onPopTheme = { setPopThemeId(it.id); setThemeId("surface") },
+                ink = BikiInk,
+            )
         }
         Spacer(Modifier.height(140.dp))
     }
