@@ -14,8 +14,20 @@ import com.mochyy.mochymusic.R
 private fun Long.c() = Color(this)
 
 fun SurfaceTokens.toColorScheme(): ColorScheme {
-    val build = if (dark) ::darkColorScheme else ::lightColorScheme
-    return build(
+    return if (dark) darkColorScheme(
+        primary = accent.c(), onPrimary = onAccent.c(),
+        primaryContainer = float.c(), onPrimaryContainer = text.c(),
+        secondary = accentText.c(), onSecondary = onAccent.c(),
+        secondaryContainer = panelDark.c(), onSecondaryContainer = text.c(),
+        background = bg.c(), onBackground = text.c(),
+        surface = surface.c(), onSurface = text.c(),
+        surfaceVariant = recessed.c(), onSurfaceVariant = textSecondary.c(),
+        surfaceTint = bg.c(), outline = border.c(), outlineVariant = glassBorder.c(),
+        surfaceContainerLowest = recessed.c(), surfaceContainerLow = panelDark.c(),
+        surfaceContainer = surface.c(), surfaceContainerHigh = float.c(),
+        surfaceContainerHighest = knob.c(),
+        inverseSurface = text.c(), inverseOnSurface = bg.c(), scrim = Color.Black,
+    ) else lightColorScheme(
         primary = accent.c(), onPrimary = onAccent.c(),
         primaryContainer = float.c(), onPrimaryContainer = text.c(),
         secondary = accentText.c(), onSecondary = onAccent.c(),
