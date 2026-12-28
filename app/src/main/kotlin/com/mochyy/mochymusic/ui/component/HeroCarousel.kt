@@ -84,6 +84,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -1051,13 +1052,14 @@ private fun HeroMedia(
                     }
                 }
             }
-            if (isTvLayout()) TvHeroArt(item, art) else art(Modifier.fillMaxSize())
+            if (isTvLayout()) TvHeroArt(item, art) else art(Modifier.fillMaxSize().heroCoverOpacityFade())
         }
 
         // on a tv the words sit on the wash beside the cover, and a band there would only blur the cover's lower half
         if (edgeBlur && !isTvLayout()) {
             HeroBlurBand(mediaLayer, atTop = true, heightFraction = 0.46f, radius = 22f)
-            HeroBlurBand(mediaLayer, atTop = false, heightFraction = 0.5f, radius = 30f)
+            // no bottom blur band: it read as an extra dark gradient band;
+            // the cover itself fades to zero opacity instead (biki17)
         }
     }
 }
@@ -1151,21 +1153,16 @@ internal fun BoxScope.HeroScrims() {
         modifier = Modifier
             .matchParentSize()
             .drawWithCache {
+                // Biki(17): top-side black gradient only (original stops).
+                // No gradient overlay across the middle or bottom at all:
+                // the cover image itself fades in opacity to zero at its
+                // lower edge into the home background (heroCoverOpacityFade).
                 val topEnd = 0.463f
-                val bottomStart = 0.533f
-                val bottomEnd = 0.989f
-                // Biki(16): top-side black gradient stays (original stops),
-                // no black band across the middle, and the recommended
-                // cover's lower edge gradient-blends into the home
-                // background colour plate (BikiPaper per theme).
                 val scrim = Brush.verticalGradient(
                     0f to heroScrimBlack(0.86f),
                     0.475f * topEnd to heroScrimBlack(0.59f),
                     topEnd to heroScrimBlack(0f),
-                    bottomStart to heroScrimBlack(0f),
-                    bottomStart + 0.457f * (bottomEnd - bottomStart) to heroScrimBlack(0.59f),
-                    bottomEnd to heroScrimBlack(1f),
-                    1f to heroScrimBlack(1f),
+                    1f to heroScrimBlack(0f),
                     startY = 0f,
                     endY = size.height,
                 )
@@ -1173,6 +1170,31 @@ internal fun BoxScope.HeroScrims() {
             }
     )
 }
+
+// Biki(17): opacity gradient on the cover itself - fully opaque through
+// the upper half, then alpha eases down to exactly zero at the bottom
+// edge, so the home background plate shows through with no extra black
+// (or any colour) gradient band painted over the picture.
+private fun Modifier.heroCoverOpacityFade(): Modifier =
+    this
+        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            drawRect(
+                brush = Brush.verticalGradient(
+                    0f to Color.Black,
+                    0.5f to Color.Black,
+                    0.65f to Color.Black.copy(alpha = 0.85f),
+                    0.78f to Color.Black.copy(alpha = 0.55f),
+                    0.88f to Color.Black.copy(alpha = 0.28f),
+                    0.95f to Color.Black.copy(alpha = 0.1f),
+                    1f to Color.Transparent,
+                    startY = 0f,
+                    endY = size.height,
+                ),
+                blendMode = BlendMode.DstIn,
+            )
+        }
 
 private const val HeroDim = 0.36f
 

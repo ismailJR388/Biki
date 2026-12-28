@@ -258,3 +258,17 @@ Changes made on 2026-12-26 (biki(14), per-theme opening animation):
   PNG, proof ~/workspace/biki/final-logo/biki16-logo-restore-proof.png);
   distorted biki(15) vector + stroke removed. Legacy mipmaps/playstore
   regenerated from same PNG. Prepared only, not compiled.
+
+## biki(17)
+- Home hero: cover image itself fades in opacity to zero at its lower
+  edge into the home background (DstIn alpha mask, opaque to 50%,
+  eased to 0 at bottom). No extra black/colour gradient overlay in the
+  middle or bottom; bottom blur band removed. Top black gradient kept
+  with original stops.
+- Signing continuity: cloud workflow restores the same keystore from
+  repo secret DEBUG_KEYSTORE_BASE64 and fails if it is missing instead
+  of generating a fresh key each run (fresh keys made each APK refuse
+  to install over the previous). One last fresh install for biki(17)
+  over biki(16) (biki(16)'s runner key is gone); biki(18)+ update in
+  place.
+- versionCode 116, versionName 1.0, package com.alvi.biki.
