@@ -346,8 +346,16 @@ fun Modifier.bikiCardEffect(shape: Shape): Modifier = when {
     else -> this
 }
 
-/** Claude Pop page is flat Lemon (no dotted texture in design); kept as no-op. */
-fun Modifier.bikiPageDots(): Modifier = this
+/** Claude Pop page pattern: dots radial 4px/5px, 50px grid, opacity .16
+ *  (= 18dp grid, black alpha .16 at 390dp). No-op in other themes. */
+fun Modifier.bikiPageDots(): Modifier =
+    if (!BikiPaletteState.pop) this else drawBehind {
+        val step = 18.dp.toPx(); val r = 1.45.dp.toPx()
+        var y = step / 2
+        while (y < size.height) { var x = step / 2
+            while (x < size.width) { drawCircle(Color(0xFF111111).copy(alpha = 0.16f), r, Offset(x, y)); x += step }
+            y += step }
+    }
 
 /** Claude semantic card assignment (page/component exact, not hash cycle).
  *  Keys are normalised English titles/labels from the design boards. */
@@ -448,10 +456,10 @@ fun bikiSemanticShape(key: String, base: Shape): Shape {
 val BikiScallopShape: Shape = androidx.compose.foundation.shape.GenericShape { size, _ ->
     val cx = size.width / 2f; val cy = size.height / 2f
     val r = minOf(cx, cy)
-    val lobes = 12; val steps = 144
+    val lobes = 9; val steps = 144
     for (i in 0..steps) {
         val a = (i.toFloat() / steps) * 2f * Math.PI.toFloat()
-        val rr = r * (0.92f + 0.08f * kotlin.math.cos(a * lobes))
+        val rr = r * (0.935f + 0.065f * kotlin.math.cos(a * lobes))
         val x = cx + rr * kotlin.math.cos(a); val y = cy + rr * kotlin.math.sin(a)
         if (i == 0) moveTo(x, y) else lineTo(x, y)
     }

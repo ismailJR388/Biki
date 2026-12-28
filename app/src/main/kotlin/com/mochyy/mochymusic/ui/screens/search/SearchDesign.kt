@@ -632,7 +632,7 @@ fun SearchSectionHeader(
                     path.quadraticBezierTo(x + wave * 1.5f, mid + amp * 2f, x + wave * 2f, mid)
                     x += wave * 2f
                 }
-                drawPath(path, Color(0xFFCBC3D7), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+                drawPath(path, Color(0xFFD0BCFF), style = androidx.compose.ui.graphics.drawscope.Stroke(2.9.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
             })
             Spacer(modifier = Modifier.height(14.dp))
         } else if (ruleBelow && !com.mochyy.mochymusic.ui.theme.BikiIsPop) {
