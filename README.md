@@ -67,12 +67,8 @@ Requirements: JDK 21, Android SDK (compileSdk/targetSdk 37), NDK 27, CMake 3.22.
 ./gradlew :app:assembleArm64FossDebug
 ```
 
-## Credit & license
+## license
 
-Biki. is a fork of **[Mochy Music](https://github.com/realidkroo/Mochy-Music)**
-by realidkroo and its contributors. All original credit and license notices
-are kept intact. The changes made in this fork are listed in
-[CHANGES.md](CHANGES.md).
 
 Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 Biki. is free software and will stay free.
