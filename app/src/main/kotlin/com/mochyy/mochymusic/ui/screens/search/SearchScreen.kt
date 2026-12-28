@@ -2,6 +2,7 @@
 
 package com.mochyy.mochymusic.ui.screens.search
 import com.mochyy.mochymusic.ui.theme.fluidBackdrop
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
 
@@ -127,6 +128,7 @@ fun SearchScreen(
                 .fillMaxSize()
                 .background(SearchColors.page(pureBlack))
                 .fluidBackdrop()
+                .bikiPageDots()
         ) {
             SearchBrowseContent(
                 listState = rememberLazyListState(),
@@ -280,6 +282,7 @@ fun SearchScreen(
             .fillMaxSize()
             .background(SearchColors.page(pureBlack))
                 .fluidBackdrop()
+                .bikiPageDots()
     ) {
 
         Box(

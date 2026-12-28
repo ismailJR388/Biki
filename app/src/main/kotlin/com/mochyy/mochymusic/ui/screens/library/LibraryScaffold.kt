@@ -3,6 +3,7 @@
 package com.mochyy.mochymusic.ui.screens.library
 
 import com.mochyy.mochymusic.ui.theme.fluidBackdrop
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -71,7 +72,8 @@ fun LibraryScaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .glassRoot(glassState, isActive = { collapseProvider() > 0.01f })
-                .fluidBackdrop(),
+                .fluidBackdrop()
+                .bikiPageDots(),
         ) {
             LazyColumn(
                 state = listState,
