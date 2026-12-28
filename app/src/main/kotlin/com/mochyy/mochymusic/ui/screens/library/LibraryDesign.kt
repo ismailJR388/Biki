@@ -284,7 +284,7 @@ fun LibraryCategoryCard(
             .height(78.dp)
             .bikiSoftShadow(RoundedCornerShape(16.dp))
             .clip(RoundedCornerShape(16.dp))
-            .background(SearchColors.Tile)
+            .background(com.mochyy.mochymusic.ui.theme.bikiCardColor(title.hashCode(), SearchColors.Tile))
             .clickable(onClick = onClick),
     ) {
         // the covers sit flush in the corner and run past the card's edge, the clip above crops them which gives the tucked in look instead of a floating thumbnail
@@ -338,7 +338,7 @@ fun LibraryWideCard(
             )
             .bikiSoftShadow(RoundedCornerShape(18.dp))
             .clip(RoundedCornerShape(18.dp))
-            .background(SearchColors.Tile)
+            .background(com.mochyy.mochymusic.ui.theme.bikiCardColor(title.hashCode(), SearchColors.Tile))
             .clickable(onClick = onClick),
     ) {
         LibraryCoverStack(

@@ -123,6 +123,10 @@ fun MochyTheme(
     BikiPaletteState.surfaceInk = if (paletteActive) appTheme.ink else null
     BikiPaletteState.surfacePaper = if (paletteActive) appTheme.background else null
     BikiPaletteState.surfaceCard = if (paletteActive) appTheme.card else null
+    BikiPaletteState.material = appThemeId == "material"
+    BikiPaletteState.pop = appThemeId == "pop"
+    BikiPaletteState.accent = appTheme.accent
+    BikiPaletteState.cardAlt = appTheme.colorScheme.secondaryContainer
     FluidMotion.on = BikiPaletteState.fluid
     val baseColorScheme = if (appTheme.id == DefaultBikiTheme.id) {
         if (darkTheme) DarkBaseColorScheme else LightBaseColorScheme

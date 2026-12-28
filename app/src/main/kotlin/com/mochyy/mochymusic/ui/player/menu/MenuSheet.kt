@@ -559,6 +559,7 @@ fun MenuSheetSurface(
                     drawRect(surfaceColor())
                 }
                 .then(if (sheetStroke != null) Modifier.border(sheetStroke, sheetStrokeColor, sheetShape) else Modifier)
+                .com.mochyy.mochymusic.ui.theme.bikiCardEffect(sheetShape)
         ) {
             val dragHandle = Modifier.draggable(
                 state = rememberDraggableState { delta ->

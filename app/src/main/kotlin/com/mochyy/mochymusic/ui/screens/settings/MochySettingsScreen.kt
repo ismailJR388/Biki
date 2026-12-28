@@ -205,7 +205,8 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(if (customBg) Color.Transparent else BikiPaper),
+            .background(if (customBg) Color.Transparent else BikiPaper)
+            .com.mochyy.mochymusic.ui.theme.bikiPageDots(),
     ) {
         Box(
             modifier = Modifier

@@ -272,3 +272,13 @@ Changes made on 2026-12-26 (biki(14), per-theme opening animation):
   over biki(16) (biki(16)'s runner key is gone); biki(18)+ update in
   place.
 - versionCode 116, versionName 1.0, package com.alvi.biki.
+
+## biki(20)
+- Material 3 Expressive + Pop: full Claude card effects on every dialogue/card
+  box, not just background colour. Pop: 2.5dp black border, hard offset shadow,
+  coloured sticker cards cycling white/blue/violet/mint/pink/orange, dotted page
+  texture, saturated mood tiles. Material: accent tonal shadow + rim, tonal
+  coloured cards cycling by seed. Applied via central bikiCardEffect/bikiCardColor
+  to settings grid, profile, library, search mood/search field, home, dock,
+  sheets/dialogues. Placement unchanged. versionCode 119, 1.0, com.alvi.biki,
+  permanent signer re-sign after cloud compile.

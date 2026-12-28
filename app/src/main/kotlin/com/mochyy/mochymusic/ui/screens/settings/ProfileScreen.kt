@@ -248,7 +248,7 @@ private object MochyGreeting {
 /** Where the header is in its pull-down / scratch / recap life. */
 private enum class HeaderStage { Collapsed, Pulling, Expanding, Expanded, Scanning, Invalid, Story }
 
-private val PageCard  get() = bikiNeutral(Color(0xFF131313), Color(0xFFECECEC))
+private val PageCard  get() = com.mochyy.mochymusic.ui.theme.bikiCardColor(2, bikiNeutral(Color(0xFF131313), Color(0xFFECECEC)))
 private val HeaderSurfaceDark  get() = bikiNeutral(Color(0xFF0A0A0A), Color(0xFFF5F5F5))
 private val HeaderSurfaceDots  get() = bikiNeutral(Color(0xFF161616), Color(0xFFE9E9E9))
 private val HeaderSurfaceText  get() = bikiNeutral(Color(0xFF121212), Color(0xFFEDEDED))

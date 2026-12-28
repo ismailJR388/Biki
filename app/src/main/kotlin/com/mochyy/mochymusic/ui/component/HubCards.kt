@@ -19,6 +19,7 @@ val HubCardColor  get() = bikiNeutral(Color(0xFF222225), Color(0xFFDDDDDA))
 @Composable
 fun Modifier.hubCard(interaction: MutableInteractionSource, corner: Dp, onClick: () -> Unit, color: Color = HubCardColor): Modifier = this
     .pressBounce(interaction, pressedScale = 0.97f)
+    .com.mochyy.mochymusic.ui.theme.bikiCardEffect(RoundedCornerShape(corner))
     .clip(RoundedCornerShape(corner))
     .background(color)
     .clickable(interaction, null, onClick = onClick)

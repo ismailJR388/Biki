@@ -123,8 +123,8 @@ val SearchTopClearance = 18.dp
 object SearchColors {
     val Field: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF141416), Color(0xFFEBEBE9)))
     val FieldFocused: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF1E1E21), Color(0xFFE1E1DE)))
-    val Tile: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF121214), Color(0xFFEDEDEB)))
-    val TileHigh: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF1C1C1F), Color(0xFFE3E3E0)))
+    val Tile: Color get() = LookTheme.cardFill(com.mochyy.mochymusic.ui.theme.bikiCardColor(0, bikiNeutral(Color(0xFF121214), Color(0xFFEDEDEB))))
+    val TileHigh: Color get() = LookTheme.cardFill(com.mochyy.mochymusic.ui.theme.bikiCardColor(3, bikiNeutral(Color(0xFF1C1C1F), Color(0xFFE3E3E0))))
     val Divider: Color get() = LookTheme.line ?: bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9))
     val Primary: Color get() = LookTheme.ink ?: BikiInk
     val Secondary: Color get() = LookTheme.muted ?: bikiNeutral(Color(0xFF9A9AA0), Color(0xFF65655F))
@@ -613,8 +613,10 @@ fun MoodTile(
 
     var textRightPx by remember(title) { mutableFloatStateOf(0f) }
 
-    val tileStart = remember(tint) { blendOver(tint.copy(alpha = 0.55f), SearchColors.Tile) }
-    val tileEnd = remember(tint) { blendOver(tint.copy(alpha = 0.16f), SearchColors.Tile) }
+    val saturated = com.mochyy.mochymusic.ui.theme.BikiPaletteState.pop ||
+        com.mochyy.mochymusic.ui.theme.BikiPaletteState.material
+    val tileStart = remember(tint, saturated) { blendOver(tint.copy(alpha = if (saturated) 0.92f else 0.55f), SearchColors.Tile) }
+    val tileEnd = remember(tint, saturated) { blendOver(tint.copy(alpha = if (saturated) 0.78f else 0.16f), SearchColors.Tile) }
     val tileBrush = remember(tileStart, tileEnd) {
         Brush.horizontalGradient(colors = listOf(tileStart, tileEnd))
     }
@@ -622,6 +624,7 @@ fun MoodTile(
     Box(
         modifier = modifier
             .height(76.dp)
+            .com.mochyy.mochymusic.ui.theme.bikiCardEffect(RoundedCornerShape(14.dp))
             .clip(RoundedCornerShape(14.dp))
             .background(brush = tileBrush)
             .clickable(onClick = onClick),
@@ -1085,7 +1088,11 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
     }
 }
 
-fun Modifier.searchCardBorder(radius: Dp = 16.dp): Modifier = this.border(
+fun Modifier.searchCardBorder(radius: Dp = 16.dp): Modifier =
+    if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.pop ||
+        com.mochyy.mochymusic.ui.theme.BikiPaletteState.material)
+        this.com.mochyy.mochymusic.ui.theme.bikiCardEffect(RoundedCornerShape(radius))
+    else this.border(
     width = androidx.compose.ui.unit.Dp.Hairline,
     color = BikiInk.copy(alpha = 0.05f),
     shape = RoundedCornerShape(radius),

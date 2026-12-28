@@ -244,6 +244,7 @@ fun AppNavigationBar(
                 .height(NavBarHeight)
                 .press3D(maxTilt = 4f, pressedScale = 0.985f)
                 .then(if (moduleGlass?.shadow == false) Modifier else Modifier.dropShadow(NavBarShape, ChromeShadow))
+                .com.mochyy.mochymusic.ui.theme.bikiCardEffect(NavBarShape)
                 .clip(NavBarShape)
                 .drawWithContent {
                     drawContent()

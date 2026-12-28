@@ -18,6 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -238,6 +245,10 @@ object BikiPaletteState {
     var surfaceInk by mutableStateOf<Color?>(null)
     var surfacePaper by mutableStateOf<Color?>(null)
     var surfaceCard by mutableStateOf<Color?>(null)
+    var material by mutableStateOf(false)
+    var pop by mutableStateOf(false)
+    var accent by mutableStateOf(Color.White)
+    var cardAlt by mutableStateOf(Color.White)
 }
 
 /** White in Default, near-black ink in Light (text/icons/controls). */
@@ -260,8 +271,68 @@ fun bikiNeutral(dark: Color, light: Color): Color = when {
 /** Dark artwork colour in Default, soft pastel version in Light. */
 /** Minimal premium soft shadow, Light only; Default look untouched. Cheap: one dropShadow, no blur pass. */
 fun Modifier.bikiSoftShadow(shape: Shape, radius: Dp = 14.dp, alpha: Float = 0.10f): Modifier =
-    if (!BikiPaletteState.light) this
-    else dropShadow(shape, Shadow(radius = radius, color = Color.Black.copy(alpha = alpha), offset = DpOffset(0.dp, 4.dp)))
+    when {
+        BikiPaletteState.pop || BikiPaletteState.material -> bikiCardEffect(shape)
+        !BikiPaletteState.light -> this
+        else -> dropShadow(shape, Shadow(radius = radius, color = Color.Black.copy(alpha = alpha), offset = DpOffset(0.dp, 4.dp)))
+    }
+
+/** Claude Material/Pop card colours, cycling by seed so neighbouring boxes differ like the design. */
+fun bikiCardColor(seed: Int = 0, fallback: Color): Color {
+    val i = ((seed % 6) + 6) % 6
+    return when {
+        BikiPaletteState.pop -> listOf(Color.White, Color(0xFF8ED0FF), Color(0xFFB79CFF),
+            Color(0xFF7FE3B1), Color(0xFFFFB3C7), Color(0xFFFF9E7A))[i]
+        BikiPaletteState.material -> listOf(BikiPaletteState.surfaceCard ?: fallback,
+            BikiPaletteState.cardAlt, BikiPaletteState.accent.copy(alpha = 0.55f),
+            Color(0xFF8A5A00), Color(0xFF2E5E4E), Color(0xFF5B3A8E))[i]
+        else -> fallback
+    }
+}
+
+private fun outlinePath(shape: Shape, size: androidx.compose.ui.geometry.Size,
+                        dir: androidx.compose.ui.unit.LayoutDirection,
+                        density: androidx.compose.ui.unit.Density): Path =
+    when (val o = shape.createOutline(size, dir, density)) {
+        is Outline.Rounded -> Path().apply { addRoundRect(o.roundRect) }
+        is Outline.Generic -> o.path
+        is Outline.Rectangle -> Path().apply { addRect(o.rect) }
+    }
+
+/** Full Claude card effect: Pop = thick black border + hard offset shadow;
+ *  Material = accent tonal shadow + soft accent rim. Drawn over content so
+ *  call-site clip/background order cannot hide it. */
+fun Modifier.bikiCardEffect(shape: Shape): Modifier = when {
+    BikiPaletteState.pop -> this
+        .drawBehind {
+            val path = outlinePath(shape, size, layoutDirection, this)
+            translate(4.dp.toPx(), 4.dp.toPx()) { drawPath(path, Color(0xFF111111)) }
+        }
+        .drawWithContent {
+            drawContent()
+            drawPath(outlinePath(shape, size, layoutDirection, this),
+                Color(0xFF111111), style = Stroke(2.5.dp.toPx()))
+        }
+    BikiPaletteState.material -> this
+        .dropShadow(shape, Shadow(radius = 18.dp,
+            color = BikiPaletteState.accent.copy(alpha = 0.35f), offset = DpOffset(0.dp, 6.dp)))
+        .drawWithContent {
+            drawContent()
+            drawPath(outlinePath(shape, size, layoutDirection, this),
+                BikiPaletteState.accent.copy(alpha = 0.30f), style = Stroke(1.dp.toPx()))
+        }
+    else -> this
+}
+
+/** Pop dotted page texture (Claude design); no-op in other themes. */
+fun Modifier.bikiPageDots(): Modifier =
+    if (!BikiPaletteState.pop) this else drawBehind {
+        val step = 18.dp.toPx(); val r = 1.6.dp.toPx()
+        var y = step / 2
+        while (y < size.height) { var x = step / 2
+            while (x < size.width) { drawCircle(Color(0xFF111111).copy(alpha = 0.14f), r, Offset(x, y)); x += step }
+            y += step }
+    }
 
 fun bikiTint(dark: Color): Color {
     if (!BikiPaletteState.light) return dark

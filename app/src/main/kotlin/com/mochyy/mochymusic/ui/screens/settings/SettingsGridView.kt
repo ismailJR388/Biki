@@ -7,6 +7,8 @@ import com.mochyy.mochymusic.ui.theme.bikiTint
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
+import com.mochyy.mochymusic.ui.theme.bikiCardColor
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Spring
@@ -626,8 +628,9 @@ private fun GridRecommendationsCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .bikiCardEffect(SettingsGridCardShape)
             .clip(SettingsGridCardShape)
-            .background(SettingsGridCardColor),
+            .background(bikiCardColor(1, SettingsGridCardColor)),
     ) {
         recommendations.forEachIndexed { index, recommendation ->
             if (index > 0) {
@@ -695,7 +698,7 @@ internal fun SettingsGridCard(
     artwork: @Composable BoxScope.() -> Unit,
 ) {
     val haptics = com.mochyy.mochymusic.ui.component.LocalMochyHaptics.current
-    val bgColor = if (selected) SettingsGridCardSelectedColor else SettingsGridCardColor
+    val bgColor = bikiCardColor(title.hashCode(), if (selected) SettingsGridCardSelectedColor else SettingsGridCardColor)
     Box(
         modifier = modifier
             .height(SettingsCardHeight)
@@ -709,6 +712,7 @@ internal fun SettingsGridCard(
                     Modifier
                 },
             )
+            .bikiCardEffect(SettingsGridCardShape)
             .clip(SettingsGridCardShape)
             .background(bgColor)
             .then(
