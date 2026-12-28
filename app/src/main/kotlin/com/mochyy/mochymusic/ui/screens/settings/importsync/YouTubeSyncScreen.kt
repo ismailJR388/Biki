@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -575,7 +578,7 @@ private fun YouTubeLiveSyncCard(
                 CircularProgressIndicator(
                     modifier = Modifier.size(18.dp),
                     strokeWidth = 2.dp,
-                    color = Color.White,
+                    color = BikiInk,
                 )
                 Spacer(Modifier.width(12.dp))
                 Text(
@@ -625,7 +628,7 @@ private fun SyncSectionChip(label: String, status: SyncStatus) {
         is SyncStatus.Syncing -> StatusAmber
         is SyncStatus.Completed -> StatusGreen
         is SyncStatus.Error -> StatusRed
-        is SyncStatus.Idle -> Color.White.copy(alpha = 0.25f)
+        is SyncStatus.Idle -> BikiInk.copy(alpha = 0.25f)
     }
     StatusPill(text = label, dotColor = dotColor)
 }
@@ -672,7 +675,7 @@ private fun PrimaryPillButton(
             .fillMaxWidth()
             .height(50.dp)
             .clip(CircleShape)
-            .background(if (enabled) Color.White else Color.White.copy(alpha = 0.55f))
+            .background(if (enabled) BikiInk else BikiInk.copy(alpha = 0.55f))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp),
     ) {
@@ -681,13 +684,13 @@ private fun PrimaryPillButton(
                 CircularProgressIndicator(
                     modifier = Modifier.size(16.dp),
                     strokeWidth = 2.dp,
-                    color = Color.Black,
+                    color = BikiPaper,
                 )
                 Spacer(Modifier.width(10.dp))
             }
             Text(
                 text = text,
-                color = Color.Black,
+                color = BikiPaper,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -716,7 +719,7 @@ private fun SecondaryPillButton(
     ) {
         Text(
             text = text,
-            color = Color.White,
+            color = BikiInk,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -747,7 +750,7 @@ private fun QuickActionCard(
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(18.dp),
         )
         Spacer(Modifier.width(8.dp))
@@ -790,7 +793,7 @@ private fun ActionRowCard(
                 Icon(
                     painter = painterResource(icon),
                     contentDescription = null,
-                    tint = if (destructive) StatusRed else Color.White,
+                    tint = if (destructive) StatusRed else BikiInk,
                     modifier = Modifier.size(18.dp),
                 )
             }

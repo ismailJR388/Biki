@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animate
@@ -72,8 +76,8 @@ import com.mochyy.mochymusic.ui.component.rememberSheetGrabberBend
 import com.mochyy.mochymusic.ui.component.underSheetHandle
 import com.mochyy.mochymusic.modules.skin.ActiveSkin
 
-val MenuSurface: Color get() = com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(Color(0xFF0B0B0C))
-val MenuRowSurface: Color get() = com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(Color(0xFF161619))
+val MenuSurface: Color get() = com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(bikiNeutral(Color(0xFF0B0B0C), Color(0xFFF4F4F3)))
+val MenuRowSurface: Color get() = com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(bikiNeutral(Color(0xFF161619), Color(0xFFE9E9E6)))
 
 /** resolved sheet surface/row/dim/corner colours from an active look module, clamped so sheets always stay readable */
 @Composable
@@ -357,7 +361,7 @@ fun MenuSheetSurface(
         val sheetStrokeColor = activeSheet?.sheet?.strokeColor?.onChrome(
             androidx.compose.material3.MaterialTheme.colorScheme.primary,
             activeSheet.values,
-        ) ?: com.mochyy.mochymusic.ui.theme.LookTheme.line ?: Color.White.copy(alpha = 0.16f)
+        ) ?: com.mochyy.mochymusic.ui.theme.LookTheme.line ?: BikiInk.copy(alpha = 0.16f)
 
         // the sheet's colour, stepping up to the row gray as it recedes; the fade behind its bar matches it
         val surfaceColor: () -> Color = remember(stack, entry, sheetBaseColor, sheetRecedeColor) {
@@ -401,7 +405,7 @@ fun MenuSheetSurface(
                     // covering another sheet, the backdrop is already dimmed by the sheet at the bottom of the stack and dimming again would black out the strip meant to peek above this one
                     alpha = if (isCovering) 0f else revealFraction()
                 }
-                .background(Color.Black.copy(alpha = sheetDim))
+                .background(BikiPaper.copy(alpha = sheetDim))
                 .then(
                     if (dismissEnabled) {
                         Modifier.clickable(

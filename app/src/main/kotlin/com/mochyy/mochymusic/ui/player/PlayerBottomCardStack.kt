@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -417,14 +420,14 @@ private fun BoxScope.DeckCard(
                     val topLeft = Offset(inset, 0f)
                     val cardSize = Size(size.width - inset * 2f, bottom)
                     drawRoundRect(
-                        color = Color.White.copy(alpha = mixF(look.backFill, look.frontFill, f)),
+                        color = BikiInk.copy(alpha = mixF(look.backFill, look.frontFill, f)),
                         topLeft = topLeft,
                         size = cardSize,
                         cornerRadius = CornerRadius(corner, corner),
                     )
                     // the border runs down the sides and off the screen with the body so there's no line along the bottom, unless the editor closed the card off
                     drawRoundRect(
-                        color = Color.White.copy(alpha = mixF(look.backBorder, look.frontBorder, f)),
+                        color = BikiInk.copy(alpha = mixF(look.backBorder, look.frontBorder, f)),
                         topLeft = topLeft,
                         size = cardSize,
                         cornerRadius = CornerRadius(corner, corner),
@@ -546,11 +549,11 @@ internal fun PlayerDeckPreview(look: PlayerCardLook, modifier: Modifier = Modifi
             val left = inset * BackCardScale + (size.width - size.width * BackCardScale) / 2f
             val width = (size.width - inset * 2f) * BackCardScale
             val backCorner = CornerRadius(look.corner.toPx() * BackCardScale)
-            drawRoundRect(Color.White.copy(alpha = look.backFill), Offset(left, backTop), Size(width, cardHeight + bleed), backCorner)
-            drawRoundRect(Color.White.copy(alpha = look.backBorder), Offset(left, backTop), Size(width, cardHeight + bleed), backCorner, style = Stroke(border * BackCardScale))
+            drawRoundRect(BikiInk.copy(alpha = look.backFill), Offset(left, backTop), Size(width, cardHeight + bleed), backCorner)
+            drawRoundRect(BikiInk.copy(alpha = look.backBorder), Offset(left, backTop), Size(width, cardHeight + bleed), backCorner, style = Stroke(border * BackCardScale))
         }
-        drawRoundRect(Color.White.copy(alpha = look.frontFill), Offset(0f, frontTop), Size(size.width, cardHeight + bleed), corner)
-        drawRoundRect(Color.White.copy(alpha = look.frontBorder), Offset(0f, frontTop), Size(size.width, cardHeight + bleed), corner, style = Stroke(border))
+        drawRoundRect(BikiInk.copy(alpha = look.frontFill), Offset(0f, frontTop), Size(size.width, cardHeight + bleed), corner)
+        drawRoundRect(BikiInk.copy(alpha = look.frontBorder), Offset(0f, frontTop), Size(size.width, cardHeight + bleed), corner, style = Stroke(border))
     }
 }
 
@@ -582,7 +585,7 @@ private fun NextSongRow(
                 modifier = Modifier
                     .size(ArtworkSize)
                     .clip(ArtworkShape)
-                    .background(Color.White.copy(alpha = 0.10f))
+                    .background(BikiInk.copy(alpha = 0.10f))
             )
         }
         Spacer(modifier = Modifier.width(8.dp))
@@ -591,7 +594,7 @@ private fun NextSongRow(
             Text(
                 text = stringResource(R.string.pc_next_song),
                 style = MaterialTheme.typography.labelSmall.copy(lineHeight = 11.sp),
-                color = Color.White.copy(alpha = 0.5f),
+                color = BikiInk.copy(alpha = 0.5f),
             )
             Text(
                 text = if (nextTitle != null) {
@@ -602,7 +605,7 @@ private fun NextSongRow(
                 },
                 style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 15.sp),
                 fontWeight = FontWeight.SemiBold,
-                color = if (nextTitle != null) Color.White else Color.White.copy(alpha = 0.55f),
+                color = if (nextTitle != null) BikiInk else BikiInk.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 softWrap = false,
@@ -615,8 +618,8 @@ private fun Modifier.fadingRightEdge(): Modifier = this
     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     .drawWithCache {
         val fade = Brush.horizontalGradient(
-            0f to Color.Black,
-            0.85f to Color.Black,
+            0f to BikiPaper,
+            0.85f to BikiPaper,
             1f to Color.Transparent,
         )
         onDrawWithContent {

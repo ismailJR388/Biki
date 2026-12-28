@@ -42,6 +42,7 @@ internal val SettingsCategoriesCatalog: List<SettingsCategoryDef> = listOf(
     SettingsCategoryDef("customisation", "customisation_settings", R.string.settings_customisation_category, R.drawable.palette),
     SettingsCategoryDef("storage", "storage_settings", R.string.storage, R.drawable.storage),
     SettingsCategoryDef("security", SecuritySettingsRoute, R.string.security_settings, R.drawable.security),
+    SettingsCategoryDef("theme", ThemeSettingsRoute, R.string.settings_theme, R.drawable.theme_swatches),
     SettingsCategoryDef("integrations", IntegrationsRoute, R.string.integrations, R.drawable.integration),
     SettingsCategoryDef("devices", DeviceIntegrationRoute, R.string.devices_title, R.drawable.cast_connected),
     SettingsCategoryDef("modules", "modules", R.string.settings_modules_category, R.drawable.library_add),
@@ -58,6 +59,7 @@ internal fun findSettingsCategory(raw: String): SettingsCategoryDef? {
         "customisation", "customization", "appearance", "customisation_settings" -> "customisation"
         "storage", "storage_settings" -> "storage"
         "security", "privacy", "security_settings" -> "security"
+        "theme", "theme_settings", "themes", "appearance_theme" -> "theme"
         "integrations" -> "integrations"
         "devices", "device_integration" -> "devices"
         "modules" -> "modules"
@@ -70,6 +72,7 @@ internal fun findSettingsCategory(raw: String): SettingsCategoryDef? {
 // search ids stay english so rows can find themselves, what's shown and matched follows the app's language
 internal val LocalizedSettingsTitles = mapOf(
     "Customisation" to R.string.settings_customisation_category,
+    "Theme" to R.string.settings_theme,
     "Blur" to R.string.appearance_blur,
     "Progressive blur" to R.string.appearance_progressive_blur,
     "Blur quality" to R.string.appearance_blur_quality,
@@ -177,6 +180,7 @@ internal val LocalizedSettingsPages = mapOf(
     "Customisation" to R.string.settings_customisation_category,
     "Storage" to R.string.storage,
     "Security & privacy" to R.string.security_settings,
+    "Theme" to R.string.settings_theme,
     "Audio Lab" to R.string.settings_audio_lab_category,
     "Audio Quality" to R.string.aq_page_title,
     "Modules" to R.string.settings_modules_category,
@@ -324,6 +328,10 @@ internal val SettingsIndex = listOf(
     SettingsEntry("Music cache limit", "Storage", "storage_settings", "cache size limit space song stream"),
     SettingsEntry("Manage downloads", "Storage", "storage_settings", "downloads delete remove biggest offline space"),
     SettingsEntry("Remove all downloads", "Storage", "storage_settings", "delete clear downloads offline space"),
+
+    // Theme
+    SettingsEntry("Theme", "Theme", ThemeSettingsRoute, "theme themes appearance look bright light dark default whole app skin", R.string.settings_theme),
+    SettingsEntry("Default theme", "Theme", ThemeSettingsRoute, "default theme black white look", R.string.theme_default),
 
     // Security & privacy
     SettingsEntry("Security & privacy", "Security & privacy", SecuritySettingsRoute, "security privacy lock passcode pin screenshot recording http localhost termux", R.string.security_settings),

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.profiles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.app.Activity
 import android.content.Context
 import androidx.activity.compose.BackHandler
@@ -210,7 +213,7 @@ fun WhosListening(onDone: () -> Unit) {
                         else -> 1f
                     }
                 }
-                .background(Color.Black)
+                .background(BikiPaper)
                 // nothing under it takes a touch while someone's being picked
                 .pointerInput(Unit) { detectTapGestures { } },
         )
@@ -474,7 +477,7 @@ private fun PickCircle(
     ) {
         Box(contentAlignment = Alignment.Center) {
             ProfileCircle(profile, size)
-            if (busy) CircularProgressIndicator(color = Color.White, strokeWidth = 3.dp, modifier = Modifier.size(size * 0.36f))
+            if (busy) CircularProgressIndicator(color = BikiInk, strokeWidth = 3.dp, modifier = Modifier.size(size * 0.36f))
             if (profile.hasPasscode) {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -490,7 +493,7 @@ private fun PickCircle(
                     Icon(
                         painterResource(R.drawable.lock),
                         contentDescription = stringResource(R.string.profiles_locked_cd),
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier.size(13.dp),
                     )
                 }

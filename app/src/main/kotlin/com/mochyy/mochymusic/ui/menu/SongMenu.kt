@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.content.res.Configuration
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -270,7 +272,7 @@ fun SongMenu(
         trailing = {
             SheetHeaderButton(
                 icon = if (song.song.liked) R.drawable.favorite else R.drawable.favorite_border,
-                tint = if (song.song.liked) MaterialTheme.colorScheme.error else Color.White,
+                tint = if (song.song.liked) MaterialTheme.colorScheme.error else BikiInk,
                 onClick = {
                     val s = song.song.toggleLike()
                     database.query {

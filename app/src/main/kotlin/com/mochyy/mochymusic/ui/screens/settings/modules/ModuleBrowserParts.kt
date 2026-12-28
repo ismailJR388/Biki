@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
@@ -59,13 +63,13 @@ import com.mochyy.mochymusic.ui.theme.squarable
 import com.mochyy.mochymusic.modules.browser.FeedResult
 import com.mochyy.mochymusic.modules.browser.StoreChart
 
-internal val BrowserCard = Color(0xFF292929)
-internal val BrowserChipOn = Color(0xFF525252)
-internal val BrowserSoft = Color.White.copy(alpha = 0.55f)
-private val BrowserRaised = Color(0xFF3E3E3E)
-private val BrowserBone = Color(0xFF4A4A4A)
-private val BrowserPill = Color(0xFF5C5C5C)
-private val BrowserPillQuiet = Color(0xFF3A3A3A)
+internal val BrowserCard  get() = bikiNeutral(Color(0xFF292929), Color(0xFFD6D6D6))
+internal val BrowserChipOn  get() = bikiNeutral(Color(0xFF525252), Color(0xFFADADAD))
+internal val BrowserSoft  get() = BikiInk.copy(alpha = 0.55f)
+private val BrowserRaised  get() = bikiNeutral(Color(0xFF3E3E3E), Color(0xFFC1C1C1))
+private val BrowserBone  get() = bikiNeutral(Color(0xFF4A4A4A), Color(0xFFB5B5B5))
+private val BrowserPill  get() = bikiNeutral(Color(0xFF5C5C5C), Color(0xFFA3A3A3))
+private val BrowserPillQuiet  get() = bikiNeutral(Color(0xFF3A3A3A), Color(0xFFC5C5C5))
 
 // every card in the store shares one small corner, and a module's page grows out of it with the same one
 internal val CardRadius = 16.dp
@@ -96,7 +100,7 @@ enum class BrowserAction { Add, Update, Added, Locked, Open, View }
 internal fun BrowserSectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        color = Color.White,
+        color = BikiInk,
         fontFamily = InterFontFamily,
         fontWeight = FontWeight.Black,
         fontSize = 30.sp,
@@ -241,7 +245,7 @@ private fun ModuleRow(
         ModuleLogo(module.moduleId ?: module.id, module.name, size = 49, art = module.icon, corner = 0.23f, fromStore = true)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(module.name, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.3).sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(module.name, color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, letterSpacing = (-0.3).sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             // what kind it is and who made it, the way the store's rows say it; elsewhere who made it and how many have it
             val type = if (trend || kindLine) stringResource(module.kind.storeLabel) else null
             val by = module.author?.let { if (type != null) it else stringResource(R.string.module_browser_by, it) }
@@ -291,9 +295,9 @@ private fun CardPill(action: BrowserAction, fetching: Boolean, getLabel: Boolean
     }
     // an update stands out in white; added and locked step back
     val (fill, ink) = when (action) {
-        BrowserAction.Update -> Color.White to Color.Black
+        BrowserAction.Update -> BikiInk to BikiPaper
         BrowserAction.Added, BrowserAction.Locked -> BrowserPillQuiet to BrowserSoft
-        else -> BrowserPill to Color.White.copy(alpha = 0.85f)
+        else -> BrowserPill to BikiInk.copy(alpha = 0.85f)
     }
     Box(
         Modifier
@@ -327,11 +331,11 @@ internal fun UpdatesRow(pending: List<PendingUpdate>, onClick: () -> Unit, modif
             .padding(start = 23.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(painterResource(R.drawable.sync), null, tint = Color.White, modifier = Modifier.size(24.dp))
+        Icon(painterResource(R.drawable.sync), null, tint = BikiInk, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(18.dp))
         Text(
             pluralStringResource(R.plurals.module_updates_available, pending.size, pending.size),
-            color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, letterSpacing = (-0.6).sp,
+            color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, letterSpacing = (-0.6).sp,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
         Spacer(Modifier.width(10.dp))
@@ -380,7 +384,7 @@ internal fun BrowserNote(
 ) {
     Column(modifier.fillMaxWidth().padding(top = 26.dp).clip(CardShape).background(BrowserCard).padding(20.dp)) {
         title?.let {
-            Text(it, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text(it, color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             Spacer(Modifier.height(8.dp))
         }
         Text(body, color = BrowserSoft, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp)
@@ -410,15 +414,15 @@ internal fun ActionPill(action: BrowserAction, fetching: Boolean, getLabel: Bool
         modifier = Modifier
             .height(40.dp)
             .clip(RoundedCornerShape(20.dp))
-            .background(if (action.isBright) Color.White else BrowserPill)
+            .background(if (action.isBright) BikiInk else BrowserPill)
             .clickable(enabled = !fetching && action != BrowserAction.Added, onClick = onClick)
             .padding(horizontal = 18.dp),
         contentAlignment = Alignment.Center,
     ) {
         if (fetching) {
-            CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            CircularProgressIndicator(color = BikiPaper, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
         } else {
-            val ink = if (action.isBright) Color.Black else Color.White.copy(alpha = 0.8f)
+            val ink = if (action.isBright) BikiPaper else BikiInk.copy(alpha = 0.8f)
             Text(stringResource(label), color = ink, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp)
         }
     }
@@ -463,7 +467,7 @@ private fun SearchByTile(label: String, tint: Color, modules: List<FeedModule>, 
         TileIcons(modules.take(3), Modifier.align(Alignment.TopEnd))
         Text(
             label,
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
@@ -349,7 +352,7 @@ fun PopupSheetHost(
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer { alpha = sheetDim * active.presence }
-                        .background(Color.Black)
+                        .background(BikiPaper)
                 )
             }
 
@@ -532,7 +535,7 @@ private fun BoxWithConstraintsScope.PopupSheetFrame(
     val sheetStrokeColor = activeSheet?.sheet?.strokeColor?.onChrome(
         androidx.compose.material3.MaterialTheme.colorScheme.primary,
         activeSheet.values,
-    ) ?: com.mochyy.mochymusic.ui.theme.LookTheme.line ?: Color.White.copy(alpha = 0.16f)
+    ) ?: com.mochyy.mochymusic.ui.theme.LookTheme.line ?: BikiInk.copy(alpha = 0.16f)
 
     // the sheet's colour, stepping up to the row gray as it recedes; the fade behind its bar matches it
     val surfaceColor: () -> Color = remember(state, frame, defaultSurface, defaultRow) {

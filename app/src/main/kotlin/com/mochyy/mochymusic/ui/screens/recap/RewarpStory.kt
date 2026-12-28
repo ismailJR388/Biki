@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
@@ -85,7 +89,7 @@ private const val RewarpPortraitAspect = 401f / 874f
 private val RewarpMinPlayableHeight = 460.dp
 
 // neutral gray surface shown when the screen is too short to display Rewrap
-private val RewarpRotateGray = Color(0xFF3A3A3C)
+private val RewarpRotateGray  get() = bikiNeutral(Color(0xFF3A3A3C), Color(0xFFC5C5C3))
 
 // genres come from the network the first time; the story waits this long for them before opening without
 private const val GenreWaitMs = 2500L
@@ -99,7 +103,7 @@ fun PopupSheetState.showRewarpStory(anytime: Boolean = false) {
         fullBleed = true,
         edgeToEdge = true,
         topFade = false,
-        surface = Color.Black,
+        surface = BikiPaper,
         fixedPortraitAspect = RewarpPortraitAspect,
         tag = "rewrap_story",
     ) {
@@ -161,7 +165,7 @@ private fun RewarpStorySheet(
                         .background(RewarpTones.Scrim),
                 ) {
                     CircularProgressIndicator(
-                        color = Color.White.copy(alpha = 0.75f),
+                        color = BikiInk.copy(alpha = 0.75f),
                         strokeWidth = 2.5.dp,
                         modifier = Modifier.size(32.dp),
                     )
@@ -196,7 +200,7 @@ private fun RotatePhoneOverlay() {
             Icon(
                 painter = painterResource(R.drawable.screen_rotation),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.85f),
+                tint = BikiInk.copy(alpha = 0.85f),
                 modifier = Modifier.size(34.dp),
             )
             Spacer(Modifier.height(14.dp))
@@ -206,7 +210,7 @@ private fun RotatePhoneOverlay() {
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 15.sp,
                 letterSpacing = (-0.01).em,
-                color = Color.White.copy(alpha = 0.9f),
+                color = BikiInk.copy(alpha = 0.9f),
                 textAlign = TextAlign.Center,
             )
         }
@@ -440,7 +444,7 @@ private fun RewarpStory(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(BikiPaper),
     ) {
         AndroidView(
             factory = { ctx -> FrameLayout(ctx).apply { visibility = View.INVISIBLE }.also { offscreenHost = it } },

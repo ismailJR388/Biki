@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import com.mochyy.mochymusic.ui.component.SheetActionCard
 import com.mochyy.mochymusic.ui.component.SheetActionCardRow
 import com.mochyy.mochymusic.ui.component.SheetDownloadCard
@@ -194,7 +196,7 @@ fun YouTubeSongMenu(
         trailing = {
             SheetHeaderButton(
                 icon = if (librarySong?.song?.liked == true) R.drawable.favorite else R.drawable.favorite_border,
-                tint = if (librarySong?.song?.liked == true) MaterialTheme.colorScheme.error else Color.White,
+                tint = if (librarySong?.song?.liked == true) MaterialTheme.colorScheme.error else BikiInk,
                 onClick = {
                     database.transaction {
                         librarySong.let { librarySong ->

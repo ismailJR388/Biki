@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -184,13 +188,13 @@ internal fun IdCardBack(
             .fillMaxWidth()
             .aspectRatio(IdCardAspect)
             .clip(RoundedCornerShape(24.dp))
-            .background(Color(0xFF171717)),
+            .background(bikiNeutral(Color(0xFF171717), Color(0xFFE8E8E8))),
     ) {
         val unit = maxWidth / 332f
         Row(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
                 val captionStyle = remember(unit) {
-                    TextStyle(color = Color(0xFFD9D9D9), fontFamily = FontFamily.Monospace, fontSize = (unit.value * 8.6f).sp)
+                    TextStyle(color = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626)), fontFamily = FontFamily.Monospace, fontSize = (unit.value * 8.6f).sp)
                 }
                 val stampStyle = remember(unit) {
                     TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = (unit.value * 22f).sp, letterSpacing = (unit.value * 3f).sp)
@@ -204,7 +208,7 @@ internal fun IdCardBack(
                     val bars = Rect(30f * u, 46f * u, size.width - 30f * u, 118f * u)
                     val s = scan()
                     val v = verdict()
-                    drawBarcode(modules, bars, Color(0xFFD9D9D9))
+                    drawBarcode(modules, bars, bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626)))
                     drawText(captionLayout, topLeft = Offset((size.width - captionLayout.size.width) / 2f, bars.bottom + 6f * u))
                     if (s > 0f) drawScanner(modules, bars, s, v, u)
                     if (v != null && s >= 0.86f) {
@@ -220,7 +224,7 @@ internal fun IdCardBack(
                             center.x - layout.size.width / 2f - 10f * u, center.y - layout.size.height / 2f - 4f * u,
                             center.x + layout.size.width / 2f + 10f * u, center.y + layout.size.height / 2f + 4f * u,
                         )
-                        drawRoundRect(Color(0xFF151515), box.topLeft, box.size, CornerRadius(8f * u), alpha = 0.92f * p.coerceIn(0f, 1f))
+                        drawRoundRect(bikiNeutral(Color(0xFF151515), Color(0xFFEAEAEA)), box.topLeft, box.size, CornerRadius(8f * u), alpha = 0.92f * p.coerceIn(0f, 1f))
                         drawRoundRect(color, box.topLeft, box.size, CornerRadius(8f * u), style = Stroke(2f * u), alpha = p.coerceIn(0f, 1f))
                         drawText(layout, topLeft = Offset(center.x - layout.size.width / 2f, center.y - layout.size.height / 2f), alpha = p.coerceIn(0f, 1f))
                         drawContext.canvas.restore()
@@ -239,8 +243,8 @@ internal fun IdCardBack(
             }
             MarqueeStrip(
                 text = "BIKI",
-                color = Color(0xFF6B6B6B),
-                background = Color(0xFF222222),
+                color = bikiNeutral(Color(0xFF6B6B6B), Color(0xFF949494)),
+                background = bikiNeutral(Color(0xFF222222), Color(0xFFDDDDDD)),
                 modifier = Modifier
                     .width(unit * 42f)
                     .fillMaxHeight(),
@@ -263,9 +267,9 @@ private fun ScratchCoating(
     onTick: () -> Unit,
 ) {
     val measurer = rememberTextMeasurer()
-    val microStyle = remember { TextStyle(color = Color(0xFF8E9096), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 9.sp, letterSpacing = 2.sp) }
+    val microStyle = remember { TextStyle(color = bikiNeutral(Color(0xFF8E9096), Color(0xFF716F69)), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 9.sp, letterSpacing = 2.sp) }
     val micro = remember(measurer, microStyle) {
-        measurer.measure("SCRATCH · MOCHY · ", microStyle, softWrap = false, maxLines = 1)
+        measurer.measure("SCRATCH · BIKI · ", microStyle, softWrap = false, maxLines = 1)
     }
     Box(
         modifier = Modifier
@@ -312,17 +316,17 @@ private fun ScratchCoating(
                 val r = CornerRadius(12f * size.width / 292f)
                 val clearStroke = Stroke(width = 26.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 val baseBrush = Brush.linearGradient(
-                    0f to Color(0xFFB9BBC1),
-                    0.35f to Color(0xFFE6E7EB),
-                    0.55f to Color(0xFFA6A8AF),
-                    0.8f to Color(0xFFD5D7DC),
-                    1f to Color(0xFF9A9CA3),
+                    0f to bikiNeutral(Color(0xFFB9BBC1), Color(0xFF46443E)),
+                    0.35f to bikiNeutral(Color(0xFFE6E7EB), Color(0xFF191814)),
+                    0.55f to bikiNeutral(Color(0xFFA6A8AF), Color(0xFF595750)),
+                    0.8f to bikiNeutral(Color(0xFFD5D7DC), Color(0xFF2A2823)),
+                    1f to bikiNeutral(Color(0xFF9A9CA3), Color(0xFF65635C)),
                     start = Offset.Zero,
                     end = Offset(strip.width, strip.height),
                 )
                 val shimmerBrush = Brush.linearGradient(
                     0f to Color.Transparent,
-                    0.5f to Color.White.copy(alpha = 0.5f),
+                    0.5f to BikiInk.copy(alpha = 0.5f),
                     1f to Color.Transparent,
                     start = Offset(-strip.width * 0.25f, 0f),
                     end = Offset(strip.width * 0.1f, strip.height),
@@ -356,7 +360,7 @@ private fun ScratchCoating(
                         }
                         drawPath(
                             path = state.path,
-                            color = Color.Black,
+                            color = BikiPaper,
                             style = clearStroke,
                             blendMode = BlendMode.Clear,
                         )
@@ -372,7 +376,7 @@ private fun ScratchCoating(
                             val x = f[0] + f[2] * age
                             val y = f[1] + f[3] * age + 0.5f * 1400f * age * age
                             drawRect(
-                                Color(0xFFC9CBD0),
+                                bikiNeutral(Color(0xFFC9CBD0), Color(0xFF36342F)),
                                 topLeft = Offset(x, y),
                                 size = Size(f[5], f[5] * 0.7f),
                                 alpha = (1f - age / 0.7f).coerceIn(0f, 1f),
@@ -441,7 +445,7 @@ private fun DrawScope.drawScanner(modules: BooleanArray, bars: Rect, s: Float, v
             size = Size(frame.width, kotlin.math.abs(trail)),
         )
         drawLine(tint, Offset(frame.left - 6f * u, y), Offset(frame.right + 6f * u, y), strokeWidth = 2.5f * u, cap = StrokeCap.Round)
-        drawLine(Color.White, Offset(frame.left, y), Offset(frame.right, y), strokeWidth = 0.8f * u, alpha = 0.8f)
+        drawLine(BikiInk, Offset(frame.left, y), Offset(frame.right, y), strokeWidth = 0.8f * u, alpha = 0.8f)
     } else if (s > 0.76f) {
         // the read: a flash of the whole code
         val f = ((s - 0.76f) / 0.1f).coerceIn(0f, 1f)

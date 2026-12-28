@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.graphics.RenderNode
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -280,7 +284,7 @@ fun Modifier.glassRoot(state: GlassState, isActive: () -> Boolean = { true }): M
     }
 
 // backdrop colour for the floating glass chrome, a fixed dark tone from the figma because the material you colour washes these surfaces out under white icons and a white hairline
-val GlassChromeColor = Color(0xFF131313)
+val GlassChromeColor  get() = bikiNeutral(Color(0xFF131313), Color(0xFFECECEC))
 
 /** Backdrop blur for that chrome, heavier than the 24f default so it reads as properly frosted. */
 const val GlassChromeBlurRadius = 48f
@@ -563,7 +567,7 @@ fun GlassPillBackground(
     modifier: Modifier = Modifier
 ) {
     if (LookTheme.noBlur) {
-        val flat = LookTheme.cardFill(foundationColor ?: Color.Black)
+        val flat = LookTheme.cardFill(foundationColor ?: BikiPaper)
         val flatMod = if (shape != null) modifier.clip(shape).background(flat) else modifier.background(flat)
         Box(modifier = flatMod)
         return
@@ -704,7 +708,7 @@ fun GlassPillBackground(
 enum class BlurDirection { TopToBottom, BottomToTop }
 
 // the hairline where a flat bar's blur stops, when progressive blur is off
-private val FlatBarEdgeColor = Color.White.copy(alpha = 0.16f)
+private val FlatBarEdgeColor  get() = BikiInk.copy(alpha = 0.16f)
 private val FlatBarEdgeWidth = 1.dp
 
 // how dark the one even tint is that replaces a bar's fading scrim while progressive blur is off
@@ -734,7 +738,7 @@ fun ProgressiveGlassBackground(
     obscured: () -> Boolean = { false },
 ) {
     if (LookTheme.noBlur) {
-        val flat = LookTheme.cardFill(foundationColor ?: Color.Black)
+        val flat = LookTheme.cardFill(foundationColor ?: BikiPaper)
         val lineColor = LookTheme.line
         val strokeW = LookTheme.outline
         Box(
@@ -804,9 +808,9 @@ fun ProgressiveGlassBackground(
         val fade = 1f / steps.coerceAtLeast(1)
         val mask = remember(direction, fade) {
             if (direction == BlurDirection.TopToBottom) {
-                Brush.verticalGradient(0f to Color.Transparent, fade to Color.Black, 1f to Color.Black)
+                Brush.verticalGradient(0f to Color.Transparent, fade to BikiPaper, 1f to BikiPaper)
             } else {
-                Brush.verticalGradient(0f to Color.Black, (1f - fade) to Color.Black, 1f to Color.Transparent)
+                Brush.verticalGradient(0f to BikiPaper, (1f - fade) to BikiPaper, 1f to Color.Transparent)
             }
         }
         Box(modifier = modifier) {
@@ -844,13 +848,13 @@ fun ProgressiveGlassBackground(
                     if (direction == BlurDirection.TopToBottom) {
                         Brush.verticalGradient(
                             0f to Color.Transparent,
-                            internalFadeDistance to Color.Black,
-                            1f to Color.Black
+                            internalFadeDistance to BikiPaper,
+                            1f to BikiPaper
                         )
                     } else {
                         Brush.verticalGradient(
-                            0f to Color.Black,
-                            (1f - internalFadeDistance) to Color.Black,
+                            0f to BikiPaper,
+                            (1f - internalFadeDistance) to BikiPaper,
                             1f to Color.Transparent
                         )
                     }

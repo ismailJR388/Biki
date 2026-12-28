@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -87,7 +91,7 @@ private const val CardCorner = 32f
 
 // concept slate-blue body and dusky violet-slate upper-left glow, used as fallback and tint reference
 private val CardSlate = Color(0xFF566A85)
-private val ExportPillColor = Color(0xFF474747)
+private val ExportPillColor  get() = bikiNeutral(Color(0xFF474747), Color(0xFFB8B8B8))
 
 // the brightest a card colour may be with white text on it
 private const val MaxCardLuminance = 0.16
@@ -140,7 +144,7 @@ internal fun RewrapShareCard(
             fontSize = sp(27.5f),
             lineHeight = sp(31f),
             letterSpacing = (-0.03).em,
-            color = Color.White,
+            color = BikiInk,
         )
         val line = TextStyle(
             fontFamily = InterFontFamily,
@@ -148,7 +152,7 @@ internal fun RewrapShareCard(
             fontSize = sp(18.5f),
             lineHeight = sp(22f),
             letterSpacing = (-0.015).em,
-            color = Color.White.copy(alpha = 0.92f),
+            color = BikiInk.copy(alpha = 0.92f),
         )
         val songs = bundle.stats.topSongs.take(3)
         val artists = bundle.stats.topArtists.take(3)
@@ -163,7 +167,7 @@ internal fun RewrapShareCard(
                     val mid = base.value
                     val topDusk = shiftDusk(mid)
                     val topRight = lerp(mid, topDusk, 0.45f)
-                    val lowerGlow = lerp(mid, Color.White, 0.05f)
+                    val lowerGlow = lerp(mid, BikiInk, 0.05f)
                     // smooth base wash: dusky muted top transitioning cleanly into calm slate body
                     drawRect(
                         Brush.verticalGradient(
@@ -177,7 +181,7 @@ internal fun RewrapShareCard(
                     drawRect(
                         Brush.radialGradient(
                             colorStops = arrayOf(
-                                0f to lerp(topDusk, Color.Black, 0.22f).copy(alpha = 0.65f),
+                                0f to lerp(topDusk, BikiPaper, 0.22f).copy(alpha = 0.65f),
                                 0.55f to topDusk.copy(alpha = 0.22f),
                                 1f to Color.Transparent,
                             ),
@@ -226,7 +230,7 @@ internal fun RewrapShareCard(
                         style = line.copy(
                             fontSize = sp(15.5f),
                             fontWeight = FontWeight.Medium,
-                            color = Color.White.copy(alpha = 0.85f),
+                            color = BikiInk.copy(alpha = 0.85f),
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -267,7 +271,7 @@ internal fun RewrapShareCard(
                         fontSize = sp(15f),
                         fontWeight = FontWeight.Normal,
                         lineHeight = sp(19.5f),
-                        color = Color.White.copy(alpha = 0.82f),
+                        color = BikiInk.copy(alpha = 0.82f),
                     ),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -301,7 +305,7 @@ internal fun RewrapShareCard(
                             fontSize = sp(14.5f),
                             fontWeight = FontWeight.Normal,
                             lineHeight = sp(17f),
-                            color = Color.White.copy(alpha = 0.78f),
+                            color = BikiInk.copy(alpha = 0.78f),
                         ),
                     )
                     Spacer(Modifier.height(dp(5f)))
@@ -361,7 +365,7 @@ internal fun RewrapShareCard(
                                             fontSize = sp(12f),
                                             fontWeight = FontWeight.Normal,
                                             lineHeight = sp(15f),
-                                            color = Color.White.copy(alpha = 0.70f),
+                                            color = BikiInk.copy(alpha = 0.70f),
                                         ),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -383,7 +387,7 @@ internal fun RewrapShareCard(
                     Icon(
                         painter = painterResource(R.drawable.ic_mochy_mark),
                         contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.62f),
+                        tint = BikiInk.copy(alpha = 0.62f),
                         modifier = Modifier.size(dp(23f), dp(25f)),
                     )
                     Text(
@@ -392,7 +396,7 @@ internal fun RewrapShareCard(
                             fontSize = sp(25f),
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = (-0.03).em,
-                            color = Color.White.copy(alpha = 0.62f),
+                            color = BikiInk.copy(alpha = 0.62f),
                         ),
                     )
                 }
@@ -411,7 +415,7 @@ private fun UserAvatar(uri: String, name: String, size: Dp, initialSize: TextUni
         modifier = Modifier
             .size(size)
             .clip(CircleShape)
-            .background(Color(0xFFD9D9D9)),
+            .background(bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))),
     ) {
         if (model != null) {
             AsyncImage(
@@ -426,13 +430,13 @@ private fun UserAvatar(uri: String, name: String, size: Dp, initialSize: TextUni
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = initialSize,
-                color = Color(0xFF2C2C2E),
+                color = bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1)),
             )
         } else {
             Icon(
                 painter = painterResource(R.drawable.person),
                 contentDescription = null,
-                tint = Color(0xFF2C2C2E),
+                tint = bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1)),
                 modifier = Modifier.size(size * 0.52f),
             )
         }
@@ -535,7 +539,7 @@ private fun RewrapCardSheet(bundle: RewarpBundle) {
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
                 letterSpacing = (-0.03).em,
-                color = Color.White,
+                color = BikiInk,
             )
         }
 
@@ -621,13 +625,13 @@ private fun RewrapCardSheet(bundle: RewarpBundle) {
                 fontWeight = FontWeight.Medium,
                 fontSize = 15.sp,
                 letterSpacing = (-0.02).em,
-                color = Color.White,
+                color = BikiInk,
             )
         }
 
         status?.let {
             Spacer(Modifier.height(10.dp))
-            Text(stringResource(it), color = Color.White.copy(alpha = 0.6f), fontFamily = InterFontFamily, fontSize = 13.sp)
+            Text(stringResource(it), color = BikiInk.copy(alpha = 0.6f), fontFamily = InterFontFamily, fontSize = 13.sp)
         }
     }
 }

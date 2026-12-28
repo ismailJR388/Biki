@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import com.mochyy.mochymusic.modules.ModuleFlairs
 import android.graphics.Shader
 import android.os.Build
@@ -106,16 +109,16 @@ private val StoreBannerHeight = 330.dp
 private val HeaderOverlap = 118.dp
 private val StorePageMaxWidth = 760.dp
 // the page's own cards: a light glass over whatever colour the banner gave the page
-private val PageCard = Color.White.copy(alpha = 0.16f)
-private val PageInk = Color.White.copy(alpha = 0.88f)
-private val PageSoft = Color.White.copy(alpha = 0.62f)
+private val PageCard  get() = BikiInk.copy(alpha = 0.16f)
+private val PageInk  get() = BikiInk.copy(alpha = 0.88f)
+private val PageSoft  get() = BikiInk.copy(alpha = 0.62f)
 private val CardShape by squarable { RoundedCornerShape(26.dp) }
 private val PreviewShape by squarable { RoundedCornerShape(26.dp) }
 private const val StoreFootBlur = 28f
 // the same red as removing a module on its own page
 private val RemoveFill = Color(0x33FF453A)
 private val RemoveInk = Color(0xFFFF8A80)
-private val StoreFootMask = Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.85f), 1f to Color.Black)
+private val StoreFootMask = Brush.verticalGradient(0f to Color.Transparent, 0.55f to BikiPaper.copy(alpha = 0.85f), 1f to BikiPaper)
 
 /** [viewModel] is the browser's own, so the page shows the list already on screen instead of asking the feed again */
 @Composable
@@ -141,7 +144,7 @@ fun ModuleStoreScreen(navController: NavController, post: String, viewModel: Mod
             .fillMaxSize()
             // grows out of the card that was tapped, like a playlist out of its cover
             .containerTransformTarget(moduleTransitionKey(post), sourceCornerRadius = CardRadius)
-            .background(Color.Black)
+            .background(BikiPaper)
             .coverTintBackground(art, seed = post),
     ) {
         // on a tablet or a phone on its side the words stay in a readable column under the full-width banner
@@ -228,7 +231,7 @@ private fun StoreBannerArt(picture: String?) {
             // one offscreen pass for a still picture, so its bottom melts into whatever colour the page took
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithCache {
-                val fade = Brush.verticalGradient(0f to Color.Black, 0.6f to Color.Black, 1f to Color.Transparent)
+                val fade = Brush.verticalGradient(0f to BikiPaper, 0.6f to BikiPaper, 1f to Color.Transparent)
                 onDrawWithContent {
                     drawContent()
                     drawRect(fade, blendMode = BlendMode.DstIn)
@@ -273,7 +276,7 @@ private fun StoreHeader(
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                module.name, color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold,
+                module.name, color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold,
                 fontSize = 26.sp, lineHeight = 30.sp, letterSpacing = (-0.8).sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             module.author?.let {
@@ -284,12 +287,12 @@ private fun StoreHeader(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RoundAction(
                     icon = if (module.favourite) R.drawable.favorite else R.drawable.favorite_border,
-                    tint = if (module.favourite) FavouriteRed else Color.White,
+                    tint = if (module.favourite) FavouriteRed else BikiInk,
                     label = stringResource(if (module.favourite) R.string.module_store_unfavourite else R.string.module_store_favourite),
                     count = module.favourites,
                     onClick = onFavourite,
                 )
-                RoundAction(icon = R.drawable.share, tint = Color.White, label = stringResource(R.string.module_store_share), onClick = onShare)
+                RoundAction(icon = R.drawable.share, tint = BikiInk, label = stringResource(R.string.module_store_share), onClick = onShare)
             }
         }
         // a pack has no one thing to get, its modules each have their own button below
@@ -335,10 +338,10 @@ private fun UpdateNotice(module: FeedModule, installed: String?, fetching: Boole
         Modifier.fillMaxWidth().clip(CardShape).background(PageCard).padding(start = 20.dp, end = 14.dp, top = 14.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(painterResource(R.drawable.update), null, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(painterResource(R.drawable.update), null, tint = BikiInk, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.module_store_update_title), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Text(stringResource(R.string.module_store_update_title), color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             val known = installed?.takeIf { it.isNotBlank() }
             val detail = if (known != null && module.version != null && known != module.version) {
                 stringResource(R.string.module_store_update_versions, known, module.version)
@@ -365,8 +368,8 @@ private fun GetButton(action: BrowserAction, fetching: Boolean, onClick: () -> U
     }
     val (fill, ink) = when (action) {
         BrowserAction.Added -> RemoveFill to RemoveInk
-        BrowserAction.Locked -> PageCard to Color.White
-        else -> Color.White to Color.Black
+        BrowserAction.Locked -> PageCard to BikiInk
+        else -> BikiInk to BikiPaper
     }
     Box(
         Modifier
@@ -377,7 +380,7 @@ private fun GetButton(action: BrowserAction, fetching: Boolean, onClick: () -> U
         contentAlignment = Alignment.Center,
     ) {
         if (fetching) {
-            CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+            CircularProgressIndicator(color = BikiPaper, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
         } else {
             Icon(painterResource(icon), stringResource(label), tint = ink, modifier = Modifier.size(18.dp))
         }
@@ -467,7 +470,7 @@ private fun DateFact(date: String) {
 /** a pack's modules, each with its own button, added one by one */
 @Composable
 private fun PackList(module: FeedModule, added: AddedModules, fetching: String?, onAdd: (PackItem) -> Unit) {
-    Text(stringResource(R.string.module_store_pack_title), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp)
+    Text(stringResource(R.string.module_store_pack_title), color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp)
     Spacer(Modifier.height(12.dp))
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         module.pack.forEach { item ->
@@ -488,7 +491,7 @@ private fun PackRow(item: PackItem, action: BrowserAction, fetching: Boolean, on
         ModuleLogo(item.moduleId ?: item.id, item.name, size = 52, art = item.icon, corner = 0.28f, fromStore = true)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(item.name.replace("Mochy", "Biki"), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.name.replace("Mochy", "Biki"), color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (detail.isNotBlank()) Text(detail, color = PageSoft, fontFamily = InterFontFamily, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(10.dp))
@@ -500,7 +503,7 @@ private fun PackRow(item: PackItem, action: BrowserAction, fetching: Boolean, on
 @Composable
 private fun AboutCard(module: FeedModule) {
     Column(Modifier.fillMaxWidth().clip(CardShape).background(PageCard).padding(horizontal = 22.dp, vertical = 18.dp)) {
-        Text(stringResource(R.string.module_store_about), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp)
+        Text(stringResource(R.string.module_store_about), color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp)
         Spacer(Modifier.height(6.dp))
         if (module.description.isNotBlank()) {
             DiscordFormattedText(module.description, TextStyle(color = PageInk, fontFamily = InterFontFamily, fontSize = 14.sp, lineHeight = 20.sp))
@@ -514,7 +517,7 @@ private fun AboutCard(module: FeedModule) {
 @Composable
 private fun StorePreviews(module: FeedModule, column: Modifier, wide: Boolean) {
     val width: Dp = if (wide) 220.dp else 170.dp
-    Text(stringResource(R.string.module_store_previews), color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp, modifier = column)
+    Text(stringResource(R.string.module_store_previews), color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-0.5).sp, modifier = column)
     Spacer(Modifier.height(12.dp))
     val description = stringResource(R.string.module_store_preview, module.name)
     val row = rememberLazyListState()

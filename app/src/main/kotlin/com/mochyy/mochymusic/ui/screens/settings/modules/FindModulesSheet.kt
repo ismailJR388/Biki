@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -214,7 +217,7 @@ private fun AddCheckedContent(ready: LinkCheck.Ready, viewModel: ModulesViewMode
         if (ready.localNetwork || ready.phonePort != null) {
             Text(
                 stringResource(if (ready.phonePort != null) R.string.module_this_phone_added else R.string.module_local_network_added),
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 fontSize = 12.sp,
                 lineHeight = 17.sp,
                 modifier = Modifier.padding(top = 10.dp, start = 4.dp),
@@ -496,7 +499,7 @@ private fun AddModuleHomeStep(
     ModuleSheetBody(onGoBack) {
         Text(
             text = stringResource(R.string.modules_add_new_title),
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
@@ -531,10 +534,10 @@ private fun AddModuleHomeStep(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.padding(top = 14.dp, start = 4.dp),
             ) {
-                CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                CircularProgressIndicator(color = BikiInk, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
                 Text(
                     text = stringResource(R.string.modules_link_checking),
-                    color = Color.White.copy(alpha = 0.72f),
+                    color = BikiInk.copy(alpha = 0.72f),
                     fontFamily = InterFontFamily,
                     fontSize = 13.sp,
                 )
@@ -546,7 +549,7 @@ private fun AddModuleHomeStep(
             Spacer(Modifier.height(14.dp))
             Text(
                 text = stringResource(R.string.modules_add_or),
-                color = Color.White.copy(alpha = 0.65f),
+                color = BikiInk.copy(alpha = 0.65f),
                 fontFamily = InterFontFamily,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(start = 2.dp),
@@ -557,7 +560,7 @@ private fun AddModuleHomeStep(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(18.dp))
-                    .background(Color(0xFF2B2B2F))
+                    .background(bikiNeutral(Color(0xFF2B2B2F), Color(0xFFD4D4D0)))
                     .clickable(enabled = !checking, onClick = onOpenStore)
                     .padding(horizontal = 14.dp, vertical = 12.dp),
             ) {
@@ -570,7 +573,7 @@ private fun AddModuleHomeStep(
                 Spacer(Modifier.width(14.dp))
                 Text(
                     text = stringResource(R.string.settings_module_store),
-                    color = Color.White,
+                    color = BikiInk,
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 18.sp,
@@ -597,14 +600,14 @@ internal fun AddSourceTile(
         modifier = modifier
             .height(70.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFF2B2B2F))
+            .background(bikiNeutral(Color(0xFF2B2B2F), Color(0xFFD4D4D0)))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
         Icon(
             painter = painterResource(iconRes),
             contentDescription = null,
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier
                 .size(26.dp)
                 .rotate(iconRotation),
@@ -612,7 +615,7 @@ internal fun AddSourceTile(
         Spacer(Modifier.width(10.dp))
         Text(
             text = label,
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 13.5.sp,
@@ -635,7 +638,7 @@ private fun AddModuleByLinkStep(
     ModuleSheetBody(onGoBack) {
         Text(
             text = stringResource(R.string.modules_add_new_title),
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
@@ -649,13 +652,13 @@ private fun AddModuleByLinkStep(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(22.dp))
-                .background(Color.White.copy(alpha = 0.22f))
+                .background(BikiInk.copy(alpha = 0.22f))
                 .padding(horizontal = 18.dp, vertical = 13.dp),
         ) {
             if (link.isEmpty()) {
                 Text(
                     text = stringResource(R.string.modules_link_hint),
-                    color = Color.White.copy(alpha = 0.48f),
+                    color = BikiInk.copy(alpha = 0.48f),
                     fontFamily = InterFontFamily,
                     fontSize = 14.sp,
                 )
@@ -664,11 +667,11 @@ private fun AddModuleByLinkStep(
                 value = link,
                 onValueChange = onLinkChange,
                 textStyle = TextStyle(
-                    color = Color.White,
+                    color = BikiInk,
                     fontFamily = InterFontFamily,
                     fontSize = 14.sp,
                 ),
-                cursorBrush = SolidColor(Color.White),
+                cursorBrush = SolidColor(BikiInk),
                 singleLine = false,
                 maxLines = 4,
                 keyboardOptions = KeyboardOptions(
@@ -699,7 +702,7 @@ private fun AddModuleByLinkStep(
         Spacer(Modifier.height(20.dp))
         Text(
             text = stringResource(R.string.modules_rules_heading),
-            color = Color.White.copy(alpha = 0.85f),
+            color = BikiInk.copy(alpha = 0.85f),
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 13.5.sp,
@@ -715,7 +718,7 @@ private fun AddModuleByLinkStep(
             rules.forEach { res ->
                 Text(
                     text = stringResource(res),
-                    color = Color.White.copy(alpha = 0.78f),
+                    color = BikiInk.copy(alpha = 0.78f),
                     fontFamily = InterFontFamily,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
@@ -723,7 +726,7 @@ private fun AddModuleByLinkStep(
             }
             Text(
                 text = stringResource(R.string.modules_rule_5),
-                color = Color.White.copy(alpha = 0.88f),
+                color = BikiInk.copy(alpha = 0.88f),
                 fontFamily = InterFontFamily,
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
@@ -738,7 +741,7 @@ private fun AddModuleByLinkStep(
         Spacer(Modifier.height(16.dp))
         Text(
             text = stringResource(R.string.modules_rules_footnote),
-            color = Color.White.copy(alpha = 0.72f),
+            color = BikiInk.copy(alpha = 0.72f),
             fontFamily = InterFontFamily,
             fontSize = 13.sp,
             lineHeight = 18.sp,
@@ -771,7 +774,7 @@ internal fun ProblemText(text: String) {
 
 @Composable
 private fun ReviewTitle(title: String) {
-    Text(title, color = Color.White, fontFamily = InterFontFamily, fontSize = 26.sp,
+    Text(title, color = BikiInk, fontFamily = InterFontFamily, fontSize = 26.sp,
         fontWeight = FontWeight.Bold, letterSpacing = (-0.03).em)
     Spacer(Modifier.height(20.dp))
 }
@@ -780,25 +783,25 @@ private fun ReviewTitle(title: String) {
 private fun RequestedWebsites(hosts: Set<String>) {
     var expanded by remember(hosts) { mutableStateOf(false) }
     Spacer(Modifier.height(22.dp))
-    Text(stringResource(R.string.module_requested_access), color = Color.White, fontWeight = FontWeight.SemiBold)
+    Text(stringResource(R.string.module_requested_access), color = BikiInk, fontWeight = FontWeight.SemiBold)
     Spacer(Modifier.height(8.dp))
     if (hosts.isEmpty()) {
         Text(stringResource(R.string.module_no_network), color = SearchColors.Secondary, fontSize = 13.sp)
     }
     hosts.take(if (expanded) hosts.size else 3).forEach { host ->
         Text(
-            host, color = Color.White, fontSize = 13.sp,
+            host, color = BikiInk, fontSize = 13.sp,
             modifier = Modifier.padding(bottom = 6.dp)
-                .border(1.dp, Color.White.copy(alpha = 0.4f), RoundedCornerShape(18.dp))
+                .border(1.dp, BikiInk.copy(alpha = 0.4f), RoundedCornerShape(18.dp))
                 .padding(horizontal = 12.dp, vertical = 6.dp),
         )
     }
     if (!expanded && hosts.size > 3) {
         Text(
             stringResource(R.string.module_more_hosts, hosts.size - 3),
-            color = Color.White, fontSize = 13.sp,
+            color = BikiInk, fontSize = 13.sp,
             modifier = Modifier.clip(RoundedCornerShape(18.dp))
-                .background(Color.White.copy(alpha = 0.12f))
+                .background(BikiInk.copy(alpha = 0.12f))
                 .clickable { expanded = true }.padding(horizontal = 14.dp, vertical = 10.dp),
         )
     }
@@ -815,20 +818,20 @@ private fun ConfirmAdd(ready: LinkCheck.Ready, adding: Boolean, onAdd: () -> Uni
         ModuleLogo(ready.from, ready.name, size = 54)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(ready.name.replace("Mochy", "Biki"), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+            Text(ready.name.replace("Mochy", "Biki"), color = BikiInk, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2)
             Text(listOfNotNull(ready.author ?: manifest?.author, ready.from).joinToString(" · "),
                 color = SearchColors.Secondary, fontSize = 13.sp, maxLines = 3)
         }
     }
     Spacer(Modifier.height(22.dp))
-    Text(stringResource(R.string.module_kind), color = Color.White, fontWeight = FontWeight.SemiBold)
+    Text(stringResource(R.string.module_kind), color = BikiInk, fontWeight = FontWeight.SemiBold)
     Spacer(Modifier.height(8.dp))
     FeatureChips(ready.adds)
-    if (ready.needsReview) Text(stringResource(R.string.module_review_needed), color = Color.White)
+    if (ready.needsReview) Text(stringResource(R.string.module_review_needed), color = BikiInk)
     if (domains.isNotEmpty() || ready.unverified) RequestedWebsites(domains)
     if (ready.unverified) {
         Spacer(Modifier.height(14.dp))
-        Text(stringResource(R.string.module_script_isolated), color = Color.White, fontSize = 14.sp)
+        Text(stringResource(R.string.module_script_isolated), color = BikiInk, fontSize = 14.sp)
         Spacer(Modifier.height(8.dp))
         val fingerprint = ready.signer ?: ready.approvedHash.orEmpty()
         val label = if (ready.signer == null) R.string.module_unsigned_hash else R.string.module_script_cert
@@ -879,7 +882,7 @@ private fun ConfirmAddPack(
             ModuleLogo(index.packId, index.name, size = 46)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(index.name.replace("Mochy", "Biki"), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(index.name.replace("Mochy", "Biki"), color = BikiInk, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 if (prepared.keyChanged) Text(stringResource(R.string.module_key_change, prepared.signerSha256.orEmpty()), color = badgeFg)
                 Text(
                     "${prepared.fileName} · v${index.version}" + index.author.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty(),
@@ -912,7 +915,7 @@ private fun ConfirmAddPack(
             Spacer(Modifier.height(10.dp))
             Text(
                 caps.joinToString(" · "),
-                color = Color.White.copy(alpha = 0.85f),
+                color = BikiInk.copy(alpha = 0.85f),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Medium,
             )
@@ -920,7 +923,7 @@ private fun ConfirmAddPack(
         Spacer(Modifier.height(10.dp))
         Text(
             stringResource(R.string.modules_pack_providers_count, index.providers.size),
-            color = Color.White,
+            color = BikiInk,
             fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
         )

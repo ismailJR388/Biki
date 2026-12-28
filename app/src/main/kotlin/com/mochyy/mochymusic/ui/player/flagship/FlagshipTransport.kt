@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.flagship
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -270,7 +273,7 @@ private fun PlayButton(
     val press = pressScale(source)
     val glyph = rememberPlayGlyph(playing)
     val description = stringResource(if (playing) R.string.flagship_pause else R.string.flagship_play)
-    val glyphColor = if (circle) Color.Black else Color.White
+    val glyphColor = if (circle) BikiPaper else BikiInk
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -303,7 +306,7 @@ private fun PlayButton(
                                 scaleY = 0.85f + 0.15f * s
                             }
                             .clip(CircleShape)
-                            .background(Color.White)
+                            .background(BikiInk)
                     } else Modifier
                 ),
         ) {
@@ -394,12 +397,12 @@ private fun SkipButton(
         Spacer(
             modifier = Modifier
                 .fillMaxSize()
-                .drawBehind { drawSkipGlyph(shapes, cycle.phase(), unit.toPx(), Color.White, backwards) },
+                .drawBehind { drawSkipGlyph(shapes, cycle.phase(), unit.toPx(), BikiInk, backwards) },
         )
         if (showBadge) {
             Text(
                 text = holdLabel,
-                color = Color.Black,
+                color = BikiPaper,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
@@ -413,7 +416,7 @@ private fun SkipButton(
                         translationY = -(4.dp.toPx() + 12.dp.toPx() * b)
                     }
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.92f))
+                    .background(BikiInk.copy(alpha = 0.92f))
                     .padding(horizontal = 9.dp, vertical = 2.dp),
             )
         }
@@ -574,11 +577,11 @@ private fun RepeatButton(
                             scaleY = s
                         }
                         .clip(CircleShape)
-                        .background(Color.White),
+                        .background(BikiInk),
                 ) {
                     Text(
                         text = "1",
-                        color = Color.Black,
+                        color = BikiPaper,
                         fontSize = 8.sp,
                         lineHeight = 8.sp,
                         fontWeight = FontWeight.Bold,
@@ -603,7 +606,7 @@ private fun ActiveDot(lit: () -> Float, offsetY: Dp) {
                 scaleX = a
                 scaleY = a
             }
-            .background(Color.White, CircleShape),
+            .background(BikiInk, CircleShape),
     )
 }
 
@@ -621,7 +624,7 @@ private fun RepeatIcon(size: DpSize, spin: () -> Float = { 0f }) {
     Image(
         painter = painterResource(R.drawable.repeat),
         contentDescription = null,
-        colorFilter = ColorFilter.tint(Color.White),
+        colorFilter = ColorFilter.tint(BikiInk),
         modifier = Modifier
             .size(size)
             .graphicsLayer { rotationZ = spin() },
@@ -651,14 +654,14 @@ fun TransportLayoutPreview(layout: FlagshipTransportLayout, modifier: Modifier =
                 modifier = Modifier
                     .size(unit * TenCircle)
                     .clip(CircleShape)
-                    .background(Color.White)
-                    .drawBehind { drawPlayGlyph(shapes, still, unit.toPx(), Color.Black) },
+                    .background(BikiInk)
+                    .drawBehind { drawPlayGlyph(shapes, still, unit.toPx(), BikiPaper) },
             )
         } else {
             Spacer(
                 modifier = Modifier
                     .size(unit * shapes.playSize.height)
-                    .drawBehind { drawPlayGlyph(shapes, still, unit.toPx(), Color.White) },
+                    .drawBehind { drawPlayGlyph(shapes, still, unit.toPx(), BikiInk) },
             )
         }
         StillSkip(shapes, unit, backwards = false)
@@ -684,7 +687,7 @@ internal fun TransportStill(layout: FlagshipTransportLayout, modifier: Modifier 
                 Spacer(
                     modifier = Modifier
                         .size(ButtonTouch)
-                        .drawBehind { drawPlayGlyph(shapes, playing, unit.toPx(), Color.White) },
+                        .drawBehind { drawPlayGlyph(shapes, playing, unit.toPx(), BikiInk) },
                 )
                 StillSkip(shapes, unit, backwards = false)
             }
@@ -702,8 +705,8 @@ internal fun TransportStill(layout: FlagshipTransportLayout, modifier: Modifier 
                 modifier = Modifier
                     .size(circle)
                     .clip(CircleShape)
-                    .background(Color.White)
-                    .drawBehind { drawPlayGlyph(shapes, playing, unit.toPx(), Color.Black) },
+                    .background(BikiInk)
+                    .drawBehind { drawPlayGlyph(shapes, playing, unit.toPx(), BikiPaper) },
             )
             StillSkip(shapes, unit, backwards = false)
             if (layout == FlagshipTransportLayout.TEN_SECONDS) {
@@ -720,6 +723,6 @@ private fun StillSkip(shapes: TransportShapes, unit: Dp, backwards: Boolean) {
     Spacer(
         modifier = Modifier
             .size(width = unit * shapes.pairWidth + 2.dp, height = unit * shapes.skipSize.height + 2.dp)
-            .drawBehind { drawSkipGlyph(shapes, 1f, unit.toPx(), Color.White, backwards) },
+            .drawBehind { drawSkipGlyph(shapes, 1f, unit.toPx(), BikiInk, backwards) },
     )
 }

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.setup
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -625,7 +627,7 @@ fun SetupWizardScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer { alpha = browserPresence.value }
-                        .background(Color.Black.copy(alpha = 0.45f))
+                        .background(BikiPaper.copy(alpha = 0.45f))
                         .backdropClick(::closeBrowser),
                 )
                 OnboardingBrowserSheet(

@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.profiles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
@@ -96,8 +100,8 @@ import com.mochyy.mochymusic.utils.rememberPreference
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-private val PopupShellSurface = Color(0xFF121214)
-private val PopupCardSurface = Color(0xFF1D1D20)
+private val PopupShellSurface  get() = bikiNeutral(Color(0xFF121214), Color(0xFFEDEDEB))
+private val PopupCardSurface  get() = bikiNeutral(Color(0xFF1D1D20), Color(0xFFE2E2DF))
 private val PopupOuterPadding = 10.dp
 private val PopupCornerRadius = 26.dp
 private val HeroTopPadding = 20.dp
@@ -305,7 +309,7 @@ fun ProfileQuickPopupHost(controller: ProfileQuickPopupController) {
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = p }
-                .background(Color.Black.copy(alpha = 0.54f))
+                .background(BikiPaper.copy(alpha = 0.54f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -335,7 +339,7 @@ fun ProfileQuickPopupHost(controller: ProfileQuickPopupController) {
                         .drawBehind {
                             val spacing = 14.dp.toPx()
                             val radius = 1.dp.toPx()
-                            val dotColor = Color.White.copy(alpha = 0.08f)
+                            val dotColor = BikiInk.copy(alpha = 0.08f)
                             var y = spacing * 0.6f
                             while (y < size.height) {
                                 var x = spacing * 0.6f
@@ -365,7 +369,7 @@ fun ProfileQuickPopupHost(controller: ProfileQuickPopupController) {
                     Spacer(Modifier.height(12.dp))
                     Text(
                         text = displayName,
-                        color = Color.White,
+                        color = BikiInk,
                         fontFamily = InterFontFamily,
                         fontSize = 19.sp,
                         fontWeight = FontWeight.Bold,
@@ -378,7 +382,7 @@ fun ProfileQuickPopupHost(controller: ProfileQuickPopupController) {
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.14f))
+                            .background(BikiInk.copy(alpha = 0.14f))
                             .clickable(enabled = switchingId == null && !controller.isClosing) {
                                 controller.dismiss()
                                 navController.navigateToTab(Screens.Settings.route)
@@ -387,7 +391,7 @@ fun ProfileQuickPopupHost(controller: ProfileQuickPopupController) {
                     ) {
                         Text(
                             text = stringResource(R.string.profiles_mochy_page),
-                            color = Color.White.copy(alpha = 0.92f),
+                            color = BikiInk.copy(alpha = 0.92f),
                             fontFamily = InterFontFamily,
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -430,7 +434,7 @@ fun ProfileQuickPopupHost(controller: ProfileQuickPopupController) {
                         otherProfiles.forEachIndexed { index, profile ->
                             if (index > 0) {
                                 HorizontalDivider(
-                                    color = Color.White.copy(alpha = 0.08f),
+                                    color = BikiInk.copy(alpha = 0.08f),
                                     thickness = 0.75.dp,
                                     modifier = Modifier.padding(horizontal = 12.dp),
                                 )
@@ -472,7 +476,7 @@ fun ProfileQuickPopupHost(controller: ProfileQuickPopupController) {
                     alpha = (p * 3.5f).coerceIn(0f, 1f)
                 }
                 .background(PopupShellSurface)
-                .border(0.75.dp, Color.White.copy(alpha = 0.09f * p), containerShape)
+                .border(0.75.dp, BikiInk.copy(alpha = 0.09f * p), containerShape)
                 // Consume clicks inside the popup so they don't dismiss the backdrop
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
@@ -545,10 +549,10 @@ private fun MorphAvatarCircle(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .clip(CircleShape)
-            .background(Color(0xFF2B2B30))
+            .background(bikiNeutral(Color(0xFF2B2B30), Color(0xFFD4D4CF)))
             .then(
                 if (borderAlpha > 0.01f) {
-                    Modifier.border(1.5.dp, Color.White.copy(alpha = 0.85f * borderAlpha), CircleShape)
+                    Modifier.border(1.5.dp, BikiInk.copy(alpha = 0.85f * borderAlpha), CircleShape)
                 } else Modifier
             ),
     ) {
@@ -564,7 +568,7 @@ private fun MorphAvatarCircle(
             if (initial.isNotEmpty()) {
                 Text(
                     text = initial,
-                    color = Color.White,
+                    color = BikiInk,
                     fontFamily = InterFontFamily,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
@@ -573,7 +577,7 @@ private fun MorphAvatarCircle(
                 Icon(
                     painter = painterResource(R.drawable.person),
                     contentDescription = stringResource(R.string.profile_label),
-                    tint = Color.White.copy(alpha = 0.8f),
+                    tint = BikiInk.copy(alpha = 0.8f),
                     modifier = Modifier.fillMaxSize(0.54f),
                 )
             }
@@ -602,7 +606,7 @@ private fun PopupActionRow(
             modifier = Modifier
                 .size(22.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.88f)),
+                .background(BikiInk.copy(alpha = 0.88f)),
         ) {
             Icon(
                 painter = painterResource(iconRes),
@@ -614,7 +618,7 @@ private fun PopupActionRow(
         Spacer(Modifier.width(10.dp))
         Text(
             text = label,
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontSize = 13.5.sp,
             fontWeight = FontWeight.Bold,
@@ -645,7 +649,7 @@ private fun PopupSwitchProfileRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.profiles_switch_to),
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 fontFamily = InterFontFamily,
                 fontSize = 9.5.sp,
                 lineHeight = 11.sp,
@@ -653,7 +657,7 @@ private fun PopupSwitchProfileRow(
             )
             Text(
                 text = name,
-                color = Color.White,
+                color = BikiInk,
                 fontFamily = InterFontFamily,
                 fontSize = 13.5.sp,
                 lineHeight = 16.sp,
@@ -665,7 +669,7 @@ private fun PopupSwitchProfileRow(
         }
         if (busy) {
             CircularProgressIndicator(
-                color = Color.White,
+                color = BikiInk,
                 strokeWidth = 2.dp,
                 modifier = Modifier.size(15.dp),
             )
@@ -673,7 +677,7 @@ private fun PopupSwitchProfileRow(
             Icon(
                 painter = painterResource(R.drawable.lock),
                 contentDescription = stringResource(R.string.profiles_locked_cd),
-                tint = Color.White.copy(alpha = 0.45f),
+                tint = BikiInk.copy(alpha = 0.45f),
                 modifier = Modifier.size(14.dp),
             )
         }

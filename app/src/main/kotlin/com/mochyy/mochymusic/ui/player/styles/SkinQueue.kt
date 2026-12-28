@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -90,7 +92,7 @@ internal fun SkinQueueList(block: SkinBlock.QueueList, context: SkinContext, mod
             artistColor = artistColor,
             accentColor = com.mochyy.mochymusic.ui.theme.LookTheme.accent ?: titleColor,
             lineColor = com.mochyy.mochymusic.ui.theme.LookTheme.line ?: artistColor,
-            bgColor = com.mochyy.mochymusic.ui.theme.LookTheme.background ?: androidx.compose.ui.graphics.Color.Black,
+            bgColor = com.mochyy.mochymusic.ui.theme.LookTheme.background ?: BikiPaper,
             preview = context.preview,
             interactive = interactive,
             onPlay = { uid -> connection?.playQueueItem(uid) },

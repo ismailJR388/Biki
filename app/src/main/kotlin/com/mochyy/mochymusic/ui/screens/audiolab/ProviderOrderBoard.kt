@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.audiolab
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -86,14 +89,14 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-private val BoardSurface = Color(0xFF111113)
-private val BoardDot = Color.White.copy(alpha = 0.065f)
-private val ProviderCardSurface = Color(0xFF1D1D20)
-private val ProviderCardLifted = Color(0xFF27272B)
-private val StepCircleBg = Color(0xFF28282C)
+private val BoardSurface  get() = bikiNeutral(Color(0xFF111113), Color(0xFFEEEEEC))
+private val BoardDot  get() = BikiInk.copy(alpha = 0.065f)
+private val ProviderCardSurface  get() = bikiNeutral(Color(0xFF1D1D20), Color(0xFFE2E2DF))
+private val ProviderCardLifted  get() = bikiNeutral(Color(0xFF27272B), Color(0xFFD8D8D4))
+private val StepCircleBg  get() = bikiNeutral(Color(0xFF28282C), Color(0xFFD7D7D3))
 private val DeleteTrayBg = Color(0xFF3E181B)
 private val DeleteIconTint = Color(0xFFFF6961)
-internal val MutedText = Color.White.copy(alpha = 0.54f)
+internal val MutedText  get() = BikiInk.copy(alpha = 0.54f)
 
 @Composable
 internal fun ProviderOrderBoard(
@@ -197,7 +200,7 @@ internal fun ProviderOrderBoard(
                         // the line that strings the numbers together, behind the cards
                         val lineEnd = (items.size - 1) * slotPx + badgeRowPx + 10.dp.toPx()
                         drawLine(
-                            color = Color.White.copy(alpha = 0.14f),
+                            color = BikiInk.copy(alpha = 0.14f),
                             start = Offset(badgeCenterX, badgeRadiusPx),
                             end = Offset(badgeCenterX, lineEnd.coerceAtMost(size.height)),
                             strokeWidth = 1.8.dp.toPx(),
@@ -229,7 +232,7 @@ internal fun ProviderOrderBoard(
                                 fontFamily = InterFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
-                                color = Color.White,
+                                color = BikiInk,
                             )
                         }
                     }
@@ -427,7 +430,7 @@ private fun SwipeableProviderCard(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -452,7 +455,7 @@ private fun SwipeableProviderCard(
                 Icon(
                     painter = painterResource(R.drawable.settings),
                     contentDescription = stringResource(R.string.aq_module_settings, row.name),
-                    tint = Color.White.copy(alpha = 0.68f),
+                    tint = BikiInk.copy(alpha = 0.68f),
                     modifier = Modifier.size(22.dp),
                 )
             }
@@ -464,7 +467,7 @@ private fun SwipeableProviderCard(
 private fun FormatChip(label: String) {
     Box(
         modifier = Modifier
-            .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(5.dp))
+            .border(1.dp, BikiInk.copy(alpha = 0.22f), RoundedCornerShape(5.dp))
             .padding(horizontal = 6.dp, vertical = 2.dp),
     ) {
         Text(
@@ -473,7 +476,7 @@ private fun FormatChip(label: String) {
             fontWeight = FontWeight.SemiBold,
             fontSize = 9.sp,
             letterSpacing = 0.4.sp,
-            color = Color.White.copy(alpha = 0.64f),
+            color = BikiInk.copy(alpha = 0.64f),
             maxLines = 1,
         )
     }

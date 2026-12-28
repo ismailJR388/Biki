@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -248,10 +252,10 @@ internal fun recapBold(
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
     letterSpacing = tracking.sp,
-    color = Color.White,
+    color = BikiInk,
 )
 
-private val MonoHint = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 20.sp, color = Color.White)
+private val MonoHint = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 20.sp, color = BikiInk)
 
 private fun Modifier.at(x: Float, y: Float): Modifier = offset { IntOffset(x.roundToInt(), y.roundToInt()) }
 
@@ -350,11 +354,11 @@ private fun StoryAvatar(data: RecapStoryData, geo: StoryGeometry, chapter: Recap
             }
             .drawBehind {
                 GreyScript.avatar(chapter, seconds(), geo, from, to, ringPose)
-                drawCircle(lerp(Color.White, Color(0xFF626262), ringPose[4]))
+                drawCircle(lerp(BikiInk, bikiNeutral(Color(0xFF626262), Color(0xFF9D9D9D)), ringPose[4]))
             }
             .padding(base * 0.075f)
             .clip(CircleShape)
-            .background(Color(0xFFE8E8E8)),
+            .background(bikiNeutral(Color(0xFFE8E8E8), Color(0xFF171717))),
     ) {
         if (data.photo != null) {
             AsyncImage(
@@ -369,7 +373,7 @@ private fun StoryAvatar(data: RecapStoryData, geo: StoryGeometry, chapter: Recap
                 fontFamily = InterFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 64.sp,
-                color = Color(0xFF2C2C2E),
+                color = bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1)),
             )
         }
     }
@@ -488,7 +492,7 @@ private fun MonthBar(fraction: Float, progress: () -> Float, sheenSeconds: () ->
                 val r = CornerRadius(size.height / 2f)
                 val fill = Brush.horizontalGradient(listOf(Color(0xFF46E68F), Color(0xFF88FF76), Color(0xFFD4FF73)))
                 onDrawBehind {
-                    drawRoundRect(Color.White, cornerRadius = r)
+                    drawRoundRect(BikiInk, cornerRadius = r)
                     val f = fraction * progress()
                     if (f <= 0.001f) return@onDrawBehind
                     val w = maxOf(size.height, size.width * f)
@@ -497,7 +501,7 @@ private fun MonthBar(fraction: Float, progress: () -> Float, sheenSeconds: () ->
                     val sweep = (((sheenSeconds() * 0.55f) % 1.5f) - 0.25f) * w
                     drawRoundRect(
                         Brush.linearGradient(
-                            listOf(Color.Transparent, Color.White.copy(alpha = 0.55f), Color.Transparent),
+                            listOf(Color.Transparent, BikiInk.copy(alpha = 0.55f), Color.Transparent),
                             start = Offset(sweep - size.height * 1.6f, 0f),
                             end = Offset(sweep + size.height * 0.4f, size.height),
                         ),
@@ -505,14 +509,14 @@ private fun MonthBar(fraction: Float, progress: () -> Float, sheenSeconds: () ->
                         cornerRadius = r,
                     )
                     drawRoundRect(
-                        Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.35f), Color.Transparent), endY = size.height * 0.6f),
+                        Brush.verticalGradient(listOf(BikiInk.copy(alpha = 0.35f), Color.Transparent), endY = size.height * 0.6f),
                         size = bar,
                         cornerRadius = r,
                     )
                     // a soft glow at the leading edge while it's still growing
                     val growing = 1f - progress()
                     if (growing > 0.01f) {
-                        drawCircle(Color.White, radius = size.height * 0.32f, center = Offset(w - size.height / 2f, size.height / 2f), alpha = 0.5f * growing)
+                        drawCircle(BikiInk, radius = size.height * 0.32f, center = Offset(w - size.height / 2f, size.height / 2f), alpha = 0.5f * growing)
                     }
                 }
             },
@@ -609,7 +613,7 @@ internal fun EndScene(
     Box(modifier = Modifier.fillMaxSize()) {
         Text(
             stringResource(R.string.rc_story_there_you_go),
-            style = recapBold(34f).copy(color = Color.White.copy(alpha = 0.72f)),
+            style = recapBold(34f).copy(color = BikiInk.copy(alpha = 0.72f)),
             modifier = Modifier.at(geo.inset, geo.top + geo.dp(112f)).lineMotion(enter, still, 0, 4, exitToDp = 0f),
         )
         val cardWidthDp = with(density) { cardWidth.toDp() }
@@ -659,7 +663,7 @@ internal fun greyDots(toHeader: Float): Color = lerp(StoryDots, HeaderDots, toHe
 
 /** the giant words: dark on the grey page, a faint white over the colour */
 internal fun giantColor(toHeader: Float, colour: Float): Color =
-    lerp(lerp(StoryTextDark, HeaderText, toHeader), Color.White.copy(alpha = 0.06f), colour)
+    lerp(lerp(StoryTextDark, HeaderText, toHeader), BikiInk.copy(alpha = 0.06f), colour)
 
 // used by the backdrop so the bottom of the grey page fades darker, like the old story's vignette
-internal val GreyVignette = listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f))
+internal val GreyVignette = listOf(Color.Transparent, BikiPaper.copy(alpha = 0.75f))

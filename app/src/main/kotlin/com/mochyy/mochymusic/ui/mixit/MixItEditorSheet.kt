@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.mixit
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -328,7 +330,7 @@ private fun MixItEditorContent(
                     fontSize = 22.sp,
                     lineHeight = 25.sp,
                     letterSpacing = (-0.5).sp,
-                    color = Color.White,
+                    color = BikiInk,
                 )
                 Spacer(Modifier.height(4.dp))
                 Row(
@@ -385,8 +387,8 @@ private fun MixItEditorContent(
                     .pressBounce(presetsInteraction)
                     .height(34.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.14f))
-                    .border(1.dp, Color.White.copy(alpha = 0.12f), CircleShape)
+                    .background(BikiInk.copy(alpha = 0.14f))
+                    .border(1.dp, BikiInk.copy(alpha = 0.12f), CircleShape)
                     .clickable(interactionSource = presetsInteraction, indication = null) {
                         playerConnection?.stopMixItPreview()
                         sheetState.showMixItPresetsPicker(
@@ -419,7 +421,7 @@ private fun MixItEditorContent(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.5.sp,
-                    color = Color.White,
+                    color = BikiInk,
                 )
             }
 
@@ -527,7 +529,7 @@ private fun MixItEditorContent(
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     fontSize = 11.sp,
-                    color = if (tempoSummary.isLocked) MixItColors.GoldBright else Color.White.copy(alpha = 0.85f),
+                    color = if (tempoSummary.isLocked) MixItColors.GoldBright else BikiInk.copy(alpha = 0.85f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
@@ -698,7 +700,7 @@ private fun TrackHeaderStrip(
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.5.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -763,7 +765,7 @@ private fun BpmOrLoadingChip(bpm: Float?, analyzing: Boolean) {
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.08f))
+                .background(BikiInk.copy(alpha = 0.08f))
                 .padding(horizontal = 6.dp, vertical = 2.dp),
         ) {
             CircularProgressIndicator(
@@ -796,7 +798,7 @@ private fun MixItPreviewPlayButton(
             .pressBounce(playInteraction)
             .size(38.dp)
             .clip(CircleShape)
-            .background(if (isPlaying) MixItColors.Gold else Color.White)
+            .background(if (isPlaying) MixItColors.Gold else BikiInk)
             .clickable(interactionSource = playInteraction, indication = null, onClick = onClick),
     ) {
         when {
@@ -952,7 +954,7 @@ private fun LyricLineRow(entry: LyricsEntry, active: Boolean, alignEnd: Boolean)
             fontFamily = InterFontFamily,
             fontSize = 11.5.sp,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
-            color = if (active) Color.White else MixItColors.TextMuted,
+            color = if (active) BikiInk else MixItColors.TextMuted,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

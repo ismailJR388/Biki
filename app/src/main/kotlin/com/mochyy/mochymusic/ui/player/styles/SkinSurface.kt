@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
@@ -256,7 +260,7 @@ internal fun SurfaceFullscreenHost(block: SkinBlock.Surface, context: SkinContex
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(BikiPaper)
             .padding(
                 start = context.fixed(insets.start) + FullEdge,
                 end = context.fixed(insets.end) + FullEdge,
@@ -335,7 +339,7 @@ private fun SurfaceScreen(block: SkinBlock.Surface, size: Modifier, tones: PadTo
     Box(
         modifier = size
             .clip(shape)
-            .background(Color.Black)
+            .background(BikiPaper)
             .border(1.dp, Bezel, shape),
     ) {
         SurfaceViewport(crisp = block.crisp, fit = block.fitting, onTapScreen = { pad.onTapKey(SurfaceKey.ENTER) })
@@ -464,7 +468,7 @@ private fun SurfaceStateOverlay(state: SurfaceState) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.78f))
+            .background(BikiPaper.copy(alpha = 0.78f))
             .padding(horizontal = 24.dp, vertical = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -479,7 +483,7 @@ private fun SurfaceStatusBox(block: SkinBlock.Surface, message: String, modifier
         modifier = modifier
             .surfaceViewportSize(block, block.aspect.ratio ?: DefaultFrameAspect)
             .clip(shape)
-            .background(Color(0xFF111113))
+            .background(bikiNeutral(Color(0xFF111113), Color(0xFFEEEEEC)))
             .border(1.dp, Bezel, shape)
             .padding(horizontal = 24.dp, vertical = 16.dp),
         contentAlignment = Alignment.Center,
@@ -503,14 +507,14 @@ private fun SurfacePreview(block: SkinBlock.Surface, accent: Color, modifier: Mo
             modifier = Modifier
                 .surfaceViewportSize(block, block.aspect.ratio ?: DefaultFrameAspect)
                 .clip(shape)
-                .background(Brush.verticalGradient(listOf(Color(0xFF161618), Color(0xFF0B0B0C))))
+                .background(Brush.verticalGradient(listOf(bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7)), bikiNeutral(Color(0xFF0B0B0C), Color(0xFFF4F4F3)))))
                 .border(1.dp, Bezel, shape),
             contentAlignment = Alignment.Center,
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     text = block.title?.takeIf { it.isNotBlank() } ?: stringResource(R.string.skin_surface_preview_title),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 2.sp,
@@ -518,7 +522,7 @@ private fun SurfacePreview(block: SkinBlock.Surface, accent: Color, modifier: Mo
                 Box(Modifier.size(width = 28.dp, height = 2.dp).background(accent, CircleShape))
                 Text(
                     text = stringResource(R.string.skin_surface_preview_sub),
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = BikiInk.copy(alpha = 0.5f),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     letterSpacing = 0.4.sp,
@@ -573,13 +577,13 @@ private class PadChip(val label: String, val active: Boolean, @DrawableRes val i
 /** one set of tones for every control so the pad reads as a single piece: lighter keys on a dark well under the screen, darker glass over it */
 @Immutable
 private class PadTones(val accent: Color, overlay: Boolean) {
-    val well = if (overlay) Color.Black.copy(alpha = 0.40f) else Color.White.copy(alpha = 0.05f)
-    val key = if (overlay) Color.Black.copy(alpha = 0.48f) else Color.White.copy(alpha = 0.085f)
-    val keyDown = if (overlay) Color.Black.copy(alpha = 0.66f) else Color.White.copy(alpha = 0.17f)
-    val hairline = Color.White.copy(alpha = if (overlay) 0.16f else 0.07f)
-    val ink = Color.White.copy(alpha = 0.9f)
-    val inkSoft = Color.White.copy(alpha = 0.45f)
-    val accentDown = lerp(accent, Color.White, 0.18f)
+    val well = if (overlay) BikiPaper.copy(alpha = 0.40f) else BikiInk.copy(alpha = 0.05f)
+    val key = if (overlay) BikiPaper.copy(alpha = 0.48f) else BikiInk.copy(alpha = 0.085f)
+    val keyDown = if (overlay) BikiPaper.copy(alpha = 0.66f) else BikiInk.copy(alpha = 0.17f)
+    val hairline = BikiInk.copy(alpha = if (overlay) 0.16f else 0.07f)
+    val ink = BikiInk.copy(alpha = 0.9f)
+    val inkSoft = BikiInk.copy(alpha = 0.45f)
+    val accentDown = lerp(accent, BikiInk, 0.18f)
     val accentSoft = accent.copy(alpha = 0.22f)
 }
 
@@ -668,7 +672,7 @@ private fun PadBarItem(tones: PadTones, chip: PadChip) {
             .padding(horizontal = if (chip.icon != null) 11.dp else 13.dp),
         contentAlignment = Alignment.Center,
     ) {
-        val ink = if (chip.active) lerp(tones.accent, Color.White, 0.35f) else tones.ink.copy(alpha = 0.72f)
+        val ink = if (chip.active) lerp(tones.accent, BikiInk, 0.35f) else tones.ink.copy(alpha = 0.72f)
         if (chip.icon != null) {
             Icon(painterResource(chip.icon), contentDescription = chip.label, tint = ink, modifier = Modifier.size(16.dp))
         } else {
@@ -800,7 +804,7 @@ private fun SurfaceThumbPad(size: Dp, tones: PadTones) {
             // a recessed well: darker in the middle, a soft lip at the rim
             drawCircle(tones.well, r, c)
             drawCircle(
-                Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.28f), Color.Transparent), center = c, radius = r),
+                Brush.radialGradient(listOf(BikiPaper.copy(alpha = 0.28f), Color.Transparent), center = c, radius = r),
                 r, c,
             )
             drawCircle(tones.hairline, r - 0.5.dp.toPx(), c, style = Stroke(1.dp.toPx()))
@@ -811,21 +815,21 @@ private fun SurfaceThumbPad(size: Dp, tones: PadTones) {
             }
             val knob = r * 0.46f
             val at = Offset(c.x + knobX, c.y + knobY)
-            drawCircle(Color.Black.copy(alpha = 0.35f), knob + 2.dp.toPx(), at + Offset(0f, 2.dp.toPx()))
+            drawCircle(BikiPaper.copy(alpha = 0.35f), knob + 2.dp.toPx(), at + Offset(0f, 2.dp.toPx()))
             drawCircle(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF3B3B40), Color(0xFF242428)),
+                    listOf(bikiNeutral(Color(0xFF3B3B40), Color(0xFFC4C4BF)), bikiNeutral(Color(0xFF242428), Color(0xFFDBDBD7))),
                     startY = at.y - knob, endY = at.y + knob,
                 ),
                 knob, at,
             )
             drawCircle(
-                if (active) tones.accent else Color.White.copy(alpha = 0.12f),
+                if (active) tones.accent else BikiInk.copy(alpha = 0.12f),
                 knob - 0.75.dp.toPx(), at,
                 style = Stroke(1.5.dp.toPx()),
             )
             // a shallow dish in the cap for the thumb
-            drawCircle(Color.Black.copy(alpha = 0.18f), knob * 0.52f, at)
+            drawCircle(BikiPaper.copy(alpha = 0.18f), knob * 0.52f, at)
         }
     }
 }
@@ -858,7 +862,7 @@ private fun PadKey(
     var pressed by remember { mutableStateOf(false) }
     val fill = when {
         primary && pressed -> Brush.verticalGradient(listOf(tones.accentDown, tones.accent))
-        primary -> Brush.verticalGradient(listOf(lerp(tones.accent, Color.White, 0.08f), lerp(tones.accent, Color.Black, 0.14f)))
+        primary -> Brush.verticalGradient(listOf(lerp(tones.accent, BikiInk, 0.08f), lerp(tones.accent, BikiPaper, 0.14f)))
         pressed -> Brush.verticalGradient(listOf(tones.keyDown, tones.keyDown))
         else -> Brush.verticalGradient(listOf(tones.key.copy(alpha = tones.key.alpha * 1.25f), tones.key))
     }
@@ -872,7 +876,7 @@ private fun PadKey(
             .size(width, height)
             .clip(shape)
             .background(fill)
-            .border(1.dp, if (primary) Color.White.copy(alpha = 0.18f) else tones.hairline, shape)
+            .border(1.dp, if (primary) BikiInk.copy(alpha = 0.18f) else tones.hairline, shape)
             .pointerInput(keyCode, interactive) {
                 whileStyleInteractive(interactive) {
                     awaitEachGesture {
@@ -900,7 +904,7 @@ private fun PadKey(
         Text(
             text = label,
             style = if (primary) PadLabel.copy(fontSize = 13.sp, fontWeight = FontWeight.Bold) else PadLabel,
-            color = if (primary) Color.White else tones.ink.copy(alpha = 0.8f),
+            color = if (primary) BikiInk else tones.ink.copy(alpha = 0.8f),
             maxLines = 1,
         )
     }
@@ -911,9 +915,9 @@ private const val DefaultFrameAspect = 320f / 200f
 /** the fullscreen surface's margin from the screen's edges, and upright the room left for the chevron's row */
 private val FullEdge = 12.dp
 private val FullTopRoom = 68.dp
-private val Bezel = Color.White.copy(alpha = 0.08f)
+private val Bezel  get() = BikiInk.copy(alpha = 0.08f)
 private val PadLabel = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.9.sp)
-private val StatusText = TextStyle(color = Color.White.copy(alpha = 0.82f), fontSize = 13.sp, fontWeight = FontWeight.Medium, lineHeight = 18.sp)
+private val StatusText = TextStyle(color = BikiInk.copy(alpha = 0.82f), fontSize = 13.sp, fontWeight = FontWeight.Medium, lineHeight = 18.sp)
 /** how wide each half of the pad is beside a sideways screen, and its gap to the screen */
 private val SideCluster = 164.dp
 private val SideGap = 12.dp

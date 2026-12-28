@@ -2,6 +2,12 @@
 
 package com.mochyy.mochymusic.ui.launch
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.BikiPaletteState
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp as lerpColor
+
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Path
@@ -124,10 +130,10 @@ private val RiseEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 private val RiseDistance = 56.dp
 
 // the essentials get this long then the intro plays regardless, generous because home's first real composition is the heaviest frame of the launch and must land while the mark stands still, a debug build can take a couple of seconds
-private const val EssentialsTimeoutMillis = 2_500L
+private const val EssentialsTimeoutMillis = 1_000L
 
 // the splash steps aside once the first frame is up; a launch with no splash at all moves on after this
-private const val SplashTimeoutMillis = 1_500L
+private const val SplashTimeoutMillis = 600L
 
 // blur through the middle of the morph, in the mark's own units (it scales with the mark)
 private const val BlurPeak = 8f
@@ -165,6 +171,10 @@ class LaunchIntroState internal constructor(
     internal val icon: AppIcon? = null,
 ) {
     internal val prelude = Animatable(if (plays && icon != null) 0f else 1f)
+    // captured once: the two themes open differently and never swap mid-intro
+    internal val lightTheme = BikiPaletteState.light
+    // Light only: 0 = black splash, 1 = white; Default starts (and stays) at 1, no fade runs
+    internal val themeFade = Animatable(if (plays && lightTheme) 0f else 1f)
     internal val flight = Animatable(if (plays) 0f else 1f)
     internal val rise = Animatable(if (plays) 0f else 1f)
 
@@ -277,6 +287,10 @@ fun LaunchIntroOverlay(
         // whatever just came up draws its first (heavy) frame while the mark is still standing
         withFrameNanos { }
         withFrameNanos { }
+        // Light: slowly gradient black -> white while the logo crossfades white -> black, then intro as before
+        if (state.themeFade.value < 1f) {
+            state.themeFade.animateTo(1f, tween(750, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)))
+        }
         if (state.prelude.value < 1f) {
             state.prelude.animateTo(1f, tween(PreludeMillis, easing = LinearEasing))
         }
@@ -317,7 +331,20 @@ fun LaunchIntroOverlay(
                 }
                 .drawBehind {
                     val backdrop = 1f - smoothstep(0.18f, 0.7f, state.flight.value)
-                    if (backdrop > 0f) drawRect(Color.Black.copy(alpha = backdrop))
+                    if (backdrop > 0f) {
+                        val f = state.themeFade.value
+                        if (f >= 1f) {
+                            drawRect(BikiPaper.copy(alpha = backdrop))
+                        } else {
+                            // vertical gradient: white rises from the bottom as black lifts
+                            val top = lerpColor(Color.Black, Color(0xFFFAFAFB), (f * 0.85f).coerceIn(0f, 1f))
+                            val bottom = lerpColor(Color.Black, Color(0xFFFAFAFB), f)
+                            drawRect(
+                                Brush.verticalGradient(listOf(top, bottom)),
+                                alpha = backdrop,
+                            )
+                        }
+                    }
                 }
         )
 
@@ -329,7 +356,7 @@ fun LaunchIntroOverlay(
                     .drawBehind {
                         val ripple = rippleAt(state.prelude.value) ?: return@drawBehind
                         drawCircle(
-                            color = Color.White.copy(alpha = 0.32f * (1f - ripple)),
+                            color = BikiInk.copy(alpha = 0.32f * (1f - ripple)),
                             radius = IconCircleRadius * (0.9f + 1.3f * ripple) * SplashIconSize.toPx() / SplashViewport,
                             center = center,
                             style = Stroke(width = (7f * (1f - ripple) + 1.5f) * SplashIconSize.toPx() / SplashViewport),
@@ -376,7 +403,7 @@ fun LaunchIntroOverlay(
                             native.translate(-LayerBounds.left * baseUnit, -LayerBounds.top * baseUnit)
                             native.scale(baseUnit, baseUnit)
                             iconArt.draw(native, look.iconAlpha, look.iconScale)
-                            art.draw(native, look.markAlpha, 0f, look.markScale)
+                            art.draw(native, look.markAlpha, 0f, look.markScale, markColor(state.themeFade.value, state.lightTheme))
                             native.restore()
                         }
                         return@drawBehind
@@ -389,7 +416,7 @@ fun LaunchIntroOverlay(
                         native.save()
                         native.translate(-LayerBounds.left * baseUnit, -LayerBounds.top * baseUnit)
                         native.scale(baseUnit, baseUnit)
-                        art.draw(native, filledAlpha, outlineAlpha)
+                        art.draw(native, filledAlpha, outlineAlpha, color = markColor(state.themeFade.value, state.lightTheme))
                         native.restore()
                     }
                 }
@@ -469,7 +496,9 @@ private class LaunchMarkArt {
     // home stage: the same mark in white on the dark UI
     private val lightFill = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
 
-    fun draw(canvas: android.graphics.Canvas, filledAlpha: Float, outlineAlpha: Float, filledScale: Float = 1f) {
+    fun draw(canvas: android.graphics.Canvas, filledAlpha: Float, outlineAlpha: Float, filledScale: Float = 1f, color: Int = android.graphics.Color.WHITE) {
+        darkFill.color = color
+        lightFill.color = color
         if (filledAlpha > 0.002f) {
             canvas.saveLayerAlpha(LayerBounds, (filledAlpha * 255f).toInt())
             canvas.scale(filledScale, filledScale, Pivot.x, Pivot.y)
@@ -543,6 +572,14 @@ private fun backIn(x: Float): Float = x * x * (2.70158f * x - 1.70158f)
 
 // a spring let go: past 1 by about a sixth, back under, then still, landing on exactly 1
 private fun springOut(x: Float): Float = (1f - exp(-6f * x) * cos(10f * x)) / (1f - exp(-6f) * cos(10f))
+
+/** logo colour during the Light intro fade: white on black -> black on white */
+private fun markColor(fade: Float, lightTheme: Boolean): Int {
+    // Default/Dark: the pre-biki(13) intro exactly — white mark on black, no crossfade
+    if (!lightTheme) return android.graphics.Color.WHITE
+    val v = (255f * (1f - fade) + 17f * fade).toInt().coerceIn(0, 255)
+    return android.graphics.Color.rgb(v, v, v)
+}
 
 private fun smoothstep(from: Float, to: Float, x: Float): Float {
     val t = ((x - from) / (to - from)).coerceIn(0f, 1f)

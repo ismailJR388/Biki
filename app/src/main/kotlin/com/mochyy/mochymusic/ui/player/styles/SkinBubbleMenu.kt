@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -113,11 +117,11 @@ internal fun BoxScope.SkinBubbleMenu(
 
     val itemSize = style.size ?: (itemBase + 6.dp)
     val itemFill = style.fill.map(context::color)
-    val activeFill = style.activeFill?.let(context::color) ?: LookTheme.accent?.copy(alpha = 0.28f) ?: Color.White.copy(alpha = 0.32f)
+    val activeFill = style.activeFill?.let(context::color) ?: LookTheme.accent?.copy(alpha = 0.28f) ?: BikiInk.copy(alpha = 0.32f)
     val ink = style.ink?.let(context::color) ?: LookTheme.ink ?: context.tones.ink
     val labelColor = style.labelColor?.let(context::color) ?: ink
     val labelFill = style.labelFill?.let(context::color)
-    val strokeColor = style.strokeColor?.let(context::color) ?: LookTheme.line ?: Color.White.copy(alpha = 0.22f)
+    val strokeColor = style.strokeColor?.let(context::color) ?: LookTheme.line ?: BikiInk.copy(alpha = 0.22f)
     val actions = context.actions
     val glass = if (LookTheme.noBlur) null else context.glass
 
@@ -144,13 +148,13 @@ internal fun BoxScope.SkinBubbleMenu(
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .drawBehind { drawRect(Color.Black.copy(alpha = (style.dim * 0.55f) * reveal.value.coerceIn(0f, 1f))) },
+                        .drawBehind { drawRect(BikiPaper.copy(alpha = (style.dim * 0.55f) * reveal.value.coerceIn(0f, 1f))) },
                 )
             } else {
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .drawBehind { drawRect(Color.Black.copy(alpha = style.dim * reveal.value.coerceIn(0f, 1f))) },
+                        .drawBehind { drawRect(BikiPaper.copy(alpha = style.dim * reveal.value.coerceIn(0f, 1f))) },
                 )
             }
         }
@@ -322,7 +326,7 @@ private fun BubbleStackLayout(
                 if (!atStart) label()
                 BubbleSurface(
                     shape = bubbleShape,
-                    fill = if (entry.active) listOf(entry.accent ?: activeFill) else itemFill.ifEmpty { listOf(LookTheme.cardFill(Color.White.copy(alpha = 0.16f))) },
+                    fill = if (entry.active) listOf(entry.accent ?: activeFill) else itemFill.ifEmpty { listOf(LookTheme.cardFill(BikiInk.copy(alpha = 0.16f))) },
                     glassRadius = style.glass,
                     glass = glass,
                     stroke = style.stroke,
@@ -367,7 +371,7 @@ private fun BubblePillLayout(
             val order = if (atBottom) entries.size - 1 - index else index
             BubbleSurface(
                 shape = pillShape,
-                fill = if (entry.active) listOf(entry.accent ?: activeFill) else itemFill.ifEmpty { listOf(LookTheme.cardFill(Color(0xCC18181B))) },
+                fill = if (entry.active) listOf(entry.accent ?: activeFill) else itemFill.ifEmpty { listOf(LookTheme.cardFill(bikiNeutral(Color(0xCC18181B), Color(0xCCE7E7E4)))) },
                 glassRadius = style.glass,
                 glass = glass,
                 stroke = style.stroke ?: 1.dp,
@@ -428,7 +432,7 @@ private fun BubbleCardLayout(
     val cardShape = RoundedCornerShape(style.corner ?: 24.dp)
     BubbleSurface(
         shape = cardShape,
-        fill = itemFill.ifEmpty { listOf(LookTheme.cardFill(Color(0xE6141417))) },
+        fill = itemFill.ifEmpty { listOf(LookTheme.cardFill(bikiNeutral(Color(0xE6141417), Color(0xE6EBEBE8)))) },
         glassRadius = style.glass,
         glass = glass,
         stroke = style.stroke ?: 1.dp,
@@ -500,7 +504,7 @@ private fun BubbleGridLayout(
     val cols = style.columns.coerceIn(2, 3)
     BubbleSurface(
         shape = cardShape,
-        fill = itemFill.ifEmpty { listOf(LookTheme.cardFill(Color(0xE6141417))) },
+        fill = itemFill.ifEmpty { listOf(LookTheme.cardFill(bikiNeutral(Color(0xE6141417), Color(0xE6EBEBE8)))) },
         glassRadius = style.glass,
         glass = glass,
         stroke = style.stroke ?: 1.dp,
@@ -538,7 +542,7 @@ private fun BubbleGridLayout(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(if (entry.active) (entry.accent ?: activeFill).copy(alpha = 0.34f) else Color.White.copy(alpha = 0.08f))
+                                .background(if (entry.active) (entry.accent ?: activeFill).copy(alpha = 0.34f) else BikiInk.copy(alpha = 0.08f))
                                 .clickable(onClick = entry.onClick)
                                 .padding(horizontal = 8.dp, vertical = 12.dp),
                         ) {
@@ -575,14 +579,14 @@ private fun BubbleSurface(
     val effectiveGlass = if (LookTheme.noBlur) null else glassRadius
     val effectiveShape = if (LookShapes.square) RoundedCornerShape(0.dp) else shape
     val effectiveStroke = stroke ?: if (LookTheme.outlinedDropdown) LookTheme.outline.coerceAtLeast(1.dp) else null
-    val fallbackFill = LookTheme.cardFill(Color(0xCC18181B))
+    val fallbackFill = LookTheme.cardFill(bikiNeutral(Color(0xCC18181B), Color(0xCCE7E7E4)))
     Box(modifier.clip(effectiveShape), contentAlignment = Alignment.Center) {
         if (effectiveGlass != null && glass != null) {
             val px = with(LocalDensity.current) { effectiveGlass.dp.toPx() }
             GlassPillBackground(
                 state = glass,
                 blurRadius = { px },
-                tint = fill.singleOrNull() ?: Color.Black.copy(alpha = 0.25f),
+                tint = fill.singleOrNull() ?: BikiPaper.copy(alpha = 0.25f),
                 tileMode = android.graphics.Shader.TileMode.CLAMP,
                 bleed = true,
                 fallbackBlur = true,

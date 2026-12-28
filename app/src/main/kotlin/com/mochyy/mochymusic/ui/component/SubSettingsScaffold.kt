@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
@@ -234,7 +238,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SubSettingsHeaderChrome(
     backLabel: String?,
     titleBadge: (@Composable () -> Unit)?,
 ) {
-    val headerFoundationColor = Color.Black
+    val headerFoundationColor = BikiPaper
     val obscured = com.mochyy.mochymusic.LocalAppContentObscured.current
     // only ever read in layout, draw or a snapshot flow, so the 900 ms morph doesn't recompose the scaffold every frame
     val collapseProgress by collapse
@@ -276,13 +280,13 @@ private fun androidx.compose.foundation.layout.BoxScope.SubSettingsHeaderChrome(
                             .drawWithCache {
                                 val gradient = if (progressive) {
                                     Brush.verticalGradient(
-                                        0f to Color.Black.copy(alpha = 0.90f),
-                                        0.20f to Color.Black.copy(alpha = 0.50f),
-                                        0.45f to Color.Black.copy(alpha = 0.18f),
+                                        0f to BikiPaper.copy(alpha = 0.90f),
+                                        0.20f to BikiPaper.copy(alpha = 0.50f),
+                                        0.45f to BikiPaper.copy(alpha = 0.18f),
                                         0.75f to Color.Transparent,
                                     )
                                 } else {
-                                    SolidColor(Color.Black.copy(alpha = FlatBarScrimAlpha))
+                                    SolidColor(BikiPaper.copy(alpha = FlatBarScrimAlpha))
                                 }
                                 onDrawBehind { drawRect(brush = gradient) }
                             }
@@ -304,7 +308,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SubSettingsHeaderChrome(
                     .padding(top = HeaderTopPadding)
                     .size(BackButtonSize)
                     .clip(CircleShape)
-                    .lookFill(Color(0xFF2C2C2E), CircleShape)
+                    .lookFill(bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1)), CircleShape)
                     .clickable {
                         haptics.play(HapticCue.TAP)
                         onBack()
@@ -314,7 +318,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SubSettingsHeaderChrome(
                 Icon(
                     painter = painterResource(R.drawable.arrow_back_ios),
                     contentDescription = stringResource(R.string.back_content_desc),
-                    tint = LookTheme.ink ?: Color.White,
+                    tint = LookTheme.ink ?: BikiInk,
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -325,7 +329,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SubSettingsHeaderChrome(
                     text = backLabel,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     modifier = Modifier
                         .padding(top = HeaderTopPadding, start = BackButtonSize + 10.dp)
@@ -409,7 +413,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SubSettingsHeaderChrome(
                         shape = CircleShape
                         clip = true
                     }
-                    .background(LookTheme.cardFill(Color(0xFF2C2C2E)))
+                    .background(LookTheme.cardFill(bikiNeutral(Color(0xFF2C2C2E), Color(0xFFD3D3D1))))
                     .then(LookTheme.border?.let { Modifier.border(it) } ?: Modifier)
             ) {
                 if (!iconTappable && !searchOverlayVisible) {
@@ -451,7 +455,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SubSettingsHeaderChrome(
                     Icon(
                         painter = painterResource(if (searchOverlayVisible) R.drawable.close else R.drawable.search_outline),
                         contentDescription = stringResource(if (searchOverlayVisible) R.string.pc_hide_search else R.string.search),
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier.size(if (searchOverlayVisible) 18.dp else 16.dp)
                     )
                 }
@@ -489,7 +493,7 @@ fun SubSettingsSearchBar(
                 .fillMaxWidth()
                 .height(52.dp)
                 .clip(SearchPillShape)
-                .lookFill(Color(0xFF1C1C1E), SearchPillShape)
+                .lookFill(bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1)), SearchPillShape)
                 .padding(horizontal = 20.dp),
             contentAlignment = Alignment.CenterStart
         ) {
@@ -504,10 +508,10 @@ fun SubSettingsSearchBar(
                 textStyle = androidx.compose.ui.text.TextStyle(
                     fontFamily = com.mochyy.mochymusic.ui.theme.InterFontFamily,
                     fontSize = 16.sp,
-                    color = Color.White,
+                    color = BikiInk,
                     fontWeight = FontWeight.Normal
                 ),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(BikiInk),
                 modifier = Modifier.weight(1f),
                 decorationBox = { innerTextField ->
                     if (query.isEmpty()) {
@@ -515,7 +519,7 @@ fun SubSettingsSearchBar(
                             text = stringResource(R.string.settings_search_placeholder),
                             fontFamily = com.mochyy.mochymusic.ui.theme.InterFontFamily,
                             fontSize = 16.sp,
-                            color = Color.White.copy(alpha = 0.5f)
+                            color = BikiInk.copy(alpha = 0.5f)
                         )
                     }
                     innerTextField()
@@ -533,7 +537,7 @@ fun SubSettingsSearchBar(
                     Icon(
                         painter = painterResource(R.drawable.close),
                         contentDescription = stringResource(R.string.settings_clear_search),
-                        tint = Color.White.copy(alpha = 0.7f),
+                        tint = BikiInk.copy(alpha = 0.7f),
                         modifier = Modifier.size(20.dp)
                     )
                 }

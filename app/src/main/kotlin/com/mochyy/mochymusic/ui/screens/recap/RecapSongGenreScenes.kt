@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -94,7 +96,7 @@ private fun TopSongTitleBlock(hero: RecapSong, modifier: Modifier) {
         )
         Text(
             text = hero.artistName,
-            style = editorialText(18f, color = Color.White.copy(alpha = 0.8f)),
+            style = editorialText(18f, color = BikiInk.copy(alpha = 0.8f)),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -104,10 +106,10 @@ private fun TopSongTitleBlock(hero: RecapSong, modifier: Modifier) {
 @Composable
 private fun TopSongPlaysBlock(plays: Int, odometerProgress: () -> Float, modifier: Modifier) {
     Column(horizontalAlignment = Alignment.End, modifier = modifier) {
-        PlaysCount(plays = plays, sizeSp = 52f, color = Color.White, progress = odometerProgress, modifier = Modifier)
+        PlaysCount(plays = plays, sizeSp = 52f, color = BikiInk, progress = odometerProgress, modifier = Modifier)
         Text(
             text = stringResource(R.string.rc_new_your_top_song),
-            style = editorialText(16f, color = Color.White.copy(alpha = 0.6f)),
+            style = editorialText(16f, color = BikiInk.copy(alpha = 0.6f)),
             maxLines = 1,
             softWrap = false,
         )
@@ -298,7 +300,7 @@ internal fun TopSongScene(bundle: RecapBundle, progress: () -> Float, fluidSecon
                 key("bridgeGenre$i") {
                     Text(
                         text = genreNames[Math.floorMod(i - GenreFocusLine, genreNames.size)],
-                        style = editorialText(52f, color = Color.White.copy(alpha = 0.55f)),
+                        style = editorialText(52f, color = BikiInk.copy(alpha = 0.55f)),
                         maxLines = 1,
                         softWrap = false,
                         modifier = Modifier
@@ -383,7 +385,7 @@ internal fun TopGenreScene(bundle: RecapBundle, progress: () -> Float) {
             key(i) {
                 Text(
                     text = names[Math.floorMod(i - GenreFocusLine, names.size)],
-                    style = editorialText(52f, color = Color.White.copy(alpha = 0.55f)),
+                    style = editorialText(52f, color = BikiInk.copy(alpha = 0.55f)),
                     maxLines = 1,
                     softWrap = false,
                     modifier = Modifier

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Column
@@ -202,7 +205,7 @@ fun ModuleBrowserScreen(
         else -> null
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(BikiPaper), contentAlignment = Alignment.TopCenter) {
         if (store != null) TopPicksGlow(glow, list)
         Box(Modifier.fillMaxSize().widthIn(max = StoreMaxWidth)) {
             LazyColumn(
@@ -241,7 +244,7 @@ fun ModuleBrowserScreen(
                     item(key = "sign-out", contentType = "footer") {
                         Text(
                             stringResource(R.string.module_browser_sign_out),
-                            color = Color.White.copy(alpha = 0.45f),
+                            color = BikiInk.copy(alpha = 0.45f),
                             fontFamily = InterFontFamily,
                             fontSize = 13.sp,
                             textAlign = TextAlign.Center,
@@ -371,12 +374,12 @@ private fun RankingCard(ranking: StoreRanking, modifier: Modifier, onClick: () -
         Column(Modifier.align(Alignment.BottomStart).padding(20.dp)) {
             Text(
                 stringResource(ranking.chart.label),
-                color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 34.sp, lineHeight = 36.sp, letterSpacing = (-1).sp,
+                color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 34.sp, lineHeight = 36.sp, letterSpacing = (-1).sp,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             Text(
                 stringResource(ranking.chart.blurb),
-                color = Color.White.copy(alpha = 0.8f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp,
+                color = BikiInk.copy(alpha = 0.8f), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp,
                 maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
         }
@@ -389,7 +392,7 @@ private fun BestIn(kind: FeedKind, modules: List<FeedModule>, added: AddedModule
     Column(Modifier.padding(start = StorePadding, end = StorePadding, bottom = 24.dp)) {
         Text(
             stringResource(R.string.module_store_best_in, stringResource(kind.storeLabel)),
-            color = Color.White, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.5).sp,
+            color = BikiInk, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = (-0.5).sp,
             modifier = Modifier.padding(bottom = 12.dp),
         )
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -409,7 +412,7 @@ internal fun storeRankings(store: FeedResult.Modules): List<StoreRanking> =
 // the types the store has best in rows for
 private val BestKinds = listOf(FeedKind.Source, FeedKind.Look)
 private const val RankingRatio = 0.9f
-private val RankingShade = Brush.verticalGradient(0f to Color.Transparent, 0.45f to Color.Black.copy(alpha = 0.15f), 1f to Color.Black.copy(alpha = 0.82f))
+private val RankingShade = Brush.verticalGradient(0f to Color.Transparent, 0.45f to BikiPaper.copy(alpha = 0.15f), 1f to BikiPaper.copy(alpha = 0.82f))
 
 // the focused card's banner blurred far out and darkened glowing behind the top of the store, it fades to the next card as the row is swiped and drifts up and away as the list scrolls, read in the layer so scrolling nevr recomposes
 @Composable
@@ -452,7 +455,7 @@ private fun TopPicksGlow(banner: String?, list: LazyListState) {
 }
 
 // darkens the glow most of the way, then fades it into the page's black
-private val GlowShade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.7f), 0.5f to Color.Black.copy(alpha = 0.86f), 1f to Color.Black)
+private val GlowShade = Brush.verticalGradient(0f to BikiPaper.copy(alpha = 0.7f), 0.5f to BikiPaper.copy(alpha = 0.86f), 1f to BikiPaper)
 
 // everything that isn't the store itself: signed out, not in the server, a fork, offline and the rest, each with what to do next
 @Composable

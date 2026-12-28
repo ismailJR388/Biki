@@ -253,6 +253,7 @@
     <string name="ps_studio_selected">SELECTED</string>
     <string name="ps_cover_edge_to_edge">Full edge to edge</string>
     <string name="ps_cover_squared">Squared</string>
+    <string name="ps_cover_floating">Biki Floating</string>
     <string name="ps_cover_disc_small_full">Disc Music - inside - small</string>
     <string name="ps_cover_disc_small_label">Disc Music - label - small</string>
     <string name="ps_cover_disc_big_full">Disc Music - inside - big</string>

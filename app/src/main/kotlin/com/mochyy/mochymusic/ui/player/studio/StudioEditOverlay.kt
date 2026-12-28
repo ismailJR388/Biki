@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.studio
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.RepeatMode
@@ -220,7 +223,7 @@ internal fun StudioTopBar(
                 30f * (1f - studio.backdrop.value * studio.cover.value) *
                     (1f - studio.middle.value.coerceIn(0f, 1f)) * (1f - studio.bar.value.coerceIn(0f, 1f))
             },
-            tint = Color.Black.copy(alpha = 0.16f),
+            tint = BikiPaper.copy(alpha = 0.16f),
             direction = BlurDirection.BottomToTop,
             steps = 3,
             modifier = Modifier
@@ -236,9 +239,9 @@ internal fun StudioTopBar(
                 .height(statusTop + if (progressiveBar) 112.dp else 92.dp)
                 .drawBehind {
                     if (progressiveBar) {
-                        drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.5f), 1f to Color.Transparent))
+                        drawRect(Brush.verticalGradient(0f to BikiPaper.copy(alpha = 0.5f), 1f to Color.Transparent))
                     } else {
-                        drawRect(Color.Black.copy(alpha = 0.3f))
+                        drawRect(BikiPaper.copy(alpha = 0.3f))
                     }
                 },
         )
@@ -257,13 +260,13 @@ internal fun StudioTopBar(
                 modifier = Modifier
                     .size(30.dp)
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(BikiPaper.copy(alpha = 0.45f))
                     .clickable(enabled = studio.stage >= StudioStage.EDIT) { onBack() },
             ) {
                 Icon(
                     painter = painterResource(R.drawable.arrow_back_ios),
                     contentDescription = stringResource(R.string.back_button_desc),
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(16.dp).offset(x = (-0.5).dp),
                 )
             }
@@ -277,7 +280,7 @@ internal fun StudioTopBar(
                     },
                     label = "studioTitle",
                 ) { text ->
-                    Text(text, color = Color.White, style = inter(StudioType.Title))
+                    Text(text, color = BikiInk, style = inter(StudioType.Title))
                 }
                 // what the first page's tiles are for; it goes as a tile opens
                 val onTiles = if (subtitleOverride != null) subtitleOverride.isNotEmpty() else studio.stage == StudioStage.EDIT
@@ -286,7 +289,7 @@ internal fun StudioTopBar(
                     enter = fadeIn(tween(240)) + androidx.compose.animation.expandVertically(tween(300)),
                     exit = fadeOut(tween(160)) + androidx.compose.animation.shrinkVertically(tween(260)),
                 ) {
-                    Text(subtitleOverride?.takeIf { it.isNotEmpty() } ?: stringResource(R.string.ps_studio_hold_to_adjust), color = Color.White.copy(alpha = 0.7f), style = inter(StudioType.Subtitle, FontWeight.Medium))
+                    Text(subtitleOverride?.takeIf { it.isNotEmpty() } ?: stringResource(R.string.ps_studio_hold_to_adjust), color = BikiInk.copy(alpha = 0.7f), style = inter(StudioType.Subtitle, FontWeight.Medium))
                 }
             }
         }
@@ -494,7 +497,7 @@ private fun CoverEditor(
                         },
                 ) {
                     val stroke = Stroke(width = TileStroke.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 12f)))
-                    val color = Color.White.copy(alpha = 0.8f * beat)
+                    val color = BikiInk.copy(alpha = 0.8f * beat)
                     if (card != null) {
                         // just inside the card's own rounded corners
                         val inset = TileStroke.toPx() * 2f
@@ -557,7 +560,7 @@ private fun CoverEditor(
                 transitionSpec = { (slideInVertically { it } + fadeIn()) togetherWith (slideOutVertically { -it } + fadeOut()) },
                 label = "studioStyleNumber",
             ) { label ->
-                Text(label, color = Color.White.copy(alpha = 0.6f), style = inter(StudioType.Label, FontWeight.SemiBold))
+                Text(label, color = BikiInk.copy(alpha = 0.6f), style = inter(StudioType.Label, FontWeight.SemiBold))
             }
             AnimatedContent(
                 targetState = if (inBackdrop) {
@@ -568,7 +571,7 @@ private fun CoverEditor(
                 transitionSpec = { (slideInVertically { it / 2 } + fadeIn()) togetherWith (slideOutVertically { -it / 2 } + fadeOut()) },
                 label = "studioStyleName",
             ) { name ->
-                Text(name, color = Color.White, style = inter(StudioType.Name).copy(lineHeight = 24.sp))
+                Text(name, color = BikiInk, style = inter(StudioType.Name).copy(lineHeight = 24.sp))
             }
             Spacer(Modifier.height(12.dp))
             Row(
@@ -576,16 +579,16 @@ private fun CoverEditor(
                     .fillMaxWidth()
                     .graphicsLayer { alpha = (1f - studio.backdrop.value * 2f).coerceIn(0f, 1f) }
                     .clip(RoundedCornerShape(26.dp))
-                    .background(Color.Black.copy(alpha = 0.34f))
+                    .background(BikiPaper.copy(alpha = 0.34f))
                     .clickable(enabled = active && !inBackdrop) { studio.openSheet(StudioSheet.COVER_OPTIONS) }
                     .padding(horizontal = 18.dp, vertical = 13.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(Modifier.size(24.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.88f)), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.tune), null, tint = Color.Black, modifier = Modifier.size(14.dp))
+                Box(Modifier.size(24.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.88f)), contentAlignment = Alignment.Center) {
+                    Icon(painterResource(R.drawable.tune), null, tint = BikiPaper, modifier = Modifier.size(14.dp))
                 }
                 Spacer(Modifier.width(14.dp))
-                Text(stringResource(R.string.ps_studio_more_options), color = Color.White, style = inter(StudioType.Body, FontWeight.SemiBold))
+                Text(stringResource(R.string.ps_studio_more_options), color = BikiInk, style = inter(StudioType.Body, FontWeight.SemiBold))
             }
         }
 
@@ -595,7 +598,7 @@ private fun CoverEditor(
         Icon(
             painter = painterResource(R.drawable.expand_more),
             contentDescription = stringResource(if (inBackdrop) R.string.ps_studio_back_to_covers else R.string.ps_studio_backgrounds),
-            tint = Color.White.copy(alpha = 0.7f),
+            tint = BikiInk.copy(alpha = 0.7f),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = navBottom + 14.dp)

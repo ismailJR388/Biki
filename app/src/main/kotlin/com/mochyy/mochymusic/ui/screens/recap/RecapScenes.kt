@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -92,7 +95,7 @@ internal const val ArtSmall = 160
 internal fun editorialText(
     sizeSp: Float,
     weight: FontWeight = FontWeight.Bold,
-    color: Color = Color.White,
+    color: Color = BikiInk,
     trackingEm: Float = -0.035f,
     lineHeightRatio: Float = 1.08f,
 ) = TextStyle(
@@ -139,7 +142,7 @@ internal fun RecapArtwork(
     decodePx: Int,
     shape: Shape,
     modifier: Modifier = Modifier,
-    fallbackTint: Color = Color(0x30FFFFFF),
+    fallbackTint: Color = bikiNeutral(Color(0x30FFFFFF), Color(0x30000000)),
 ) {
     val context = LocalContext.current
     val request = remember(url, decodePx) { ImageRequest.Builder(context).data(recapArt(url)).size(decodePx).build() }
@@ -400,7 +403,7 @@ private fun MonthMinutesScene(bundle: RecapBundle, progress: () -> Float) {
             )
             Text(
                 text = stringResource(R.string.rc_new_minutes_unit),
-                style = editorialText(36f, color = Color.White.copy(alpha = 0.75f)),
+                style = editorialText(36f, color = BikiInk.copy(alpha = 0.75f)),
                 maxLines = 1,
                 softWrap = false,
             )
@@ -419,8 +422,8 @@ private fun MonthMinutesScene(bundle: RecapBundle, progress: () -> Float) {
                     motionBlurX((1f - enter) * 14f + slide * 13f)
                 },
         ) {
-            Text(stringResource(R.string.rc_new_you_listened_for), style = editorialText(24f, color = Color.White.copy(alpha = 0.72f)))
-            Text(stringResource(R.string.rc_new_minutes_value, minutes), style = editorialText(24f, color = Color.White.copy(alpha = 0.72f)))
+            Text(stringResource(R.string.rc_new_you_listened_for), style = editorialText(24f, color = BikiInk.copy(alpha = 0.72f)))
+            Text(stringResource(R.string.rc_new_minutes_value, minutes), style = editorialText(24f, color = BikiInk.copy(alpha = 0.72f)))
         }
 
         if (bridge) {
@@ -486,7 +489,7 @@ private fun TopArtistScene(bundle: RecapBundle, progress: () -> Float, fluidSeco
     }
     val favPlays = favSong?.plays ?: hero.plays
     val density = LocalDensity.current
-    val muted = Color.White.copy(alpha = 0.72f)
+    val muted = BikiInk.copy(alpha = 0.72f)
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val m = Mock(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
@@ -522,7 +525,7 @@ private fun TopArtistScene(bundle: RecapBundle, progress: () -> Float, fluidSeco
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.rc_new_your), style = editorialText(56f, FontWeight.ExtraBold), maxLines = 1, softWrap = false)
-                Icon(painter = painterResource(R.drawable.ic_heart), contentDescription = null, tint = Color.White, modifier = Modifier.size(46.dp))
+                Icon(painter = painterResource(R.drawable.ic_heart), contentDescription = null, tint = BikiInk, modifier = Modifier.size(46.dp))
             }
             Text(stringResource(R.string.rc_new_artist_label), style = editorialText(18f), maxLines = 1, softWrap = false)
         }
@@ -693,7 +696,7 @@ private fun TopArtistScene(bundle: RecapBundle, progress: () -> Float, fluidSeco
             ) {
                 BasicText(
                     text = favSong.title,
-                    style = editorialText(30f, color = Color.White.copy(alpha = 0.78f)),
+                    style = editorialText(30f, color = BikiInk.copy(alpha = 0.78f)),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     autoSize = TextAutoSize.StepBased(minFontSize = 20.sp, maxFontSize = 30.sp),
@@ -711,7 +714,7 @@ private fun TopArtistScene(bundle: RecapBundle, progress: () -> Float, fluidSeco
             PlaysCount(
                 plays = favPlays,
                 sizeSp = 30f,
-                color = Color.White.copy(alpha = 0.78f),
+                color = BikiInk.copy(alpha = 0.78f),
                 progress = { seg(progress(), 0.80f, 0.97f) },
                 modifier = Modifier
                     .placeFree()

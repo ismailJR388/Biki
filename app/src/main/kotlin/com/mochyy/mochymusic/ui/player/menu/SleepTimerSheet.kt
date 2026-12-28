@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -69,7 +73,7 @@ import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
 
 private val CardSurface = MenuRowSurface
 private val SheetEasing = MenuEasing
-private val Muted = Color(0xFFAAAAAA)
+private val Muted  get() = bikiNeutral(Color(0xFFAAAAAA), Color(0xFF555555))
 private val PresetMinutes = listOf(1, 5, 10, 15, 25, 30, 45, 60)
 
 @Composable
@@ -113,7 +117,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.sleep_timer),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -154,7 +158,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.width(14.dp))
                 Text(
                     text = stringResource(R.string.sleep_timer_end_after_song),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
@@ -225,8 +229,8 @@ private fun CountdownCard(sleepTimer: SleepTimer, idleMillis: Long) {
                 .height(6.dp)
                 .drawBehind {
                     val radius = CornerRadius(size.height / 2f)
-                    drawRoundRect(Color.White.copy(alpha = 0.12f), cornerRadius = radius)
-                    drawRoundRect(Color.White, size = Size(size.width * progress, size.height), cornerRadius = radius)
+                    drawRoundRect(BikiInk.copy(alpha = 0.12f), cornerRadius = radius)
+                    drawRoundRect(BikiInk, size = Size(size.width * progress, size.height), cornerRadius = radius)
                 }
         )
         Spacer(modifier = Modifier.height(10.dp))
@@ -267,7 +271,7 @@ private fun rememberSecondTick(triggerTime: Long?): State<Long> {
 private fun ClockDigits(value: Long) {
     Text(
         text = "%02d".format(value),
-        color = Color.White,
+        color = BikiInk,
         fontSize = 54.sp,
         fontWeight = FontWeight.Light,
         style = TextStyle(fontFeatureSettings = "tnum"),
@@ -294,7 +298,7 @@ private fun ClockColon(pulsing: Boolean) {
 private fun ColonText(modifier: Modifier) {
     Text(
         text = ":",
-        color = Color.White,
+        color = BikiInk,
         fontSize = 54.sp,
         fontWeight = FontWeight.Light,
         modifier = modifier.padding(horizontal = 4.dp),
@@ -319,7 +323,7 @@ private fun TimerControls(sleepTimer: SleepTimer, onNudgeIdle: (Int) -> Unit, on
             modifier = Modifier
                 .height(56.dp)
                 .clip(RoundedCornerShape(50))
-                .background(Color.White)
+                .background(BikiInk)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = RemoteFocus,
@@ -341,7 +345,7 @@ private fun TimerControls(sleepTimer: SleepTimer, onNudgeIdle: (Int) -> Unit, on
                         else -> R.string.sleep_timer_start
                     }
                 ),
-                color = Color.Black,
+                color = BikiPaper,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -359,7 +363,7 @@ private fun OutlinePill(label: String, onClick: () -> Unit) {
         modifier = Modifier
             .height(48.dp)
             .clip(RoundedCornerShape(50))
-            .border(1.dp, Color(0xFF555555), RoundedCornerShape(50))
+            .border(1.dp, bikiNeutral(Color(0xFF555555), Color(0xFFAAAAAA)), RoundedCornerShape(50))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = RemoteFocus,
@@ -367,7 +371,7 @@ private fun OutlinePill(label: String, onClick: () -> Unit) {
             )
             .padding(horizontal = 16.dp)
     ) {
-        Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = BikiInk, fontSize = 13.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -399,10 +403,10 @@ private fun QuickSet(sleepTimer: SleepTimer, idleMinutes: Int, onPick: (Int) -> 
                         .height(38.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .then(
-                            if (picked) Modifier.background(Color.White)
+                            if (picked) Modifier.background(BikiInk)
                             else Modifier
                                 .background(CardSurface)
-                                .border(1.dp, Color(0xFF38383E), RoundedCornerShape(10.dp))
+                                .border(1.dp, bikiNeutral(Color(0xFF38383E), Color(0xFFC7C7C1)), RoundedCornerShape(10.dp))
                         )
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
@@ -416,7 +420,7 @@ private fun QuickSet(sleepTimer: SleepTimer, idleMinutes: Int, onPick: (Int) -> 
                         } else {
                             stringResource(R.string.sleep_timer_preset_hour)
                         },
-                        color = if (picked) Color.Black else Color.White,
+                        color = if (picked) BikiPaper else BikiInk,
                         fontSize = 12.sp,
                         fontWeight = if (picked) FontWeight.Bold else FontWeight.Normal,
                     )
@@ -442,14 +446,14 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(22.dp))
             .background(CardSurface)
-            .border(1.dp, Color(0xFF2C2C30), RoundedCornerShape(22.dp))
+            .border(1.dp, bikiNeutral(Color(0xFF2C2C30), Color(0xFFD3D3CF)), RoundedCornerShape(22.dp))
             .padding(18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.sleep_timer_custom),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -491,7 +495,7 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
                 .fillMaxWidth()
                 .height(46.dp)
                 .clip(RoundedCornerShape(50))
-                .background(if (canSet) Color.White else Color(0xFF26262B))
+                .background(if (canSet) BikiInk else bikiNeutral(Color(0xFF26262B), Color(0xFFD9D9D4)))
                 .clickable(
                     enabled = canSet,
                     interactionSource = remember { MutableInteractionSource() },
@@ -501,7 +505,7 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
         ) {
             Text(
                 text = label,
-                color = if (canSet) Color.Black else Color(0xFF777777),
+                color = if (canSet) BikiPaper else bikiNeutral(Color(0xFF777777), Color(0xFF888888)),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -513,7 +517,7 @@ private fun CustomTimeCard(onSet: (Long) -> Unit) {
 private fun FieldColon() {
     Text(
         text = ":",
-        color = Color(0xFF666666),
+        color = bikiNeutral(Color(0xFF666666), Color(0xFF999999)),
         fontSize = 24.sp,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(bottom = 16.dp),
@@ -530,8 +534,8 @@ private fun TimeField(value: String, onValueChange: (String) -> Unit, label: Str
                 .fillMaxWidth()
                 .height(60.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFF0F0F12))
-                .border(1.dp, Color(0xFF2C2C30), RoundedCornerShape(14.dp))
+                .background(bikiNeutral(Color(0xFF0F0F12), Color(0xFFF0F0ED)))
+                .border(1.dp, bikiNeutral(Color(0xFF2C2C30), Color(0xFFD3D3CF)), RoundedCornerShape(14.dp))
         ) {
             BasicTextField(
                 value = value,
@@ -541,13 +545,13 @@ private fun TimeField(value: String, onValueChange: (String) -> Unit, label: Str
                     onValueChange(if (number != null && number > max) max.toString() else digits)
                 },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                textStyle = TextStyle(color = Color.White, fontSize = 24.sp, textAlign = TextAlign.Center),
-                cursorBrush = SolidColor(Color.White),
+                textStyle = TextStyle(color = BikiInk, fontSize = 24.sp, textAlign = TextAlign.Center),
+                cursorBrush = SolidColor(BikiInk),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             if (value.isEmpty()) {
-                Text(text = "00", color = Color(0xFF555555), fontSize = 24.sp, textAlign = TextAlign.Center)
+                Text(text = "00", color = bikiNeutral(Color(0xFF555555), Color(0xFFAAAAAA)), fontSize = 24.sp, textAlign = TextAlign.Center)
             }
         }
         Spacer(modifier = Modifier.height(4.dp))
@@ -573,7 +577,7 @@ private fun SheetButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            color = Color.White.copy(alpha = if (enabled) 1f else 0.35f),
+            color = BikiInk.copy(alpha = if (enabled) 1f else 0.35f),
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,

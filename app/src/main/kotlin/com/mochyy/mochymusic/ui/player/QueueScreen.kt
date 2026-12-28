@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import com.mochyy.mochymusic.ui.component.queuePick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -258,8 +261,8 @@ fun QueueScreen(
             Spacer(modifier = Modifier.weight(1f))
             PressScaleActionButton(
                 icon = if (trackInfo.liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
-                tint = if (trackInfo.liked) Color.White else Color.White.copy(alpha = 0.85f),
-                containerColor = if (trackInfo.liked) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.15f),
+                tint = if (trackInfo.liked) BikiInk else BikiInk.copy(alpha = 0.85f),
+                containerColor = if (trackInfo.liked) BikiInk.copy(alpha = 0.30f) else BikiInk.copy(alpha = 0.15f),
                 onClick = {
                     if (likeBurst != null) {
                         likeBurst.likeFromButton(LikeSlot.QUEUE, trackInfo.liked, playerConnection::toggleLike)
@@ -299,7 +302,7 @@ fun QueueScreen(
                         modifier = Modifier
                             .height(30.dp)
                             .clip(CircleShape)
-                            .background(if (selected) Color.White else Color.White.copy(alpha = 0.14f))
+                            .background(if (selected) BikiInk else BikiInk.copy(alpha = 0.14f))
                             .clickable(enabled = !queueMoodLoading && chip.endpoint != null) {
                                 playerConnection.selectQueueMood(chip)
                             }
@@ -311,7 +314,7 @@ fun QueueScreen(
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
                             fontSize = 12.5.sp,
                             letterSpacing = (-0.2).sp,
-                            color = if (selected) Color.Black else Color.White.copy(alpha = 0.88f),
+                            color = if (selected) BikiPaper else BikiInk.copy(alpha = 0.88f),
                             maxLines = 1,
                         )
                     }
@@ -343,8 +346,8 @@ fun QueueScreen(
                     val bottom = 1f - (ListBottomFade.toPx() / size.height).coerceIn(0f, 0.5f)
                     val fade = Brush.verticalGradient(
                         0f to Color.Transparent,
-                        top to Color.Black,
-                        bottom to Color.Black,
+                        top to BikiPaper,
+                        bottom to BikiPaper,
                         1f to Color.Transparent,
                     )
                     onDrawWithContent {
@@ -406,7 +409,7 @@ fun QueueScreen(
                     QueueRow.Empty -> Text(
                         text = stringResource(R.string.pc_queue_empty),
                         fontSize = 14.sp,
-                        color = Color.White.copy(alpha = 0.45f),
+                        color = BikiInk.copy(alpha = 0.45f),
                         modifier = Modifier
                             .animateItem()
                             .then(enter)
@@ -472,7 +475,7 @@ fun QueueScreen(
                                             Icon(
                                                 painter = painterResource(R.drawable.queue_drag_handle),
                                                 contentDescription = null,
-                                                tint = Color.White.copy(alpha = if (isDragging) 0.9f else 0.5f),
+                                                tint = BikiInk.copy(alpha = if (isDragging) 0.9f else 0.5f),
                                                 modifier = Modifier.size(22.dp),
                                             )
                                         }
@@ -608,14 +611,14 @@ private fun QueueSectionHeader(
                 fontSize = 17.sp,
                 lineHeight = 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = BikiInk,
             )
             if (subtitle != null) {
                 Text(
                     text = subtitle,
                     fontSize = 13.sp,
                     lineHeight = 17.sp,
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = BikiInk.copy(alpha = 0.6f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -626,10 +629,10 @@ private fun QueueSectionHeader(
                 text = stringResource(R.string.clear),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White.copy(alpha = 0.85f),
+                color = BikiInk.copy(alpha = 0.85f),
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.12f))
+                    .background(BikiInk.copy(alpha = 0.12f))
                     .clickable(onClick = onClearHistory)
                     .padding(horizontal = 12.dp, vertical = 5.dp),
             )
@@ -674,15 +677,15 @@ private fun QueueSongRow(
             .clip(RowHighlightShape)
             .background(
                 when {
-                    isDragging -> Color.White.copy(alpha = 0.12f)
-                    nowPlaying -> Color.White.copy(alpha = 0.07f)
+                    isDragging -> BikiInk.copy(alpha = 0.12f)
+                    nowPlaying -> BikiInk.copy(alpha = 0.07f)
                     else -> Color.Transparent
                 }
             )
             .clickable(
                 enabled = !isDragging,
                 interactionSource = interactionSource,
-                indication = ripple(color = Color.White),
+                indication = ripple(color = BikiInk),
                 onClick = onClick,
             )
             .padding(start = LyricsHeaderArtX - RowHighlightInset, end = RowEndPadding - RowHighlightInset),
@@ -695,7 +698,7 @@ private fun QueueSongRow(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(RowArtShape)
-                    .background(Color.White.copy(alpha = 0.10f))
+                    .background(BikiInk.copy(alpha = 0.10f))
                     .graphicsLayer { alpha = if (dimmed) 0.6f else 1f },
             )
             if (nowPlaying) NowPlayingIndicator()
@@ -711,7 +714,7 @@ private fun QueueSongRow(
                 fontSize = 15.sp,
                 lineHeight = 19.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -720,7 +723,7 @@ private fun QueueSongRow(
                     text = item.artist,
                     fontSize = 13.sp,
                     lineHeight = 17.sp,
-                    color = Color.White.copy(alpha = 0.6f),
+                    color = BikiInk.copy(alpha = 0.6f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

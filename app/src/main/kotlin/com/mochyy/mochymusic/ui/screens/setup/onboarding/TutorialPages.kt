@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
@@ -100,7 +104,7 @@ private val PhoneOuterCorner = 38.dp
 private val PhoneInnerCorner = PhoneOuterCorner - PhoneBezel
 private val PhoneOuterShape by squarable { RoundedCornerShape(PhoneOuterCorner) }
 private val PhoneInnerShape by squarable { RoundedCornerShape(PhoneInnerCorner) }
-private val PhoneBezelColor = Color(0xFF3B3B3B)
+private val PhoneBezelColor  get() = bikiNeutral(Color(0xFF3B3B3B), Color(0xFFC4C4C4))
 private val PhoneTopRestGap = 16.dp
 private val PhoneBottomRestGap = 18.dp
 
@@ -200,7 +204,7 @@ private fun NextButton(enabled: Boolean, onClick: () -> Unit) {
             .background(Onb.ButtonSecondary)
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = RemoteFocus, enabled = enabled, onClick = onClick),
     ) {
-        Icon(painterResource(R.drawable.navigate_next), contentDescription = stringResource(R.string.onb_next), tint = Color.White, modifier = Modifier.size(26.dp))
+        Icon(painterResource(R.drawable.navigate_next), contentDescription = stringResource(R.string.onb_next), tint = BikiInk, modifier = Modifier.size(26.dp))
     }
 }
 
@@ -283,7 +287,7 @@ private fun TutorialStage(
                 .background(PhoneBezelColor)
                 .padding(PhoneBezel)
                 .clip(PhoneInnerShape)
-                .background(Color.Black),
+                .background(BikiPaper),
         ) {
             Box(
                 modifier = Modifier
@@ -463,7 +467,7 @@ private fun TutorialNote(page: Int, task: TutorialTask?, shown: Boolean, content
     }
 }
 
-private val NoteInk = Color(0xFFADADAD)
+private val NoteInk  get() = bikiNeutral(Color(0xFFADADAD), Color(0xFF525252))
 
 // a finger's dot with an arrow off it, the way the concept draws a swipe; turned by [degrees] from pointing right
 @Composable

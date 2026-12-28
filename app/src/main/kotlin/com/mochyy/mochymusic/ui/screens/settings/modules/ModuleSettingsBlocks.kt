@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.modules
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -100,13 +103,13 @@ internal fun SettingsBlockSurface(
             GlassPillBackground(
                 state = glass,
                 blurRadius = { radiusPx },
-                tint = resolved.singleOrNull() ?: Color.Black.copy(alpha = 0.28f),
+                tint = resolved.singleOrNull() ?: BikiPaper.copy(alpha = 0.28f),
                 tileMode = android.graphics.Shader.TileMode.CLAMP,
                 bleed = true,
                 fallbackBlur = true,
                 modifier = Modifier.matchParentSize(),
             )
-            Box(Modifier.matchParentSize().border(0.75.dp, Color.White.copy(alpha = 0.14f), shape))
+            Box(Modifier.matchParentSize().border(0.75.dp, BikiInk.copy(alpha = 0.14f), shape))
         } else {
             val bg = resolved.ifEmpty { listOf(LabColors.Card) }
             Box(Modifier.matchParentSize().background(pageBackgroundBrush(bg)))
@@ -134,21 +137,21 @@ internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: Page
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
             ) {
-                Icon(painterResource(R.drawable.search_outline), null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
+                Icon(painterResource(R.drawable.search_outline), null, tint = BikiInk.copy(alpha = 0.7f), modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) {
                         Text(
                             block.placeholder?.takeIf { it.isNotBlank() } ?: stringResource(R.string.settings_search_placeholder),
-                            fontFamily = InterFontFamily, fontSize = 15.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1,
+                            fontFamily = InterFontFamily, fontSize = 15.sp, color = BikiInk.copy(alpha = 0.5f), maxLines = 1,
                         )
                     }
                     BasicTextField(
                         value = query,
                         onValueChange = { query = it },
                         singleLine = true,
-                        textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 15.sp, color = Color.White),
-                        cursorBrush = SolidColor(Color.White),
+                        textStyle = TextStyle(fontFamily = InterFontFamily, fontSize = 15.sp, color = BikiInk),
+                        cursorBrush = SolidColor(BikiInk),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -156,7 +159,7 @@ internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: Page
                     Icon(
                         painterResource(R.drawable.close),
                         contentDescription = stringResource(R.string.settings_clear_search),
-                        tint = Color.White.copy(alpha = 0.7f),
+                        tint = BikiInk.copy(alpha = 0.7f),
                         modifier = Modifier.size(18.dp).clip(CircleShape).clickable { query = "" },
                     )
                 }
@@ -191,16 +194,16 @@ internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: Page
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
                         ) {
                             Box(
-                                Modifier.size(34.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)),
+                                Modifier.size(34.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.1f)),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(painterResource(R.drawable.settings), null, tint = Color.White, modifier = Modifier.size(16.dp))
+                                Icon(painterResource(R.drawable.settings), null, tint = BikiInk, modifier = Modifier.size(16.dp))
                             }
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     (entry.titleRes ?: LocalizedSettingsTitles[entry.title])?.let { stringResource(it) } ?: entry.title,
-                                    fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                    fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
                                     (entry.pageRes ?: LocalizedSettingsPages[entry.page])?.let { stringResource(it) } ?: entry.page,
@@ -260,15 +263,15 @@ internal fun PageSettingsCategoriesBlock(block: PageBlock.SettingsCategories, pa
                                     modifier = Modifier.fillMaxWidth().padding(14.dp),
                                 ) {
                                     Box(
-                                        Modifier.size(38.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)),
+                                        Modifier.size(38.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.12f)),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Icon(painterResource(cat.iconRes), null, tint = Color.White, modifier = Modifier.size(19.dp))
+                                        Icon(painterResource(cat.iconRes), null, tint = BikiInk, modifier = Modifier.size(19.dp))
                                     }
                                     Text(
                                         stringResource(cat.titleRes),
                                         fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
-                                        color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                        color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                             }
@@ -296,11 +299,11 @@ internal fun PageSettingsCategoriesBlock(block: PageBlock.SettingsCategories, pa
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                         ) {
-                            Icon(painterResource(cat.iconRes), null, tint = Color.White, modifier = Modifier.size(18.dp))
+                            Icon(painterResource(cat.iconRes), null, tint = BikiInk, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 stringResource(cat.titleRes),
-                                fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White, maxLines = 1,
+                                fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = BikiInk, maxLines = 1,
                             )
                         }
                     }
@@ -325,16 +328,16 @@ internal fun PageSettingsCategoriesBlock(block: PageBlock.SettingsCategories, pa
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (compact) 11.dp else 14.dp),
                         ) {
                             Box(
-                                Modifier.size(if (compact) 34.dp else 40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)),
+                                Modifier.size(if (compact) 34.dp else 40.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(painterResource(cat.iconRes), null, tint = Color.White, modifier = Modifier.size(if (compact) 17.dp else 20.dp))
+                                Icon(painterResource(cat.iconRes), null, tint = BikiInk, modifier = Modifier.size(if (compact) 17.dp else 20.dp))
                             }
                             Spacer(Modifier.width(12.dp))
                             Text(
                                 stringResource(cat.titleRes),
                                 fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = if (compact) 15.sp else 17.sp,
-                                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                                color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                             )
                             Icon(painterResource(R.drawable.navigate_next), null, tint = LabColors.Secondary, modifier = Modifier.size(18.dp))
                         }
@@ -411,7 +414,7 @@ private fun ToggleRowChrome(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (description.isNotBlank()) {
                     Spacer(Modifier.height(2.dp))
                     Text(description, fontFamily = InterFontFamily, fontSize = 12.sp, lineHeight = 16.sp, color = LabColors.Secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -438,7 +441,7 @@ private fun SafeSliderRow(spec: SafeAppSettings.Slider, corner: Dp, glass: Glass
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White, modifier = Modifier.weight(1f))
+                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk, modifier = Modifier.weight(1f))
                 Text(formatted, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = accent)
             }
             if (description.isNotBlank()) {
@@ -453,7 +456,7 @@ private fun SafeSliderRow(spec: SafeAppSettings.Slider, corner: Dp, glass: Glass
                     value = stepped.coerceIn(spec.min, spec.max)
                 },
                 valueRange = spec.min..spec.max,
-                colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = accent, inactiveTrackColor = Color.White.copy(alpha = 0.2f)),
+                colors = SliderDefaults.colors(thumbColor = BikiInk, activeTrackColor = accent, inactiveTrackColor = BikiInk.copy(alpha = 0.2f)),
             )
         }
     }
@@ -472,7 +475,7 @@ private fun SafeChoiceRow(spec: SafeAppSettings.Choice, corner: Dp, glass: Glass
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White)
+            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk)
             if (description.isNotBlank()) {
                 Spacer(Modifier.height(2.dp))
                 Text(description, fontFamily = InterFontFamily, fontSize = 12.sp, color = LabColors.Secondary, maxLines = 2)
@@ -488,7 +491,7 @@ private fun SafeChoiceRow(spec: SafeAppSettings.Choice, corner: Dp, glass: Glass
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(if (lit) accent else Color.White.copy(alpha = 0.1f))
+                            .background(if (lit) accent else BikiInk.copy(alpha = 0.1f))
                             .clickable { value = key }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                     ) {
@@ -497,7 +500,7 @@ private fun SafeChoiceRow(spec: SafeAppSettings.Choice, corner: Dp, glass: Glass
                             fontFamily = InterFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
-                            color = if (lit) Color.Black else Color.White,
+                            color = if (lit) BikiPaper else BikiInk,
                             maxLines = 1,
                         )
                     }
@@ -528,7 +531,7 @@ internal fun PageSettingsLinkBlock(block: PageBlock.SettingsLink, page: PageCont
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
             Box(
-                Modifier.size(38.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)),
+                Modifier.size(38.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center,
             ) {
                 if (block.icon != null) {
@@ -537,12 +540,12 @@ internal fun PageSettingsLinkBlock(block: PageBlock.SettingsLink, page: PageCont
                         modifier = Modifier.size(20.dp),
                     )
                 } else {
-                    Icon(painterResource(cat?.iconRes ?: R.drawable.settings), null, tint = Color.White, modifier = Modifier.size(19.dp))
+                    Icon(painterResource(cat?.iconRes ?: R.drawable.settings), null, tint = BikiInk, modifier = Modifier.size(19.dp))
                 }
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (subtitle != null) {
                     Text(subtitle, fontFamily = InterFontFamily, fontSize = 12.sp, color = LabColors.Secondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }

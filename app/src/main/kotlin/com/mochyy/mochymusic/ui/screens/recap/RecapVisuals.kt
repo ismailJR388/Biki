@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.os.Build
 import android.util.LruCache
@@ -145,7 +148,7 @@ internal fun Modifier.recapDots(
         Offset(step / 2f, step / 2f),
         radius.toPx(),
         Paint().apply {
-            this.color = Color.White
+            this.color = BikiInk
             isAntiAlias = true
         },
     )
@@ -212,7 +215,7 @@ internal class GiantTextState(word: String, val half: Int = 4, filledRows: IntRa
     val alpha = Animatable(1f)
 
     /** Read in draw, so a colour made of animated values follows them without recomposing. */
-    var color: () -> Color = { Color(0xFF272727) }
+    var color: () -> Color = { bikiNeutral(Color(0xFF272727), Color(0xFFD8D8D8)) }
 
     companion object {
         const val PageColumnCenterX = 0.86f
@@ -271,7 +274,7 @@ private class GiantWordCache(private val measurer: TextMeasurer) {
             fontWeight = FontWeight.Bold,
             fontSize = (sizePx / density.density / density.fontScale).sp,
             letterSpacing = (-0.03).em,
-            color = Color.White,
+            color = BikiInk,
         )
         val layout = measurer.measure(word, style, softWrap = false, maxLines = 1, overflow = TextOverflow.Visible)
         val w = layout.size.width.coerceAtLeast(1)

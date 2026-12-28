@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.search
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -340,7 +344,7 @@ private fun GenreHeader(
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                listOf(Color(0xFF3A3A44), Color(0xFF1A1A1F), pageColor),
+                                listOf(bikiNeutral(Color(0xFF3A3A44), Color(0xFFC5C5BB)), bikiNeutral(Color(0xFF1A1A1F), Color(0xFFE5E5E0)), pageColor),
                             ),
                         ),
             )
@@ -478,7 +482,7 @@ private fun GenreTopBar(
                     Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.10f))
+                        .background(BikiInk.copy(alpha = 0.10f))
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = RemoteFocus,
@@ -489,7 +493,7 @@ private fun GenreTopBar(
                 Icon(
                     painter = painterResource(R.drawable.arrow_back),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(18.dp),
                 )
             }
@@ -591,7 +595,7 @@ private fun GenreCommunityCard(
                 .width(268.dp)
                 .height(320.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFF151519))
+                .background(bikiNeutral(Color(0xFF151519), Color(0xFFEAEAE6)))
                 .searchCardBorder(20.dp)
                 .clickable(onClick = onClick),
     ) {
@@ -644,8 +648,8 @@ private fun GenreCommunityCard(
                         Brush.verticalGradient(
                             0f to Color.Transparent,
                             0.45f to Color.Transparent,
-                            0.75f to Color.Black.copy(alpha = 0.72f),
-                            1f to Color.Black.copy(alpha = 0.92f),
+                            0.75f to BikiPaper.copy(alpha = 0.72f),
+                            1f to BikiPaper.copy(alpha = 0.92f),
                         ),
                     ),
         )
@@ -663,7 +667,7 @@ private fun GenreCommunityCard(
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
                     ),
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -671,7 +675,7 @@ private fun GenreCommunityCard(
                 Text(
                     text = count,
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    color = Color.White.copy(alpha = 0.75f),
+                    color = BikiInk.copy(alpha = 0.75f),
                     maxLines = 1,
                 )
             }

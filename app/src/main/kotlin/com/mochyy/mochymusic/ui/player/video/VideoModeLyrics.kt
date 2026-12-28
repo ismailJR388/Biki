@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.video
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
@@ -326,8 +329,8 @@ internal fun VideoRegularLyrics(
                         scale(scaleX = 1f, scaleY = size.height * ShadeHeight / radius, pivot = center) {
                             drawCircle(
                                 brush = Brush.radialGradient(
-                                    0f to Color.Black.copy(alpha = ShadeAlpha * strength),
-                                    0.45f to Color.Black.copy(alpha = ShadeAlpha * 0.55f * strength),
+                                    0f to BikiPaper.copy(alpha = ShadeAlpha * strength),
+                                    0.45f to BikiPaper.copy(alpha = ShadeAlpha * 0.55f * strength),
                                     1f to Color.Transparent,
                                     center = center,
                                     radius = radius,
@@ -531,7 +534,7 @@ internal fun FollowingLyrics(
             } else {
                 Text(
                     text = stringResource(R.string.video_mode_no_lyrics),
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.align(Alignment.Center),
@@ -667,8 +670,8 @@ internal fun FollowingLyrics(
                     .drawWithCache {
                         val fade = Brush.verticalGradient(
                             0f to Color.Transparent,
-                            0.12f to Color.Black,
-                            0.78f to Color.Black,
+                            0.12f to BikiPaper,
+                            0.78f to BikiPaper,
                             1f to Color.Transparent,
                         )
                         onDrawWithContent {

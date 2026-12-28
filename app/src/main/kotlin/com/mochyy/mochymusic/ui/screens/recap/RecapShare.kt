@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -190,7 +193,7 @@ internal fun PopupSheetState.showRecapShare(
             modifier = Modifier
                 .width(1.dp)
                 .height(78.dp)
-                .background(Color.White.copy(alpha = 0.09f)),
+                .background(BikiInk.copy(alpha = 0.09f)),
         )
         ShareFormatTile(
             iconRes = R.drawable.slow_motion_video,
@@ -265,14 +268,14 @@ private fun ExportStatus(state: RecapExportState) {
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.82f),
+                    color = BikiInk.copy(alpha = 0.82f),
                 )
                 Text(
                     text = stringResource(R.string.rc_new_export_cancel),
                     fontFamily = InterFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 13.sp,
-                    color = Color.White.copy(alpha = 0.65f),
+                    color = BikiInk.copy(alpha = 0.65f),
                     modifier = Modifier
                         .clip(CircleShape)
                         .clickable { state.cancel() }
@@ -286,9 +289,9 @@ private fun ExportStatus(state: RecapExportState) {
                     .height(5.dp)
                     .drawBehind {
                         val r = CornerRadius(size.height / 2f)
-                        drawRoundRect(Color.White.copy(alpha = 0.14f), cornerRadius = r)
+                        drawRoundRect(BikiInk.copy(alpha = 0.14f), cornerRadius = r)
                         val frac = if (mode != RecapExportMode.Video) 0.65f else state.progress.coerceIn(0.03f, 1f)
-                        drawRoundRect(Color.White, size = Size(size.width * frac, size.height), cornerRadius = r)
+                        drawRoundRect(BikiInk, size = Size(size.width * frac, size.height), cornerRadius = r)
                     },
             )
         }
@@ -321,12 +324,12 @@ private fun ShareFormatTile(
             modifier = Modifier
                 .size(48.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.92f)),
+                .background(BikiInk.copy(alpha = 0.92f)),
         ) {
-            Icon(painter = painterResource(iconRes), contentDescription = title, tint = Color(0xFF141414), modifier = Modifier.size(24.dp))
+            Icon(painter = painterResource(iconRes), contentDescription = title, tint = bikiNeutral(Color(0xFF141414), Color(0xFFEBEBEB)), modifier = Modifier.size(24.dp))
         }
         Spacer(Modifier.height(10.dp))
-        Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White, maxLines = 1)
+        Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = BikiInk, maxLines = 1)
         Spacer(Modifier.height(2.dp))
         Text(subtitle, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 11.5.sp, color = ShareMuted, maxLines = 1)
     }
@@ -360,13 +363,13 @@ private fun ShareWideTile(
             modifier = Modifier
                 .size(44.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.92f)),
+                .background(BikiInk.copy(alpha = 0.92f)),
         ) {
-            Icon(painter = painterResource(iconRes), contentDescription = title, tint = Color(0xFF141414), modifier = Modifier.size(22.dp))
+            Icon(painter = painterResource(iconRes), contentDescription = title, tint = bikiNeutral(Color(0xFF141414), Color(0xFFEBEBEB)), modifier = Modifier.size(22.dp))
         }
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White, maxLines = 1)
+            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = BikiInk, maxLines = 1)
             Spacer(Modifier.height(2.dp))
             Text(subtitle, fontFamily = InterFontFamily, fontWeight = FontWeight.Medium, fontSize = 11.5.sp, color = ShareMuted, maxLines = 1)
         }
@@ -413,7 +416,7 @@ internal suspend fun exportRecapReceipt(
         MaterialTheme(colorScheme = request.colors, typography = request.typography) {
             CompositionLocalProvider(
                 LocalDensity provides Density(width / request.screenWidthDp, fontScale = 1f),
-                LocalContentColor provides Color.White,
+                LocalContentColor provides BikiInk,
                 LocalBlurQuality provides BlurQuality.HIGH,
             ) {
                 Box(modifier = Modifier.fillMaxWidth()) {
@@ -494,7 +497,7 @@ internal suspend fun exportRecapVideo(context: Context, host: ViewGroup, request
         MaterialTheme(colorScheme = request.colors, typography = request.typography) {
             CompositionLocalProvider(
                 LocalDensity provides Density(width / request.screenWidthDp, fontScale = 1f),
-                LocalContentColor provides Color.White,
+                LocalContentColor provides BikiInk,
                 LocalBlurQuality provides BlurQuality.HIGH,
             ) {
                 RecapExportPicture(request, progress = { playhead.longValue / clipMs.toFloat() }, seconds = { playhead.longValue / 1000f })
@@ -564,7 +567,7 @@ internal suspend fun exportRewarpVideo(
         MaterialTheme(colorScheme = request.colors, typography = request.typography) {
             CompositionLocalProvider(
                 LocalDensity provides Density(width / request.screenWidthDp, fontScale = 1f),
-                LocalContentColor provides Color.White,
+                LocalContentColor provides BikiInk,
                 LocalBlurQuality provides BlurQuality.HIGH,
             ) {
                 val local = { playhead.longValue / clipMs.toFloat() * chapter.durationSec }

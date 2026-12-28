@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.social
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateContentSize
@@ -84,8 +88,8 @@ internal class ProfileActions(
     val openRoom: (() -> Unit)? = null,
 )
 
-private val BannerFade = Brush.verticalGradient(0.42f to Color.Transparent, 1f to Color.Black)
-private val WideCardFade = Brush.verticalGradient(0.42f to Color.Transparent, 1f to Color(0xFF131314))
+private val BannerFade = Brush.verticalGradient(0.42f to Color.Transparent, 1f to BikiPaper)
+private val WideCardFade = Brush.verticalGradient(0.42f to Color.Transparent, 1f to bikiNeutral(Color(0xFF131314), Color(0xFFECECEB)))
 
 // banner across the top fading into the page; blurs, zooms out and fades smoothly on scroll without recomposing
 @Composable
@@ -106,7 +110,7 @@ internal fun BannerHeader(
                 .fillMaxWidth()
                 .height(if (showAvatar) height - avatarSize / 2 else height)
                 .clipToBounds()
-                .then(if (banner == null) Modifier.background(Color(0xFF1A1A1C)) else Modifier)
+                .then(if (banner == null) Modifier.background(bikiNeutral(Color(0xFF1A1A1C), Color(0xFFE5E5E3))) else Modifier)
                 .drawWithContent {
                     drawContent()
                     drawRect(fade)
@@ -165,7 +169,7 @@ internal fun NameRow(
         Icon(
             painterResource(R.drawable.content_copy),
             contentDescription = stringResource(R.string.social_copy_profile_link),
-            tint = Color.White,
+            tint = BikiInk,
             modifier = copyModifier.padding(start = 6.dp).size(18.dp).clickable(onClick = copyLink),
         )
     }
@@ -306,7 +310,7 @@ internal fun ActiveRoomCard(
                         Icon(
                             painterResource(R.drawable.person),
                             contentDescription = null,
-                            tint = Color.White.copy(alpha = 0.78f),
+                            tint = BikiInk.copy(alpha = 0.78f),
                             modifier = Modifier.size(16.dp),
                         )
                     }
@@ -424,7 +428,7 @@ internal fun WideProfile(
                 .width(cardWidth)
                 .padding(top = top + 16.dp, bottom = bottom + 16.dp)
                 .clip(RoundedCornerShape(28.dp))
-                .background(Color(0xFF131314))
+                .background(bikiNeutral(Color(0xFF131314), Color(0xFFECECEB)))
                 .verticalScroll(cardScroll),
         ) {
             BannerHeader(
@@ -441,7 +445,7 @@ internal fun WideProfile(
             profile.time?.let { StatsRow(it, edge = 18.dp, cardWidth = 140.dp) }
             if (profile.self) {
                 Box(Modifier.padding(horizontal = 18.dp, vertical = 16.dp).fillMaxWidth().height(1.dp).background(SocialColors.Line))
-                CardRow(R.drawable.logout, stringResource(R.string.social_logout), Color.White, actions.signOut)
+                CardRow(R.drawable.logout, stringResource(R.string.social_logout), BikiInk, actions.signOut)
                 CardRow(R.drawable.delete, stringResource(R.string.social_delete_profile), Color(0xFFFF7A7A), actions.delete)
                 Spacer(Modifier.height(14.dp))
             } else {

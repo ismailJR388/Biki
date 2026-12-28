@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.Animatable
@@ -512,7 +514,7 @@ internal fun RecapWatermark(modifier: Modifier, bottom: Dp) {
     Icon(
         painter = painterResource(R.drawable.ic_mochy_mark),
         contentDescription = null,
-        tint = Color.White.copy(alpha = 0.42f),
+        tint = BikiInk.copy(alpha = 0.42f),
         modifier = modifier
             .padding(start = 24.dp, bottom = bottom)
             .size(width = 19.dp, height = 21.dp),

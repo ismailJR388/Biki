@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.artist
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -366,7 +369,7 @@ internal fun SimilarPage(
                             Text(
                                 text = stringResource(R.string.supplemental_nothing_here),
                                 style = TrackSubtitleStyle.copy(fontSize = 13.sp),
-                                color = Color.White.copy(alpha = 0.6f),
+                                color = BikiInk.copy(alpha = 0.6f),
                                 modifier = Modifier.padding(horizontal = PlaylistInset, vertical = 28.dp),
                             )
                         }
@@ -428,7 +431,7 @@ private fun SimilarTitleBand(
                 .drawWithCache {
                     val h = size.height
                     val top = Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.32f),
+                        0f to BikiPaper.copy(alpha = 0.32f),
                         1f to Color.Transparent,
                         endY = h * 0.35f,
                     )
@@ -453,11 +456,11 @@ private fun SimilarTitleBand(
                 .align(Alignment.BottomStart)
                 .padding(start = PlaylistInset - 3.dp, end = PlaylistInset, bottom = 14.dp)
         ) {
-            Text(text = smallLine, style = SmallLineStyle, color = Color.White, maxLines = 1)
+            Text(text = smallLine, style = SmallLineStyle, color = BikiInk, maxLines = 1)
             Text(
                 text = bigLine,
                 style = BigLineStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -477,7 +480,7 @@ internal fun StartOfTheLine(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.supplemental_start_of_line),
             style = ReceiptCenterStyle,
-            color = Color.White.copy(alpha = 0.78f),
+            color = BikiInk.copy(alpha = 0.78f),
             maxLines = 1,
             textAlign = TextAlign.Center,
             modifier = Modifier
@@ -496,7 +499,7 @@ private fun ReceiptLine() {
             .height(1.dp)
             .drawBehind {
                 drawLine(
-                    color = Color.White.copy(alpha = 0.24f),
+                    color = BikiInk.copy(alpha = 0.24f),
                     start = Offset(0f, size.height / 2f),
                     end = Offset(size.width, size.height / 2f),
                     strokeWidth = 0.75.dp.toPx(),
@@ -538,8 +541,8 @@ private fun TallPlaylistCard(
                 .background(
                     Brush.verticalGradient(
                         0.45f to Color.Transparent,
-                        0.78f to Color.Black.copy(alpha = 0.55f),
-                        1f to Color.Black.copy(alpha = 0.82f),
+                        0.78f to BikiPaper.copy(alpha = 0.55f),
+                        1f to BikiPaper.copy(alpha = 0.82f),
                     )
                 )
         )
@@ -554,7 +557,7 @@ private fun TallPlaylistCard(
                 Text(
                     text = playlist.title,
                     style = TrackTitleStyle.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -563,7 +566,7 @@ private fun TallPlaylistCard(
                     Text(
                         text = sub,
                         style = TrackSubtitleStyle,
-                        color = Color.White.copy(alpha = 0.66f),
+                        color = BikiInk.copy(alpha = 0.66f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -572,7 +575,7 @@ private fun TallPlaylistCard(
             Icon(
                 painter = painterResource(R.drawable.ic_chevron_right),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.8f),
+                tint = BikiInk.copy(alpha = 0.8f),
                 modifier = Modifier.size(20.dp),
             )
         }

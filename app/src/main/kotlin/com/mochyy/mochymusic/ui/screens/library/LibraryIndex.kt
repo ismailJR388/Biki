@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.library
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
@@ -405,8 +408,8 @@ fun LibraryIndexRail(
     val scrimBrush = remember {
         Brush.horizontalGradient(
             0f to Color.Transparent,
-            0.55f to Color.Black.copy(alpha = 0.55f),
-            1f to Color.Black.copy(alpha = 0.88f),
+            0.55f to BikiPaper.copy(alpha = 0.55f),
+            1f to BikiPaper.copy(alpha = 0.88f),
         )
     }
 
@@ -460,7 +463,7 @@ fun LibraryIndexRail(
                         Text(
                             text = label,
                             style = if (isTag) RailTagStyle else RailLabelStyle,
-                            color = Color.White,
+                            color = BikiInk,
                             maxLines = 1,
                             softWrap = false,
                             modifier = Modifier.graphicsLayer {

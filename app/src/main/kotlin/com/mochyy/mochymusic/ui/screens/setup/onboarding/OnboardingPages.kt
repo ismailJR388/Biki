@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.mochyy.mochymusic.ui.component.rememberDeviceTilt
@@ -103,7 +107,7 @@ internal fun RestoringPage(step: TransferStep, manifest: TransferManifest?) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             LinearProgressIndicator(
                 progress = { progress },
-                color = Color.White,
+                color = BikiInk,
                 trackColor = Onb.Card,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -154,7 +158,7 @@ internal fun ProviderListPage(
                         ProviderSquircle(service, size = 40.dp)
                         Spacer(Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(service.label, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(service.label, color = BikiInk, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             Text(description, color = Onb.Muted, fontSize = 12.sp, maxLines = 2)
                         }
                     }
@@ -170,7 +174,7 @@ internal fun ProviderListPage(
                         PageBadge(painterResource(R.drawable.link))
                         Spacer(Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(stringResource(R.string.onb_import_from_link), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.onb_import_from_link), color = BikiInk, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                             Text(stringResource(R.string.onb_import_from_link_desc), color = Onb.Muted, fontSize = 12.sp, maxLines = 2)
                         }
                     }
@@ -190,7 +194,7 @@ internal fun ProviderListPage(
                             modifier = Modifier.size(40.dp).clip(RoundedCornerShape(11.dp)),
                         )
                         Spacer(Modifier.width(14.dp))
-                        Text(stringResource(R.string.onb_import_csv_title), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.onb_import_csv_title), color = BikiInk, fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     }
                 }
             }
@@ -251,7 +255,7 @@ internal fun ProviderSetupPage(
     ) {
         when (state) {
             is AccountImportState.Loading -> Row(verticalAlignment = Alignment.CenterVertically) {
-                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White)
+                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = BikiInk)
                 Spacer(Modifier.width(12.dp))
                 Text(state.label, color = Onb.Subtitle, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -309,7 +313,7 @@ internal fun WhatToSyncPage(
             LinearProgressIndicator(
                 progress = { reading.done.toFloat() / reading.total.coerceAtLeast(1) },
                 modifier = Modifier.fillMaxWidth(),
-                color = Color.White,
+                color = BikiInk,
                 trackColor = Onb.Card,
             )
             return@OnboardingPage
@@ -368,16 +372,16 @@ private fun CoverTile(playlist: RemotePlaylist, selected: Boolean, onClick: () -
                 }
                 .clip(RoundedCornerShape(20.dp))
                 .background(Onb.Card)
-                .then(if (selected) Modifier.border(3.dp, Color.White, RoundedCornerShape(20.dp)) else Modifier),
+                .then(if (selected) Modifier.border(3.dp, BikiInk, RoundedCornerShape(20.dp)) else Modifier),
         ) {
             when {
                 playlist.isLiked -> Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Brush.linearGradient(listOf(Color(0xFF5B5B66), Color(0xFF1F1F24)))),
+                        .background(Brush.linearGradient(listOf(bikiNeutral(Color(0xFF5B5B66), Color(0xFFA4A499)), bikiNeutral(Color(0xFF1F1F24), Color(0xFFE0E0DB))))),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(painterResource(R.drawable.favorite), contentDescription = null, tint = Color.White, modifier = Modifier.size(48.dp))
+                    Icon(painterResource(R.drawable.favorite), contentDescription = null, tint = BikiInk, modifier = Modifier.size(48.dp))
                 }
                 playlist.coverUrl != null -> AsyncImage(
                     model = playlist.coverUrl,
@@ -401,15 +405,15 @@ private fun CoverTile(playlist: RemotePlaylist, selected: Boolean, onClick: () -
                         .padding(10.dp)
                         .size(28.dp)
                         .clip(CircleShape)
-                        .background(Color.White),
+                        .background(BikiInk),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(painterResource(R.drawable.check), contentDescription = stringResource(R.string.onb_selected), tint = Color.Black, modifier = Modifier.size(18.dp))
+                    Icon(painterResource(R.drawable.check), contentDescription = stringResource(R.string.onb_selected), tint = BikiPaper, modifier = Modifier.size(18.dp))
                 }
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text(playlist.name, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(playlist.name, color = BikiInk, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         val songCount = playlist.trackCount?.let { pluralStringResource(R.plurals.onb_songs, it, it) }
         val detail = listOfNotNull(songCount, playlist.subtitle).joinToString(" · ")
         if (detail.isNotEmpty()) Text(detail, color = Onb.Muted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)

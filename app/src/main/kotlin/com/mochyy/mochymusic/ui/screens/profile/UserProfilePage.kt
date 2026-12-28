@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.profile
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -86,11 +89,11 @@ import com.mochyy.mochymusic.viewmodels.ListenTotal
 import com.mochyy.mochymusic.viewmodels.UserProfileViewModel
 
 internal val ProfilePhotoSize = 98.dp
-internal val ProfilePhotoGrey = Color(0xFF4F4F4F)
+internal val ProfilePhotoGrey  get() = bikiNeutral(Color(0xFF4F4F4F), Color(0xFFB0B0B0))
 
 // both match the id card's name and number in weight and tracking so the copies flying between them are the same text at both ends only bigger or smaller
 private val ProfileNameStyleCache = com.mochyy.mochymusic.ui.theme.headingTextStyle(
-    TextStyle(fontWeight = FontWeight.Bold, fontSize = 60.sp, lineHeight = 1.1.em, letterSpacing = (-0.05).em, color = Color.White),
+    TextStyle(fontWeight = FontWeight.Bold, fontSize = 60.sp, lineHeight = 1.1.em, letterSpacing = (-0.05).em, color = BikiInk),
 )
 internal val ProfileNameStyle: TextStyle get() = ProfileNameStyleCache.current()
 
@@ -99,20 +102,20 @@ internal val ProfileTagStyle = TextStyle(
     fontWeight = FontWeight.SemiBold,
     fontSize = 11.sp,
     letterSpacing = (-0.05).em,
-    color = Color(0xFFB5B5B5),
+    color = bikiNeutral(Color(0xFFB5B5B5), Color(0xFF4A4A4A)),
 )
 
 @Composable
 internal fun profileTag(cardNumber: String) = stringResource(R.string.profile_tag, cardNumber)
 
 private val NameTagGap = 10.dp
-private val PillGrey = Color(0xFF2E2E2E)
-private val DividerGrey = Color(0xFF262626)
-private val ListensCardGrey = Color(0xFF111111)
-private val FigureGrey = Color(0xFF707070)
+private val PillGrey  get() = bikiNeutral(Color(0xFF2E2E2E), Color(0xFFD1D1D1))
+private val DividerGrey  get() = bikiNeutral(Color(0xFF262626), Color(0xFFD9D9D9))
+private val ListensCardGrey  get() = bikiNeutral(Color(0xFF111111), Color(0xFFEEEEEE))
+private val FigureGrey  get() = bikiNeutral(Color(0xFF707070), Color(0xFF8F8F8F))
 
 private val EmptyStyleCache = com.mochyy.mochymusic.ui.theme.globalTextStyle(
-    TextStyle(fontWeight = FontWeight.Medium, fontSize = 13.sp, color = Color.White.copy(alpha = 0.45f)),
+    TextStyle(fontWeight = FontWeight.Medium, fontSize = 13.sp, color = BikiInk.copy(alpha = 0.45f)),
 )
 private val EmptyStyle: TextStyle get() = EmptyStyleCache.current()
 
@@ -254,7 +257,7 @@ private fun EditProfilePill(onClick: () -> Unit, modifier: Modifier = Modifier) 
             fontWeight = FontWeight.SemiBold,
             fontSize = 12.5.sp,
             letterSpacing = (-0.03).em,
-            color = Color.White,
+            color = BikiInk,
         ),
         modifier = modifier
             .clip(CircleShape)
@@ -304,13 +307,13 @@ private fun ListensCard(total: ListenTotal, width: Dp, onClick: () -> Unit, modi
         Row {
             Text(
                 text = stringResource(R.string.profile_total_listens),
-                style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, letterSpacing = (-0.04).em, color = Color.White),
+                style = TextStyle(fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, letterSpacing = (-0.04).em, color = BikiInk),
                 modifier = Modifier.alignByBaseline(),
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = total.label,
-                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 9.5.sp, color = Color(0xFF8A8A8A)),
+                style = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 9.5.sp, color = bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575))),
                 modifier = Modifier.alignByBaseline(),
             )
         }
@@ -472,7 +475,7 @@ private fun PlaylistsSection(state: ProfileMorphState, viewModel: UserProfileVie
                             Icon(
                                 painter = painterResource(R.drawable.queue_music),
                                 contentDescription = null,
-                                tint = Color.White.copy(alpha = 0.6f),
+                                tint = BikiInk.copy(alpha = 0.6f),
                                 modifier = Modifier.size(size / 3),
                             )
                         },

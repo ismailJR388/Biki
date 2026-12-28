@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.artist
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.graphics.Shader
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -253,9 +257,9 @@ private fun BoxScope.BannerBlurBand(
 ) {
     val mask = remember(atTop) {
         if (atTop) {
-            Brush.verticalGradient(0f to Color.Black, 0.35f to Color.Black.copy(alpha = 0.85f), 1f to Color.Transparent)
+            Brush.verticalGradient(0f to BikiPaper, 0.35f to BikiPaper.copy(alpha = 0.85f), 1f to Color.Transparent)
         } else {
-            Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.85f), 1f to Color.Black)
+            Brush.verticalGradient(0f to Color.Transparent, 0.55f to BikiPaper.copy(alpha = 0.85f), 1f to BikiPaper)
         }
     }
     // high quality on android 13+ grows the blur toward the edge in one pass; a faded fixed blur bloomed around bright parts
@@ -285,13 +289,13 @@ private fun BoxScope.BannerScrims(background: State<Color>) {
             .drawWithCache {
                 val h = size.height
                 val top = Brush.verticalGradient(
-                    0f to Color.Black.copy(alpha = 0.5f),
+                    0f to BikiPaper.copy(alpha = 0.5f),
                     1f to Color.Transparent,
                     endY = h * 0.3f,
                 )
                 onDrawBehind {
                     val bg = background.value
-                    drawRect(Color.Black.copy(alpha = 0.14f))
+                    drawRect(BikiPaper.copy(alpha = 0.14f))
                     drawRect(top, size = Size(size.width, h * 0.3f))
                     drawRect(
                         Brush.verticalGradient(
@@ -364,7 +368,7 @@ internal fun ArtistName(
             Text(
                 text = name,
                 style = ArtistNameStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -430,11 +434,11 @@ internal fun ArtistActions(
 private fun SubscribePill(subscribed: Boolean, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val fill by androidx.compose.animation.animateColorAsState(
-        if (subscribed) Color.White.copy(alpha = 0.16f) else PillFill,
+        if (subscribed) BikiInk.copy(alpha = 0.16f) else PillFill,
         tween(220),
         label = "subscribeFill",
     )
-    val content = if (subscribed) Color.White else PillContent
+    val content = if (subscribed) BikiInk else PillContent
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -442,7 +446,7 @@ private fun SubscribePill(subscribed: Boolean, onClick: () -> Unit) {
             .height(33.dp)
             .clip(RoundedCornerShape(50))
             .drawBehind { drawRect(fill) }
-            .border(1.dp, Color.White.copy(alpha = if (subscribed) 0.22f else 0f), RoundedCornerShape(50))
+            .border(1.dp, BikiInk.copy(alpha = if (subscribed) 0.22f else 0f), RoundedCornerShape(50))
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
             .animateContentSize(spring(dampingRatio = 0.7f, stiffness = 500f))
             .padding(start = 14.dp, end = 17.dp)
@@ -510,8 +514,8 @@ private fun ArtistCard(onClick: () -> Unit, content: @Composable BoxScope.() -> 
             .fillMaxWidth()
             .height(98.dp)
             .clip(ArtistCardShape)
-            .background(Color.White.copy(alpha = 0.08f))
-            .border(1.dp, Color.White.copy(alpha = 0.13f), ArtistCardShape)
+            .background(BikiInk.copy(alpha = 0.08f))
+            .border(1.dp, BikiInk.copy(alpha = 0.13f), ArtistCardShape)
             .clickable(onClick = onClick)
             .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
         content = content,
@@ -533,7 +537,7 @@ private fun ReleaseCard(
                 Text(
                     text = release.label,
                     style = CardLabelStyle,
-                    color = Color.White,
+                    color = BikiInk,
                     maxLines = 1,
                     modifier = Modifier.weight(1f),
                 )
@@ -541,7 +545,7 @@ private fun ReleaseCard(
                     Text(
                         text = release.dateLabel,
                         style = PlaylistStatsStyle,
-                        color = Color.White.copy(alpha = 0.7f),
+                        color = BikiInk.copy(alpha = 0.7f),
                         maxLines = 1,
                     )
                 }
@@ -575,14 +579,14 @@ private fun ReleaseCard(
                     Text(
                         text = release.title,
                         style = TrackTitleStyle.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold),
-                        color = Color.White,
+                        color = BikiInk,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = release.subtitle,
                         style = TrackSubtitleStyle,
-                        color = Color.White.copy(alpha = 0.6f),
+                        color = BikiInk.copy(alpha = 0.6f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -612,7 +616,7 @@ private fun BioCard(name: String, bio: String, onClick: () -> Unit) {
             Text(
                 text = stringResource(R.string.artist_about, name),
                 style = CardLabelStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -620,7 +624,7 @@ private fun BioCard(name: String, bio: String, onClick: () -> Unit) {
             Text(
                 text = bio,
                 style = AboutBodyStyle.copy(fontSize = 12.sp, lineHeight = 16.sp),
-                color = Color.White.copy(alpha = 0.74f),
+                color = BikiInk.copy(alpha = 0.74f),
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -649,13 +653,13 @@ internal fun ArtistShelfTitle(
                 .clickable(enabled = onClick != null) { onClick?.invoke() }
                 .padding(horizontal = 4.dp, vertical = 4.dp)
         ) {
-            Text(text = title, style = SectionTitleStyle, color = Color.White, maxLines = 1)
+            Text(text = title, style = SectionTitleStyle, color = BikiInk, maxLines = 1)
             if (menu == null && onClick != null) {
                 Spacer(Modifier.width(6.dp))
                 Icon(
                     painter = painterResource(R.drawable.ic_chevron_right),
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.6f),
+                    tint = BikiInk.copy(alpha = 0.6f),
                     modifier = Modifier.size(18.dp),
                 )
             }
@@ -672,7 +676,7 @@ internal fun ArtistShelfTitle(
                     Icon(
                         painter = painterResource(R.drawable.more_horiz),
                         contentDescription = stringResource(R.string.more_label),
-                        tint = Color.White.copy(alpha = 0.78f),
+                        tint = BikiInk.copy(alpha = 0.78f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -680,7 +684,7 @@ internal fun ArtistShelfTitle(
                     expanded = menuOpen,
                     onDismissRequest = { menuOpen = false },
                     defaultShape = RoundedCornerShape(18.dp),
-                    defaultContainerColor = Color(0xFF1E1F23),
+                    defaultContainerColor = bikiNeutral(Color(0xFF1E1F23), Color(0xFFE1E0DC)),
                 ) {
                     menu { menuOpen = false }
                 }
@@ -696,7 +700,7 @@ internal fun ArtistShelfTitle(
                     Icon(
                         painter = painterResource(R.drawable.ic_chevron_right),
                         contentDescription = stringResource(R.string.platform_artist_see_all),
-                        tint = Color.White.copy(alpha = 0.6f),
+                        tint = BikiInk.copy(alpha = 0.6f),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -707,7 +711,7 @@ internal fun ArtistShelfTitle(
 
 @Composable
 internal fun ArtistMenuItem(text: String, icon: Int, onClick: () -> Unit) {
-    val ink = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White
+    val ink = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: BikiInk
     DropdownMenuItem(
         text = { Text(text = text, style = TrackTitleStyle, color = ink) },
         leadingIcon = {
@@ -770,21 +774,21 @@ internal fun ArtistTopBar(
                     .clip(CircleShape)
                     .drawBehind {
                         val m = morph().coerceIn(0f, 1f)
-                        drawCircle(Color.Black.copy(alpha = 0.28f + 0.1f * m))
+                        drawCircle(BikiPaper.copy(alpha = 0.28f + 0.1f * m))
                     }
                     .combinedClickable(onClick = onBackClick, onLongClick = onBackLongClick)
             ) {
                 Icon(
                     painter = painterResource(R.drawable.arrow_back_ios),
                     contentDescription = stringResource(R.string.back_button_desc),
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(16.dp).offset(x = (-0.5).dp),
                 )
             }
             Text(
                 text = title,
                 style = ArtistBarTitleStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier

@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -125,7 +127,7 @@ fun CoverRing(
     val measurer = rememberTextMeasurer(cacheSize = 24)
     val fontFamily = com.mochyy.mochymusic.ui.theme.InterFontFamily
     val labelStyle = remember(fontFamily) {
-        TextStyle(fontFamily = fontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = Color.White)
+        TextStyle(fontFamily = fontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = BikiInk)
     }
     val currentCircle by rememberUpdatedState(circle)
     val showing = rememberStyleShowing()
@@ -390,7 +392,7 @@ private fun DrawScope.drawBars(g: RingGeometry, bars: BarLevels, e: Float, previ
     val minLength = 4.dp.toPx()
     val maxLength = 50.dp.toPx()
     val alpha = 0.55f * (1f - 0.5f * e)
-    val color = Color.White.copy(alpha = alpha)
+    val color = BikiInk.copy(alpha = alpha)
     for (i in 0 until count) {
         val t = if (count == 1) 0f else i / (count - 1f)
         val degrees = start + (end - start) * t
@@ -423,14 +425,14 @@ private fun DrawScope.drawSeekArc(
     // on the cover it's only a hint (a third as bright); out past the rim, the full bar
     val ink = lerp(0.3f, 1f, e)
     drawArc(
-        color = Color.White.copy(alpha = 0.38f * ink),
+        color = BikiInk.copy(alpha = 0.38f * ink),
         startAngle = start, sweepAngle = sweep, useCenter = false,
         topLeft = topLeft, size = arcSize,
         style = Stroke(stroke, cap = StrokeCap.Round),
     )
     val played = sweep * fraction.coerceIn(0f, 1f)
     drawArc(
-        color = Color.White.copy(alpha = 0.96f * ink),
+        color = BikiInk.copy(alpha = 0.96f * ink),
         startAngle = start, sweepAngle = if (abs(played) < 0.01f) 0.01f * kotlin.math.sign(sweep) else played, useCenter = false,
         topLeft = topLeft, size = arcSize,
         style = Stroke(stroke, cap = StrokeCap.Round),

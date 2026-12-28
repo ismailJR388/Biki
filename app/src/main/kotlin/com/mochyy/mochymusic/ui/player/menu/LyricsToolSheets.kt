@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -107,7 +110,7 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = stringResource(R.string.ps_lyrics_edit_title),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
@@ -115,12 +118,12 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
                 if (parsed.isNotEmpty()) {
                     Text(
                         text = stringResource(R.string.save),
-                        color = Color.White,
+                        color = BikiInk,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .clip(RoundedCornerShape(50))
-                            .background(Color.White.copy(alpha = 0.14f))
+                            .background(BikiInk.copy(alpha = 0.14f))
                             .clickable {
                                 val id = mediaMetadata?.id
                                 if (id != null) {
@@ -141,7 +144,7 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
             if (parsed.isEmpty()) {
                 Text(
                     text = stringResource(R.string.ps_lyrics_nothing_to_edit),
-                    color = Color(0xFF9A9A9A),
+                    color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
                     fontSize = 13.sp,
                     modifier = Modifier.padding(vertical = 24.dp),
                 )
@@ -157,7 +160,7 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
                         Column(modifier = Modifier.padding(bottom = 14.dp)) {
                             Text(
                                 text = formatTimestamp(entry.time),
-                                color = Color(0xFF8A8A8A),
+                                color = bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575)),
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
                             )
@@ -166,11 +169,11 @@ fun LyricsEditorSheet(onDismiss: () -> Unit) {
                                 value = drafts.getOrElse(index) { entry.text },
                                 onValueChange = { if (index < drafts.size) drafts[index] = it },
                                 textStyle = TextStyle(
-                                    color = Color.White,
+                                    color = BikiInk,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
                                 ),
-                                cursorBrush = SolidColor(Color.White),
+                                cursorBrush = SolidColor(BikiInk),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -253,7 +256,7 @@ fun LyricsProviderSheet(onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.ps_lyrics_provider_title),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -315,14 +318,14 @@ fun LyricsProviderSheet(onDismiss: () -> Unit) {
                                 when {
                                     available != null -> Color(0xFF4CD964)
                                     state == LyricsMenuViewModel.SourceState.Unavailable -> Color(0xFFFF5A5F)
-                                    else -> Color(0xFF6A6A6A)
+                                    else -> bikiNeutral(Color(0xFF6A6A6A), Color(0xFF959595))
                                 }
                             )
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = LyricsProviderRegistry.getDisplayName(name),
-                        color = Color.White.copy(alpha = if (available != null) 1f else 0.5f),
+                        color = BikiInk.copy(alpha = if (available != null) 1f else 0.5f),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -331,7 +334,7 @@ fun LyricsProviderSheet(onDismiss: () -> Unit) {
                     )
                     Text(
                         text = status,
-                        color = if (isActive) Color.White else Color(0xFF9A9A9A),
+                        color = if (isActive) BikiInk else bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
@@ -491,10 +494,10 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                 .padding(horizontal = 20.dp)
                 .padding(top = 16.dp, bottom = 24.dp)
         ) {
-            Text(text = stringResource(R.string.ps_lyrics_translation_title), color = Color(0xFF9A9A9A), fontSize = 12.sp)
+            Text(text = stringResource(R.string.ps_lyrics_translation_title), color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)), fontSize = 12.sp)
             Text(
                 text = stringResource(R.string.ps_lyrics_translate_from),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -511,7 +514,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
             )
 
             Spacer(modifier = Modifier.height(14.dp))
-            Text(text = stringResource(R.string.ps_lyrics_to), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.ps_lyrics_to), color = BikiInk, fontSize = 14.sp, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
             PillButton(
                 label = targets.firstOrNull { it.first == target }?.second ?: stringResource(R.string.ps_lyrics_unselected),
@@ -521,7 +524,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
             AnimatedVisibility(visible = youtubeLanguages.isNotEmpty(), enter = fadeIn() + expandVertically()) {
                 Text(
                     text = stringResource(R.string.ps_lyrics_green_tick_hint),
-                    color = Color(0xFF9A9A9A),
+                    color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp),
@@ -529,7 +532,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
             }
 
             Spacer(modifier = Modifier.height(14.dp))
-            Text(text = stringResource(R.string.ps_lyrics_and), color = Color(0xFF9A9A9A), fontSize = 12.sp)
+            Text(text = stringResource(R.string.ps_lyrics_and), color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)), fontSize = 12.sp)
             Spacer(modifier = Modifier.height(8.dp))
 
             Row(
@@ -544,7 +547,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.width(14.dp))
                 Text(
                     text = stringResource(R.string.ps_lyrics_translate_session),
-                    color = Color.White,
+                    color = BikiInk,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
@@ -567,7 +570,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                         if (target.isBlank() || isTranslating) {
                             MenuRowSurface
                         } else {
-                            Color.White.copy(alpha = 0.22f)
+                            BikiInk.copy(alpha = 0.22f)
                         }
                     )
                     .clickable(
@@ -592,7 +595,7 @@ fun LyricsTranslationSheet(onDismiss: () -> Unit) {
                         target.isBlank() -> stringResource(R.string.ps_lyrics_pick_language_first)
                         else -> stringResource(R.string.ps_lyrics_translate_action)
                     },
-                    color = Color.White.copy(alpha = if (target.isBlank() || isTranslating) 0.45f else 1f),
+                    color = BikiInk.copy(alpha = if (target.isBlank() || isTranslating) 0.45f else 1f),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -678,7 +681,7 @@ private fun YouTubeTick() {
         Icon(
             painter = painterResource(R.drawable.check),
             contentDescription = stringResource(R.string.ps_lyrics_captions_on_youtube),
-            tint = Color.White,
+            tint = BikiInk,
             modifier = Modifier.size(18.dp),
         )
     }
@@ -717,7 +720,7 @@ private fun LanguagePickerSheet(
         ) {
             Text(
                 text = title,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
             )
@@ -733,14 +736,14 @@ private fun LanguagePickerSheet(
                     .padding(horizontal = 16.dp)
             ) {
                 if (query.isEmpty()) {
-                    Text(text = stringResource(R.string.ps_lyrics_search_language), color = Color(0xFF8A8A8A), fontSize = 13.sp)
+                    Text(text = stringResource(R.string.ps_lyrics_search_language), color = bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575)), fontSize = 13.sp)
                 }
                 BasicTextField(
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
-                    textStyle = TextStyle(color = Color.White, fontSize = 13.sp),
-                    cursorBrush = SolidColor(Color.White),
+                    textStyle = TextStyle(color = BikiInk, fontSize = 13.sp),
+                    cursorBrush = SolidColor(BikiInk),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -757,7 +760,7 @@ private fun LanguagePickerSheet(
                             .padding(bottom = 8.dp)
                             .clip(RoundedCornerShape(50))
                             .background(
-                                if (isSelected) Color.White.copy(alpha = 0.20f) else MenuRowSurface
+                                if (isSelected) BikiInk.copy(alpha = 0.20f) else MenuRowSurface
                             )
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
@@ -771,7 +774,7 @@ private fun LanguagePickerSheet(
                     ) {
                         Text(
                             text = label,
-                            color = Color.White,
+                            color = BikiInk,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -803,7 +806,7 @@ internal fun PillButton(
             .fillMaxWidth()
             .height(46.dp)
             .clip(RoundedCornerShape(50))
-            .background(if (highlighted) Color.White.copy(alpha = 0.20f) else MenuRowSurface)
+            .background(if (highlighted) BikiInk.copy(alpha = 0.20f) else MenuRowSurface)
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -813,7 +816,7 @@ internal fun PillButton(
     ) {
         Text(
             text = label,
-            color = Color.White.copy(alpha = alpha),
+            color = BikiInk.copy(alpha = alpha),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
         )
@@ -844,7 +847,7 @@ private fun TranslationEngineSection(onPickEngine: () -> Unit) {
     val (wishes, setWishes) = rememberPreference(com.mochyy.mochymusic.constants.TranslateInstructionsKey, defaultValue = "")
 
     Spacer(modifier = Modifier.height(18.dp))
-    Text(text = stringResource(R.string.ps_translate_engine), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+    Text(text = stringResource(R.string.ps_translate_engine), color = BikiInk, fontSize = 14.sp, fontWeight = FontWeight.Bold)
     Spacer(modifier = Modifier.height(8.dp))
     PillButton(label = engineLabel(engine), onClick = onPickEngine)
 
@@ -887,7 +890,7 @@ private fun TranslationEngineSection(onPickEngine: () -> Unit) {
         )
 
         Spacer(modifier = Modifier.height(14.dp))
-        Text(text = stringResource(R.string.ps_translate_mode), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(text = stringResource(R.string.ps_translate_mode), color = BikiInk, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
         // translate the meaning, write how it sounds in the target language's letters (english lyrics in hangul, say), or romanise
         listOf(
@@ -914,7 +917,7 @@ private fun TranslationEngineSection(onPickEngine: () -> Unit) {
 private fun SheetHint(text: String) {
     Text(
         text = text,
-        color = Color(0xFF9A9A9A),
+        color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
         fontSize = 12.sp,
         lineHeight = 16.sp,
         modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp),
@@ -931,7 +934,7 @@ private fun SheetField(
     singleLine: Boolean = true,
 ) {
     Spacer(modifier = Modifier.height(12.dp))
-    Text(text = label, color = Color(0xFF9A9A9A), fontSize = 12.sp)
+    Text(text = label, color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)), fontSize = 12.sp)
     Spacer(modifier = Modifier.height(6.dp))
     Box(
         contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
@@ -943,14 +946,14 @@ private fun SheetField(
             .padding(horizontal = 16.dp, vertical = if (singleLine) 0.dp else 12.dp)
     ) {
         if (value.isEmpty() && placeholder.isNotEmpty()) {
-            Text(text = placeholder, color = Color(0xFF8A8A8A), fontSize = 13.sp, maxLines = if (singleLine) 1 else 3, overflow = TextOverflow.Ellipsis)
+            Text(text = placeholder, color = bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575)), fontSize = 13.sp, maxLines = if (singleLine) 1 else 3, overflow = TextOverflow.Ellipsis)
         }
         BasicTextField(
             value = value,
             onValueChange = onChange,
             singleLine = singleLine,
-            textStyle = TextStyle(color = Color.White, fontSize = 13.sp),
-            cursorBrush = SolidColor(Color.White),
+            textStyle = TextStyle(color = BikiInk, fontSize = 13.sp),
+            cursorBrush = SolidColor(BikiInk),
             visualTransformation = if (secret) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
             modifier = Modifier.fillMaxWidth(),
         )

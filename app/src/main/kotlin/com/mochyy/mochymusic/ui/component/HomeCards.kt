@@ -2,6 +2,11 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.bikiSoftShadow
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -88,7 +93,7 @@ private val HomeRankStyleCache = headingTextStyle(
 )
 private val HomeRankStyle: TextStyle get() = HomeRankStyleCache.current()
 
-private val SectionLabelColor = Color.White.copy(alpha = 0.69f)
+private val SectionLabelColor  get() = BikiInk.copy(alpha = 0.69f)
 private val HomeRowShape by squarable { RoundedCornerShape(14.dp) }
 val HomeRowHeight = 54.dp
 
@@ -160,7 +165,7 @@ fun HomeSectionTitle(
                 Text(
                     text = label,
                     style = HomeCardSubtitleStyle,
-                    color = Color.White.copy(alpha = 0.45f),
+                    color = BikiInk.copy(alpha = 0.45f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -185,7 +190,7 @@ private fun SectionChevron() {
     Icon(
         painter = painterResource(R.drawable.ic_chevron_right),
         contentDescription = null,
-        tint = Color.White.copy(alpha = 0.55f),
+        tint = BikiInk.copy(alpha = 0.55f),
         modifier = Modifier.size(18.dp),
     )
 }
@@ -229,6 +234,7 @@ fun HomeCoverCard(
             modifier = Modifier
                 .size(size)
                 .homeSharedElement(sharedElementKey, coverUrl = thumbnailUrl)
+                .bikiSoftShadow(shape)
                 .clip(shape)
                 .background(BoneColor),
         ) {
@@ -248,7 +254,7 @@ fun HomeCoverCard(
         Text(
             text = title,
             style = HomeCardTitleStyle,
-            color = Color.White.copy(alpha = 0.92f),
+            color = BikiInk.copy(alpha = 0.92f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (circular) TextAlign.Center else TextAlign.Start,
@@ -260,7 +266,7 @@ fun HomeCoverCard(
                 Text(
                     text = subtitle,
                     style = HomeCardSubtitleStyle,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = BikiInk.copy(alpha = 0.5f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -284,8 +290,8 @@ private val HomeVideoSubtitleStyle: TextStyle get() = HomeVideoSubtitleStyleCach
 
 // dark at the top where the text sits, clear by the middle so the frame itself shows
 private val HomeVideoScrim = Brush.verticalGradient(
-    0f to Color.Black.copy(alpha = 0.62f),
-    0.24f to Color.Black.copy(alpha = 0.34f),
+    0f to BikiPaper.copy(alpha = 0.62f),
+    0.24f to BikiPaper.copy(alpha = 0.34f),
     0.52f to Color.Transparent,
 )
 
@@ -346,7 +352,7 @@ fun HomeVideoCard(
             Text(
                 text = title,
                 style = HomeVideoTitleStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -355,7 +361,7 @@ fun HomeVideoCard(
                 Text(
                     text = subtitle,
                     style = HomeVideoSubtitleStyle,
-                    color = Color.White.copy(alpha = 0.72f),
+                    color = BikiInk.copy(alpha = 0.72f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -433,7 +439,7 @@ fun HomeTrackRow(
             Text(
                 text = rank.toString(),
                 style = HomeRankStyle,
-                color = Color.White,
+                color = BikiInk,
                 maxLines = 1,
                 modifier = Modifier.width(37.dp),
             )
@@ -462,13 +468,13 @@ fun HomeTrackRow(
                 text = title,
                 songId = songId,
                 style = HomeCardTitleStyle.copy(fontSize = 15.sp),
-                color = if (isActive) Color.White else Color.White.copy(alpha = 0.92f),
+                color = if (isActive) BikiInk else BikiInk.copy(alpha = 0.92f),
             )
             if (!subtitle.isNullOrEmpty()) {
                 Text(
                     text = subtitle,
                     style = HomeCardSubtitleStyle,
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = BikiInk.copy(alpha = 0.5f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -489,12 +495,12 @@ fun HomeTrackRow(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(24.dp)
-                    .background(Color.White.copy(alpha = 0.14f), CircleShape),
+                    .background(BikiInk.copy(alpha = 0.14f), CircleShape),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.more_horiz),
                     contentDescription = stringResource(R.string.more_label),
-                    tint = Color.White.copy(alpha = 0.85f),
+                    tint = BikiInk.copy(alpha = 0.85f),
                     modifier = Modifier.size(17.dp),
                 )
             }
@@ -533,7 +539,7 @@ fun HomeSectionBones(modifier: Modifier = Modifier) {
     }
 }
 
-private val HopInCardBg = Color(0xFF1A1A1C)
+private val HopInCardBg  get() = bikiNeutral(Color(0xFF1A1A1C), Color(0xFFE5E5E3))
 val HopInCardHeight = 60.dp
 
 // compact horizontal pill card used in the hop in 2x2 speed-dial grid at the top of home
@@ -599,7 +605,7 @@ fun HomeHopInCard(
             Text(
                 text = title,
                 style = HomeCardTitleStyle.copy(fontSize = 13.5.sp, lineHeight = 16.sp),
-                color = Color.White.copy(alpha = 0.94f),
+                color = BikiInk.copy(alpha = 0.94f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -608,7 +614,7 @@ fun HomeHopInCard(
                 Text(
                     text = subtitle,
                     style = HomeCardSubtitleStyle.copy(fontSize = 11.sp, lineHeight = 13.sp),
-                    color = Color.White.copy(alpha = 0.5f),
+                    color = BikiInk.copy(alpha = 0.5f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.playlist
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -658,7 +661,7 @@ private fun LikedSourceSeparator(source: ImportSource?, modifier: Modifier = Mod
                 Icon(
                     painter = painterResource(R.drawable.ic_mochy_mark),
                     contentDescription = null,
-                    tint = Color.Black,
+                    tint = BikiPaper,
                     modifier = Modifier.size(9.dp),
                 )
             }
@@ -667,7 +670,7 @@ private fun LikedSourceSeparator(source: ImportSource?, modifier: Modifier = Mod
         Text(
             text = source?.label?.replaceFirstChar { it.uppercase() } ?: stringResource(R.string.app_name),
             style = PlaylistStatsStyle,
-            color = Color.White.copy(alpha = 0.62f),
+            color = BikiInk.copy(alpha = 0.62f),
             maxLines = 1,
         )
         Spacer(Modifier.width(10.dp))
@@ -675,7 +678,7 @@ private fun LikedSourceSeparator(source: ImportSource?, modifier: Modifier = Mod
             modifier = Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(Color.White.copy(alpha = 0.08f)),
+                .background(BikiInk.copy(alpha = 0.08f)),
         )
     }
 }

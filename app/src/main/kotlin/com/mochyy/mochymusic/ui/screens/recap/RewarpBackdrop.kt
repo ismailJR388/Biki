@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
@@ -60,7 +62,7 @@ internal class RewarpTone(
 
 internal object RewarpTones {
     // teal into indigo into olive: the opening, "a small part of them" and the close
-    val Aurora = RewarpTone(Color(0xFF5E908C), Color(0xFF514CAB), Color(0xFF3D3944), Color(0xFF35321C), floatArrayOf(180f, 450f, 780f, 930f), 0.46f, 1f)
+    val Aurora = RewarpTone(Color(0xFF5E908C), Color(0xFF514CAB), bikiNeutral(Color(0xFF3D3944), Color(0xFFC2C6BB)), Color(0xFF35321C), floatArrayOf(180f, 450f, 780f, 930f), 0.46f, 1f)
 
     // coral into sand, under the minutes
     val Warm = RewarpTone(Color(0xFFBD6565), Color(0xFFA28985), Color(0xFF9E8B7E), Color(0xFF9A8068), floatArrayOf(180f, 420f, 620f, 900f), 0.30f, 1f)

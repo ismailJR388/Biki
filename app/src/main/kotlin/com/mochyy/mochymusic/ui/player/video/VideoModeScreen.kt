@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.player.video
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -210,7 +214,7 @@ private fun VideoModeScreen(actions: StyleActions, modifier: Modifier) {
     // its own sheet host, inside the turned frame, so "add to playlist" opens the right way up
     val menuSheets = remember { PopupSheetState() }
 
-    Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = modifier.fillMaxSize().background(BikiPaper)) {
         VideoTurnFrame(turned = turned, modifier = Modifier.fillMaxSize()) {
             PopupSheetHost(states = listOf(menuSheets)) {
                 // every sheet the mode opens floats as a card the right way up, and never grows when scrolled
@@ -340,7 +344,7 @@ private fun VideoModeLayout(
                         // with the lyrics open the picture dims a touch and melts into the light behind it before its right edge, so no hard edge or corner of it ever shows inside the pane
                         val p = state.pane.value
                         if (p < 0.002f) return@drawWithContent
-                        drawRect(Color.Black.copy(alpha = PaneDim * p))
+                        drawRect(BikiPaper.copy(alpha = PaneDim * p))
                         val fadeEnd = size.width
                         val fadeStart = fadeEnd - paneShift * 2f * PaneFadeShare
                         val edge = ambient.backRight.value
@@ -388,7 +392,7 @@ private fun VideoModeLayout(
             if (status != null) {
                 Text(
                     text = stringResource(status),
-                    color = Color.White.copy(alpha = 0.75f),
+                    color = BikiInk.copy(alpha = 0.75f),
                     fontFamily = InterFontFamily,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -415,13 +419,13 @@ private fun VideoModeLayout(
                     .drawBehind {
                         val c = controls()
                         if (c < 0.002f) return@drawBehind
-                        drawRect(Color.Black.copy(alpha = 0.2f * c))
+                        drawRect(BikiPaper.copy(alpha = 0.2f * c))
                         drawRect(
                             Brush.verticalGradient(
-                                0f to Color.Black.copy(alpha = 0.4f * c),
+                                0f to BikiPaper.copy(alpha = 0.4f * c),
                                 0.3f to Color.Transparent,
                                 0.6f to Color.Transparent,
-                                1f to Color.Black.copy(alpha = 0.55f * c),
+                                1f to BikiPaper.copy(alpha = 0.55f * c),
                             )
                         )
                     },
@@ -614,7 +618,7 @@ private fun VideoArtwork(thumbnailUrl: String?) {
                     renderEffect = BlurEffectCache.get(48.dp.toPx())
                 },
         )
-        Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f)))
+        Box(modifier = Modifier.fillMaxSize().background(BikiPaper.copy(alpha = 0.35f)))
     }
 }
 
@@ -638,9 +642,9 @@ private fun VideoAddToPlaylist(visible: Boolean, onDismiss: () -> Unit) {
 
 // the picture's edge colours, eased: a dark wash of each for round the video, and the right one, deeper, for the pane
 internal class VideoAmbientState(private val scope: kotlinx.coroutines.CoroutineScope) {
-    val backLeft = androidx.compose.animation.Animatable(Color.Black)
-    val backRight = androidx.compose.animation.Animatable(Color.Black)
-    private val paneTone = androidx.compose.animation.Animatable(Color(0xFF1E1E1E))
+    val backLeft = androidx.compose.animation.Animatable(BikiPaper)
+    val backRight = androidx.compose.animation.Animatable(BikiPaper)
+    private val paneTone = androidx.compose.animation.Animatable(bikiNeutral(Color(0xFF1E1E1E), Color(0xFFE1E1E1)))
     val pane: androidx.compose.runtime.State<Color> = paneTone.asState()
 
     private var seen: VideoAmbient? = null
@@ -679,7 +683,7 @@ private fun rememberAmbient(): VideoAmbientState {
 private fun VideoModePreview(modifier: Modifier) {
     val connection = LocalPlayerConnection.current
     val thumbnail = connection?.uiState?.trackInfo?.collectAsState()?.value?.thumbnailUrl
-    Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
+    Box(modifier = modifier.fillMaxSize().background(BikiPaper)) {
         Box(modifier = Modifier.fillMaxSize().quarterTurn(true)) {
             AsyncImage(
                 model = thumbnail?.resize(480, 480),
@@ -692,19 +696,19 @@ private fun VideoModePreview(modifier: Modifier) {
                     .align(Alignment.TopStart)
                     .padding(14.dp)
                     .size(16.dp)
-                    .background(Color.White.copy(alpha = 0.6f), RoundedCornerShape(4.dp)),
+                    .background(BikiInk.copy(alpha = 0.6f), RoundedCornerShape(4.dp)),
             )
             Column(modifier = Modifier.align(Alignment.BottomStart).padding(start = 14.dp, bottom = 18.dp)) {
-                Box(modifier = Modifier.size(64.dp, 5.dp).background(Color.White.copy(alpha = 0.7f), CircleShape))
+                Box(modifier = Modifier.size(64.dp, 5.dp).background(BikiInk.copy(alpha = 0.7f), CircleShape))
                 Spacer(modifier = Modifier.height(5.dp))
-                Box(modifier = Modifier.size(120.dp, 9.dp).background(Color.White, CircleShape))
+                Box(modifier = Modifier.size(120.dp, 9.dp).background(BikiInk, CircleShape))
             }
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(end = 40.dp, bottom = 8.dp)
                     .size(60.dp, 3.dp)
-                    .background(Color.White.copy(alpha = 0.6f), CircleShape),
+                    .background(BikiInk.copy(alpha = 0.6f), CircleShape),
             )
         }
     }

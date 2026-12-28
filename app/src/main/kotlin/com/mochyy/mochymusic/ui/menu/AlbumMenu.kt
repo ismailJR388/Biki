@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import com.mochyy.mochymusic.ui.component.SheetHeaderGap
 import com.mochyy.mochymusic.ui.component.SheetHeaderButton
 import com.mochyy.mochymusic.ui.component.SheetHeader
@@ -279,7 +281,7 @@ fun AlbumMenu(
         trailing = {
             SheetHeaderButton(
                 icon = if (album.album.bookmarkedAt != null) R.drawable.favorite else R.drawable.favorite_border,
-                tint = if (album.album.bookmarkedAt != null) MaterialTheme.colorScheme.error else Color.White,
+                tint = if (album.album.bookmarkedAt != null) MaterialTheme.colorScheme.error else BikiInk,
                 onClick = {
                     database.query {
                         update(album.album.toggleLike())

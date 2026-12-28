@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -138,13 +141,13 @@ fun SongInfoRow(
                 .drawWithCache {
                     val edge = (TitleEdgeFade.toPx() / size.width).coerceIn(0f, 1f)
                     val fade = Brush.horizontalGradient(
-                        0f to Color.Black,
-                        (1f - edge) to Color.Black,
+                        0f to BikiPaper,
+                        (1f - edge) to BikiPaper,
                         1f to Color.Transparent,
                     )
                     val leftFadeWidth = TitleEdgeFade.toPx() * 2f
                     val leftFade = Brush.horizontalGradient(
-                        0f to Color.Black,
+                        0f to BikiPaper,
                         1f to Color.Transparent,
                         endX = leftFadeWidth,
                     )
@@ -212,8 +215,8 @@ fun SongInfoRow(
                 val likeHaptics = com.mochyy.mochymusic.ui.component.LocalMochyHaptics.current
                 PressScaleActionButton(
                     icon = if (trackInfo.liked) R.drawable.ic_untitled_heart else R.drawable.ic_untitled_heart_unfill,
-                    tint = if (trackInfo.liked) Color.White else Color.White.copy(alpha = 0.85f),
-                    containerColor = if (trackInfo.liked) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.15f),
+                    tint = if (trackInfo.liked) BikiInk else BikiInk.copy(alpha = 0.85f),
+                    containerColor = if (trackInfo.liked) BikiInk.copy(alpha = 0.30f) else BikiInk.copy(alpha = 0.15f),
                     onClick = {
                         likeHaptics.play(if (trackInfo.liked) com.mochyy.mochymusic.ui.component.HapticCue.UNLIKE else com.mochyy.mochymusic.ui.component.HapticCue.LIKE)
                         if (likeBurst != null) {
@@ -228,8 +231,8 @@ fun SongInfoRow(
             } else {
                 PressScaleActionButton(
                     icon = sideAction.icon,
-                    tint = if (sideActive) Color.White else Color.White.copy(alpha = 0.85f),
-                    containerColor = if (sideActive) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.15f),
+                    tint = if (sideActive) BikiInk else BikiInk.copy(alpha = 0.85f),
+                    containerColor = if (sideActive) BikiInk.copy(alpha = 0.30f) else BikiInk.copy(alpha = 0.15f),
                     onClick = { onSideAction(sideAction) },
                     hasShadow = false,
                     modifier = sidePlaced,
@@ -271,28 +274,28 @@ internal fun SongInfoStill(
             FadingOverflowText(
                 text = title,
                 style = androidx.compose.material3.MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = BikiInk,
             )
             Text(
                 text = artist,
                 style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = Color.White.copy(alpha = 0.7f),
+                color = BikiInk.copy(alpha = 0.7f),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             PressScaleActionButton(
                 icon = R.drawable.ic_untitled_heart_unfill,
-                tint = Color.White.copy(alpha = 0.85f),
-                containerColor = Color.White.copy(alpha = 0.15f),
+                tint = BikiInk.copy(alpha = 0.85f),
+                containerColor = BikiInk.copy(alpha = 0.15f),
                 onClick = {},
             )
             Box(contentAlignment = Alignment.Center) {
                 PressScaleActionButton(
                     icon = R.drawable.expand_less,
-                    tint = Color.White.copy(alpha = 0.90f),
-                    containerColor = Color.White.copy(alpha = 0.15f),
+                    tint = BikiInk.copy(alpha = 0.90f),
+                    containerColor = BikiInk.copy(alpha = 0.15f),
                     onClick = { onChevronClick?.invoke() },
                     modifier = Modifier
                         .onGloballyPositioned { onChevronPlaced?.invoke(it) }
@@ -319,12 +322,12 @@ private fun RowChevron(open: () -> Boolean, hidden: () -> Boolean, onClick: () -
         animationSpec = spring(dampingRatio = 0.55f, stiffness = 380f)
     )
     val chevronBgColor by animateColorAsState(
-        targetValue = if (isOpen) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.15f),
+        targetValue = if (isOpen) BikiInk.copy(alpha = 0.32f) else BikiInk.copy(alpha = 0.15f),
         label = "chevronBgColor",
         animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing)
     )
     val chevronTint by animateColorAsState(
-        targetValue = if (isOpen) Color.White else Color.White.copy(alpha = 0.90f),
+        targetValue = if (isOpen) BikiInk else BikiInk.copy(alpha = 0.90f),
         label = "chevronTint",
         animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing)
     )
@@ -380,7 +383,7 @@ private fun SongLines(
             FadingOverflowText(
                 text = title,
                 style = androidx.compose.material3.MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = BikiInk,
                 modifier = Modifier
                     .weight(1f, fill = false)
                     .graphicsLayer { alpha = infoAlpha() },
@@ -422,7 +425,7 @@ private fun SongLines(
                 style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = Color.White.copy(alpha = 0.7f),
+                color = BikiInk.copy(alpha = 0.7f),
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer { alpha = infoAlpha() }
@@ -443,8 +446,8 @@ private fun Modifier.trailingFade(cut: (shownWidth: Float) -> Boolean = { true }
     }
     .drawWithCache {
         val fade = Brush.horizontalGradient(
-            0f to Color.Black,
-            0.82f to Color.Black,
+            0f to BikiPaper,
+            0.82f to BikiPaper,
             1f to Color.Transparent,
         )
         onDrawWithContent {
@@ -559,7 +562,7 @@ fun PressScaleActionButton(
                 ) {
                     Text(
                         text = badgeText,
-                        color = Color.Black,
+                        color = BikiPaper,
                         fontSize = 7.sp,
                         lineHeight = 7.sp,
                         fontWeight = FontWeight.Bold,

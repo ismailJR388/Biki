@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.screens.update
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import android.content.Context
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -153,7 +157,7 @@ internal fun SheetPrimaryButton(text: String, onClick: () -> Unit, primary: Bool
             .height(50.dp)
             .clip(CircleShape)
             // primary is the available look the app's other pills use: solid white with dark text
-            .background(if (primary) Color.White else Color.White.copy(alpha = 0.26f))
+            .background(if (primary) BikiInk else BikiInk.copy(alpha = 0.26f))
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -162,7 +166,7 @@ internal fun SheetPrimaryButton(text: String, onClick: () -> Unit, primary: Bool
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.4).sp,
-            color = if (primary) Color.Black else Color.Unspecified,
+            color = if (primary) BikiPaper else Color.Unspecified,
         )
     }
 }
@@ -234,7 +238,7 @@ private fun ColumnScope.UpdateSheetContent(
                 Icon(
                     painter = painterResource(R.drawable.ic_mochy_mark),
                     contentDescription = null,
-                    tint = Color.White,
+                    tint = BikiInk,
                     modifier = Modifier.size(38.dp),
                 )
             }
@@ -396,8 +400,8 @@ private fun StatusRow(
                 modifier = Modifier
                     .pressBounce(interaction)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.2f))
-                    .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape)
+                    .background(BikiInk.copy(alpha = 0.2f))
+                    .border(1.dp, BikiInk.copy(alpha = 0.22f), CircleShape)
                     .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onAction)
                     .padding(horizontal = 16.dp, vertical = 7.dp),
             )
@@ -446,12 +450,12 @@ private fun ActionRow(
                 .graphicsLayer { alpha = contentAlpha }
                 .size(28.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFDADADA)),
+                .background(bikiNeutral(Color(0xFFDADADA), Color(0xFF252525))),
         ) {
             Icon(
                 painter = painterResource(icon),
                 contentDescription = null,
-                tint = Color(0xFF1C1C1E),
+                tint = bikiNeutral(Color(0xFF1C1C1E), Color(0xFFE3E3E1)),
                 modifier = Modifier
                     .size(17.dp)
                     .graphicsLayer { rotationZ = spin.value },
@@ -463,13 +467,13 @@ private fun ActionRow(
             fontSize = 17.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.5).sp,
-            color = Color.White.copy(alpha = contentAlpha),
+            color = BikiInk.copy(alpha = contentAlpha),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         if (hint != null) {
-            Text(hint, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color.White.copy(alpha = 0.4f))
+            Text(hint, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = BikiInk.copy(alpha = 0.4f))
         }
     }
 }

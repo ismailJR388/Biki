@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.animation.core.CubicBezierEasing
@@ -422,7 +425,7 @@ internal fun ExpandingCardSurface(
                 val e = transition.headerProgress
                 val t = e.coerceIn(0f, 1f)
                 val dim = BehindDimPeak * kotlin.math.sin(Math.PI.toFloat() * t)
-                if (dim > 0.002f) drawRect(Color.Black.copy(alpha = dim))
+                if (dim > 0.002f) drawRect(BikiPaper.copy(alpha = dim))
 
                 val card = morph.cardRectOr(size.width, size.height, this)
                 val r = expandingCardRect(card, size.width, size.height, e)
@@ -430,12 +433,12 @@ internal fun ExpandingCardSurface(
                 val corner = androidx.compose.ui.geometry.CornerRadius(radius, radius)
                 val fill = look.frontFill * (1f - smoothstepF((t - 0.3f) / 0.65f))
                 if (fill > 0.002f) {
-                    drawRoundRect(Color.White.copy(alpha = fill), r.topLeft, r.size, corner)
+                    drawRoundRect(BikiInk.copy(alpha = fill), r.topLeft, r.size, corner)
                 }
                 val border = look.frontBorder * (1f - smoothstepF(t / 0.55f))
                 if (border > 0.002f) {
                     drawRoundRect(
-                        color = Color.White.copy(alpha = border),
+                        color = BikiInk.copy(alpha = border),
                         topLeft = r.topLeft,
                         size = r.size,
                         cornerRadius = corner,

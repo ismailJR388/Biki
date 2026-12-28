@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.integrations.discord
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -83,18 +86,18 @@ import kotlin.math.roundToInt
 
 /** the mock's colours, read straight off it */
 internal object DiscordColors {
-    val Card = Color(0xFF1F1F1F)
-    val ToggleCard = Color(0xFF232323)
-    val Field = Color(0xFF171717)
-    val FieldSelected = Color(0xFF2B2B2B)
-    val Profile = Color(0xFF0D0D0D)
-    val Activity = Color(0xFF1E1E1E)
-    val Cover = Color(0xFF0C0C0C)
-    val Banner = Color(0xFF3C3C3C)
-    val Primary = Color.White
-    val Secondary = Color.White.copy(alpha = 0.55f)
-    val Hint = Color.White.copy(alpha = 0.32f)
-    val Menu = Color(0xFF1E1F23)
+    val Card = bikiNeutral(Color(0xFF1F1F1F), Color(0xFFE0E0E0))
+    val ToggleCard = bikiNeutral(Color(0xFF232323), Color(0xFFDCDCDC))
+    val Field = bikiNeutral(Color(0xFF171717), Color(0xFFE8E8E8))
+    val FieldSelected = bikiNeutral(Color(0xFF2B2B2B), Color(0xFFD4D4D4))
+    val Profile = bikiNeutral(Color(0xFF0D0D0D), Color(0xFFF2F2F2))
+    val Activity = bikiNeutral(Color(0xFF1E1E1E), Color(0xFFE1E1E1))
+    val Cover = bikiNeutral(Color(0xFF0C0C0C), Color(0xFFF3F3F3))
+    val Banner = bikiNeutral(Color(0xFF3C3C3C), Color(0xFFC3C3C3))
+    val Primary = BikiInk
+    val Secondary = BikiInk.copy(alpha = 0.55f)
+    val Hint = BikiInk.copy(alpha = 0.32f)
+    val Menu = bikiNeutral(Color(0xFF1E1F23), Color(0xFFE1E0DC))
     val Blurple = Color(0xFF5865F2)
 }
 
@@ -111,7 +114,7 @@ internal fun DiscordSectionTitle(
 ) {
     Text(
         text = text,
-        color = Color.White.copy(alpha = 0.5f),
+        color = BikiInk.copy(alpha = 0.5f),
         fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = modifier.padding(start = 4.dp, top = 22.dp, bottom = 10.dp),
@@ -206,7 +209,7 @@ internal fun DiscordTextField(
                 fontSize = 13.sp,
                 color = DiscordColors.Primary,
             ),
-        cursorBrush = SolidColor(Color.White),
+        cursorBrush = SolidColor(BikiInk),
         modifier = modifier.fillMaxWidth(),
         decorationBox = { inner ->
             Box(
@@ -280,7 +283,7 @@ internal fun <T> DiscordDropdown(
             Icon(
                 painter = painterResource(R.drawable.expand_more),
                 contentDescription = if (open) stringResource(R.string.discord_cd_close) else stringResource(R.string.discord_cd_open),
-                tint = Color.White,
+                tint = BikiInk,
                 modifier =
                     Modifier
                         .size(22.dp)
@@ -485,7 +488,7 @@ private fun CustomPictureRow(
         ) {
             Text(
                 text = stringResource(if (picture.isBlank()) R.string.discord_custom_pick else R.string.discord_custom_change),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -557,7 +560,7 @@ internal fun <T> DiscordSegmented(
                     Modifier
                         .width(1.dp)
                         .height(12.dp)
-                        .background(Color.White.copy(alpha = if (option == selected || options[index - 1] == selected) 0f else 0.25f)),
+                        .background(BikiInk.copy(alpha = if (option == selected || options[index - 1] == selected) 0f else 0.25f)),
                 )
             }
             val isSelected = option == selected
@@ -619,13 +622,13 @@ internal fun DiscordStepSlider(
                     val thickness = 3.dp.toPx()
                     val radius = CornerRadius(thickness / 2)
                     drawRoundRect(
-                        color = Color.White.copy(alpha = 0.18f),
+                        color = BikiInk.copy(alpha = 0.18f),
                         topLeft = Offset(0f, y - thickness / 2),
                         size = Size(size.width, thickness),
                         cornerRadius = radius,
                     )
                     drawRoundRect(
-                        color = Color.White,
+                        color = BikiInk,
                         topLeft = Offset(0f, y - thickness / 2),
                         size = Size(size.width * fraction.coerceAtLeast(0.02f), thickness),
                         cornerRadius = radius,
@@ -671,7 +674,7 @@ internal fun DiscordPlaceholderCard() {
             fontWeight = FontWeight.Normal,
             fontSize = 13.sp,
             lineHeight = 18.sp,
-            color = Color.White.copy(alpha = 0.85f),
+            color = BikiInk.copy(alpha = 0.85f),
         )
     val placeholders =
         listOf(

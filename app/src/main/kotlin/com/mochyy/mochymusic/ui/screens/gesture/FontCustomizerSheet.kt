@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.gesture
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -98,25 +102,25 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 private val RoleCardShape by squarable { RoundedCornerShape(20.dp) }
-private val RoleCardBorder = Color.White.copy(alpha = 0.05f)
+private val RoleCardBorder  get() = BikiInk.copy(alpha = 0.05f)
 private val DropdownShape by squarable { RoundedCornerShape(10.dp) }
-private val DropdownFill = Color(0xFF232327)
-private val DropdownBorder = Color.White.copy(alpha = 0.07f)
+private val DropdownFill  get() = bikiNeutral(Color(0xFF232327), Color(0xFFDCDCD8))
+private val DropdownBorder  get() = BikiInk.copy(alpha = 0.07f)
 private val StyleChipShape by squarable { RoundedCornerShape(8.dp) }
-private val StyleChipActiveFill = Color(0xFFE6E6E8)
-private val StyleChipActiveInk = Color(0xFF0B0B0C)
-private val StyleChipIdleFill = Color(0xFF232327)
-private val StyleChipIdleInk = Color.White.copy(alpha = 0.72f)
-private val ResetCircleActive = Color(0xFFD9D9D9)
-private val ResetCircleIdle = Color.White.copy(alpha = 0.16f)
-private val PlaceholderCoverFill = Color(0xFFD9D9D9)
+private val StyleChipActiveFill  get() = bikiNeutral(Color(0xFFE6E6E8), Color(0xFF191917))
+private val StyleChipActiveInk  get() = bikiNeutral(Color(0xFF0B0B0C), Color(0xFFF4F4F3))
+private val StyleChipIdleFill  get() = bikiNeutral(Color(0xFF232327), Color(0xFFDCDCD8))
+private val StyleChipIdleInk  get() = BikiInk.copy(alpha = 0.72f)
+private val ResetCircleActive  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
+private val ResetCircleIdle  get() = BikiInk.copy(alpha = 0.16f)
+private val PlaceholderCoverFill  get() = bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))
 
 private val PreviewHeadingBase = TextStyle(
     fontWeight = FontWeight.Bold,
     fontSize = 32.sp,
     lineHeight = 36.sp,
     letterSpacing = (-0.04).em,
-    color = Color.White,
+    color = BikiInk,
 )
 
 private val PreviewSubheadingBase = TextStyle(
@@ -124,7 +128,7 @@ private val PreviewSubheadingBase = TextStyle(
     fontSize = 19.sp,
     lineHeight = 23.sp,
     letterSpacing = (-0.03).em,
-    color = Color.White.copy(alpha = 0.78f),
+    color = BikiInk.copy(alpha = 0.78f),
 )
 
 private val PreviewTrackTitleBase = TextStyle(
@@ -132,7 +136,7 @@ private val PreviewTrackTitleBase = TextStyle(
     fontSize = 13.sp,
     lineHeight = 16.sp,
     letterSpacing = (-0.02).em,
-    color = Color.White,
+    color = BikiInk,
 )
 
 private val PreviewTrackArtistBase = TextStyle(
@@ -140,7 +144,7 @@ private val PreviewTrackArtistBase = TextStyle(
     fontSize = 11.sp,
     lineHeight = 14.sp,
     letterSpacing = (-0.01).em,
-    color = Color.White.copy(alpha = 0.56f),
+    color = BikiInk.copy(alpha = 0.56f),
 )
 
 @Immutable
@@ -281,7 +285,7 @@ private fun FontLivePreview(resolved: ResolvedFonts, tracks: List<PreviewTrack>)
                             Icon(
                                 painter = painterResource(R.drawable.music_note),
                                 contentDescription = null,
-                                tint = Color.Black.copy(alpha = 0.25f),
+                                tint = BikiPaper.copy(alpha = 0.25f),
                                 modifier = Modifier.size(34.dp),
                             )
                         }
@@ -399,7 +403,7 @@ private fun RoleCustomizerCard(
             fontWeight = FontWeight.Bold,
             fontSize = titleSize,
             letterSpacing = (-0.03).em,
-            color = Color.White,
+            color = BikiInk,
         )
     }
     val caps = resolved.capabilities
@@ -442,7 +446,7 @@ private fun RoleCustomizerCard(
                 Icon(
                     painter = painterResource(R.drawable.refresh),
                     contentDescription = null,
-                    tint = if (canReset) StyleChipActiveInk else Color.White.copy(alpha = 0.35f),
+                    tint = if (canReset) StyleChipActiveInk else BikiInk.copy(alpha = 0.35f),
                     modifier = Modifier.size(14.dp),
                 )
             }
@@ -475,7 +479,7 @@ private fun RoleCustomizerCard(
                     fontFamily = resolved.family,
                     fontWeight = FontWeight.Medium,
                     fontSize = 13.sp,
-                    color = Color.White,
+                    color = BikiInk,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -485,7 +489,7 @@ private fun RoleCustomizerCard(
             Icon(
                 painter = painterResource(R.drawable.expand_more),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.65f),
+                tint = BikiInk.copy(alpha = 0.65f),
                 modifier = Modifier.size(18.dp),
             )
         }
@@ -664,7 +668,7 @@ private fun RoleFontPickerContent(
                     Icon(
                         imageVector = Icons.Outlined.UploadFile,
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier.size(20.dp),
                     )
                 },
@@ -747,7 +751,7 @@ private fun FontOptionPickerRow(
         ) {
             Text(
                 text = "Aa",
-                style = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White),
+                style = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = BikiInk),
                 maxLines = 1,
             )
         }
@@ -755,14 +759,14 @@ private fun FontOptionPickerRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = name,
-                style = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Color.White),
+                style = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = BikiInk),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subtitle,
                 style = CaptionStyle.copy(fontSize = 12.sp),
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -778,7 +782,7 @@ private fun FontOptionPickerRow(
                 Icon(
                     painter = painterResource(R.drawable.delete),
                     contentDescription = stringResource(R.string.customise_font_remove),
-                    tint = Color.White.copy(alpha = 0.65f),
+                    tint = BikiInk.copy(alpha = 0.65f),
                     modifier = Modifier.size(18.dp),
                 )
             }

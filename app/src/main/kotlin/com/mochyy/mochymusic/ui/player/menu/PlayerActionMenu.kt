@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.menu
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -191,13 +194,13 @@ fun PlayerActionMenu(
                         modifier = Modifier
                             .size(52.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color.White.copy(alpha = 0.08f)),
+                            .background(BikiInk.copy(alpha = 0.08f)),
                     )
                     Spacer(modifier = Modifier.width(14.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = trackInfo.title,
-                            color = Color.White,
+                            color = BikiInk,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -211,7 +214,7 @@ fun PlayerActionMenu(
                                     stringResource(R.string.ps_menu_by_artist, artist)
                                 }
                             },
-                            color = Color(0xFFB3B3B3),
+                            color = bikiNeutral(Color(0xFFB3B3B3), Color(0xFF4C4C4C)),
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -734,11 +737,11 @@ internal fun MenuRow(
             )
             .padding(horizontal = 14.dp, vertical = 14.dp)
     ) {
-        SheetIcon(icon, tint = Color.White.copy(alpha = contentAlpha))
+        SheetIcon(icon, tint = BikiInk.copy(alpha = contentAlpha))
         Spacer(modifier = Modifier.width(14.dp))
         Text(
             text = title,
-            color = Color.White.copy(alpha = contentAlpha),
+            color = BikiInk.copy(alpha = contentAlpha),
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f),
@@ -812,7 +815,7 @@ private fun SleepTimerRow(onClick: () -> Unit) {
             if (label != null) {
                 Text(
                     text = label,
-                    color = Color(0xFF9A9A9A),
+                    color = bikiNeutral(Color(0xFF9A9A9A), Color(0xFF656565)),
                     fontSize = 12.sp,
                 )
             }
@@ -859,7 +862,7 @@ private fun DeviceVolumeRow() {
             Spacer(modifier = Modifier.width(14.dp))
             Text(
                 text = android.os.Build.MODEL ?: stringResource(R.string.ps_device_this_device),
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -876,7 +879,7 @@ private fun DeviceVolumeRow() {
             Icon(
                 painter = painterResource(R.drawable.volume_down),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = BikiInk.copy(alpha = 0.7f),
                 modifier = Modifier.size(16.dp),
             )
             LineSlider(
@@ -896,7 +899,7 @@ private fun DeviceVolumeRow() {
             Icon(
                 painter = painterResource(R.drawable.volume_up),
                 contentDescription = null,
-                tint = Color.White.copy(alpha = 0.7f),
+                tint = BikiInk.copy(alpha = 0.7f),
                 modifier = Modifier.size(16.dp),
             )
         }

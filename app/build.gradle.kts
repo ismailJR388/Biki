@@ -32,10 +32,10 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         // a new id since 10.0.0's own key, so it installs next to the old debug-key mochy and people can still back that one up
-        applicationId = "com.mochy.mochymusic"
+        applicationId = "com.alvi.biki"
         minSdk = 24
         targetSdk = 37
-        versionCode = 102
+        versionCode = 113
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -239,6 +239,7 @@ extensions.configure<ApplicationExtension> {
 
     buildTypes {
         release {
+            // Biki: permanent applicationId com.alvi.biki (Alvi approved 2026-12-28, fresh install), debug signer kept
             isMinifyEnabled = true
             isShrinkResources = true
             isCrunchPngs = true
@@ -247,18 +248,16 @@ extensions.configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // a fork or a ci run without the key still gets a release build, signed with the debug key
-            signingConfig = if (hasReleaseSigning) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
-            // only this build type carries the release key, so only its store guard insists on the release id and certificate
-            externalNativeBuild { cmake { arguments += "-DSTORE_GUARD_SIGNED=ON" } }
+            signingConfig = signingConfigs.getByName("debug")
+            // signed with the debug key, so the release-only store guard check would lock it out of the module store
+            externalNativeBuild { cmake { arguments -= "-DSTORE_GUARD_SIGNED=ON" } }
         }
         debug {
-            applicationIdSuffix = ".debug"
-            isDebuggable = true
+            // Biki: shipped builds are not debuggable, so ART uses the baseline
+            // profile and AOT-compiles instead of slow JIT cold starts; same
+            // permanent applicationId com.alvi.biki and debug signing key
+            isDebuggable = false
+            isProfileable = true
             signingConfig = signingConfigs.getByName("debug")
         }
 
@@ -411,6 +410,7 @@ ksp {
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    kotlinDaemonJvmArguments.set(listOf("-Xmx4096m"))
     compilerOptions {
         freeCompilerArgs.addAll(
             "-opt-in=kotlin.RequiresOptIn"

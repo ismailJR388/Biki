@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.video
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.layout.width
@@ -145,7 +148,7 @@ internal fun BoxScope.VideoTopBar(
                 alpha = WatermarkAlpha + (1f - WatermarkAlpha) * c
             }
             .clip(RoundedCornerShape(12.dp))
-            .background(Color.White.copy(alpha = 0.12f)),
+            .background(BikiInk.copy(alpha = 0.12f)),
     )
     Column(
         modifier = Modifier
@@ -173,7 +176,7 @@ internal fun BoxScope.VideoTopBar(
     ) {
         Text(
             text = track.title,
-            color = Color.White,
+            color = BikiInk,
             fontFamily = InterFontFamily,
             fontSize = 18.sp,
             lineHeight = 22.sp,
@@ -183,7 +186,7 @@ internal fun BoxScope.VideoTopBar(
         )
         Text(
             text = track.artist,
-            color = Color.White.copy(alpha = 0.72f),
+            color = BikiInk.copy(alpha = 0.72f),
             fontFamily = InterFontFamily,
             fontSize = 11.sp,
             lineHeight = 14.sp,
@@ -212,8 +215,8 @@ internal fun BoxScope.VideoTopBar(
 private fun TopButton(icon: Int, label: String, onClick: () -> Unit) {
     PressScaleActionButton(
         icon = icon,
-        tint = Color.White,
-        containerColor = Color.White.copy(alpha = 0.22f),
+        tint = BikiInk,
+        containerColor = BikiInk.copy(alpha = 0.22f),
         size = TopButtonSize,
         onClick = onClick,
         modifier = Modifier.semantics { contentDescription = label },
@@ -253,7 +256,7 @@ internal fun BoxScope.VideoTransport(
             label = stringResource(R.string.previous),
             size = SkipSize,
             background = null,
-            glyph = { AnimatedSkipGlyph(cycle = previous, backwards = true, color = Color.White, width = GlyphSize) },
+            glyph = { AnimatedSkipGlyph(cycle = previous, backwards = true, color = BikiInk, width = GlyphSize) },
         ) {
             haptics.play(com.mochyy.mochymusic.ui.component.HapticCue.SKIP)
             state.touched()
@@ -263,8 +266,8 @@ internal fun BoxScope.VideoTransport(
         TransportButton(
             label = stringResource(if (isPlaying) R.string.pause else R.string.play),
             size = PlaySize,
-            background = Color.Black.copy(alpha = 0.3f),
-            glyph = { AnimatedPlayGlyph(playing = isPlaying, color = Color.White, height = GlyphSize) },
+            background = BikiPaper.copy(alpha = 0.3f),
+            glyph = { AnimatedPlayGlyph(playing = isPlaying, color = BikiInk, height = GlyphSize) },
         ) {
             haptics.play(if (isPlaying) com.mochyy.mochymusic.ui.component.HapticCue.PAUSE else com.mochyy.mochymusic.ui.component.HapticCue.PLAY)
             state.touched()
@@ -274,7 +277,7 @@ internal fun BoxScope.VideoTransport(
             label = stringResource(R.string.next),
             size = SkipSize,
             background = null,
-            glyph = { AnimatedSkipGlyph(cycle = next, backwards = false, color = Color.White, width = GlyphSize) },
+            glyph = { AnimatedSkipGlyph(cycle = next, backwards = false, color = BikiInk, width = GlyphSize) },
         ) {
             haptics.play(com.mochyy.mochymusic.ui.component.HapticCue.SKIP)
             state.touched()
@@ -375,9 +378,9 @@ internal fun BoxScope.VideoVolumeBar(state: VideoModeState, controls: () -> Floa
                 val left = (size.width - thickness) / 2f
                 val top = (size.height - length) / 2f
                 val radius = CornerRadius(thickness / 2f)
-                drawRoundRect(Color.White.copy(alpha = 0.3f), Offset(left, top), Size(thickness, length), radius)
+                drawRoundRect(BikiInk.copy(alpha = 0.3f), Offset(left, top), Size(thickness, length), radius)
                 val filled = length * volume.shown.coerceIn(0f, 1f)
-                drawRoundRect(Color.White, Offset(left, top + length - filled), Size(thickness, filled), radius)
+                drawRoundRect(BikiInk, Offset(left, top + length - filled), Size(thickness, filled), radius)
             },
     )
 }
@@ -422,8 +425,8 @@ internal fun BoxScope.VideoSeekRow(
         Box(modifier = Modifier.fillMaxWidth()) {
             PressScaleActionButton(
                 icon = R.drawable.expand_less,
-                tint = Color.White,
-                containerColor = Color.White.copy(alpha = 0.22f),
+                tint = BikiInk,
+                containerColor = BikiInk.copy(alpha = 0.22f),
                 size = ChevronSize,
                 onClick = {
                     state.touched()
@@ -472,9 +475,9 @@ internal fun BoxScope.VideoSeekRow(
                     val thickness = (if (dragFraction != null) 7.dp else SeekThickness).toPx()
                     val top = (size.height - thickness) / 2f
                     val radius = CornerRadius(thickness / 2f)
-                    drawRoundRect(Color.White.copy(alpha = 0.3f), Offset(0f, top), Size(size.width, thickness), radius)
+                    drawRoundRect(BikiInk.copy(alpha = 0.3f), Offset(0f, top), Size(size.width, thickness), radius)
                     val played = dragFraction ?: fill.floatValue
-                    drawRoundRect(Color.White, Offset(0f, top), Size(size.width * played, thickness), radius)
+                    drawRoundRect(BikiInk, Offset(0f, top), Size(size.width * played, thickness), radius)
                 },
         )
     }
@@ -484,7 +487,7 @@ internal fun BoxScope.VideoSeekRow(
 private fun TimeText(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        color = Color.White,
+        color = BikiInk,
         fontFamily = InterFontFamily,
         fontSize = 15.sp,
         lineHeight = 18.sp,
@@ -523,14 +526,14 @@ internal fun BoxScope.VideoSeekFlash(frame: VideoFrame, state: VideoModeState) {
             .drawBehind {
                 val radius = size.height * 0.95f
                 val x = if (last.forward) size.width + radius * 0.35f else -radius * 0.35f
-                drawCircle(Color.White.copy(alpha = 0.14f), radius = radius, center = Offset(x, size.height / 2f))
+                drawCircle(BikiInk.copy(alpha = 0.14f), radius = radius, center = Offset(x, size.height / 2f))
             },
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
                 painter = painterResource(R.drawable.fast_forward),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(Color.White),
+                colorFilter = ColorFilter.tint(BikiInk),
                 modifier = Modifier
                     .size(30.dp)
                     // there's no rewind icon, the forward one turned round is one
@@ -539,7 +542,7 @@ internal fun BoxScope.VideoSeekFlash(frame: VideoFrame, state: VideoModeState) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = pluralStringResource(R.plurals.video_mode_seek_seconds, last.seconds, last.seconds),
-                color = Color.White,
+                color = BikiInk,
                 fontFamily = InterFontFamily,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,

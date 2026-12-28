@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
@@ -128,7 +130,7 @@ val SwipeDetailsColor = Color(0xFF5AC8FA)
 /** for a swipe that takes music out of the library for good, like removing an import */
 val SwipeRemoveColor = Color(0xFFFF453A)
 
-private val SwipePillIdle = Color.White.copy(alpha = 0.12f)
+private val SwipePillIdle  get() = BikiInk.copy(alpha = 0.12f)
 
 // a hold has to be this long before it counts as a long press inside a swipeable row, so pressing down and then sliding never opens selection or the menu by accident
 internal const val SwipeHoldMillis = 650L
@@ -512,7 +514,7 @@ internal fun BoxScope.SwipePill(
             Icon(
                 painter = painterResource(action.icon),
                 contentDescription = action.label,
-                tint = Color.White,
+                tint = BikiInk,
                 modifier = Modifier
                     .size(PillIconSize)
                     .graphicsLayer {
@@ -535,7 +537,7 @@ internal fun BoxScope.SwipePill(
                     Text(
                         text = action.label,
                         style = SwipeLabelStyle,
-                        color = Color.White,
+                        color = BikiInk,
                         maxLines = 1,
                         softWrap = false,
                     )

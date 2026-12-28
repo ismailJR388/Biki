@@ -1,5 +1,8 @@
 package com.mochyy.mochymusic.ui.player.styles
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
@@ -87,7 +90,7 @@ fun AlternatePlayerStyle(
         PlayerStyle.BEDSIDE -> com.mochyy.mochymusic.ui.player.bedside.BedsidePlayerStyle(actions, modifier, preview)
         PlayerStyle.BEDSIDE_TILES -> com.mochyy.mochymusic.ui.player.bedside.BedsideTilesStyle(actions, modifier, preview)
         PlayerStyle.MODULE -> ModulePlayerStyle(actions, modifier, preview)
-        PlayerStyle.FLAGSHIP, PlayerStyle.TURNTABLE -> Unit
+        PlayerStyle.FLAGSHIP, PlayerStyle.FLOATING, PlayerStyle.TURNTABLE -> Unit
     }
 }
 
@@ -548,9 +551,9 @@ private fun CreditLine(text: String, color: Color, style: androidx.compose.ui.te
                 }
                 .drawWithCache {
                     val fade = if (rtl) {
-                        Brush.horizontalGradient(0f to Color.Transparent, 0.18f to Color.Black)
+                        Brush.horizontalGradient(0f to Color.Transparent, 0.18f to BikiPaper)
                     } else {
-                        Brush.horizontalGradient(0.82f to Color.Black, 1f to Color.Transparent)
+                        Brush.horizontalGradient(0.82f to BikiPaper, 1f to Color.Transparent)
                     }
                     onDrawWithContent {
                         drawContent()
@@ -618,7 +621,7 @@ private fun CircleCover(
             if (r <= 0f) return@drawBehind
             drawCircle(
                 brush = Brush.radialGradient(
-                    0.9f to Color.Black.copy(alpha = 0.22f),
+                    0.9f to BikiPaper.copy(alpha = 0.22f),
                     1f to Color.Transparent,
                     center = c + Offset(0f, 10.dp.toPx()),
                     radius = r * 1.06f,
@@ -632,14 +635,14 @@ private fun CircleCover(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(shape)
-                .background(Color.White.copy(alpha = 0.06f))
+                .background(BikiInk.copy(alpha = 0.06f))
                 .drawWithContent {
                     drawContent()
                     if (r <= 0f) return@drawWithContent
                     drawCircle(
                         brush = Brush.radialGradient(
                             0.82f to Color.Transparent,
-                            1f to Color.Black.copy(alpha = 0.28f),
+                            1f to BikiPaper.copy(alpha = 0.28f),
                             center = c,
                             radius = r,
                         ),
@@ -703,7 +706,7 @@ private fun TimelinePlayerStyle(actions: StyleActions, modifier: Modifier, previ
                     modifier = Modifier
                         .size(if (landscape) icon * 0.86f else icon)
                         .clip(RoundedCornerShape(icon * 0.26f))
-                        .background(Color.White.copy(alpha = 0.08f)),
+                        .background(BikiInk.copy(alpha = 0.08f)),
                 ) { url, pictureModifier ->
                     AsyncImage(
                         model = url,

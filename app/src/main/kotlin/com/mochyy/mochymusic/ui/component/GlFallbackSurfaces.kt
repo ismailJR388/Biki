@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.component
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import android.content.ComponentCallbacks2
 import android.graphics.PorterDuff
 import android.os.Build
@@ -161,7 +164,7 @@ internal fun FallbackModuleChromeGlass(
     val low = LocalBlurQuality.current == BlurQuality.LOW
     val blurPx = with(density) { glass.blurDp.dp.toPx() } * (if (low) 0.7f else 1f)
     val marginPx = ceil(with(density) { glass.marginDp.dp.toPx() } + blurPx * 1.5f + 2f).toInt()
-    val chrome = (if (pureBlack) Color.Black else GlassChromeColor).toArgb()
+    val chrome = (if (pureBlack) BikiPaper else GlassChromeColor).toArgb()
     val renderScale = if (low) 0.5f else 0.75f
     val obscured = LocalAppContentObscured.current
     val currentObscuredOverride by rememberUpdatedState(obscuredOverride)
@@ -868,8 +871,8 @@ internal fun StaticFallbackChromeGlass(
     modifier: Modifier = Modifier,
 ) {
     val accent = MaterialTheme.colorScheme.primary
-    val base = fallback.tint?.onChrome(accent, emptyMap()) ?: (if (pureBlack) Color.Black else GlassChromeColor).copy(alpha = 0.84f)
-    val rim = fallback.rim?.onChrome(accent, emptyMap()) ?: Color.White.copy(alpha = 0.22f)
+    val base = fallback.tint?.onChrome(accent, emptyMap()) ?: (if (pureBlack) BikiPaper else GlassChromeColor).copy(alpha = 0.84f)
+    val rim = fallback.rim?.onChrome(accent, emptyMap()) ?: BikiInk.copy(alpha = 0.22f)
     val sheen = fallback.sheen
     Spacer(
         modifier = modifier.drawBehind {
@@ -879,7 +882,7 @@ internal fun StaticFallbackChromeGlass(
             if (sheen > 0.001f) {
                 drawRect(
                     Brush.verticalGradient(
-                        0f to Color.White.copy(alpha = sheen),
+                        0f to BikiInk.copy(alpha = sheen),
                         0.45f to Color.Transparent,
                         startY = 0f,
                         endY = size.height,

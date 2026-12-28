@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player.info
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -267,8 +270,8 @@ fun ProviderSearchSheet(
                                 .height(34.dp)
                                 .clip(shape)
                                 .then(
-                                    if (selected) Modifier.background(Color.White)
-                                    else Modifier.background(MenuRowSurface).border(1.dp, Color.White.copy(alpha = 0.16f), shape),
+                                    if (selected) Modifier.background(BikiInk)
+                                    else Modifier.background(MenuRowSurface).border(1.dp, BikiInk.copy(alpha = 0.16f), shape),
                                 )
                                 .clickable(
                                     interactionSource = remember { MutableInteractionSource() },
@@ -283,7 +286,7 @@ fun ProviderSearchSheet(
                             Spacer(Modifier.width(7.dp))
                             Text(
                                 text = modules.nameOf(pid),
-                                color = if (selected) Color.Black else Color.White.copy(alpha = 0.88f),
+                                color = if (selected) BikiPaper else BikiInk.copy(alpha = 0.88f),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 maxLines = 1,
@@ -326,11 +329,11 @@ fun ProviderSearchSheet(
                             onValueChange = { query = it },
                             singleLine = true,
                             textStyle = TextStyle(
-                                color = Color.White,
+                                color = BikiInk,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                             ),
-                            cursorBrush = SolidColor(Color.White),
+                            cursorBrush = SolidColor(BikiInk),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                             keyboardActions = KeyboardActions(
                                 onSearch = {
@@ -372,7 +375,7 @@ fun ProviderSearchSheet(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp),
                     ) {
                         CircularProgressIndicator(
-                            color = Color.White,
+                            color = BikiInk,
                             strokeWidth = 2.5.dp,
                             modifier = Modifier.size(26.dp),
                         )
@@ -380,7 +383,7 @@ fun ProviderSearchSheet(
                 } else if (failed) {
                     Text(
                         stringResource(R.string.module_search_failed) + " · " + stringResource(R.string.aa_try_again),
-                        color = Color.White,
+                        color = BikiInk,
                         modifier = Modifier.fillMaxWidth().clickable { retry++ }.padding(16.dp),
                     )
                 } else if (results.isEmpty() && submittedQuery.isNotBlank()) {
@@ -424,7 +427,7 @@ fun ProviderSearchSheet(
                 if (activePid != null && activePid != SourceModules.YouTubeId && trimmed.isNotBlank()) {
                     Text(
                         stringResource(R.string.pc_provider_search_direct, trimmed, modules.nameOf(activePid)),
-                        color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                        color = BikiInk, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
                         maxLines = 2, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
                             .background(MenuRowSurface).clickable {
@@ -450,7 +453,7 @@ private fun ProviderMatchRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (top) Color.White.copy(alpha = 0.16f) else MenuRowSurface)
+            .background(if (top) BikiInk.copy(alpha = 0.16f) else MenuRowSurface)
             .clickable(
                 enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
@@ -467,7 +470,7 @@ private fun ProviderMatchRow(
                 modifier = Modifier
                     .size(46.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(BikiInk.copy(alpha = 0.08f)),
             )
         } else {
             Box(
@@ -475,7 +478,7 @@ private fun ProviderMatchRow(
                 modifier = Modifier
                     .size(46.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color.White.copy(alpha = 0.10f)),
+                    .background(BikiInk.copy(alpha = 0.10f)),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.music_note),
@@ -489,7 +492,7 @@ private fun ProviderMatchRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = candidate.title,
-                color = Color.White,
+                color = BikiInk,
                 fontSize = 14.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -540,12 +543,12 @@ private fun ProviderSearchSwitchStatus(state: ProviderSwitchState, nameOf: (Stri
         ) {
             when (state) {
                 is ProviderSwitchState.Working -> {
-                    Text(stringResource(R.string.pc_force_fetching, nameOf(state.providerId)), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.pc_force_fetching, nameOf(state.providerId)), color = BikiInk, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.pc_force_try_of, state.attempt, state.of), color = InfoMuted, fontSize = 12.sp)
                     Spacer(Modifier.height(8.dp))
                     val progress by animateFloatAsState(state.attempt / state.of.toFloat(), label = "providerSearchProgress")
-                    Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f))) {
-                        Box(Modifier.fillMaxWidth(progress).fillMaxHeight().clip(CircleShape).background(Color.White))
+                    Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(BikiInk.copy(alpha = 0.12f))) {
+                        Box(Modifier.fillMaxWidth(progress).fillMaxHeight().clip(CircleShape).background(BikiInk))
                     }
                 }
                 is ProviderSwitchState.Failed -> {
@@ -557,7 +560,7 @@ private fun ProviderSearchSwitchStatus(state: ProviderSwitchState, nameOf: (Stri
                     )
                 }
                 is ProviderSwitchState.Done -> {
-                    Text(stringResource(R.string.pc_force_now_playing, nameOf(state.providerId)), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.pc_force_now_playing, nameOf(state.providerId)), color = BikiInk, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
                 ProviderSwitchState.Idle -> Unit
             }

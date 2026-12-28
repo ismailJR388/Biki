@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.update
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -30,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +65,7 @@ import com.mochyy.mochymusic.ui.component.PopupSheetState
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.player.menu.MenuRowSurface
+import com.mochyy.mochymusic.ui.screens.settings.devspace.DeveloperProfileRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -329,7 +334,7 @@ private fun ColumnScope.AboutSheetContent(
                     Icon(
                         painter = painterResource(R.drawable.ic_mochy_mark),
                         contentDescription = null,
-                        tint = Color.White,
+                        tint = BikiInk,
                         modifier = Modifier.size(38.dp),
                     )
                 }
@@ -347,7 +352,7 @@ private fun ColumnScope.AboutSheetContent(
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.4).sp,
-                    color = Color.White.copy(alpha = 0.9f),
+                    color = BikiInk.copy(alpha = 0.9f),
                 )
             }
 
@@ -384,6 +389,8 @@ private fun ColumnScope.AboutSheetContent(
             }
 
             Spacer(Modifier.height(18.dp))
+            val devProfile by DeveloperProfileRepository.current.collectAsState()
+            LaunchedEffect(Unit) { DeveloperProfileRepository.refresh(context) }
             SectionHeader(stringResource(R.string.about_meet_lead_dev))
             Spacer(Modifier.height(8.dp))
             Column(
@@ -395,9 +402,10 @@ private fun ColumnScope.AboutSheetContent(
                         .padding(vertical = 6.dp),
             ) {
                 PersonRow(
-                    name = "Alvi",
-                    subtitle = "@alvi_onto · lead dev of Biki",
-                    avatarUrl = "",
+                    name = devProfile.name,
+                    subtitle = listOf(devProfile.handle, devProfile.title)
+                        .filter { it.isNotBlank() }.joinToString(" · "),
+                    avatarUrl = devProfile.avatarUrl,
                     fallbackRes = R.drawable.dev_alvi,
                     showArrow = true,
                     onClick = { onOpenDevSpace(0) },
@@ -435,7 +443,7 @@ private fun ColumnScope.AboutSheetContent(
                 Text(
                     text = "Based on the open-source Mochy Music (GPL-3.0)",
                     fontSize = 12.sp,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
@@ -531,7 +539,7 @@ private fun ColumnScope.LicenseTextSheetContent(
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = (-0.2).sp,
-                    color = Color.White.copy(alpha = 0.55f),
+                    color = BikiInk.copy(alpha = 0.55f),
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
@@ -558,7 +566,7 @@ private fun ColumnScope.LicenseTextSheetContent(
                     Text(
                         text = stringResource(R.string.about_license_failed),
                         fontSize = 13.sp,
-                        color = Color.White.copy(alpha = 0.65f),
+                        color = BikiInk.copy(alpha = 0.65f),
                     )
                 }
             }
@@ -567,7 +575,7 @@ private fun ColumnScope.LicenseTextSheetContent(
                     Text(
                         text = stringResource(R.string.about_license_loading),
                         fontSize = 13.sp,
-                        color = Color.White.copy(alpha = 0.65f),
+                        color = BikiInk.copy(alpha = 0.65f),
                     )
                 }
             }
@@ -578,7 +586,7 @@ private fun ColumnScope.LicenseTextSheetContent(
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.5.sp,
                         lineHeight = 16.sp,
-                        color = Color.White.copy(alpha = 0.85f),
+                        color = BikiInk.copy(alpha = 0.85f),
                     )
                 }
             }
@@ -593,7 +601,7 @@ private fun SectionHeader(title: String) {
         fontSize = 15.sp,
         fontWeight = FontWeight.SemiBold,
         letterSpacing = (-0.3).sp,
-        color = Color.White.copy(alpha = 0.55f),
+        color = BikiInk.copy(alpha = 0.55f),
     )
 }
 
@@ -674,18 +682,29 @@ private fun PersonRow(
                 .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 10.dp),
     ) {
-        if (avatarUrl.isBlank() && fallbackRes != null) {
-            // Alvi's picture whole inside the round frame, no crop
+        if (fallbackRes != null) {
+            // Alvi's picture fills the round frame center-cropped, like a social profile pic
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(44.dp).clip(CircleShape).background(Color(0xFFDEEBF4)),
             ) {
-                Icon(
-                    painter = painterResource(fallbackRes),
-                    contentDescription = null,
-                    tint = Color.Unspecified,
-                    modifier = Modifier.fillMaxSize(0.707f),
-                )
+                if (avatarUrl.isNotBlank()) {
+                    AsyncImage(
+                        model = avatarUrl,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        placeholder = painterResource(fallbackRes),
+                        error = painterResource(fallbackRes),
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    Icon(
+                        painter = painterResource(fallbackRes),
+                        contentDescription = null,
+                        tint = Color.Unspecified,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
             }
         } else {
             GithubAvatar(
@@ -710,7 +729,7 @@ private fun PersonRow(
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     letterSpacing = (-0.2).sp,
-                    color = Color.White.copy(alpha = 0.65f),
+                    color = BikiInk.copy(alpha = 0.65f),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -747,7 +766,7 @@ private fun LicenseCard(
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = (-0.2).sp,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
             )
             Spacer(Modifier.height(2.dp))
             Text(
@@ -762,7 +781,7 @@ private fun LicenseCard(
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium,
                 letterSpacing = (-0.2).sp,
-                color = Color.White.copy(alpha = 0.55f),
+                color = BikiInk.copy(alpha = 0.55f),
             )
         }
         Spacer(Modifier.width(12.dp))
@@ -778,12 +797,12 @@ private fun ArrowBadge() {
             Modifier
                 .size(20.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.16f)),
+                .background(BikiInk.copy(alpha = 0.16f)),
     ) {
         Icon(
             painter = painterResource(R.drawable.arrow_forward),
             contentDescription = null,
-            tint = Color.White.copy(alpha = 0.85f),
+            tint = BikiInk.copy(alpha = 0.85f),
             modifier = Modifier.size(12.dp),
         )
     }
@@ -811,7 +830,7 @@ private fun GithubAvatar(
             modifier
                 .size(size)
                 .clip(CircleShape)
-                .background(Color(0xFFD9D9D9)),
+                .background(bikiNeutral(Color(0xFFD9D9D9), Color(0xFF262626))),
     ) {
         AsyncImage(
             model = request,

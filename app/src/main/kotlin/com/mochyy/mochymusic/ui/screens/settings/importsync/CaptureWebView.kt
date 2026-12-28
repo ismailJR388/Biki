@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
@@ -452,7 +454,7 @@ fun CaptureWebContent(
                 AndroidView(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.White),
+                        .background(BikiInk),
                     factory = { popup },
                 )
             }

@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.player
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
@@ -303,7 +306,7 @@ internal fun MiniLyricsTicker(
                         text = stringResource(R.string.video_mode_no_lyrics),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color.White.copy(alpha = 0.55f),
+                        color = BikiInk.copy(alpha = 0.55f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -424,7 +427,7 @@ private fun UpcomingLine(text: String, alpha: Float, blur: Dp) {
         text = text,
         style = MaterialTheme.typography.bodyMedium.copy(fontSize = UpcomingFontSize, lineHeight = UpcomingLineHeight),
         fontWeight = FontWeight.SemiBold,
-        color = Color.White,
+        color = BikiInk,
         maxLines = 1,
         softWrap = false,
         overflow = TextOverflow.Ellipsis,
@@ -544,8 +547,8 @@ private fun TickerLine(
                     positionProvider = positionProvider,
                     waveAmplitudeProvider = { if (waveEnabled) 1f else 0f },
                     riseAmplitudeProvider = { 1f },
-                    baseColor = { Color.White.copy(alpha = UnsungAlpha) },
-                    highlightColor = Color.White,
+                    baseColor = { BikiInk.copy(alpha = UnsungAlpha) },
+                    highlightColor = BikiInk,
                     fontSize = TickerFontSize,
                     lineHeight = TickerLineHeight,
                     highBloom = highBloom,
@@ -563,7 +566,7 @@ private fun TickerLine(
                         lineHeight = TickerLineHeight,
                     ).withLetterMotionFeatures(motionStyle.risesWords),
                     fontWeight = FontWeight.Bold,
-                    color = Color.White.copy(alpha = if (dim) 0.55f else 1f),
+                    color = BikiInk.copy(alpha = if (dim) 0.55f else 1f),
                     maxLines = 1,
                     softWrap = false,
                     overflow = TextOverflow.Clip,
@@ -595,10 +598,10 @@ private class TickerFadeCache {
         lastRight = right
         lastEdge = edge
         return Brush.horizontalGradient(
-            0f to Color.Black.copy(alpha = 1f - left),
-            edge to Color.Black,
-            1f - edge to Color.Black,
-            1f to Color.Black.copy(alpha = 1f - right),
+            0f to BikiPaper.copy(alpha = 1f - left),
+            edge to BikiPaper,
+            1f - edge to BikiPaper,
+            1f to BikiPaper.copy(alpha = 1f - right),
         ).also { cached = it }
     }
 }

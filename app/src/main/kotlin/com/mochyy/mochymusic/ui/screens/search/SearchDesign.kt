@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.ui.screens.search
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -117,16 +121,16 @@ val SearchTitleBlockHeight = 62.dp
 val SearchTopClearance = 18.dp
 
 object SearchColors {
-    val Field: Color get() = LookTheme.cardFill(Color(0xFF141416))
-    val FieldFocused: Color get() = LookTheme.cardFill(Color(0xFF1E1E21))
-    val Tile: Color get() = LookTheme.cardFill(Color(0xFF121214))
-    val TileHigh: Color get() = LookTheme.cardFill(Color(0xFF1C1C1F))
-    val Divider: Color get() = LookTheme.line ?: Color(0xFF232326)
-    val Primary: Color get() = LookTheme.ink ?: Color.White
-    val Secondary: Color get() = LookTheme.muted ?: Color(0xFF9A9AA0)
-    val Placeholder: Color get() = LookTheme.muted ?: Color(0xFF77777D)
+    val Field: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF141416), Color(0xFFEBEBE9)))
+    val FieldFocused: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF1E1E21), Color(0xFFE1E1DE)))
+    val Tile: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF121214), Color(0xFFEDEDEB)))
+    val TileHigh: Color get() = LookTheme.cardFill(bikiNeutral(Color(0xFF1C1C1F), Color(0xFFE3E3E0)))
+    val Divider: Color get() = LookTheme.line ?: bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9))
+    val Primary: Color get() = LookTheme.ink ?: BikiInk
+    val Secondary: Color get() = LookTheme.muted ?: bikiNeutral(Color(0xFF9A9AA0), Color(0xFF65655F))
+    val Placeholder: Color get() = LookTheme.muted ?: bikiNeutral(Color(0xFF77777D), Color(0xFF888882))
 
-    fun page(pureBlack: Boolean): Color = LookTheme.background ?: Color.Black
+    fun page(pureBlack: Boolean): Color = LookTheme.background ?: BikiPaper
 }
 
 val SearchCollapseEasing = CubicBezierEasing(0.57f, 0.53f, 0f, 1f)
@@ -748,7 +752,7 @@ private fun moodTint(stripeColor: Long): Color {
     val r = ((argb shr 16) and 0xFF)
     val g = ((argb shr 8) and 0xFF)
     val b = (argb and 0xFF)
-    if (r == 0 && g == 0 && b == 0) return Color(0xFF3A3A44)
+    if (r == 0 && g == 0 && b == 0) return bikiNeutral(Color(0xFF3A3A44), Color(0xFFC5C5BB))
     val lift = { c: Int -> (c + (170 - c) * 0.45f).toInt().coerceIn(40, 220) }
     return Color(lift(r), lift(g), lift(b))
 }
@@ -817,7 +821,7 @@ fun SearchCategoryRow(
                 val w = pillW.value
                 if (w > 1f) {
                     drawRoundRect(
-                        color = Color.White,
+                        color = BikiInk,
                         topLeft = Offset(pillX.value, 0f),
                         size = Size(w, size.height),
                         cornerRadius = radius,
@@ -830,7 +834,7 @@ fun SearchCategoryRow(
         categories.forEachIndexed { index, label ->
             val selected = index == selectedIndex
             val labelColor by animateColorAsState(
-                targetValue = if (selected) Color.Black else SearchColors.Primary,
+                targetValue = if (selected) BikiPaper else SearchColors.Primary,
                 animationSpec = tween(220),
                 label = "categoryLabelColor_$index",
             )
@@ -1075,7 +1079,7 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
                         scaleY = s
                     }
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(BikiInk)
             )
         }
     }
@@ -1083,7 +1087,7 @@ fun SearchLoadingDots(modifier: Modifier = Modifier) {
 
 fun Modifier.searchCardBorder(radius: Dp = 16.dp): Modifier = this.border(
     width = androidx.compose.ui.unit.Dp.Hairline,
-    color = Color.White.copy(alpha = 0.05f),
+    color = BikiInk.copy(alpha = 0.05f),
     shape = RoundedCornerShape(radius),
 )
 

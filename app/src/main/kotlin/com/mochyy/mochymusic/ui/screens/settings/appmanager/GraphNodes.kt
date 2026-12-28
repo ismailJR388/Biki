@@ -2,6 +2,9 @@
 
 package com.mochyy.mochymusic.ui.screens.settings.appmanager
 
+import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.bikiNeutral
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -329,7 +332,7 @@ internal fun NodeCard(width: Dp, modifier: Modifier = Modifier, dim: Boolean = f
 internal fun NodeTitle(title: String, caption: String?, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (caption != null) Text(caption, fontFamily = InterFontFamily, fontSize = 11.sp, color = GraphColors.Soft, maxLines = 1)
         }
         trailing()
@@ -378,7 +381,7 @@ private fun ModeSegmented(offline: Boolean, onOffline: (Boolean) -> Unit) {
         )
         Row(Modifier.fillMaxWidth().fillMaxHeight()) {
             options.forEachIndexed { index, label ->
-                val ink by animateColorAsState(if (index == selected) Color.White else GraphColors.Soft, tween(160), label = "modeInk")
+                val ink by animateColorAsState(if (index == selected) BikiInk else GraphColors.Soft, tween(160), label = "modeInk")
                 Box(
                     Modifier
                         .weight(1f)
@@ -405,8 +408,8 @@ internal fun UserNodeFace(name: String, avatar: Any?, header: Modifier, holder: 
             }
             Spacer(Modifier.width(14.dp))
             Column {
-                Text(stringResource(R.string.graph_user), fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 42.sp, lineHeight = 42.sp, color = Color(0xFF9A9AA0))
-                Text(name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, lineHeight = 26.sp, color = Color(0xFF5E5E64), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.graph_user), fontFamily = InterFontFamily, fontWeight = FontWeight.Black, fontSize = 42.sp, lineHeight = 42.sp, color = bikiNeutral(Color(0xFF9A9AA0), Color(0xFF65655F)))
+                Text(name, fontFamily = InterFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, lineHeight = 26.sp, color = bikiNeutral(Color(0xFF5E5E64), Color(0xFFA1A19B)), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -558,7 +561,7 @@ private fun PortFadeLabel(text: String, visible: Boolean, height: Dp) {
             fontFamily = InterFontFamily,
             fontWeight = FontWeight.Medium,
             fontSize = 10.sp,
-            color = Color.White.copy(alpha = 0.85f),
+            color = BikiInk.copy(alpha = 0.85f),
             maxLines = 1,
             modifier = Modifier
                 .clip(RoundedCornerShape(6.dp))
@@ -574,12 +577,12 @@ private fun OfflineMochyRow() {
         Modifier.fillMaxWidth().clip(RoundedCornerShape(11.dp)).background(GraphColors.Row).padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFF2D2D33)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(bikiNeutral(Color(0xFF2D2D33), Color(0xFFD2D2CC))), contentAlignment = Alignment.Center) {
             Image(painterResource(R.drawable.ic_mochy_mark), null, modifier = Modifier.size(16.dp))
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.graph_mochy_local_row), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.graph_mochy_local_row), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(stringResource(R.string.graph_mochy_local_desc), fontFamily = InterFontFamily, fontSize = 10.sp, color = GraphColors.Soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Text(stringResource(R.string.graph_mochy_local_badge), fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 10.sp, color = GraphColors.Complete)
@@ -598,7 +601,7 @@ private fun PackRow(pack: PackRowData, onClick: () -> Unit, showStatus: Boolean 
         com.mochyy.mochymusic.ui.screens.settings.modules.ModuleLogo(pack.id, pack.name, size = 28, art = pack.icon)
         Spacer(Modifier.width(9.dp))
         Column(Modifier.weight(1f)) {
-            Text(pack.name, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(pack.name, fontFamily = InterFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = BikiInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(pack.summary, fontFamily = InterFontFamily, fontSize = 10.sp, color = GraphColors.Soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (showStatus) {
