@@ -51,7 +51,7 @@ fun SurfaceTokens.toBikiThemeTokens(surface: SurfaceTheme, palette: ColorPalette
         descriptionRes = R.string.theme_fluid_desc,
         dark = dark,
         colorScheme = toColorScheme(),
-        background = bg.c(), surface = surface.c(), card = card.c(),
+        background = bg.c(), surface = this.surface.c(), card = card.c(),
         ink = text.c(), muted = textSecondary.c(), accent = accent.c(), line = border.c(),
     )
 
