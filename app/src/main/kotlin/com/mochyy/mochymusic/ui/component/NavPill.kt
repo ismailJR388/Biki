@@ -43,13 +43,16 @@ private val NavHighlightGap = 4.dp
 // half the gap is the row's padding and half is inside each slot, so the pill sits as far from the ends as from the top and bottom
 internal val NavRowPadding = NavHighlightInset - NavHighlightGap / 2
 
-// the front edge springs to the new tab faster than the back one, so it stretches toward the tab and settles into it instead of sliding over as a block
-private val NavHighlightLead = spring<Float>(dampingRatio = 0.82f, stiffness = 700f)
-private val NavHighlightTrail = spring<Float>(dampingRatio = 0.82f, stiffness = 320f)
-
-// rising under a finger overshoots a touch, like a drop being picked up; settling back is softer
-private val PillRise = spring<Float>(dampingRatio = 0.55f, stiffness = 420f)
-private val PillSettle = spring<Float>(dampingRatio = 0.7f, stiffness = 300f)
+// Divine's middle Dock-style selector (FluidGlassTabBar / glass-tab-bar-motion.ts): the selected
+// pill settles with response 0.4s damping 0.85, follows a drag at response 0.2s damping 0.85,
+// takes its tab's width at response 0.25s damping 1, and lifts into a glass lens (rise 0.25s/1,
+// fade 0.4s/1, +16px) that lengthens and thins with its own speed. Compose stiffness = (2pi/response)^2.
+// The front edge leads at the follow rate and the back edge trails at the settle rate, so the pill
+// stretches toward the new tab and gathers as it lands, exactly as the selector's lens does.
+private val NavHighlightLead = spring<Float>(dampingRatio = 0.85f, stiffness = 987f)
+private val NavHighlightTrail = spring<Float>(dampingRatio = 0.85f, stiffness = 247f)
+private val PillRise = spring<Float>(dampingRatio = 1f, stiffness = 631f)
+private val PillSettle = spring<Float>(dampingRatio = 1f, stiffness = 247f)
 
 // after a plain tap the tab's own click picks the page; if nothing changes by then, the pill goes back to the lit tab
 private const val TapSettleMs = 450L
@@ -71,7 +74,13 @@ internal class NavPillState(initial: Int) {
         val slot = rowSize.width / tabCount
         val halfGap = with(density) { NavHighlightGap.toPx() } / 2f
         val inset = with(density) { NavHighlightInset.toPx() }
-        return Rect(start.value * slot + halfGap, inset, (end.value + 1f) * slot - halfGap, rowSize.height - inset)
+        // Divine lens flex: speeding up it lengthens (up to ~+10% wide) and thins, slowing it gathers back
+        val speed = kotlin.math.abs((start.velocity + end.velocity) / 2f)
+        val stretch = (speed * 0.035f).coerceIn(0f, 0.10f)
+        val centreX = (start.value + end.value + 1f) / 2f * slot
+        val halfW = ((end.value - start.value + 1f) * slot - halfGap * 2f) / 2f * (1f + stretch)
+        val thin = (rowSize.height - inset * 2f) * stretch * 0.5f
+        return Rect(centreX - halfW, inset + thin, centreX + halfW, rowSize.height - inset - thin)
     }
 
     /** the pill as a bar's glass sees it, for a row sitting [rowPadding] in from both of the bar's ends */
@@ -121,7 +130,7 @@ internal fun Modifier.navHighlight(pill: NavPillState, tabCount: Int, drawn: () 
     val rect = pill.rect(size, tabCount, this) ?: return@drawBehind
     val lift = pill.lift.value
     // lifted, it swells a little past its slot and brightens, as if it rose off the bar
-    val grow = lift * 3.dp.toPx()
+    val grow = lift * 5.dp.toPx() // Divine lens lift: +16px wider/taller in total
     val corner = if (LookShapes.square) 0f else rect.height / 2f + grow
     val line = LookTheme.line
     val width = LookTheme.outline.toPx()
