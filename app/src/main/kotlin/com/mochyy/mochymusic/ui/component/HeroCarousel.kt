@@ -1154,6 +1154,10 @@ internal fun BoxScope.HeroScrims() {
                 val topEnd = 0.463f
                 val bottomStart = 0.533f
                 val bottomEnd = 0.989f
+                // Biki(16): top-side black gradient stays (original stops),
+                // no black band across the middle, and the recommended
+                // cover's lower edge gradient-blends into the home
+                // background colour plate (BikiPaper per theme).
                 val scrim = Brush.verticalGradient(
                     0f to heroScrimBlack(0.86f),
                     0.475f * topEnd to heroScrimBlack(0.59f),
@@ -1204,7 +1208,8 @@ private fun heroScrimBlack(gradient: Float): Color =
     if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.light) {
         Color(0xFFFAFAFB).copy(alpha = (0.18f + 0.82f * gradient).coerceIn(0f, 1f))
     } else {
-        BikiPaper.copy(alpha = 1f - (1f - HeroDim) * (1f - gradient))
+        // page colour plate only, no extra black dim over the cover
+        BikiPaper.copy(alpha = gradient.coerceIn(0f, 1f))
     }
 
 /** label, title and pill, sitting on the hero's bottom left like the Figma */

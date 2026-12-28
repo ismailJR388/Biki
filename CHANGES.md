@@ -243,3 +243,18 @@ Changes made on 2026-12-26 (biki(14), per-theme opening animation):
   (top blur-like, bottom matching theme), black only in Default.
 
 - biki(14): permanent applicationId changed to com.alvi.biki (no .debug suffix), Alvi approved 2026-12-28; fresh install, old .debug app/data not carried over. Shortcuts targetPackage updated to match.
+
+## biki(16) prepared (not compiled, awaiting Alvi build order)
+- Divine middle Dock-style selector spring animation applied to main dock
+  selected pill (NavPill.kt); placement/order/function unchanged.
+- Dialogue/bottom sheet background now page background colour (Fluid Base)
+  with 1dp rim stroke; dialogs match.
+- Home hero: top-side black gradient kept (original stops); only the
+  middle black gradient removed; recommended cover gradient-blends into
+  home background colour plate at its lower edge.
+- Launcher logo restored to exact biki(13) mark: white mark on black,
+  original proportions, same 88% size (bbox 108,107-319,324 / 432).
+  Vector re-traced from saved final-logo foreground PNG (IoU 0.969 vs
+  PNG, proof ~/workspace/biki/final-logo/biki16-logo-restore-proof.png);
+  distorted biki(15) vector + stroke removed. Legacy mipmaps/playstore
+  regenerated from same PNG. Prepared only, not compiled.

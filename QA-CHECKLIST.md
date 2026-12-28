@@ -164,3 +164,15 @@ the previous build without data loss.
   shades white, no black gradient. Default unchanged.
 
 - [ ] biki(14) aapt package is com.alvi.biki (no .debug suffix); installs fresh alongside old com.mochy.mochymusic.debug; launcher shortcuts open the app.
+
+- [ ] biki(16) PREPARED, NOT compiled (hold until Alvi build order): Divine
+  middle Dock-style selector animation on main dock selected pill, button
+  placement/order/Search unchanged; dialogue/bottom sheets (version, About,
+  Edit profile) background = page background colour with rim edge, clearly
+  distinct, not blended; home hero KEEPS top-side black gradient, has NO
+  black gradient band in middle, background colour plate stays, recommended
+  cover lower edge gradient-blends into background colour. Version 1.0/115,
+  package com.alvi.biki.
+  Launcher icon = exact biki(13) logo (white on black, original
+  proportions, same 88% size, no distortion/stroke/crop), app drawer
+  check vs old Biki. icon side by side.

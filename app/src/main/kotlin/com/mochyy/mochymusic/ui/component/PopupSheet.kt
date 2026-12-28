@@ -531,11 +531,16 @@ private fun BoxWithConstraintsScope.PopupSheetFrame(
     val activeSheet = ActiveSkin.sheet
     val defaultSurface = resolvedSheetSurface()
     val defaultRow = resolvedSheetRowSurface()
+    // Biki(16): Fluid sheets wear the page colour, so a rim stroke keeps the
+    // sheet edge readable against the page behind it.
     val sheetStroke = activeSheet?.sheet?.stroke ?: com.mochyy.mochymusic.ui.theme.LookTheme.outline.takeIf { it > 0.dp }
+        ?: if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) 1.dp else null
     val sheetStrokeColor = activeSheet?.sheet?.strokeColor?.onChrome(
         androidx.compose.material3.MaterialTheme.colorScheme.primary,
         activeSheet.values,
-    ) ?: com.mochyy.mochymusic.ui.theme.LookTheme.line ?: BikiInk.copy(alpha = 0.16f)
+    ) ?: com.mochyy.mochymusic.ui.theme.LookTheme.line
+        ?: if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.22f)
+        else BikiInk.copy(alpha = 0.16f)
 
     // the sheet's colour, stepping up to the row gray as it recedes; the fade behind its bar matches it
     val surfaceColor: () -> Color = remember(state, frame, defaultSurface, defaultRow) {

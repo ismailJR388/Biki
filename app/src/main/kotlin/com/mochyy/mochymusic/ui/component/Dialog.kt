@@ -67,7 +67,9 @@ fun DefaultDialog(
         Surface(
             modifier = Modifier.padding(24.dp),
             shape = AlertDialogDefaults.shape,
-            color = com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(AlertDialogDefaults.containerColor),
+            // Biki(16): dialogue background = page background colour
+            color = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) MaterialTheme.colorScheme.background
+                else com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(AlertDialogDefaults.containerColor),
             tonalElevation = if (com.mochyy.mochymusic.ui.theme.LookTheme.noGrey) 0.dp else AlertDialogDefaults.TonalElevation,
             border = com.mochyy.mochymusic.ui.theme.LookTheme.border,
         ) {
@@ -192,7 +194,8 @@ fun ListDialog(
         Surface(
             modifier = Modifier.padding(24.dp),
             shape = AlertDialogDefaults.shape,
-            color = AlertDialogDefaults.containerColor,
+            color = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) MaterialTheme.colorScheme.background
+                else AlertDialogDefaults.containerColor,
             tonalElevation = AlertDialogDefaults.TonalElevation,
         ) {
             Column(
