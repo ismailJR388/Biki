@@ -1,6 +1,7 @@
 // MorphingCover.kt
 
 package com.mochyy.mochymusic.ui.player
+import com.mochyy.mochymusic.ui.theme.FluidMotion
 
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 

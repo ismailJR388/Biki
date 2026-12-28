@@ -1,6 +1,8 @@
 // HeroCarousel.kt
 
 package com.mochyy.mochymusic.ui.component
+import com.mochyy.mochymusic.ui.theme.FluidMotion
+import com.mochyy.mochymusic.ui.theme.fluidRim
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper

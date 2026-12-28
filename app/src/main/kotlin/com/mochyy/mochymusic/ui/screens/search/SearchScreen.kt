@@ -1,6 +1,7 @@
 // SearchScreen.kt
 
 package com.mochyy.mochymusic.ui.screens.search
+import com.mochyy.mochymusic.ui.theme.fluidBackdrop
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
 

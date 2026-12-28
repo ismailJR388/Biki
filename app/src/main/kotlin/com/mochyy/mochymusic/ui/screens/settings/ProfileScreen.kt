@@ -1,6 +1,9 @@
 // the mochy page, a dark header holds the profile id card over a dot grid with a giant mochy column sliding up the right edge, pull the header down and it fills the screen and the card flips to a scratch off barcode that opens the month's recap, and below are listening time, version and settings
 
 package com.mochyy.mochymusic.ui.screens.settings
+import com.mochyy.mochymusic.ui.theme.FluidMotion
+import com.mochyy.mochymusic.ui.theme.fluidBackdrop
+import com.mochyy.mochymusic.ui.theme.fluidRim
 
 import com.mochyy.mochymusic.ui.theme.bikiSoftShadow
 import com.mochyy.mochymusic.ui.theme.BikiInk
