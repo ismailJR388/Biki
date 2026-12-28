@@ -712,8 +712,8 @@ internal fun SettingsGridCard(
                     Modifier
                 },
             )
-            .bikiCardEffect(SettingsGridCardShape)
-            .clip(SettingsGridCardShape)
+            .bikiCardEffect(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), SettingsGridCardShape))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), SettingsGridCardShape))
             .background(bgColor)
             .then(
                 if (selected) {
@@ -736,7 +736,7 @@ internal fun SettingsGridCard(
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = BikiInk,
+                tint = com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), BikiInk),
                 modifier = Modifier.size(19.dp),
             )
             Spacer(modifier = Modifier.height(7.dp))
@@ -746,7 +746,7 @@ internal fun SettingsGridCard(
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.5.sp,
                 lineHeight = 18.sp,
-                color = BikiInk.copy(alpha = 0.94f),
+                color = com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), BikiInk).copy(alpha = 0.94f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

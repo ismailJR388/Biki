@@ -229,10 +229,10 @@ private val LibraryCountStyle: TextStyle get() = LibraryCountStyleCache.current(
 
 /** A card's label, a step above its count. */
 @Composable
-private fun LibraryCardLabel(text: String, modifier: Modifier = Modifier) {
+private fun LibraryCardLabel(text: String, modifier: Modifier = Modifier, color: Color = SearchColors.Primary) {
     Text(
         text = text,
-        color = SearchColors.Primary,
+        color = color,
         fontSize = 15.sp,
         fontWeight = FontWeight.Bold,
         maxLines = 1,
@@ -242,10 +242,10 @@ private fun LibraryCardLabel(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun LibraryCount(count: Int) {
+private fun LibraryCount(count: Int, color: Color = SearchColors.Secondary) {
     Text(
         text = count.toString(),
-        color = SearchColors.Secondary,
+        color = color,
         style = LibraryCountStyle,
         maxLines = 1,
     )
@@ -282,8 +282,8 @@ fun LibraryCategoryCard(
     Box(
         modifier = modifier
             .height(78.dp)
-            .bikiSoftShadow(RoundedCornerShape(16.dp))
-            .clip(RoundedCornerShape(16.dp))
+            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(16.dp)))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(16.dp)))
             .background(com.mochyy.mochymusic.ui.theme.bikiCardColor(title.hashCode(), SearchColors.Tile))
             .clickable(onClick = onClick),
     ) {
@@ -306,9 +306,9 @@ fun LibraryCategoryCard(
                     icon()
                     Spacer(modifier = Modifier.width(6.dp))
                 }
-                LibraryCardLabel(title)
+                LibraryCardLabel(title, color = com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), SearchColors.Primary))
             }
-            LibraryCount(count)
+            LibraryCount(count, com.mochyy.mochymusic.ui.theme.bikiCardInk(title.hashCode(), SearchColors.Secondary))
         }
     }
 }

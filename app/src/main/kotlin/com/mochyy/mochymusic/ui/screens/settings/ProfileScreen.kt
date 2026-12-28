@@ -1241,16 +1241,16 @@ private fun ActionTile(
         modifier = modifier
             .height(114.dp)
             .tactilePressScale(interaction)
-            .bikiSoftShadow(ProfileCardShape)
-            .clip(ProfileCardShape)
-            .background(PageCard)
+            .bikiSoftShadow(com.mochyy.mochymusic.ui.theme.bikiCardShape(label.hashCode(), ProfileCardShape))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(label.hashCode(), ProfileCardShape))
+            .background(com.mochyy.mochymusic.ui.theme.bikiCardColor(label.hashCode(), PageCard))
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 18.dp),
     ) {
         Icon(
             painter = painterResource(iconRes),
             contentDescription = null,
-            tint = bikiNeutral(Color(0xFFD8D8D8), Color(0xFF272727)),
+            tint = com.mochyy.mochymusic.ui.theme.bikiCardInk(label.hashCode(), bikiNeutral(Color(0xFFD8D8D8), Color(0xFF272727))),
             modifier = Modifier.size(24.dp),
         )
         Text(

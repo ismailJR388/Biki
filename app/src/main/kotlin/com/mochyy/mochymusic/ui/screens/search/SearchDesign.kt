@@ -624,8 +624,8 @@ fun MoodTile(
     Box(
         modifier = modifier
             .height(76.dp)
-            .com.mochyy.mochymusic.ui.theme.bikiCardEffect(RoundedCornerShape(14.dp))
-            .clip(RoundedCornerShape(14.dp))
+            .com.mochyy.mochymusic.ui.theme.bikiCardEffect(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(14.dp)))
+            .clip(com.mochyy.mochymusic.ui.theme.bikiCardShape(title.hashCode(), RoundedCornerShape(14.dp)))
             .background(brush = tileBrush)
             .clickable(onClick = onClick),
     ) {

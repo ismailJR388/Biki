@@ -283,10 +283,35 @@ fun bikiCardColor(seed: Int = 0, fallback: Color): Color {
     return when {
         BikiPaletteState.pop -> listOf(Color.White, Color(0xFF8ED0FF), Color(0xFFB79CFF),
             Color(0xFF7FE3B1), Color(0xFFFFB3C7), Color(0xFFFF9E7A))[i]
-        BikiPaletteState.material -> listOf(BikiPaletteState.surfaceCard ?: fallback,
-            BikiPaletteState.cardAlt, BikiPaletteState.accent.copy(alpha = 0.55f),
-            Color(0xFF8A5A00), Color(0xFF2E5E4E), Color(0xFF5B3A8E))[i]
+        // Claude M3 exact card sequence (HTML): dark tonal, violet container,
+        // bright violet, dark, orange, dark — asymmetric corners below
+        BikiPaletteState.material -> listOf(Color(0xFF2C2832), Color(0xFF513E7F),
+            Color(0xFFA078FF), Color(0xFF37333D), Color(0xFFCA801E), Color(0xFF211E27))[i]
         else -> fallback
+    }
+}
+
+/** Text/icon colour that stays readable on bikiCardColor(seed). */
+fun bikiCardInk(seed: Int = 0, fallback: Color): Color {
+    val i = ((seed % 6) + 6) % 6
+    return when {
+        BikiPaletteState.pop -> Color(0xFF111111)
+        BikiPaletteState.material -> listOf(Color(0xFFE7E0ED), Color(0xFFC3ADF7),
+            Color(0xFF14003B), Color(0xFFE7E0ED), Color(0xFF190B00), Color(0xFFE7E0ED))[i]
+        else -> fallback
+    }
+}
+
+/** Claude M3 asymmetric corners: one 32dp corner rotating by seed, rest 14dp. */
+fun bikiCardShape(seed: Int, base: Shape): Shape {
+    if (!BikiPaletteState.material) return base
+    val big = androidx.compose.foundation.shape.CornerSize(32.dp)
+    val small = androidx.compose.foundation.shape.CornerSize(14.dp)
+    return when (((seed % 4) + 4) % 4) {
+        0 -> androidx.compose.foundation.shape.RoundedCornerShape(big, small, small, small)
+        1 -> androidx.compose.foundation.shape.RoundedCornerShape(small, big, small, small)
+        2 -> androidx.compose.foundation.shape.RoundedCornerShape(small, small, big, small)
+        else -> androidx.compose.foundation.shape.RoundedCornerShape(small, small, small, big)
     }
 }
 
