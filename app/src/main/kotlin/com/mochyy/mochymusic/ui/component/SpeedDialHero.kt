@@ -3,14 +3,8 @@
 package com.mochyy.mochymusic.ui.component
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
-import com.mochyy.mochymusic.ui.theme.BikiIsPop
-import com.mochyy.mochymusic.ui.theme.BikiPaper
-import com.mochyy.mochymusic.ui.theme.bikiCardEffect
-import com.mochyy.mochymusic.ui.utils.isTvLayout
-import com.mochyy.mochymusic.ui.utils.stableSystemBars
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,8 +12,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -97,59 +89,39 @@ internal fun SpeedDialHeroPage(
     onSummon: () -> Unit,
 ) {
     val peek = LocalHeroPeek.current
-    // Pop only: Summon sits in the same sticker card as the normal hero
-    // pages (biki24) instead of full-bleed; other themes unchanged.
-    val pop = BikiIsPop && !isTvLayout()
-    val popShape = RoundedCornerShape(24.dp)
-    val statusBarTop = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding()
     PageWipe(pageOffset = pageOffset, curve = wipeCurve, blur = transitionBlur, peek = peek) {
+        // the whole card summons, not just the pill; the pill above it still takes its own taps
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clickable(interactionSource = null, indication = null, onClick = onSummon)
+                .pageMediaDrift(pageOffset, peek)
+                .coverTintBackground(item.covers.take(2), seed = "speed_dial", darkening = HeroTintDarkening)
+        ) {
+            SpeedDialTiles(item.covers)
+        }
+
+        HeroScrims()
+
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .then(
-                    if (pop) Modifier
-                        .padding(start = 16.dp, end = 16.dp, top = statusBarTop + 72.dp, bottom = 20.dp)
-                        .bikiCardEffect(popShape)
-                        .clip(popShape)
-                        .background(BikiPaper)
-                    else Modifier
-                )
+                .pageTextDrift(pageOffset, peek)
         ) {
-            // the whole card summons, not just the pill; the pill above it still takes its own taps
-            Box(
+            SummonChevrons(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .clickable(interactionSource = null, indication = null, onClick = onSummon)
-                    .pageMediaDrift(pageOffset, peek)
-                    .coverTintBackground(item.covers.take(2), seed = "speed_dial", darkening = HeroTintDarkening)
-            ) {
-                SpeedDialTiles(item.covers)
-            }
-
-            if (pop) PopHeroGradient() else HeroScrims()
-
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .pageTextDrift(pageOffset, peek)
-            ) {
-                SummonChevrons(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(bottom = if (pop) 64.dp else 92.dp, end = if (pop) 8.dp else 0.dp)
-                        .offset(x = if (pop) 0.dp else 18.dp)
-                )
-                HeroText(
-                    label = null,
-                    title = stringResource(R.string.speed_dial_summon_title),
-                    pill = HeroPillKind.Summon,
-                    onPillClick = onSummon,
-                    titleStyle = SummonTitleStyle,
-                    contentInset = if (pop) 24.dp else HomeContentInset,
-                    bottomPadding = if (pop) 22.dp else null,
-                    modifier = Modifier.align(Alignment.BottomStart),
-                )
-            }
+                    .align(Alignment.BottomEnd)
+                    .padding(bottom = 92.dp)
+                    .offset(x = 18.dp)
+            )
+            HeroText(
+                label = null,
+                title = stringResource(R.string.speed_dial_summon_title),
+                pill = HeroPillKind.Summon,
+                onPillClick = onSummon,
+                titleStyle = SummonTitleStyle,
+                modifier = Modifier.align(Alignment.BottomStart),
+            )
         }
     }
 }

@@ -344,17 +344,8 @@ fun Modifier.bikiCardEffect(shape: Shape): Modifier = when {
         }
         .drawWithContent {
             drawContent()
-            // stroke fully inside the bounds: a centred stroke put half
-            // outside the box, where it merged with the offset shadow and
-            // read as an uneven thick outline on bottom/right (biki25)
-            val strokePx = 2.5.dp.toPx()
-            val inset = strokePx / 2f
-            translate(inset, inset) {
-                drawPath(
-                    outlinePath(shape, androidx.compose.ui.geometry.Size(
-                        size.width - strokePx, size.height - strokePx), layoutDirection, this@drawWithContent),
-                    Color(0xFF111111), style = Stroke(strokePx))
-            }
+            drawPath(outlinePath(shape, size, layoutDirection, this),
+                Color(0xFF111111), style = Stroke(2.5.dp.toPx()))
         }
     // Claude M3 cards are flat: no shadow, no rim/glow (biki20 blue neon was wrong)
     BikiPaletteState.material -> this

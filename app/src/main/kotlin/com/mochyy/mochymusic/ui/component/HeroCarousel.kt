@@ -986,7 +986,7 @@ private fun HeroPage(
  *  bottom edge of the image, so no seam or line shows above the next
  *  section. No top fade, no blur band. */
 @Composable
-internal fun BoxScope.PopHeroGradient() {
+private fun BoxScope.PopHeroGradient() {
     Box(
         modifier = Modifier
             .matchParentSize()
