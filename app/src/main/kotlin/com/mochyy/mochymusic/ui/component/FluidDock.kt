@@ -1,27 +1,18 @@
-// the Fluid motion dock, TEST biki(27): Pearmochy's liquid-glass look and animation on Biki's own
-// placement — home, search and library in one glass capsule with Biki in its own circle, same
-// order and slots as biki(26). Scrolling down folds it into two circles with a small player
-// between them, holding and sliding lifts the Pear lens over the tabs. Nothing outside this
-// dock changes; biki(26) (b4a402f) is the rollback point.
+// the Fluid motion dock: home, search and library in one glass capsule with Biki in its own circle, in the same order as before.
+// scrolling down folds it into two circles with a small player between them, holding and sliding lifts a lens over the tabs
 
 package com.mochyy.mochymusic.ui.component
 
-import android.os.Build
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -35,7 +26,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,19 +37,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -73,29 +62,21 @@ import com.mochyy.mochymusic.LocalGlassState
 import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.models.MediaMetadata
-import com.mochyy.mochymusic.modules.skin.ActiveGlass
-import com.mochyy.mochymusic.modules.skin.SkinColor
-import com.mochyy.mochymusic.modules.skin.SkinGlassFallback
 import com.mochyy.mochymusic.ui.screens.Screens
 import com.mochyy.mochymusic.ui.theme.FluidMotion
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-// Pearmochy bar defaults (manifest bar/glass, default settings): floating glass, labels always,
-// search inside the pill, fold on scroll, tap pop, liquidness 1.
-private val DockSide = 20.dp
-private val DockHeight = 61.dp
+private val DockSide = 24.dp
 private val DockGap = 10.dp
-private val DockFolded = 48.dp
-private val DockEnds = 14.dp
-private val PearAccent = Color(0xFF2F8FFF)
-private val PearIndicator = Color(0x26FFFFFF)
-private const val PearSwell = 0.04f
+private val DockFolded = 56.dp
 
-// Pear collapse spring: stiffness 150, damping 0.8
-private val FoldSpring = spring<Float>(dampingRatio = 0.8f, stiffness = 150f)
+// how far the lifted lens grows past the resting pill, sideways and up and down, so it stands a little proud of the dock
+private val LensGrowX = 8.dp
+private val LensGrowY = 13.dp
+private const val LensIconGrow = 0.26f
+
+private val FoldSpring = spring<Float>(dampingRatio = 0.82f, stiffness = 280f)
 
 private val NoMedia = MutableStateFlow<MediaMetadata?>(null)
 private val NotPlaying = MutableStateFlow(false)
@@ -115,34 +96,7 @@ internal fun FluidDock(
     val orbSelected = selectedTabRoute == Screens.Settings.route
     val pill = rememberNavPill(selectedIndex)
     val glassState = LocalGlassState.current ?: remember { GlassState() }
-    val density = LocalDensity.current
-    val context = LocalContext.current
-
-    // Pearmochy's exact liquid_glass.agsl, bundled as an asset and run through the existing
-    // module-glass engine (cached backdrop, blur 5 at liquidness 1, margin 20). Dock only:
-    // it is never registered as a module skin, so no other surface sees it.
-    val pearGlass = remember(context) {
-        val source = runCatching {
-            context.assets.open("shaders/pear_liquid_glass.agsl").bufferedReader().use { it.readText() }
-        }.getOrNull()
-        ActiveGlass(
-            moduleId = "pear-fluid-dock",
-            shader = null,
-            blurDp = 5f,
-            marginDp = 20f,
-            uniforms = mapOf("liquidness" to 1f, "tintOpacity" to 0.18f, "splitting" to 1f),
-            outline = false,
-            shadow = true,
-            drawsPill = true,
-            isNative = true,
-            fallback = SkinGlassFallback(
-                tint = SkinColor.Fixed(Color(0x99121214)),
-                rim = SkinColor.Fixed(Color(0x33FFFFFF)),
-                sheen = 0.14f,
-            ),
-            shaderSource = source,
-        )
-    }
+    val accentWash = rememberChromeAccentWash()
 
     // the same fold the real mini player follows, so it steps aside on the frame the small one takes its place
     val scrollCollapse = LocalChromeScrollCollapse.current
@@ -153,76 +107,60 @@ internal fun FluidDock(
     val showFolded by remember(progress) { derivedStateOf { progress() > 0.001f } }
     val showTabs by remember(progress) { derivedStateOf { progress() < 0.6f } }
 
-    // Pear glass for one dock surface; the shader's accent uniform reads Material primary,
-    // so the dock subtree below pins primary to Pear's #2F8FFF and nothing else changes.
-    val glass: @Composable (ChromeSurface, ((Size) -> ChromePill?)?) -> Unit = { surface, pillForGlass ->
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            pearGlass.shaderSource != null && glassState.hasBackdropContent
-        ) {
-            ModuleChromeGlass(
-                state = glassState,
-                glass = pearGlass,
-                pureBlack = pureBlack,
-                accentWash = null,
-                surface = surface,
-                modifier = Modifier.fillMaxSize(),
-                pill = pillForGlass,
-                obscured = obscured,
-            )
-        } else {
-            StaticFallbackChromeGlass(
-                fallback = pearGlass.fallback!!,
-                pureBlack = pureBlack,
-                accentWash = null,
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
+    val glass: @Composable (ChromeSurface) -> Unit = { surface ->
+        FrostedChromeGlass(
+            state = glassState,
+            pureBlack = pureBlack,
+            accentWash = accentWash,
+            modifier = Modifier.fillMaxSize(),
+            surface = surface,
+            obscured = obscured,
+        )
     }
 
-    MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = PearAccent)) {
-        Box(modifier = modifier) {
-            Layout(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
-                    .padding(horizontal = DockSide, vertical = 8.dp)
-                    .align(Alignment.TopCenter)
-                    .height(DockHeight)
-                    .graphicsLayer {
-                        val squeeze = (scrollCollapse?.squeeze ?: 0f) * (1f - progress())
-                        scaleX = 1f - ChromeSqueezeAmount * squeeze
-                        scaleY = 1f - ChromeSqueezeAmount * squeeze
-                    },
-                content = {
-                    // the capsule of tabs
-                    Box(Modifier.press3D(maxTilt = 3f, pressedScale = 1f + PearSwell)) {
-                        Box(Modifier.fillMaxSize().dockShell()) {
-                            glass(ChromeSurface.NavBar) { bar ->
-                                pill.forGlass(bar, with(density) { DockEnds.toPx() }, tabs.size, density)
-                            }
-                        }
-                        if (showTabs) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .graphicsLayer { alpha = (1f - progress() * 2.2f).coerceIn(0f, 1f) }
-                                    .padding(horizontal = DockEnds)
-                                    .pearIndicator(pill, tabs.size)
-                                    .navPillDrag(pill, tabs.size, selectedIndex) { index ->
-                                        tabs.getOrNull(index)?.let { onItemClick(it, index == selectedIndex) }
-                                    },
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                tabs.forEachIndexed { index, screen ->
-                                    PearTab(
-                                        screen = screen,
-                                        label = when (screen) {
-                                            Screens.Home -> "Home"
-                                            Screens.Search -> "Search"
-                                            Screens.Library -> "Library"
-                                            else -> "Biki"
+    Box(modifier = modifier) {
+        Layout(
+            modifier = Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
+                .padding(horizontal = DockSide, vertical = 8.dp)
+                .align(Alignment.TopCenter)
+                .height(NavBarHeight)
+                .graphicsLayer {
+                    val squeeze = (scrollCollapse?.squeeze ?: 0f) * (1f - progress())
+                    scaleX = 1f - ChromeSqueezeAmount * squeeze
+                    scaleY = 1f - ChromeSqueezeAmount * squeeze
+                },
+            content = {
+                // the capsule of tabs
+                Box(Modifier.press3D(maxTilt = 3f, pressedScale = 1.03f)) {
+                    Box(Modifier.fillMaxSize().dockShell()) { glass(ChromeSurface.NavBar) }
+                    if (showTabs) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .graphicsLayer { alpha = (1f - progress() * 2.2f).coerceIn(0f, 1f) }
+                                .padding(horizontal = NavRowPadding)
+                                .fluidLens(pill, tabs.size)
+                                .navPillDrag(pill, tabs.size, selectedIndex) { index ->
+                                    tabs.getOrNull(index)?.let { onItemClick(it, index == selectedIndex) }
+                                },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            tabs.forEachIndexed { index, screen ->
+                                Row(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxHeight()
+                                        // the tab under the lifted lens is magnified as the lens passes
+                                        .graphicsLayer {
+                                            val grow = 1f + LensIconGrow * pill.hoverOver(index)
+                                            scaleX = grow
+                                            scaleY = grow
                                         },
-                                        index = index,
+                                ) {
+                                    NavTab(
+                                        screen = screen,
                                         isSelected = screen.route == selectedTabRoute,
                                         onItemClick = onItemClick,
                                         onDoubleTap = onSearchDoubleTap.takeIf { screen == Screens.Search },
@@ -230,89 +168,81 @@ internal fun FluidDock(
                                 }
                             }
                         }
-                        if (showFolded) {
-                            // folded, the capsule is a circle showing the tab you're on, a tap opens the dock again
-                            val current = tabs.getOrNull(selectedIndex) ?: Screens.Home
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .graphicsLayer { alpha = (progress() * 2f - 1f).coerceIn(0f, 1f) }
-                                    .clip(CircleShape)
-                                    .clickable { scrollCollapse?.expand() },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    painter = rememberAsyncImagePainter(model = current.iconIdActive),
-                                    contentDescription = stringResource(current.titleId),
-                                    tint = PearAccent,
-                                    modifier = Modifier.size(28.dp),
-                                )
-                            }
-                        }
                     }
-                    // Biki in its own circle, same slot as biki(26)
-                    Box(Modifier.press3D(maxTilt = 4f, pressedScale = 1f + PearSwell)) {
-                        Box(Modifier.fillMaxSize().dockShell()) { glass(ChromeSurface.NavBar, null) }
-                        Row(
+                    if (showFolded) {
+                        // folded, the capsule is a circle showing the tab you're on, a tap opens the dock again
+                        val current = tabs.getOrNull(selectedIndex) ?: Screens.Home
+                        Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .drawBehind {
-                                    if (orbSelected) {
-                                        drawCircle(
-                                            PearIndicator,
-                                            radius = size.minDimension / 2f - 4.dp.toPx(),
-                                        )
-                                    }
-                                },
+                                .graphicsLayer { alpha = (progress() * 2f - 1f).coerceIn(0f, 1f) }
+                                .clip(CircleShape)
+                                .clickable { scrollCollapse?.expand() },
+                            contentAlignment = Alignment.Center,
                         ) {
-                            PearTab(
-                                screen = Screens.Settings,
-                                label = "Biki",
-                                index = tabs.size,
-                                isSelected = orbSelected,
-                                onItemClick = onItemClick,
-                                onDoubleTap = null,
+                            Icon(
+                                painter = rememberAsyncImagePainter(model = current.iconIdActive),
+                                contentDescription = stringResource(current.titleId),
+                                tint = Color.White,
+                                modifier = Modifier.size(24.dp),
                             )
                         }
                     }
-                    // the small player that sits between the circles while folded (Pear mergeMini,
-                    // already how the Fluid dock folds; placement and function unchanged)
-                    Box {
-                        if (showFolded) {
-                            Box(Modifier.fillMaxSize().graphicsLayer { alpha = (progress() * 12f).coerceIn(0f, 1f) }) {
-                                FluidMiniPlayer(
-                                    glass = { glass(ChromeSurface.MiniPlayer, null) },
-                                    onExpandDock = { scrollCollapse?.expand() },
-                                )
-                            }
+                }
+                // Biki in its own circle
+                Box(Modifier.press3D(maxTilt = 4f, pressedScale = 1.05f)) {
+                    Box(Modifier.fillMaxSize().dockShell()) { glass(ChromeSurface.NavBar) }
+                    val lit = animateFloatAsState(if (orbSelected) 1f else 0f, label = "fluidOrbLit")
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .drawBehind {
+                                val radius = size.minDimension / 2f - 7.dp.toPx()
+                                drawCircle(FluidMotion.Violet.copy(alpha = 0.34f * lit.value), radius + 4.dp.toPx())
+                                drawCircle(Color.White.copy(alpha = 0.16f * lit.value), radius)
+                            },
+                    ) {
+                        NavTab(
+                            screen = Screens.Settings,
+                            isSelected = orbSelected,
+                            onItemClick = onItemClick,
+                            onDoubleTap = null,
+                        )
+                    }
+                }
+                // the small player that sits between the circles
+                Box {
+                    if (showFolded) {
+                        Box(Modifier.fillMaxSize().graphicsLayer { alpha = (progress() * 12f).coerceIn(0f, 1f) }) {
+                            FluidMiniPlayer(glass = { glass(ChromeSurface.MiniPlayer) }, onExpandDock = { scrollCollapse?.expand() })
                         }
                     }
-                },
-            ) { measurables, constraints ->
-                val p = progress()
-                val width = constraints.maxWidth
-                val full = DockHeight.roundToPx()
-                val small = DockFolded.toPx()
-                val gap = DockGap.toPx()
-                val height = lerpDock(full.toFloat(), small, p)
-                val side = height.roundToInt().coerceAtLeast(1)
-                val capsuleWidth = lerpDock(width - full - gap, small, p).roundToInt().coerceAtLeast(1)
-                val capsule = measurables[0].measure(Constraints.fixed(capsuleWidth, side))
-                val orb = measurables[1].measure(Constraints.fixed(side, side))
-                // the small player starts exactly where the mini player sits above the dock and settles down between the circles
-                val miniLeft = lerpDock(0f, small + gap, p)
-                val miniRight = lerpDock(width.toFloat(), width - small - gap, p)
-                val miniHeight = lerpDock(DockHeight.toPx(), small, p)
-                val miniTop = lerpDock(-(DockHeight + 8.dp).toPx(), (full - small) / 2f, p)
-                val mini = measurables[2].measure(
-                    Constraints.fixed((miniRight - miniLeft).roundToInt().coerceAtLeast(0), miniHeight.roundToInt().coerceAtLeast(1)),
-                )
-                layout(width, full) {
-                    val top = (full - side) / 2
-                    mini.place(miniLeft.roundToInt(), miniTop.roundToInt())
-                    capsule.place(0, top)
-                    orb.place(width - side, top)
                 }
+            },
+        ) { measurables, constraints ->
+            val p = progress()
+            val width = constraints.maxWidth
+            val full = NavBarHeight.roundToPx()
+            val small = DockFolded.toPx()
+            val gap = DockGap.toPx()
+            val height = lerpDock(full.toFloat(), small, p)
+            val side = height.roundToInt().coerceAtLeast(1)
+            val capsuleWidth = lerpDock(width - full - gap, small, p).roundToInt().coerceAtLeast(1)
+            val capsule = measurables[0].measure(Constraints.fixed(capsuleWidth, side))
+            val orb = measurables[1].measure(Constraints.fixed(side, side))
+            // the small player starts exactly where the mini player sits above the dock and settles down between the circles
+            val miniLeft = lerpDock(0f, small + gap, p)
+            val miniRight = lerpDock(width.toFloat(), width - small - gap, p)
+            val miniHeight = lerpDock(NavBarHeight.toPx(), small, p)
+            val miniTop = lerpDock(-(NavBarHeight + 8.dp).toPx(), (full - small) / 2f, p)
+            val mini = measurables[2].measure(
+                Constraints.fixed((miniRight - miniLeft).roundToInt().coerceAtLeast(0), miniHeight.roundToInt().coerceAtLeast(1)),
+            )
+            layout(width, full) {
+                val top = (full - side) / 2
+                mini.place(miniLeft.roundToInt(), miniTop.roundToInt())
+                capsule.place(0, top)
+                orb.place(width - side, top)
             }
         }
     }
@@ -320,142 +250,62 @@ internal fun FluidDock(
 
 private fun lerpDock(start: Float, stop: Float, fraction: Float): Float = start + (stop - start) * fraction
 
-// a floating stadium: its drop shadow and clip; Pear outline is off, the shader draws its own rim
+// a floating stadium: its drop shadow, its clip and the lit edge round it
 private fun Modifier.dockShell(): Modifier = this
     .dropShadow(FluidMotion.Capsule, FluidMotion.ChromeDrop)
     .clip(FluidMotion.Capsule)
+    .drawWithContent {
+        drawContent()
+        drawChromeOutline(Offset.Zero, size, cornerRadius = size.height / 2f)
+    }
 
-// Pear's lit-tab indicator pill #26FFFFFF under the tabs, following the same pill the shader lens reads
-private fun Modifier.pearIndicator(pill: NavPillState, tabCount: Int): Modifier = drawBehind {
+// the lit tab's pill as a glass lens: a violet glow behind it, and a tinted rim while a finger holds it up
+private fun Modifier.fluidLens(pill: NavPillState, tabCount: Int): Modifier = drawBehind {
     val rect = pill.rect(size, tabCount, this) ?: return@drawBehind
-    val grow = 1f + PearSwell * pill.lift.value
-    val width = rect.width * grow
-    val height = size.height - 8.dp.toPx()
+    val lift = pill.lift.value
+    val shown = pill.shown.value
+    val growX = lift * LensGrowX.toPx()
+    val growY = lift * LensGrowY.toPx()
+    val topLeft = Offset(rect.left - growX, rect.top - growY)
+    val lens = Size(rect.width + growX * 2f, rect.height + growY * 2f)
+    val corner = CornerRadius(lens.height / 2f)
+    val glowRadius = lens.width * 0.72f
+    drawCircle(
+        brush = Brush.radialGradient(
+            listOf(FluidMotion.Violet.copy(alpha = 0.42f * shown), Color.Transparent),
+            center = rect.center,
+            radius = glowRadius,
+        ),
+        radius = glowRadius,
+        center = rect.center,
+    )
     drawRoundRect(
-        color = PearIndicator,
-        topLeft = Offset(rect.center.x - width / 2f, (size.height - height) / 2f),
-        size = Size(width, height),
-        cornerRadius = CornerRadius(height / 2f),
-        alpha = pill.shown.value,
+        brush = Brush.verticalGradient(
+            listOf(Color.White.copy(alpha = 0.24f), Color.White.copy(alpha = 0.10f)),
+            startY = topLeft.y,
+            endY = topLeft.y + lens.height,
+        ),
+        topLeft = topLeft,
+        size = lens,
+        cornerRadius = corner,
+        alpha = shown,
     )
-}
-
-// one Pear tab in its biki(26) slot: 28dp icon over an 11sp label, white unlit, accent lit,
-// rise-in 420ms staggered 18ms, press 220ms swell, pop 320ms on becoming the lit tab
-@Composable
-private fun RowScope.PearTab(
-    screen: Screens,
-    label: String,
-    index: Int,
-    isSelected: Boolean,
-    onItemClick: (Screens, Boolean) -> Unit,
-    onDoubleTap: (() -> Unit)?,
-) {
-    val viewConfiguration = LocalViewConfiguration.current
-    val haptics = LocalMochyHaptics.current
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val lastTap = remember { longArrayOf(0L) }
-    val lit = animateFloatAsState(
-        targetValue = if (isSelected) 1f else 0f,
-        animationSpec = tween(320, easing = FastOutSlowInEasing),
-        label = "pear_tab_lit",
-    )
-    val pressScale = animateFloatAsState(
-        targetValue = if (pressed) 1f + PearSwell else 1f,
-        animationSpec = tween(220, easing = FastOutSlowInEasing),
-        label = "pear_tab_press",
-    )
-    val rise = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        delay(index * 18L)
-        rise.animateTo(1f, tween(420, easing = FastOutSlowInEasing))
-    }
-    val pop = remember { Animatable(1f) }
-    LaunchedEffect(isSelected) {
-        if (isSelected) {
-            pop.snapTo(1f)
-            launch { pop.animateTo(1.12f, tween(140, easing = FastOutSlowInEasing)) }
-            delay(140)
-            pop.animateTo(1f, tween(180, easing = FastOutSlowInEasing))
-        }
-    }
-
-    val unlitIcon = rememberAsyncImagePainter(model = screen.iconIdInactive)
-    val litIcon = rememberAsyncImagePainter(model = screen.iconIdActive)
-
-    Box(
-        modifier = Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .clickable(
-                interactionSource = interactionSource,
-                indication = RemoteFocus,
-                onClick = {
-                    tabTapped(lastTap, viewConfiguration.doubleTapTimeoutMillis, onDoubleTap, haptics) {
-                        onItemClick(screen, isSelected)
-                    }
-                },
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier.graphicsLayer {
-                alpha = rise.value
-                translationY = (1f - rise.value) * 12.dp.toPx()
-                val scale = pressScale.value * pop.value
-                scaleX = scale
-                scaleY = scale
+    drawRoundRect(
+        brush = Brush.linearGradient(
+            if (lift > 0.05f) {
+                listOf(FluidMotion.Violet, FluidMotion.Blue.copy(alpha = 0.6f), FluidMotion.Pink)
+            } else {
+                listOf(Color.White.copy(alpha = 0.30f), Color.White.copy(alpha = 0.06f), Color.White.copy(alpha = 0.16f))
             },
-        ) {
-            val icons: @Composable () -> Unit = {
-                Box(contentAlignment = Alignment.Center) {
-                    // Pear press lamp: a soft light behind the icon while pressed
-                    if (pressed) {
-                        Box(
-                            Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.16f)),
-                        )
-                    }
-                    Icon(
-                        painter = unlitIcon,
-                        contentDescription = label,
-                        tint = Color.White,
-                        modifier = Modifier
-                            .size(28.dp)
-                            .graphicsLayer {
-                                alpha = 1f - lit.value
-                                compositingStrategy = CompositingStrategy.ModulateAlpha
-                            },
-                    )
-                    Icon(
-                        painter = litIcon,
-                        contentDescription = null,
-                        tint = PearAccent,
-                        modifier = Modifier
-                            .size(28.dp)
-                            .graphicsLayer {
-                                alpha = lit.value
-                                compositingStrategy = CompositingStrategy.ModulateAlpha
-                            },
-                    )
-                }
-            }
-            if (screen == Screens.Library) LibraryDownloadIcon { icons() } else icons()
-            Text(
-                text = label,
-                color = if (isSelected) PearAccent else Color.White,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
+            start = topLeft,
+            end = Offset(topLeft.x + lens.width, topLeft.y + lens.height),
+        ),
+        topLeft = topLeft,
+        size = lens,
+        cornerRadius = corner,
+        style = Stroke(1.dp.toPx()),
+        alpha = shown,
+    )
 }
 
 // the player while the dock is folded: cover, title, play or pause and next; a tap opens the full player, a swipe skips
@@ -500,7 +350,7 @@ private fun FluidMiniPlayer(glass: @Composable () -> Unit, onExpandDock: () -> U
                 contentDescription = current.title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(40.dp)
                     .clip(CircleShape)
                     .background(Color.White.copy(alpha = 0.08f)),
             )
@@ -525,6 +375,7 @@ private fun FluidMiniPlayer(glass: @Composable () -> Unit, onExpandDock: () -> U
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(34.dp)
+                    .dropShadow(CircleShape, FluidMotion.Glow)
                     .clip(CircleShape)
                     .background(Color.White)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = RemoteFocus) {
@@ -534,7 +385,7 @@ private fun FluidMiniPlayer(glass: @Composable () -> Unit, onExpandDock: () -> U
                 Icon(
                     painter = painterResource(if (playing) R.drawable.pause else R.drawable.play),
                     contentDescription = stringResource(if (playing) R.string.pause else R.string.play),
-                    tint = Color(0xFF121214),
+                    tint = FluidMotion.Base,
                     modifier = Modifier.size(18.dp),
                 )
             }

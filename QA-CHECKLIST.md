@@ -315,3 +315,12 @@ the previous build without data loss.
   1.0/127, package com.alvi.biki, updates over biki(26) with data
   intact after permanent-key re-sign; public stays biki(10). If
   rejected, rollback is biki(26) design (b4a402f) untouched.
+
+- ROLLBACK biki(27) discarded (2026-12-29): Alvi rejected the
+  Pearmochy dock test ("eta vallagchena. puro jinishta baddao and
+  biki 26 e last build rakho. 27 vanish"). FluidDock.kt restored
+  byte-identical to biki(26) b4a402f, pear_liquid_glass.agsl
+  deleted; all app code/design exactly biki(26), which is the
+  last build. Only versionCode 128 (installs over biki(27)/127
+  without delete/data loss), versionName 1.0, package
+  com.alvi.biki; public stays biki(10).
