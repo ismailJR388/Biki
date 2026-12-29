@@ -52,9 +52,9 @@ enum class LibraryTab(val labelRes: Int, val shelf: LibraryShelfKind? = null) {
     Imported(R.string.library_tab_imported),
 }
 
-internal val ChipTrack  get() = bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7))
-internal val Chip  get() = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF37333D); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White; else -> bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9)) }
-internal val ChipSelected  get() = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFD0BCFF); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFF7A59); else -> bikiNeutral(Color(0xFF3D3D41), Color(0xFFC2C2BE)) }
+internal val ChipTrack  get() = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surfaceContainerHigh else bikiNeutral(Color(0xFF161618), Color(0xFFE9E9E7))
+internal val Chip  get() = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surfaceContainerHighest; com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White; else -> bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9)) }
+internal val ChipSelected  get() = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.primary; com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFF7A59); else -> bikiNeutral(Color(0xFF3D3D41), Color(0xFFC2C2BE)) }
 
 private val ChipTrackPadding = 3.dp
 private val ChipGap = 4.dp
@@ -148,7 +148,7 @@ private fun LibraryTabChip(tab: LibraryTab, isSelected: Boolean, onSelect: (Libr
     ) {
         Text(
             text = stringResource(tab.labelRes),
-            color = when { isSelected && com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF3C0091); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111); isSelected -> SearchColors.Primary; else -> SearchColors.Primary.copy(alpha = 0.72f) },
+            color = when { isSelected && com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.onPrimary; com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111); isSelected -> SearchColors.Primary; com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.onSurfaceVariant; else -> SearchColors.Primary.copy(alpha = 0.72f) },
             fontSize = 13.sp,
             fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.SemiBold,
         )
@@ -160,7 +160,8 @@ private fun LibraryTabChip(tab: LibraryTab, isSelected: Boolean, onSelect: (Libr
 fun LibraryCapsLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        color = SearchColors.Primary,
+        color = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial)
+            androidx.compose.material3.MaterialTheme.colorScheme.primary else SearchColors.Primary,
         fontSize = 13.sp,
         fontWeight = FontWeight.Bold,
         letterSpacing = 0.4.sp,

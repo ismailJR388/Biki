@@ -358,7 +358,7 @@ fun LibraryWideCard(
                 .padding(start = 14.dp, bottom = 14.dp, end = 110.dp),
         ) {
             LibraryCardLabel(title, color = com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, SearchColors.Primary))
-            if (count != null) LibraryCount(count, if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial && title.contains("Recently")) Color(0xFFD0BCFF) else com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, SearchColors.Secondary))
+            if (count != null) LibraryCount(count, if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial && title.contains("Recently")) androidx.compose.material3.MaterialTheme.colorScheme.primary else com.mochyy.mochymusic.ui.theme.bikiSemanticCardInk(title, SearchColors.Secondary))
         }
     }
 }

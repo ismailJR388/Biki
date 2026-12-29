@@ -124,36 +124,36 @@ val SearchTopClearance = 18.dp
 
 object SearchColors {
     val Field: Color get() = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF2C2832)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surfaceContainerHigh
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White
         else -> LookTheme.cardFill(bikiNeutral(Color(0xFF141416), Color(0xFFEBEBE9))) }
     val FieldFocused: Color get() = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF37333D)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surfaceContainerHighest
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White
         else -> LookTheme.cardFill(bikiNeutral(Color(0xFF1E1E21), Color(0xFFE1E1DE))) }
     val Tile: Color get() = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF2C2832)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surfaceContainerHigh
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White
         else -> LookTheme.cardFill(bikiNeutral(Color(0xFF121214), Color(0xFFEDEDEB))) }
     val TileHigh: Color get() = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF37333D)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surfaceContainerHighest
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color.White
         else -> LookTheme.cardFill(bikiNeutral(Color(0xFF1C1C1F), Color(0xFFE3E3E0))) }
     val Divider: Color get() = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFCBC3D7)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.outlineVariant
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111)
         else -> LookTheme.line ?: bikiNeutral(Color(0xFF232326), Color(0xFFDCDCD9)) }
     val Primary: Color get() = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFE7E0ED)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.onSurface
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111)
         else -> LookTheme.ink ?: BikiInk }
     val Secondary: Color get() = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFCBC3D7)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.onSurfaceVariant
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF3D3D3D)
         else -> LookTheme.muted ?: bikiNeutral(Color(0xFF9A9AA0), Color(0xFF65655F)) }
     val Placeholder: Color get() = Secondary
 
-    fun page(pureBlack: Boolean): Color = LookTheme.background ?: BikiPaper
+    fun page(pureBlack: Boolean): Color = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surface else LookTheme.background ?: BikiPaper
 }
 
 val SearchCollapseEasing = CubicBezierEasing(0.57f, 0.53f, 0f, 1f)
@@ -458,7 +458,7 @@ fun SearchAvatar(
         modifier = modifier
             .size(size)
             .then(if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial)
-                Modifier.background(Color(0xFFA078FF), com.mochyy.mochymusic.ui.theme.BikiScallopShape)
+                Modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer, com.mochyy.mochymusic.ui.theme.BikiScallopShape)
                     .padding(3.dp) else Modifier)
             .bikiCardEffect(CircleShape)
             .clip(CircleShape)
@@ -612,7 +612,7 @@ fun SearchSectionHeader(
                 fontSize = if (large) 22.sp else 18.sp,
                 fontWeight = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial || com.mochyy.mochymusic.ui.theme.BikiIsPop) FontWeight.Black else FontWeight.Bold,
             ),
-            color = if (com.mochyy.mochymusic.ui.theme.BikiIsPop) Color(0xFFFFD23F) else SearchColors.Primary,
+            color = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> androidx.compose.material3.MaterialTheme.colorScheme.primary; com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFFD23F); else -> SearchColors.Primary },
             modifier = if (com.mochyy.mochymusic.ui.theme.BikiIsPop)
                 Modifier.background(Color(0xFF111111), RoundedCornerShape(50))
                     .padding(horizontal = 16.dp, vertical = 6.dp) else Modifier,
@@ -622,6 +622,7 @@ fun SearchSectionHeader(
         Spacer(modifier = Modifier.height(if (ruleBelow) 12.dp else 16.dp))
         if (ruleBelow && com.mochyy.mochymusic.ui.theme.BikiIsMaterial) {
             // Claude wavy divider under Moods & moments (956x28 canvas = 10dp tall)
+            val wavyColor = androidx.compose.material3.MaterialTheme.colorScheme.primary
             Box(modifier = Modifier.fillMaxWidth().height(10.dp).drawBehind {
                 val path = androidx.compose.ui.graphics.Path()
                 val amp = 3.dp.toPx(); val mid = size.height / 2f
@@ -632,7 +633,7 @@ fun SearchSectionHeader(
                     path.quadraticBezierTo(x + wave * 1.5f, mid + amp * 2f, x + wave * 2f, mid)
                     x += wave * 2f
                 }
-                drawPath(path, Color(0xFFD0BCFF), style = androidx.compose.ui.graphics.drawscope.Stroke(2.9.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                drawPath(path, wavyColor, style = androidx.compose.ui.graphics.drawscope.Stroke(2.9.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
             })
             Spacer(modifier = Modifier.height(14.dp))
         } else if (ruleBelow && !com.mochyy.mochymusic.ui.theme.BikiIsPop) {

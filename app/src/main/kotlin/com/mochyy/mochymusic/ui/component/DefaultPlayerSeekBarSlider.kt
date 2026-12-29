@@ -30,10 +30,13 @@ fun DefaultPlayerSeekBarSlider(
     val isDragged by interactionSource.collectIsDraggedAsState()
     val isPressed by interactionSource.collectIsPressedAsState()
     val lastBucket = remember { intArrayOf(Int.MIN_VALUE) }
-    val activeColor = if (enabled) MaterialTheme.colorScheme.onSurface else
-        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-    val inactiveColor = if (enabled) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.20f) else
-        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+    val scheme = MaterialTheme.colorScheme
+    val material = com.mochyy.mochymusic.ui.theme.BikiIsMaterial
+    val activeBase = if (material) scheme.primary else scheme.onSurface
+    val inactiveBase = if (material) scheme.onSurfaceVariant else scheme.onSurface
+    val activeColor = if (enabled) activeBase else activeBase.copy(alpha = 0.38f)
+    val inactiveColor = if (enabled) inactiveBase.copy(alpha = 0.20f) else
+        inactiveBase.copy(alpha = 0.12f)
 
     Slider(
         value = value,

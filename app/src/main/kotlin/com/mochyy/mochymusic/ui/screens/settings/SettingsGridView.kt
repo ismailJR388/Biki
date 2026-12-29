@@ -616,7 +616,7 @@ private fun SettingsGridSectionTitle(
         fontSize = 15.sp,
         lineHeight = 18.sp,
         color = when {
-            com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFD0BCFF)
+            com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> androidx.compose.material3.MaterialTheme.colorScheme.primary
             com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFFD23F)
             else -> SettingsSectionLabelColor },
         modifier = Modifier.padding(top = topPadding, bottom = 10.dp)

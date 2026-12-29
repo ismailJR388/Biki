@@ -59,7 +59,8 @@ import com.mochyy.mochymusic.ui.theme.BikiThemeTokens
 import com.mochyy.mochymusic.ui.theme.BikiThemes
 import com.mochyy.mochymusic.ui.theme.InterFontFamily
 import com.mochyy.mochymusic.ui.theme.RoundedCornerShape
-import com.mochyy.mochymusic.ui.theme.surfacepalette.MaterialAccents
+import com.mochyy.mochymusic.ui.theme.M3ExpressiveSwatches
+import com.mochyy.mochymusic.ui.theme.m3ExpressiveColorScheme
 import com.mochyy.mochymusic.ui.theme.surfacepalette.PopThemes
 import com.mochyy.mochymusic.utils.rememberPreference
 
@@ -94,9 +95,24 @@ fun ThemeSettingsScreen(navController: NavController) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BikiThemes.forEach { theme ->
+                // Material card/preview/Applied/check/outline follow the
+                // selected generated scheme; other theme cards are untouched.
+                val displayTheme = if (theme.id == "material") {
+                    val scheme = m3ExpressiveColorScheme(materialAccentId)
+                    theme.copy(
+                        colorScheme = scheme,
+                        background = scheme.surface,
+                        surface = scheme.surface,
+                        card = scheme.surfaceContainerHigh,
+                        ink = scheme.onSurface,
+                        muted = scheme.onSurfaceVariant,
+                        accent = scheme.primary,
+                        line = scheme.outlineVariant,
+                    )
+                } else theme
                 if (theme.id == "material" || theme.id == "pop") {
                     ExpandableThemeCard(
-                        theme = theme,
+                        theme = displayTheme,
                         selected = theme.id == themeId,
                         expanded = expandedId == theme.id,
                         onSelect = { setThemeId(theme.id); expandedId = theme.id },
@@ -107,16 +123,16 @@ fun ThemeSettingsScreen(navController: NavController) {
                     ) {
                         if (theme.id == "material") {
                             PaletteGrid(
-                                theme = theme,
-                                entries = MaterialAccents.map {
-                                    PaletteEntry(it.id, it.label, Color(it.seed), Color(it.seed))
+                                theme = displayTheme,
+                                entries = M3ExpressiveSwatches.map {
+                                    PaletteEntry(it.first.lowercase(), it.first, it.second, it.second)
                                 },
                                 selectedId = materialAccentId,
                                 onPick = { setMaterialAccentId(it); setThemeId("material") },
                             )
                         } else {
                             PaletteGrid(
-                                theme = theme,
+                                theme = displayTheme,
                                 entries = PopThemes.map {
                                     PaletteEntry(it.id, it.label, Color(it.bg), Color(it.accent))
                                 },

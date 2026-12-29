@@ -213,3 +213,27 @@ the previous build without data loss.
   At 360dp and 412dp widths all four tabs + fast tapping: no overlap, no
   cut label. Version 1.0/121, package com.alvi.biki, updates over
   biki(21) with data intact after permanent-key re-sign.
+
+- [ ] biki(23) Material 3 Expressive 26-colour palette recolours whole app
+  (Alvi biki(22): dock correct, colours mixing): Material ONLY, colour-only —
+  navigation, playback, buttons, layouts, sizes, gestures, animations,
+  saved settings, dock design/mechanism and Default/Light/Fluid/Pop look and
+  behave exactly as biki(22). Root scheme is exactly
+  m3ExpressiveColorScheme(saved materialAccent); picker circles/order/names
+  are M3ExpressiveSwatches from the attached file, no invented/edited colour;
+  selecting any of the 26 recolours instantly and survives restart.
+  Role map everywhere: background surface/onSurface; search field + neutral
+  cards surfaceContainerHigh/onSurface; unselected chips + dock bar
+  surfaceContainerHighest/onSurface; dock pill + selected chip + main
+  buttons primary/onPrimary; mini player + strongest card
+  primaryContainer/onPrimaryContainer; second card
+  secondaryContainer/onSecondaryContainer; banner/accent card
+  tertiaryContainer/onTertiaryContainer; section titles + wavy line primary;
+  avatar ring primaryContainer; unselected dock icons + subtitles
+  onSurfaceVariant. Test Red, Mono, Yellow and Rust on Home, Search,
+  Library, Profile, Settings, Theme page (Applied text/check/outline),
+  mini player, full player, dialogs, bottom sheets, menus, switches,
+  sliders, progress bars and system bars: NO violet/old fixed colour remains
+  in Material chrome; album art and mood/genre tile colours stay fixed.
+  Version 1.0/122, package com.alvi.biki, updates over biki(22) with data
+  intact after permanent-key re-sign; public stays biki(10).

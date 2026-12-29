@@ -95,27 +95,41 @@ fun MochyTheme(
     val (materialAccentId) = rememberPreference(MaterialAccentKey, defaultValue = "violet")
     val (materialDark) = rememberPreference(MaterialDarkKey, defaultValue = true)
     val (popThemeId) = rememberPreference(PopThemeKey, defaultValue = "lemon")
-    // Material / Pop are individual themes (biki19); their palette pick
-    // re-tints the same Claude design. No Surface/Color-palette sections.
+    // Material 3 Expressive has ONE colour source: the attached generated
+    // palettes. The existing saved materialAccent id is already the palette
+    // name (green/blue/.../limegreen/rust/cocoa), so selection persists and
+    // recomposes instantly with no saved-setting migration. materialDark is
+    // still read above so the saved setting is untouched; the generated
+    // schemes are dark schemes.
+    val m3Scheme = if (appThemeId == "material")
+        m3ExpressiveColorScheme(materialAccentId) else null
+    // Pop keeps its existing palette resolver exactly as before.
     val paletteTokens = when (appThemeId) {
-        "material" -> if (materialAccentId == "violet" && materialDark) null
-            else resolveSurfaceTokens(
-                SurfacePaletteSettings(SurfaceTheme.MATERIAL, materialAccentId = materialAccentId,
-                    materialDark = materialDark), systemDark = false)
         "pop" -> if (popThemeId == "lemon") null
             else resolveSurfaceTokens(
                 SurfacePaletteSettings(SurfaceTheme.POP, popThemeId = popThemeId),
                 systemDark = false)
         else -> null
     }
-    val appTheme = paletteTokens?.toBikiThemeTokens(
-            if (appThemeId == "pop") SurfaceTheme.POP else SurfaceTheme.MATERIAL,
+    val appTheme = if (m3Scheme != null) {
+        // Legacy tokens derive from the same scheme, never fixed violet.
+        MaterialBikiTheme.copy(
+            dark = true,
+            colorScheme = m3Scheme,
+            background = m3Scheme.surface,
+            surface = m3Scheme.surface,
+            card = m3Scheme.surfaceContainerHigh,
+            ink = m3Scheme.onSurface,
+            muted = m3Scheme.onSurfaceVariant,
+            accent = m3Scheme.primary,
+            line = m3Scheme.outlineVariant,
+        )
+    } else paletteTokens?.toBikiThemeTokens(
+            SurfaceTheme.POP,
             com.mochyy.mochymusic.ui.theme.surfacepalette.ColorPalette(appThemeId, appThemeId, 0))
         ?.copy(id = appThemeId,
-            nameRes = if (appThemeId == "pop") com.mochyy.mochymusic.R.string.theme_pop
-                      else com.mochyy.mochymusic.R.string.theme_material,
-            descriptionRes = if (appThemeId == "pop") com.mochyy.mochymusic.R.string.theme_pop_desc
-                      else com.mochyy.mochymusic.R.string.theme_material_desc)
+            nameRes = com.mochyy.mochymusic.R.string.theme_pop,
+            descriptionRes = com.mochyy.mochymusic.R.string.theme_pop_desc)
         ?: bikiThemeById(appThemeId)
     val paletteActive = appThemeId == "material" || appThemeId == "pop"
     BikiPaletteState.light = !appTheme.dark
@@ -127,6 +141,7 @@ fun MochyTheme(
     BikiPaletteState.pop = appThemeId == "pop"
     BikiPaletteState.accent = appTheme.accent
     BikiPaletteState.cardAlt = appTheme.colorScheme.secondaryContainer
+    BikiPaletteState.m3Scheme = m3Scheme
     FluidMotion.on = BikiPaletteState.fluid
     val baseColorScheme = if (appTheme.id == DefaultBikiTheme.id) {
         if (darkTheme) DarkBaseColorScheme else LightBaseColorScheme
@@ -136,11 +151,14 @@ fun MochyTheme(
 
     val look = ActiveSkin.theme
     val colorScheme = remember(baseColorScheme, pureBlack, darkTheme, look, appTheme) {
-        if (appTheme.dark && darkTheme && pureBlack) {
+        // Material: the generated scheme is the only colour source, so no
+        // pure-black or look overlay may repaint it. Other themes unchanged.
+        if (m3Scheme != null) m3Scheme
+        else if (appTheme.dark && darkTheme && pureBlack) {
             baseColorScheme.pureBlack(true)
         } else {
             baseColorScheme
-        }.let { if (appTheme.dark) it.withLook(look) else it }
+        }.let { if (m3Scheme == null && appTheme.dark) it.withLook(look) else it }
     }
 
     val resolvedFonts = AppFonts.resolvedFonts()

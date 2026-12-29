@@ -677,7 +677,7 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier
                     .fillMaxSize()
                     .lookScreen()
-                    .background(lookPaper ?: if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface)
+                    .background(if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) MaterialTheme.colorScheme.surface else lookPaper ?: if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface)
             ) {
                 val glassState = remember { GlassState().also { rootGlassState = it } }
                 val hideAppChrome = remember { mutableStateOf(false) }

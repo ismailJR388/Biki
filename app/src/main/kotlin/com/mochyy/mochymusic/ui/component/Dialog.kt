@@ -70,7 +70,7 @@ fun DefaultDialog(
             shape = AlertDialogDefaults.shape,
             // Biki(16): dialogue background = page background colour
             color = when {
-                com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> androidx.compose.ui.graphics.Color(0xFF211E27)
+                com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> MaterialTheme.colorScheme.surface
                 com.mochyy.mochymusic.ui.theme.BikiIsPop -> androidx.compose.ui.graphics.Color.White
                 com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid -> MaterialTheme.colorScheme.background
                 else -> com.mochyy.mochymusic.ui.theme.LookTheme.cardFill(AlertDialogDefaults.containerColor) },
@@ -198,7 +198,8 @@ fun ListDialog(
         Surface(
             modifier = Modifier.padding(24.dp).then(if (com.mochyy.mochymusic.ui.theme.BikiIsPop) Modifier.bikiCardEffect(AlertDialogDefaults.shape) else Modifier),
             shape = AlertDialogDefaults.shape,
-            color = if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) MaterialTheme.colorScheme.background
+            color = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) MaterialTheme.colorScheme.surface
+                else if (com.mochyy.mochymusic.ui.theme.BikiPaletteState.fluid) MaterialTheme.colorScheme.background
                 else AlertDialogDefaults.containerColor,
             tonalElevation = AlertDialogDefaults.TonalElevation,
         ) {

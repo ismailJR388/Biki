@@ -54,16 +54,39 @@ fun AppSwitch(
     // one lazy float animation read only in draw and layer blocks, so mounting 30 switches spawns zero coroutines and toggling never recomposes
     val progress = animateFloatOnChange(if (checked) 1f else 0f, SwitchSpec)
 
-    val trackOff = if (line != null) line.copy(alpha = 0f) else Grey.copy(alpha = 0f)
-    val trackOn = if (line != null) line.copy(alpha = 0.18f * alpha) else Grey.copy(alpha = alpha)
-    val borderOff = if (line != null) line.copy(alpha = alpha) else Grey.copy(alpha = 0.45f * alpha)
+    val scheme = androidx.compose.material3.MaterialTheme.colorScheme
+    val material = com.mochyy.mochymusic.ui.theme.BikiIsMaterial
+    val trackOff = when {
+        material -> scheme.surfaceContainerHighest.copy(alpha = alpha)
+        line != null -> line.copy(alpha = 0f)
+        else -> Grey.copy(alpha = 0f)
+    }
+    val trackOn = when {
+        material -> scheme.primary.copy(alpha = alpha)
+        line != null -> line.copy(alpha = 0.18f * alpha)
+        else -> Grey.copy(alpha = alpha)
+    }
+    val borderOff = when {
+        material -> scheme.outline.copy(alpha = alpha)
+        line != null -> line.copy(alpha = alpha)
+        else -> Grey.copy(alpha = 0.45f * alpha)
+    }
     val borderOn = when {
+        material -> scheme.primary.copy(alpha = alpha)
         line != null -> line.copy(alpha = alpha)
         !enabled -> Grey.copy(alpha = 0f)
         else -> Grey.copy(alpha = 0.45f * alpha)
     }
-    val thumbOff = if (line != null) line.copy(alpha = 0.4f * alpha) else Grey.copy(alpha = alpha)
-    val thumbOn = if (line != null) line.copy(alpha = alpha) else BikiInk.copy(alpha = alpha)
+    val thumbOff = when {
+        material -> scheme.onSurfaceVariant.copy(alpha = alpha)
+        line != null -> line.copy(alpha = 0.4f * alpha)
+        else -> Grey.copy(alpha = alpha)
+    }
+    val thumbOn = when {
+        material -> scheme.onPrimary.copy(alpha = alpha)
+        line != null -> line.copy(alpha = alpha)
+        else -> BikiInk.copy(alpha = alpha)
+    }
 
     Box(
         modifier = modifier

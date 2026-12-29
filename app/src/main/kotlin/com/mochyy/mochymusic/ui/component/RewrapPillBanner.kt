@@ -98,15 +98,15 @@ fun RewrapPillBanner(
         value = c1 to c2
     }
 
-    // Claude: M3 Rewrap solid orange #CA801E, Pop solid blue #7CC8F8 (no cover gradient)
+    // M3 Rewrap = tertiaryContainer banner; Pop solid blue (no cover gradient)
     val themeBanner = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFCA801E)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> androidx.compose.material3.MaterialTheme.colorScheme.tertiaryContainer
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF7CC8F8)
         else -> null }
     val colorA by animateColorAsState(themeBanner ?: colors.first, tween(480), label = "rewrapBannerA")
     val colorB by animateColorAsState(themeBanner ?: colors.second, tween(480), label = "rewrapBannerB")
     val bannerInk = when {
-        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFF190B00)
+        com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> androidx.compose.material3.MaterialTheme.colorScheme.onTertiaryContainer
         com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF111111)
         else -> BikiInk }
 

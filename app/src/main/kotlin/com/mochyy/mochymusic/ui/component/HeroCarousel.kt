@@ -2122,7 +2122,7 @@ private fun GachaPage(
             Icon(
                 painter = painterResource(R.drawable.ic_untitled_play),
                 contentDescription = null,
-                tint = GachaPointerColor,
+                tint = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) androidx.compose.material3.MaterialTheme.colorScheme.tertiary else GachaPointerColor,
                 modifier = Modifier
                     .offset(
                         x = unit * (GachaPointerX - GachaPointerWidth / 2f),

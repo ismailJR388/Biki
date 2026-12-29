@@ -95,7 +95,7 @@ private val HomeRankStyleCache = headingTextStyle(
 private val HomeRankStyle: TextStyle get() = HomeRankStyleCache.current()
 
 private val SectionLabelColor  get() = when {
-    com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFE7E0ED)
+    com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.primary
     com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFFFFD23F)
     else -> BikiInk.copy(alpha = 0.69f) }
 private val HomeRowShape by squarable { RoundedCornerShape(14.dp) }
@@ -197,7 +197,7 @@ private fun SectionChevron() {
     Box(
         modifier = Modifier.size(24.dp).then(when {
             com.mochyy.mochymusic.ui.theme.BikiIsMaterial ->
-                Modifier.background(Color(0xFF37333D), CircleShape)
+                Modifier.background(com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.surfaceContainerHighest, CircleShape)
             com.mochyy.mochymusic.ui.theme.BikiIsPop ->
                 Modifier.background(Color.White, CircleShape)
                     .border(2.dp, Color(0xFF111111), CircleShape)
@@ -284,7 +284,7 @@ fun HomeCoverCard(
                 Text(
                     text = subtitle,
                     style = HomeCardSubtitleStyle,
-                    color = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> Color(0xFFCBC3D7); com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF3D3D3D); else -> BikiInk.copy(alpha = 0.5f) },
+                    color = when { com.mochyy.mochymusic.ui.theme.BikiIsMaterial -> com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.onSurfaceVariant; com.mochyy.mochymusic.ui.theme.BikiIsPop -> Color(0xFF3D3D3D); else -> BikiInk.copy(alpha = 0.5f) },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -1506,8 +1506,9 @@ private fun VersionCard(
 
 @Composable
 private fun UpdatePill(onClick: () -> Unit) {
-    val pillBg = Color(0xFF1F4D2A)
-    val pillFg = Color(0xFF6EF087)
+    val scheme = androidx.compose.material3.MaterialTheme.colorScheme
+    val pillBg = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) scheme.primaryContainer else Color(0xFF1F4D2A)
+    val pillFg = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) scheme.onPrimaryContainer else Color(0xFF6EF087)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -1612,8 +1613,8 @@ private fun SocialsTile(onClick: () -> Unit) {
                     rotationDeg = 18f,
                 )
                 onDrawBehind {
-                    drawPath(topStar, color = Color(0xFF3A3522))
-                    drawPath(bottomStar, color = Color(0xFF3A3522))
+                    drawPath(topStar, color = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.tertiaryContainer else Color(0xFF3A3522))
+                    drawPath(bottomStar, color = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.secondaryContainer else Color(0xFF3A3522))
                 }
             }
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
@@ -1671,7 +1672,7 @@ private fun SupportTile(
                     rotationDeg = 12f,
                 )
                 onDrawBehind {
-                    drawPath(star, color = Color(0xFF3A3522))
+                    drawPath(star, color = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.tertiaryContainer else Color(0xFF3A3522))
                 }
             }
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)
@@ -1721,7 +1722,7 @@ private fun PlaygroundTile(
                     cornerRatio = 0.28f,
                 )
                 onDrawBehind {
-                    drawPath(tri, color = Color(0xFF282F37))
+                    drawPath(tri, color = if (com.mochyy.mochymusic.ui.theme.BikiIsMaterial) com.mochyy.mochymusic.ui.theme.BikiPaletteState.m3Scheme!!.secondaryContainer else Color(0xFF282F37))
                 }
             }
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick)

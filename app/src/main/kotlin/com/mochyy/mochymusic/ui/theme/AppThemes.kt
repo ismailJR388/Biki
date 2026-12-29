@@ -169,34 +169,20 @@ val FluidBikiTheme = BikiThemeTokens(
 
 /** Material 3 Expressive: Claude design — violet on #15121B, tonal #37333D
  * surfaces, #D0BCFF primary, #513E7F container. Palette picks re-tint it. */
-val MaterialBikiTheme = BikiThemeTokens(
-    id = "material",
-    nameRes = R.string.theme_material,
-    descriptionRes = R.string.theme_material_desc,
-    dark = true,
-    colorScheme = darkColorScheme(
-        primary = Color(0xFFD0BCFF), onPrimary = Color(0xFF3C0091),
-        primaryContainer = Color(0xFF513E7F), onPrimaryContainer = Color(0xFFE7E0ED),
-        secondary = Color(0xFFA078FF), onSecondary = Color(0xFF14003B),
-        secondaryContainer = Color(0xFF37333D), onSecondaryContainer = Color(0xFFE7E0ED),
-        background = Color(0xFF15121B), onBackground = Color(0xFFE7E0ED),
-        surface = Color(0xFF15121B), onSurface = Color(0xFFE7E0ED),
-        surfaceVariant = Color(0xFF37333D), onSurfaceVariant = Color(0xFFCBC3D7),
-        surfaceTint = Color(0xFF15121B), outline = Color(0xFFCBC3D7),
-        surfaceContainerLowest = Color(0xFF15121B), surfaceContainerLow = Color(0xFF211D29),
-        surfaceContainer = Color(0xFF37333D), surfaceContainerHigh = Color(0xFF513E7F),
-        surfaceContainerHighest = Color(0xFF37333D),
-        inverseSurface = Color(0xFFE7E0ED), inverseOnSurface = Color(0xFF14003B),
-        scrim = Color.Black,
-    ),
-    background = Color(0xFF15121B), surface = Color(0xFF15121B),
-    card = Color(0xFF37333D), ink = Color(0xFFE7E0ED),
-    muted = Color(0xFFCBC3D7), accent = Color(0xFFD0BCFF),
-    line = Color(0xFFCBC3D7),
-)
-
-/** Pop: Claude design — Lemon #FFD23F page, white sticker cards, #111111
- * thick borders and hard shadows, #FF7A59 accent. Palette picks re-colour it. */
+// Static entry is only the Violet palette from the attached generated file;
+// Theme.kt replaces it with the selected palette's scheme at the root.
+val MaterialBikiTheme = run {
+    val scheme = m3ExpressiveColorScheme("violet")
+    BikiThemeTokens(
+        id = "material", nameRes = R.string.theme_material,
+        descriptionRes = R.string.theme_material_desc, dark = true,
+        colorScheme = scheme,
+        background = scheme.surface, surface = scheme.surface,
+        card = scheme.surfaceContainerHigh, ink = scheme.onSurface,
+        muted = scheme.onSurfaceVariant, accent = scheme.primary,
+        line = scheme.outlineVariant,
+    )
+}
 val PopBikiTheme = BikiThemeTokens(
     id = "pop",
     nameRes = R.string.theme_pop,
@@ -249,6 +235,9 @@ object BikiPaletteState {
     var pop by mutableStateOf(false)
     var accent by mutableStateOf(Color.White)
     var cardAlt by mutableStateOf(Color.White)
+    // The one Material 3 Expressive colour source (M3ExpressiveColors.kt),
+    // mirrored here for non-composable legacy helpers. Null in every other theme.
+    var m3Scheme by mutableStateOf<ColorScheme?>(null)
 }
 
 /** White in Default, near-black ink in Light (text/icons/controls). */
@@ -259,6 +248,18 @@ val BikiPaper: Color get() = BikiPaletteState.surfacePaper ?: when { BikiPalette
 
 /** A neutral colour and its Light-theme counterpart. */
 fun bikiNeutral(dark: Color, light: Color): Color = when {
+    // Material: legacy neutral greys become scheme roles by lightness, so
+    // surfaces, muted text and bright text all follow the selected palette.
+    BikiPaletteState.material && BikiPaletteState.m3Scheme != null &&
+        maxOf(dark.red, dark.green, dark.blue) - minOf(dark.red, dark.green, dark.blue) < 0.09f -> {
+        val scheme = BikiPaletteState.m3Scheme!!
+        val lum = 0.2126f * dark.red + 0.7152f * dark.green + 0.0722f * dark.blue
+        when {
+            lum < 0.32f -> scheme.surfaceContainerHigh
+            lum < 0.72f -> scheme.onSurfaceVariant
+            else -> scheme.onSurface
+        }.copy(alpha = dark.alpha)
+    }
     BikiPaletteState.surfaceCard != null && dark.red < 0.35f && dark.green < 0.35f && dark.blue < 0.4f ->
         BikiPaletteState.surfaceCard!!.copy(alpha = dark.alpha)
     BikiPaletteState.light -> light
@@ -283,10 +284,12 @@ fun bikiCardColor(seed: Int = 0, fallback: Color): Color {
     return when {
         BikiPaletteState.pop -> listOf(Color.White, Color(0xFFFF7A59), Color(0xFFA98BF5),
             Color(0xFF6FE3A5), Color(0xFF7CC8F8), Color(0xFFFF9BD0))[i]
-        // Claude M3 exact card sequence (HTML): dark tonal, violet container,
-        // bright violet, dark, orange, dark — asymmetric corners below
-        BikiPaletteState.material -> listOf(Color(0xFF2C2832), Color(0xFF513E7F),
-            Color(0xFFA078FF), Color(0xFF37333D), Color(0xFFCA801E), Color(0xFF211E27))[i]
+        // Material: scheme containers only, so every palette recolours cards.
+        BikiPaletteState.material -> BikiPaletteState.m3Scheme?.let { scheme ->
+            listOf(scheme.surfaceContainerHigh, scheme.secondaryContainer,
+                scheme.primaryContainer, scheme.surfaceContainerHighest,
+                scheme.tertiaryContainer, scheme.surfaceContainer)[i]
+        } ?: fallback
         else -> fallback
     }
 }
@@ -296,8 +299,11 @@ fun bikiCardInk(seed: Int = 0, fallback: Color): Color {
     val i = ((seed % 6) + 6) % 6
     return when {
         BikiPaletteState.pop -> Color(0xFF111111)
-        BikiPaletteState.material -> listOf(Color(0xFFE7E0ED), Color(0xFFC3ADF7),
-            Color(0xFF14003B), Color(0xFFE7E0ED), Color(0xFF190B00), Color(0xFFE7E0ED))[i]
+        BikiPaletteState.material -> BikiPaletteState.m3Scheme?.let { scheme ->
+            listOf(scheme.onSurface, scheme.onSecondaryContainer,
+                scheme.onPrimaryContainer, scheme.onSurface,
+                scheme.onTertiaryContainer, scheme.onSurface)[i]
+        } ?: fallback
         else -> fallback
     }
 }
@@ -364,17 +370,16 @@ private fun bikiKey(key: String) = key.lowercase().replace(Regex("[^a-z]"), "")
 fun bikiSemanticCardColor(key: String, fallback: Color): Color {
     val k = bikiKey(key)
     return when {
-        BikiPaletteState.material -> when (k) {
-            "songs" -> Color(0xFFA078FF); "playlists" -> Color(0xFF513E7F)
-            "albums" -> Color(0xFF2C2832); "artists" -> Color(0xFFCA801E)
-            "recentlyadded" -> Color(0xFF2C2832); "liked" -> Color(0xFF37333D)
-            "opensettings" -> Color(0xFF513E7F); "listeningstats" -> Color(0xFFCA801E)
-            "modules" -> Color(0xFF37333D); "version" -> Color(0xFFCA801E)
-            "audiolab" -> Color(0xFF2C2832); "playback" -> Color(0xFF513E7F)
-            "audioquality" -> Color(0xFFA078FF); "customisation", "customization" -> Color(0xFF2C2832)
-            "nowplaying" -> Color(0xFF2C2832); "appmanager" -> Color(0xFFCA801E)
-            "appbehaviour", "appbehavior" -> Color(0xFF513E7F)
-            "securityprivacy" -> Color(0xFF2C2832); "theme" -> Color(0xFF211E27)
+        BikiPaletteState.material -> BikiPaletteState.m3Scheme?.let { scheme -> when (k) {
+            // Strongest / second / banner-accent / neutral, per role map.
+            "songs", "audioquality" -> scheme.primaryContainer
+            "playlists", "opensettings", "playback", "appbehaviour", "appbehavior" ->
+                scheme.secondaryContainer
+            "artists", "listeningstats", "appmanager", "version" -> scheme.tertiaryContainer
+            "albums", "recentlyadded", "liked", "modules", "customisation",
+            "customization", "nowplaying", "securityprivacy", "theme", "audiolab" ->
+                scheme.surfaceContainerHigh
+            // Mood tiles keep their fixed colours in every palette.
             "chill" -> Color(0xFF3A7CA5); "commute" -> Color(0xFFE6B422)
             "energize" -> Color(0xFFFFB020); "feelgood" -> Color(0xFF10B981)
             "focus" -> Color(0xFF8292A3); "gaming" -> Color(0xFFA078FF)
@@ -382,7 +387,7 @@ fun bikiSemanticCardColor(key: String, fallback: Color): Color {
             "sad" -> Color(0xFF9CA3AF); "sleep" -> Color(0xFF8083FF)
             "workout" -> Color(0xFFFF7F6E)
             else -> fallback
-        }
+        } } ?: fallback
         BikiPaletteState.pop -> when (k) {
             "songs" -> Color.White; "playlists" -> Color(0xFFFF7A59)
             "albums" -> Color(0xFFA98BF5); "artists" -> Color(0xFF6FE3A5)
@@ -410,17 +415,20 @@ fun bikiSemanticCardInk(key: String, fallback: Color): Color {
     val k = bikiKey(key)
     return when {
         BikiPaletteState.pop -> Color(0xFF111111)
-        BikiPaletteState.material -> when (k) {
-            "songs", "gaming", "audioquality" -> Color(0xFF14003B)
-            "playlists", "opensettings", "playback", "appbehaviour", "appbehavior" -> Color(0xFFC3ADF7)
-            "artists", "listeningstats", "appmanager", "version" -> Color(0xFF190B00)
+        BikiPaletteState.material -> BikiPaletteState.m3Scheme?.let { scheme -> when (k) {
+            "songs", "audioquality" -> scheme.onPrimaryContainer
+            "playlists", "opensettings", "playback", "appbehaviour", "appbehavior" ->
+                scheme.onSecondaryContainer
+            "artists", "listeningstats", "appmanager", "version" -> scheme.onTertiaryContainer
+            // Mood tile inks stay fixed with their tile colours.
             "chill" -> Color(0xFFFFFEFF); "commute" -> Color(0xFF5F4700)
             "energize" -> Color(0xFF6B4600); "feelgood" -> Color(0xFF00422B)
-            "focus" -> Color(0xFF051622); "party" -> Color(0xFF68007B)
-            "romance" -> Color(0xFF782539); "sad" -> Color(0xFF323943)
-            "sleep" -> Color(0xFF01002B); "workout" -> Color(0xFF731710)
-            else -> Color(0xFFE7E0ED)
-        }
+            "focus" -> Color(0xFF051622); "gaming" -> Color(0xFF14003B)
+            "party" -> Color(0xFF68007B); "romance" -> Color(0xFF782539)
+            "sad" -> Color(0xFF323943); "sleep" -> Color(0xFF01002B)
+            "workout" -> Color(0xFF731710)
+            else -> scheme.onSurface
+        } } ?: fallback
         else -> fallback
     }
 }
@@ -470,36 +478,44 @@ val BikiIsMaterial: Boolean get() = BikiPaletteState.material
 val BikiIsPop: Boolean get() = BikiPaletteState.pop
 /** Mini-player / dock solid colours (Claude): M3 mini violet, dock tonal; Pop white. */
 val BikiMiniColor: Color? get() = when {
-    BikiPaletteState.material -> Color(0xFFA078FF)
+    BikiPaletteState.material -> BikiPaletteState.m3Scheme?.primaryContainer
     BikiPaletteState.pop -> Color.White
     else -> null
 }
 val BikiDockColor: Color? get() = when {
-    BikiPaletteState.material -> Color(0xFF37333D)
+    BikiPaletteState.material -> BikiPaletteState.m3Scheme?.surfaceContainerHighest
     BikiPaletteState.pop -> Color.White
     else -> null
 }
 val BikiMiniInk: Color? get() = when {
-    BikiPaletteState.material -> Color(0xFF14003B)
+    BikiPaletteState.material -> BikiPaletteState.m3Scheme?.onPrimaryContainer
     BikiPaletteState.pop -> Color(0xFF111111)
     else -> null
 }
 val BikiDockSelected: Color? get() = when {
-    BikiPaletteState.material -> Color(0xFFD0BCFF)
+    BikiPaletteState.material -> BikiPaletteState.m3Scheme?.primary
     BikiPaletteState.pop -> Color(0xFFFF7A59)
     else -> null
 }
 val BikiDockSelectedInk: Color? get() = when {
-    BikiPaletteState.material -> Color(0xFF3C0091)
+    BikiPaletteState.material -> BikiPaletteState.m3Scheme?.onPrimary
     BikiPaletteState.pop -> Color(0xFF111111)
     else -> null
 }
 
 
 fun bikiTint(dark: Color): Color {
-    if (BikiPaletteState.material || BikiPaletteState.pop) {
-        // Claude artwork is vivid, never muted leftover: lift toward white
-        val f = if (BikiPaletteState.material) 0.45f else 0.25f
+    if (BikiPaletteState.material) {
+        // Decorative artwork follows the selected palette's containers;
+        // the input hue only picks which container, never a fixed colour.
+        val scheme = BikiPaletteState.m3Scheme ?: return dark
+        val pick = ((dark.red * 3f + dark.green * 5f + dark.blue * 7f) * 10f).toInt()
+        return listOf(scheme.primaryContainer, scheme.secondaryContainer,
+            scheme.tertiaryContainer, scheme.surfaceContainerHighest)[
+            ((pick % 4) + 4) % 4].copy(alpha = dark.alpha)
+    }
+    if (BikiPaletteState.pop) {
+        val f = 0.25f
         return Color(dark.red + (1f - dark.red) * f, dark.green + (1f - dark.green) * f,
             dark.blue + (1f - dark.blue) * f, dark.alpha)
     }
