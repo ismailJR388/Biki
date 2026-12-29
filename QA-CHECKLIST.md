@@ -237,3 +237,28 @@ the previous build without data loss.
   in Material chrome; album art and mood/genre tile colours stay fixed.
   Version 1.0/122, package com.alvi.biki, updates over biki(22) with data
   intact after permanent-key re-sign; public stays biki(10).
+
+- [ ] biki(24) Pop theme only (Alvi biki(23) screenshot + 5 tasks):
+  Default/Light/Fluid/Material look and behave exactly as biki(23);
+  navigation/playback/button placement/order/function unchanged.
+  Home hero (Pop): artwork + label/title + Continue/Play inside a rounded
+  card with black border + hard shadow (same as dock) over the dotted
+  selected-palette theme background; artwork blends smoothly inside the
+  card to the exact theme background colour at 100% opacity at the image
+  bottom edge, no seam/line above Recently Played, no old external
+  gradient fade/blur band/line under the hero; Play pill coral #FF7A59
+  with black border and black icon/text; carousel swipe/auto-advance/
+  tap/play/resume still work; mini player/dock unmoved.
+  Profile (Pop): same ticket card/layout/wavy side edge/vertical BIKI as
+  Default; area behind card is dotted theme colour, not plain white;
+  card white with black border + hard shadow like the bottom nav; side
+  strip coral #FF7A59 with black BIKI; avatar/name/date/USR text black
+  and readable; status bar icons dark/readable on the bright background;
+  card tap/long-press/pull/recap still work.
+  Settings header (Pop): visible extra space between title and search
+  bar; when scrolled, solid theme-colour background behind the search
+  bar, no blur/translucency; search function/placement otherwise same.
+  Check more than one Pop palette (theme colour follows the palette;
+  white/coral/black fixed). Version 1.0/123, package com.alvi.biki,
+  updates over biki(23) with data intact after permanent-key re-sign;
+  public stays biki(10).

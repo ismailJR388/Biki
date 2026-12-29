@@ -244,6 +244,9 @@ fun SearchGlassTopBar(
     title: String?,
 
     blurActive: Boolean = true,
+    // Pop Settings: solid theme-colour background behind the search bar when
+    // scrolled, no blur and no translucent gradient
+    solidScrolledBackground: Boolean = false,
     modifier: Modifier = Modifier,
     trailing: (@Composable () -> Unit)? = null,
 
@@ -313,7 +316,9 @@ fun SearchGlassTopBar(
                         onDrawBehind {
                             val p = progressProvider().coerceIn(0f, 1f)
                             if (p <= 0.001f) return@onDrawBehind
-                            if (flatBar) {
+                            if (solidScrolledBackground) {
+                                drawRect(pageColor.copy(alpha = p))
+                            } else if (flatBar) {
                                 drawRect(pageColor.copy(alpha = p * FlatBarScrimAlpha))
                             } else {
                                 drawRect(brush = grad, alpha = p)

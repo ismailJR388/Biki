@@ -5,7 +5,9 @@ import com.mochyy.mochymusic.ui.theme.FluidMotion
 import com.mochyy.mochymusic.ui.theme.fluidRim
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiIsPop
 import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
 
 import android.content.Context
@@ -39,8 +41,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -131,6 +136,7 @@ import com.mochyy.mochymusic.ui.utils.resize
 import com.mochyy.mochymusic.ui.utils.isLandscapeWindow
 import com.mochyy.mochymusic.ui.utils.isTvLayout
 import com.mochyy.mochymusic.ui.utils.isWideLayout
+import com.mochyy.mochymusic.ui.utils.stableSystemBars
 import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.DailyDiscoverItem
 import com.mochyy.mochymusic.module.catalog.AlbumItem
@@ -214,8 +220,8 @@ private val HeroSectionTuck = 7.dp
 private val HeroSlideEasing = CubicBezierEasing(0.32f, 0f, 0.15f, 1f)
 private const val HeroSlideMillis = 1150
 private const val HeroAdvanceMillis = 5500L
-private val HeroPillContent  get() = bikiNeutral(Color(0xFF2F2F2F), Color(0xFFD0D0D0))
-private val HeroPillFill  get() = BikiInk.copy(alpha = 0.64f)
+private val HeroPillContent  get() = if (BikiIsPop) Color(0xFF111111) else bikiNeutral(Color(0xFF2F2F2F), Color(0xFFD0D0D0))
+private val HeroPillFill  get() = if (BikiIsPop) Color(0xFFFF7A59) else BikiInk.copy(alpha = 0.64f)
 private val HeroLabelColor  get() = BikiInk.copy(alpha = 0.69f)
 
 // once the hero scrolls away its video holds still and the carousel stops turning, so the scroll blur only sees a still frame
@@ -914,43 +920,90 @@ private fun HeroPage(
 ) {
     val peek = LocalHeroPeek.current
     val tv = isTvLayout()
+    // Pop only: the hero is a sticker card (black border + hard shadow like
+    // the dock) over the dotted theme background; artwork inside blends to
+    // the exact theme background colour at the card's bottom edge. Every
+    // other theme keeps the full-bleed hero exactly as before.
+    val pop = BikiIsPop && !tv
+    val popShape = RoundedCornerShape(24.dp)
+    val statusBarTop = WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding()
     PageWipe(pageOffset = pageOffset, curve = wipeCurve, blur = edgeBlur, peek = peek) {
-        HeroMedia(
-            item = item,
-            modifier = Modifier.pageMediaDrift(pageOffset, peek),
-            edgeBlur = edgeBlur,
-            isPagerMoving = isPagerMoving,
-            canvasAttached = canvasAttached,
-            canvasMayPlay = canvasMayPlay,
-            heroScrollProgressProvider = heroScrollProgressProvider,
-        )
-
-        // per page and under the text: drawn once over the whole pager it would dim the titles too
-        if (tv) TvHeroScrims() else HeroScrims()
-
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .pageTextDrift(pageOffset, peek)
+                .then(
+                    if (pop) Modifier
+                        .padding(start = 16.dp, end = 16.dp, top = statusBarTop + 72.dp, bottom = 20.dp)
+                        .bikiCardEffect(popShape)
+                        .clip(popShape)
+                        .background(BikiPaper)
+                    else Modifier
+                )
         ) {
-            val title = (if (item.mainTextRes != 0) stringResource(item.mainTextRes) else item.mainText)
-                .let { if (item.subText.isNotEmpty()) "$it - ${item.subText}" else it }
-            HeroText(
-                label = item.label(isThisPlaying),
-                title = title,
-                pill = when {
-                    item.opensPage -> HeroPillKind.View
-                    isThisPlaying -> HeroPillKind.Pause
-                    else -> HeroPillKind.Play
-                },
-                onPillClick = onPrimaryClick,
-                // on a tv the words stop short of the cover at the right
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .then(if (tv) Modifier.padding(end = heroHeight() * TvCoverFraction + TvCoverEndInset) else Modifier)
+            HeroMedia(
+                item = item,
+                modifier = Modifier.pageMediaDrift(pageOffset, peek),
+                edgeBlur = edgeBlur,
+                isPagerMoving = isPagerMoving,
+                canvasAttached = canvasAttached,
+                canvasMayPlay = canvasMayPlay,
+                heroScrollProgressProvider = heroScrollProgressProvider,
             )
+
+            // per page and under the text: drawn once over the whole pager it would dim the titles too
+            if (tv) TvHeroScrims() else if (pop) PopHeroGradient() else HeroScrims()
+
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .pageTextDrift(pageOffset, peek)
+            ) {
+                val title = (if (item.mainTextRes != 0) stringResource(item.mainTextRes) else item.mainText)
+                    .let { if (item.subText.isNotEmpty()) "$it - ${item.subText}" else it }
+                HeroText(
+                    label = item.label(isThisPlaying),
+                    title = title,
+                    pill = when {
+                        item.opensPage -> HeroPillKind.View
+                        isThisPlaying -> HeroPillKind.Pause
+                        else -> HeroPillKind.Play
+                    },
+                    onPillClick = onPrimaryClick,
+                    contentInset = if (pop) 24.dp else HomeContentInset,
+                    bottomPadding = if (pop) 22.dp else null,
+                    // on a tv the words stop short of the cover at the right
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .then(if (tv) Modifier.padding(end = heroHeight() * TvCoverFraction + TvCoverEndInset) else Modifier)
+                )
+            }
         }
     }
+}
+
+/** Pop hero: artwork blends smoothly into the selected Pop palette's
+ *  background colour, reaching that exact colour at 100% opacity at the
+ *  bottom edge of the image, so no seam or line shows above the next
+ *  section. No top fade, no blur band. */
+@Composable
+private fun BoxScope.PopHeroGradient() {
+    Box(
+        modifier = Modifier
+            .matchParentSize()
+            .drawWithCache {
+                val blend = Brush.verticalGradient(
+                    0f to BikiPaper.copy(alpha = 0f),
+                    0.45f to BikiPaper.copy(alpha = 0f),
+                    0.62f to BikiPaper.copy(alpha = 0.25f),
+                    0.76f to BikiPaper.copy(alpha = 0.55f),
+                    0.88f to BikiPaper.copy(alpha = 0.85f),
+                    1f to BikiPaper.copy(alpha = 1f),
+                    startY = 0f,
+                    endY = size.height,
+                )
+                onDrawBehind { drawRect(blend) }
+            }
+    )
 }
 
 // the canvas pauses on the first drag, keep its last frame until the sheet has actually covered home
@@ -1056,7 +1109,8 @@ private fun HeroMedia(
         }
 
         // on a tv the words sit on the wash beside the cover, and a band there would only blur the cover's lower half
-        if (edgeBlur && !isTvLayout()) {
+        // Pop: no blur band inside the sticker card, the artwork blends via PopHeroGradient
+        if (edgeBlur && !isTvLayout() && !BikiIsPop) {
             HeroBlurBand(mediaLayer, atTop = true, heightFraction = 0.46f, radius = 22f)
             // no bottom blur band (extra dark band); duplicate background
             // layer gradient in HeroScrims instead (biki18)
@@ -1235,10 +1289,13 @@ internal fun HeroText(
     modifier: Modifier = Modifier,
     pillEnabled: Boolean = true,
     titleStyle: androidx.compose.ui.text.TextStyle = HomeTitleStyle,
+    contentInset: androidx.compose.ui.unit.Dp = HomeContentInset,
+    bottomPadding: androidx.compose.ui.unit.Dp? = null,
 ) {
-    val bottom = if (isWideLayout() && isLandscapeWindow() && !isTvLayout()) LandscapeHeroTextBottom else 64.dp
+    val bottom = bottomPadding
+        ?: if (isWideLayout() && isLandscapeWindow() && !isTvLayout()) LandscapeHeroTextBottom else 64.dp
     Column(
-        modifier = modifier.padding(start = HomeContentInset, end = HomeContentInset, bottom = bottom)
+        modifier = modifier.padding(start = contentInset, end = contentInset, bottom = bottom)
     ) {
         label?.let { HeroLabelLine(it) }
         AnimatedContent(
@@ -1320,6 +1377,11 @@ internal fun HeroPill(
                     kind == HeroPillKind.Share -> Color.White.copy(alpha = 0.18f)
                     else -> Color.White
                 }
+            )
+            // Pop Play pill: coral with the same black border as the dock/cards
+            .then(
+                if (BikiIsPop) Modifier.border(2.5.dp, Color(0xFF111111), RoundedCornerShape(50))
+                else Modifier
             )
             .fluidRim(FluidMotion.Capsule)
             .clickable(interactionSource = interaction, indication = RemoteFocus, enabled = enabled) {

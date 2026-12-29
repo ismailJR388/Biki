@@ -4,6 +4,7 @@ package com.mochyy.mochymusic.ui.screens
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
 import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 
 import com.mochyy.mochymusic.ui.component.lookCover
 import com.mochyy.mochymusic.ui.theme.CircleShape
@@ -1357,10 +1358,13 @@ fun HomeScreen(
                     com.mochyy.mochymusic.ui.component.LocalGridItemPadding provides 0.dp
                 ) {
                     LazyColumn(
-                        modifier = Modifier.glassRoot(
-                            homeGlassState,
-                            isActive = { heroGlassActive.value }
-                        ),
+                        modifier = Modifier
+                            // Pop: dotted theme background around/under the hero card (no-op in other themes)
+                            .bikiPageDots()
+                            .glassRoot(
+                                homeGlassState,
+                                isActive = { heroGlassActive.value }
+                            ),
                         state = lazylistState,
                         contentPadding = PaddingValues(
                             bottom = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()

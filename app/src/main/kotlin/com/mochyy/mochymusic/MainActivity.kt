@@ -609,7 +609,9 @@ class MainActivity : ComponentActivity() {
         }
 
         val (bikiAppThemeId) = rememberPreference(com.mochyy.mochymusic.constants.AppThemeKey, defaultValue = "default")
-        val useDarkTheme = bikiAppThemeId != "light"
+        // Pop is a light theme too: dark status/navigation icons stay readable
+        // on its bright dotted background (white icons were unreadable)
+        val useDarkTheme = bikiAppThemeId != "light" && bikiAppThemeId != "pop"
 
         LaunchedEffect(useDarkTheme) {
             setSystemBarAppearance(useDarkTheme)

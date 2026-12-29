@@ -3,7 +3,9 @@
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiIsPop
 import com.mochyy.mochymusic.ui.theme.BikiPaper
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
 
 import androidx.compose.ui.res.stringResource
@@ -115,15 +117,29 @@ internal fun ProfileIdCard(
 ) {
     val name = idCardName(username)
     val shape = RoundedCornerShape(24.dp)
-    val bodyText = if (silver) bikiNeutral(Color(0xFF111114), Color(0xFFEEEEEB)) else bikiNeutral(Color(0xFFE0E0E0), Color(0xFF1F1F1F))
-    val mutedText = if (silver) bikiNeutral(Color(0xFF3A3A40), Color(0xFFC5C5BF)) else bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575))
-    val cardSurface = bikiNeutral(Color(0xFF171717), Color(0xFFE8E8E8))
+    // Pop only: same ticket layout/wavy strip as Default, restyled — white
+    // card, black border + hard shadow (bikiCardEffect, same as the dock),
+    // coral side stub with black BIKI text, black readable card text.
+    // Silver onboarding card and every other theme are unchanged.
+    val pop = BikiIsPop && !silver
+    val bodyText = when {
+        pop -> Color(0xFF111111)
+        silver -> bikiNeutral(Color(0xFF111114), Color(0xFFEEEEEB))
+        else -> bikiNeutral(Color(0xFFE0E0E0), Color(0xFF1F1F1F))
+    }
+    val mutedText = when {
+        pop -> Color(0xFF3D3D3D)
+        silver -> bikiNeutral(Color(0xFF3A3A40), Color(0xFFC5C5BF))
+        else -> bikiNeutral(Color(0xFF8A8A8A), Color(0xFF757575))
+    }
+    val cardSurface = if (pop) Color.White else bikiNeutral(Color(0xFF171717), Color(0xFFE8E8E8))
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(IdCardAspect)
             .then(if (anchors != null) Modifier.onPlaced { anchors.root = it } else Modifier)
+            .then(if (pop) Modifier.bikiCardEffect(shape) else Modifier)
             .clip(shape)
             .then(if (silver) Modifier.silverSurface(sheen) else Modifier.background(cardSurface))
             .drawWithContent {
@@ -153,7 +169,7 @@ internal fun ProfileIdCard(
                             .size(unit * 84f)
                             .flyingPart(anchors, photoAlpha) { this.photo = it }
                             .clip(CircleShape)
-                            .background(if (silver) bikiNeutral(Color(0xFF5A5A60), Color(0xFFA5A59F)) else bikiNeutral(Color(0xFFD0D0D0), Color(0xFF2F2F2F)))
+                            .background(if (pop) Color(0xFFE8E8E8) else if (silver) bikiNeutral(Color(0xFF5A5A60), Color(0xFFA5A59F)) else bikiNeutral(Color(0xFFD0D0D0), Color(0xFF2F2F2F)))
                             .then(if (onPhotoClick != null) Modifier.clickable(onClick = onPhotoClick) else Modifier),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -237,8 +253,8 @@ internal fun ProfileIdCard(
             }
             MarqueeStrip(
                 text = "BIKI",
-                color = if (silver) bikiNeutral(Color(0xFF2B2B30), Color(0xFFD4D4CF)).copy(alpha = 0.78f) else bikiNeutral(Color(0xFFDCDCDC), Color(0xFF232323)),
-                background = if (silver) BikiPaper.copy(alpha = 0.16f) else bikiNeutral(Color(0xFF222222), Color(0xFFDDDDDD)),
+                color = if (pop) Color(0xFF111111) else if (silver) bikiNeutral(Color(0xFF2B2B30), Color(0xFFD4D4CF)).copy(alpha = 0.78f) else bikiNeutral(Color(0xFFDCDCDC), Color(0xFF232323)),
+                background = if (pop) Color(0xFFFF7A59) else if (silver) BikiPaper.copy(alpha = 0.16f) else bikiNeutral(Color(0xFF222222), Color(0xFFDDDDDD)),
                 modifier = Modifier
                     .width(unit * 42f)
                     .fillMaxHeight(),

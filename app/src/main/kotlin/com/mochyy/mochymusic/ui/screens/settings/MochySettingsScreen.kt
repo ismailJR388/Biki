@@ -5,6 +5,7 @@ package com.mochyy.mochymusic.ui.screens.settings
 import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 import com.mochyy.mochymusic.ui.theme.bikiPageDots
 import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiIsPop
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
 
@@ -194,7 +195,9 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
         bg.background.screens.isEmpty() || "mochy_settings" in bg.background.screens || "settings" in bg.background.screens
     } == true
 
-    val topSpacerHeight = searchTopBarHeight(titleBlockHeight = SettingsTitleBlockHeight)
+    // Pop only: extra space between the Settings title and the search bar
+    val titleBlockHeight = if (BikiIsPop) SettingsTitleBlockHeight + 16.dp else SettingsTitleBlockHeight
+    val topSpacerHeight = searchTopBarHeight(titleBlockHeight = titleBlockHeight)
     val bottomInset = com.mochyy.mochymusic.LocalPlayerAwareWindowInsets.current.asPaddingValues()
     val bottomPadding = bottomInset.calculateBottomPadding()
     val bottomSpacerHeight = if (isSearching) {
@@ -517,8 +520,11 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
             glassState = glassState,
             progressProvider = { collapseProgress.value },
             pureBlack = true,
+            // Pop only: solid theme colour behind the search bar when scrolled, no blur
+            blurActive = !BikiIsPop,
+            solidScrolledBackground = BikiIsPop,
             title = stringResource(R.string.settings),
-            titleBlockHeight = SettingsTitleBlockHeight,
+            titleBlockHeight = titleBlockHeight,
             titleContent = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(
@@ -542,7 +548,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                 // at rest it sits beside the mark like the design, and drops to the search field's middle as the header folds
                 SearchAvatar(
                     modifier = Modifier.graphicsLayer {
-                        val lift = (SettingsTitleBlockHeight / 2 - SettingsMarkSize / 2).toPx()
+                        val lift = (titleBlockHeight / 2 - SettingsMarkSize / 2).toPx()
                         translationY = -(1f - collapseProgress.value) * lift
                     },
                     imageUrl = profilePicUri.ifBlank { null },

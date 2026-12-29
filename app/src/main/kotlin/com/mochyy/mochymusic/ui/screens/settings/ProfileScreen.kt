@@ -7,8 +7,10 @@ import com.mochyy.mochymusic.ui.theme.fluidRim
 
 import com.mochyy.mochymusic.ui.theme.bikiSoftShadow
 import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiIsPop
 import com.mochyy.mochymusic.ui.theme.BikiPaper
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
+import com.mochyy.mochymusic.ui.theme.bikiPageDots
 
 import com.mochyy.mochymusic.ui.component.BlurEffectCache
 import com.mochyy.mochymusic.ui.component.rememberDeviceTilt
@@ -349,7 +351,13 @@ fun ProfileScreen(navController: NavController) {
     }
     val measurer = rememberTextMeasurer()
     val giant = remember {
-        GiantTextState("BIKI", filledRows = 0..0).apply { color = { lerp(HeaderSurfaceText, StoryTextDark, expand) } }
+        GiantTextState("BIKI", filledRows = 0..0).apply {
+            color = {
+                // Pop: faint black giant text on the dotted theme colour
+                if (BikiIsPop) lerp(Color(0xFF111111).copy(alpha = 0.07f), StoryTextDark, expand)
+                else lerp(HeaderSurfaceText, StoryTextDark, expand)
+            }
+        }
     }
 
     // whether there's a recap waiting, so the pull hint can say so now and then
@@ -656,9 +664,20 @@ fun ProfileScreen(navController: NavController) {
                                 }
                             }
                             .then(if (landscape) Modifier.clipEndRounded(cornerPx) else Modifier)
-                            .drawBehind { drawRect(lerp(HeaderSurfaceDark, StoryDark, expand)) }
+                            // Pop: dotted selected-palette theme colour behind the
+                            // ticket card, never the plain white top; the recap
+                            // expand still lerps to the story surface as before
+                            .drawBehind {
+                                drawRect(
+                                    if (BikiIsPop) lerp(BikiPaper, StoryDark, expand)
+                                    else lerp(HeaderSurfaceDark, StoryDark, expand)
+                                )
+                            }
                             .giantText(giant, time, measurer, centerY = { windowHeight / 2f - rootOnScreen.y })
-                            .recapDots(color = { lerp(HeaderSurfaceDots, StoryDots, expand) }),
+                            .recapDots(color = {
+                                if (BikiIsPop) lerp(Color(0xFF111111).copy(alpha = 0.16f), StoryDots, expand)
+                                else lerp(HeaderSurfaceDots, StoryDots, expand)
+                            }),
                     ) {
                         // the card: tilts with the finger, drifts a little on its own, flips to the barcode
                         val showBack by remember { derivedStateOf { flip.value >= 0.5f } }
@@ -875,11 +894,13 @@ fun ProfileScreen(navController: NavController) {
                         Modifier
                             .fillMaxWidth()
                             .background(BikiPaper)
+                            .bikiPageDots()
                     } else {
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(topStart = SheetCornerDp, topEnd = SheetCornerDp))
                             .background(BikiPaper)
+                            .bikiPageDots()
                     }
                     Column(
                         modifier = sheetModifier
