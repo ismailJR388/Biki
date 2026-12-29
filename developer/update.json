@@ -1,10 +1,14 @@
 {
-  "enabled": false,
-  "id": "biki-1.0",
-  "version": "1.0",
-  "versionCode": 100,
-  "whatsNew": [],
+  "enabled": true,
+  "id": "biki-2.0-test",
+  "version": "2.0",
+  "versionCode": 202,
+  "whatsNew": [
+    "New themes: Light, Fluid motion, Material 3 Expressive and Pop",
+    "A fresh design across the whole app",
+    "Faster, smaller and cleaner build"
+  ],
   "downloadUrl": "https://github.com/ismailJR388/Biki/releases",
   "mandatory": false,
-  "showEveryOpen": false
+  "showEveryOpen": true
 }
