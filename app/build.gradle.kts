@@ -257,6 +257,10 @@ extensions.configure<ApplicationExtension> {
             // cannot push workflow changes, so this branch makes that task a true release build:
             // R8 + shrink + non-debuggable + unsigned (parent signs with the permanent release key).
             initWith(getByName("release"))
+            // initWith does not carry minify/shrink into debug; set both explicitly or
+            // AGP fails configuration: shrinkResources requires code shrinking
+            isMinifyEnabled = true
+            isShrinkResources = true
             isDebuggable = false
             isProfileable = false
             signingConfig = null
@@ -267,6 +271,9 @@ extensions.configure<ApplicationExtension> {
         create("profileable") {
             initWith(getByName("release"))
             applicationIdSuffix = ".profileable"
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
             isProfileable = true
             signingConfig = signingConfigs.getByName("debug")
             // signed with the debug key, so the release-only store guard check would lock it out of the module store
@@ -283,6 +290,7 @@ extensions.configure<ApplicationExtension> {
             isDebuggable = false
             isProfileable = true
             isMinifyEnabled = false
+            isShrinkResources = false
             signingConfig = signingConfigs.getByName("debug")
             // the provider modules only publish debug and release variants
             matchingFallbacks += listOf("debug")
