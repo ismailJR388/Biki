@@ -175,7 +175,7 @@ val MaterialBikiTheme = BikiThemeTokens(
     descriptionRes = R.string.theme_material_desc,
     dark = true,
     colorScheme = darkColorScheme(
-        primary = Color(0xFFD0BCFF), onPrimary = Color(0xFF14003B),
+        primary = Color(0xFFD0BCFF), onPrimary = Color(0xFF3C0091),
         primaryContainer = Color(0xFF513E7F), onPrimaryContainer = Color(0xFFE7E0ED),
         secondary = Color(0xFFA078FF), onSecondary = Color(0xFF14003B),
         secondaryContainer = Color(0xFF37333D), onSecondaryContainer = Color(0xFFE7E0ED),
@@ -185,7 +185,7 @@ val MaterialBikiTheme = BikiThemeTokens(
         surfaceTint = Color(0xFF15121B), outline = Color(0xFFCBC3D7),
         surfaceContainerLowest = Color(0xFF15121B), surfaceContainerLow = Color(0xFF211D29),
         surfaceContainer = Color(0xFF37333D), surfaceContainerHigh = Color(0xFF513E7F),
-        surfaceContainerHighest = Color(0xFF513E7F),
+        surfaceContainerHighest = Color(0xFF37333D),
         inverseSurface = Color(0xFFE7E0ED), inverseOnSurface = Color(0xFF14003B),
         scrim = Color.Black,
     ),

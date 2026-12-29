@@ -176,3 +176,40 @@ the previous build without data loss.
   Launcher icon = exact biki(13) logo (white on black, original
   proportions, same 88% size, no distortion/stroke/crop), app drawer
   check vs old Biki. icon side by side.
+
+- [ ] biki(21) Material/Pop exact-match (Alvi biki(20): "still not even close"):
+  no non-Claude blue glow/rim on cards/dock/covers; card colours assigned
+  per Claude page/component (not hash cycle) with exact ink/secondary
+  (orange/violet cards dark text where Claude specifies); scallop/badge
+  icon chips; settings corner artwork recoloured; mini player Material
+  violet / Pop white+orange; dock selected lilac/orange pill; Search wavy
+  divider + 900 headings + exact field/mood cards; Library exact
+  field/chips/cards/counts; Profile exact card/sheet (#211E27 Material),
+  tiles/Modules/version; Home hero/Play/sections/covers/Rewrap; player
+  cover/controls/progress/lyrics/sheets; Pop thick black border + hard
+  shadow + sticker colours + dots on every surface, no Material glow leak;
+  scroll/sheet/dialogue/menu/onboarding sweep; Default/Light/Fluid
+  unchanged; placement/order/function unchanged. Version 1.0/120.
+
+- [ ] biki(22) Material 3 Expressive dock rebuild (Alvi biki(21): dock
+  mechanism not working; screenshot pill overlapped icons, label cut):
+  Material ONLY uses M3ExpressiveDock; Default/Light/Pop/Fluid/module bars
+  look and behave exactly as biki(21), original NavTab icon-only again.
+  M3 order Home/Search/Library/Biki with exactly those labels (never
+  "Your Library"/"Settings"); container 64dp, 20dp side margins, fully
+  rounded, same bottom position/insets, mini player unmoved; Row 6dp
+  padding; selected weight 1.9f vs 1f others; pill is selected item's own
+  52dp fully-rounded background, never a separate offset indicator;
+  selected filled 24dp icon + 8dp gap + 14sp ExtraBold one-line label,
+  others outline icon only centred, Library download badge still works.
+  Colours only from MaterialTheme.colorScheme (surfaceContainerHighest
+  container, primary pill, onPrimary selected content, onSurfaceVariant
+  other icons; violet = #37333D/#D0BCFF/#3C0091/#CBC3D7) and every
+  Material palette re-tints the dock. Selected tab only from navigation
+  route; tap animates weights with spring dampingRatio 0.7 /
+  StiffnessMediumLow, label fade+expand / fade+shrink horizontally,
+  pressed scale 0.92, light haptic on tab change; navigation, reselect
+  scroll-to-top, Search double-tap and sideways drag pick all still work.
+  At 360dp and 412dp widths all four tabs + fast tapping: no overlap, no
+  cut label. Version 1.0/121, package com.alvi.biki, updates over
+  biki(21) with data intact after permanent-key re-sign.
