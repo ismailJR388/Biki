@@ -56,3 +56,12 @@ the last one ends with a comma.
   copy, so nothing crashes, but your change won't appear).
 - Only `https://` links are opened.
 - Unknown extra fields are ignored, missing fields fall back to defaults.
+
+## Remote update page
+
+`update.json` controls the update page shown when the app opens. It stays
+hidden while `enabled` is `false` or `versionCode` is not newer than the
+installed app. To send an update page to everyone, set a new `id`, the new
+`version` and higher `versionCode`, fill `whatsNew`, set `downloadUrl` to the
+new APK, then set `enabled` to `true`. `mandatory: true` removes Later;
+`showEveryOpen: true` shows it again on the next open after Later.

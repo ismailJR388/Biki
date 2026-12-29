@@ -32,11 +32,11 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         // a new id since 10.0.0's own key, so it installs next to the old debug-key mochy and people can still back that one up
-        applicationId = "com.alvi.biki"
+        applicationId = "com.alvi.biki.clean"
         minSdk = 24
         targetSdk = 37
-        versionCode = 201
-        versionName = "2.0"
+        versionCode = 100
+        versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

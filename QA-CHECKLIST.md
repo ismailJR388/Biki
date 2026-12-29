@@ -331,3 +331,9 @@ the previous build without data loss.
 - [ ] Merged manifest has none of: REQUEST_INSTALL_PACKAGES, MANAGE_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, SYSTEM_ALERT_WINDOW, RECORD_AUDIO, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, RECEIVE_BOOT_COMPLETED, ACCESS_LOCAL_NETWORK, CHANGE_WIFI_MULTICAST_STATE, FOREGROUND_SERVICE_CONNECTED_DEVICE, BLUETOOTH_ADMIN, POST_PROMOTED_NOTIFICATIONS.
 - [ ] Core: launch, home/search/library/profile, playback + background, downloads to app folder, themes exactly biki(26).
 - [ ] Disabled gracefully: in-app update opens browser releases; no custom storage folder row; floating lyrics stays off; recognition unavailable; no battery prompt row; background TV/phone link off.
+
+## Remote update test
+- [ ] v1.0/100 side-by-side install opens with no popup while update.json is disabled.
+- [ ] Enabling update.json as 2.0/202 shows Claude update page on next open, with no delete-old-APK warning or why sheet.
+- [ ] Back up my data opens Backup; What's new lists remote items; lead dev opens Developer Profile; Download opens browser; Later snoozes that id.
+- [ ] Mandatory update has no Later and cannot be dismissed.
