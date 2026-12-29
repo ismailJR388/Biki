@@ -191,6 +191,7 @@ internal fun FontSection(state: FontSectionState) {
         modifier = Modifier
             .fillMaxWidth()
             .pressBounce(interaction, pressedScale = 0.98f)
+            .popCustomiseCard(CardShape)
             .clip(CardShape)
             .background(LabColors.Card)
             .clickable(

@@ -357,7 +357,7 @@ internal object SafeAppSettings {
             default = PlaylistStyle.FLOW.name,
             options = PlaylistStyle.entries.map { it.name to it.name },
         ),
-        Slider("coverrounding", "customisation", "Cover rounding", "Corner radius on album art", ThumbnailCornerRadiusKey, default = 16f, min = 0f, max = 45f, step = 1f, unit = "dp"),
+        Slider("coverrounding", "customisation", "Cover rounding", "Corner radius on album art", ThumbnailCornerRadiusKey, default = 18f, min = 0f, max = 45f, step = 1f, unit = "dp"),
         Choice(
             "playerbackground", "customisation", "Player background", "Backdrop style behind controls", PlayerBackgroundStyleKey,
             default = PlayerBackgroundStyle.COVER_GRADIENT.name,

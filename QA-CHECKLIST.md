@@ -270,3 +270,28 @@ the previous build without data loss.
   installs over installed biki(25) 124 without delete/data loss,
   versionName 1.0, package com.alvi.biki. Future builds base on
   biki(24) design. Public stays biki(10).
+
+- biki(26) from restored biki(24) (biki25 discarded, its shared border
+  change NOT reintroduced; AppThemes/bikiCardEffect untouched):
+  Pop Summon speed dial hero sits in the same box as other Pop hero
+  pages: rounded card, black border + hard shadow, collage clipped
+  inside, dotted theme bg outside, title/Summon pill inside, gradient
+  to exact Pop bg at card bottom, no full-bleed white fade; chevrons
+  inside card; Summon tap/pill/animation still work; other themes'
+  Summon hero full-bleed exactly as biki(24). Recently Played covers,
+  dock and other Pop surfaces exactly as biki(24).
+  Pop Customize page: every option box (Icons, Open font customizer,
+  Cover rounding, customize-it slider, Playlist/Player/Home/Lyrics
+  style cards, Blur/Element blur/Animation/Top bar/Bottom bar effect
+  cards + their slider cards, lyrics toggles card, swipe cards,
+  player-gesture card) has black outline + hard shadow like other Pop
+  cards, shadow not clipped; layout/order/function unchanged; other
+  themes' Customize page exactly as biki(24).
+  Customize page has no Theme section (no heading/Biki/Fluid rows);
+  Settings > Theme page still opens and theme switching still works.
+  Cover rounding: fresh install / no saved value shows and uses 18px
+  everywhere (Customize card, reset target, home covers); a saved
+  user value is kept, not overwritten; slider still changes it.
+  Version 1.0/126, package com.alvi.biki, updates over restored
+  biki(24) with data intact after permanent-key re-sign; public
+  stays biki(10).

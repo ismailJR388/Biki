@@ -132,7 +132,6 @@ fun GestureScreen(navController: NavController) = CustomisationScreen(navControl
 
 // the customize page's parts in order, with what a search or a settings result can find each one by
 private enum class CustomiseSection(@StringRes val titleRes: Int, val keys: List<String>, val words: String) {
-    THEME(R.string.theme, listOf("Theme"), "theme fluid motion glass dock liquid look classic"),
     ICONS(R.string.customise_icons, listOf("Icons", "App icon"), "icon icons app launcher home screen mochy outline anime material you white black dark transparent"),
     FONT(R.string.customise_font, listOf(FontHighlightKey), "font typeface ttf otf import system heading subheading global bold italic light customizer 폰트 글꼴"),
     ROUNDING(R.string.customise_cover_rounding, listOf("Cover rounding"), "cover rounding corner radius square rounded art"),
@@ -312,7 +311,6 @@ fun CustomisationScreen(navController: NavController) {
 private fun CustomiseSectionContent(section: CustomiseSection, fontSectionState: FontSectionState, bleedPager: Boolean = true) {
     val pagerBleed = if (bleedPager) Modifier.bleedHorizontally(CustomisePageMargin) else Modifier
     when (section) {
-        CustomiseSection.THEME -> ThemeSection()
         CustomiseSection.ICONS -> IconsSection()
         CustomiseSection.FONT -> FontSection(fontSectionState)
         CustomiseSection.ROUNDING -> {
@@ -326,7 +324,7 @@ private fun CustomiseSectionContent(section: CustomiseSection, fontSectionState:
             )
         }
         CustomiseSection.PLAYLIST -> {
-            val (coverRadiusPx) = rememberPreference(ThumbnailCornerRadiusKey, defaultValue = 25f)
+            val (coverRadiusPx) = rememberPreference(ThumbnailCornerRadiusKey, defaultValue = DefaultCoverRadius)
             val (playlistStyle, onPlaylistStyleChange) = rememberEnumPreference(PlaylistStyleKey, defaultValue = PlaylistStyle.FLOW)
             val playlistNames = PlaylistStyle.entries.associateWith { stringResource(it.labelRes) }
             StylePagerSection(
@@ -340,7 +338,7 @@ private fun CustomiseSectionContent(section: CustomiseSection, fontSectionState:
         }
         CustomiseSection.PLAYER -> PlayerSection()
         CustomiseSection.HOME -> {
-            val (coverRadiusPx) = rememberPreference(ThumbnailCornerRadiusKey, defaultValue = 25f)
+            val (coverRadiusPx) = rememberPreference(ThumbnailCornerRadiusKey, defaultValue = DefaultCoverRadius)
             val (homeStyle, onHomeStyleChange) = rememberEnumPreference(HomeStyleKey, defaultValue = HomeStyle.MOCHYY)
             val homeNames = HomeStyle.entries.associateWith { stringResource(it.labelRes) }
             StylePagerSection(
@@ -474,7 +472,7 @@ private fun SwipeCard(
     onPick: (SongSwipeAction) -> Unit,
 ) {
     val sheets = LocalMenuState.current
-    LabCard(padding = CardPadding) {
+    LabCard(padding = CardPadding, modifier = Modifier.popCustomiseCard(RoundedCornerShape(26.dp))) {
         Text(
             title,
             fontFamily = InterFontFamily,
@@ -582,7 +580,7 @@ private fun ActionOptionBadge(action: SongSwipeAction) {
 private fun PlayerGestureCard() {
     val (anywhere, setAnywhere) = rememberPreference(PlayerSwipeDownAnywhereKey, defaultValue = false)
     val (follows, setFollows) = rememberPreference(PlayerSwipeUpFollowsKey, defaultValue = true)
-    LabCard(padding = CardPadding) {
+    LabCard(padding = CardPadding, modifier = Modifier.popCustomiseCard(RoundedCornerShape(26.dp))) {
         Text(
             stringResource(R.string.customise_player_gestures),
             fontFamily = InterFontFamily,

@@ -252,7 +252,10 @@ private fun LyricsReadingToggles(modifier: Modifier = Modifier) {
     val (asMain, onAsMain) = rememberPreference(com.mochyy.mochymusic.constants.LyricsRomanizeAsMainKey, defaultValue = false)
     val (translate, onTranslate) = rememberPreference(com.mochyy.mochymusic.constants.TranslateLyricsKey, defaultValue = false)
     val (floating, onFloating) = com.mochyy.mochymusic.floating.rememberFloatingLyricsSwitch()
-    com.mochyy.mochymusic.ui.screens.audiolab.LabCard(padding = 20.dp, modifier = modifier) {
+    com.mochyy.mochymusic.ui.screens.audiolab.LabCard(
+        padding = 20.dp,
+        modifier = modifier.popCustomiseCard(com.mochyy.mochymusic.ui.theme.RoundedCornerShape(26.dp)),
+    ) {
         com.mochyy.mochymusic.ui.screens.audiolab.LabToggleRow(
             title = stringResource(R.string.customise_lyrics_romanisation),
             checked = romanize,
@@ -363,6 +366,7 @@ private fun EffectCard(
         modifier = modifier
             .fillMaxWidth()
             .height(StyleCardHeight)
+            .popCustomiseCard(CardShape)
             .clip(CardShape)
             .background(LabColors.Card),
     ) {

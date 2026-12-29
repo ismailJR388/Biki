@@ -57,7 +57,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavBackStackEntry
 
 /** every Home cover card is drawn with this radius, so the open transition starts from it */
-var HomeCardCornerRadius by mutableStateOf(25.dp)
+var HomeCardCornerRadius by mutableStateOf(18.dp)
 
 /** the soft spring a screen grows out of its card on (~0.6s), interruptible like iOS opening an app */
 const val ContainerOpenDamping = 0.88f

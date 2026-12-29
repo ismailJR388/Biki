@@ -3,6 +3,8 @@
 package com.mochyy.mochymusic.ui.screens.gesture
 
 import com.mochyy.mochymusic.ui.theme.BikiInk
+import com.mochyy.mochymusic.ui.theme.BikiIsPop
+import com.mochyy.mochymusic.ui.theme.bikiCardEffect
 import com.mochyy.mochymusic.ui.theme.bikiNeutral
 
 import androidx.compose.animation.animateColorAsState
@@ -50,6 +52,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -84,9 +87,15 @@ internal val CustomisePageMargin = 20.dp
 internal const val MaxCoverRadius = 45f
 
 // how round covers are until someone changes it, and where the reset puts them back
-internal const val DefaultCoverRadius = 25f
+internal const val DefaultCoverRadius = 18f
 
 internal val CardShape by squarable { RoundedCornerShape(22.dp) }
+
+// Pop only: every customize-page option box gets the same black outline +
+// hard shadow as the other Pop cards/dock. Applied at the card sites on
+// this page only; other themes (and every other surface) are untouched.
+internal fun Modifier.popCustomiseCard(shape: Shape): Modifier =
+    if (BikiIsPop) bikiCardEffect(shape) else this
 internal val SliderCardShape by squarable { RoundedCornerShape(20.dp) }
 private val RoundingCardHeight = 186.dp
 internal val StyleCardHeight = 187.dp
@@ -139,6 +148,7 @@ fun CoverRoundingSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(RoundingCardHeight)
+                .popCustomiseCard(CardShape)
                 .clip(CardShape)
                 .background(LabColors.Card),
         ) {
@@ -219,6 +229,7 @@ internal fun CustomiseSliderCard(
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .popCustomiseCard(SliderCardShape)
             .clip(SliderCardShape)
             .background(LabColors.Card)
             .graphicsLayer { alpha = if (enabled) 1f else 0.45f }
@@ -411,6 +422,7 @@ private fun StyleCard(
             .pressBounce(interaction, pressedScale = 0.97f)
             .fillMaxWidth()
             .height(StyleCardHeight)
+            .popCustomiseCard(CardShape)
             .clip(CardShape)
             .background(LabColors.Card)
             .clickable(interactionSource = interaction, indication = RemoteFocus, onClick = onClick),

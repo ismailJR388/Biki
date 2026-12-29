@@ -115,6 +115,7 @@ internal fun IconsSection() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .popCustomiseCard(CardShape)
             .clip(CardShape)
             .background(LabColors.Card)
             .padding(top = CardTextInset, bottom = 20.dp),
