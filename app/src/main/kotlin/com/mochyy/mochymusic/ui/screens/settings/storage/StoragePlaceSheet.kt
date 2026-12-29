@@ -193,7 +193,7 @@ private fun PlaceSheetContent(viewModel: StorageViewModel, kind: StoredKind, pic
                     onClick = { pick.picked = place },
                 )
             }
-            ChooseFolderRow(onClick = { folderPicker.launch(null) })
+            // clean-release-test: custom picked folders need all-files access, so only phone/card app folders are offered
         }
         waiting?.let { place -> AccessCard(place.label, onAllow = ::askForAccess) }
         val failed = step is MoveStep.Failed

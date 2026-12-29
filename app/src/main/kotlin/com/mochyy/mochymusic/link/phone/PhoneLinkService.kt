@@ -175,6 +175,9 @@ class PhoneLinkService : Service() {
 
         // android 12+ refuses this from the background, the link then only runs while mochy itself is up
         fun start(context: Context) {
+            // clean-release-test: no connected-device FGS/boot permission; background TV link is off
+            return
+            @Suppress("UNREACHABLE_CODE")
             if (context.isTelevision()) return
             if (!PhoneLinkHost.shouldStartInBackground(context)) return
             runCatching { ContextCompat.startForegroundService(context, Intent(context, PhoneLinkService::class.java)) }

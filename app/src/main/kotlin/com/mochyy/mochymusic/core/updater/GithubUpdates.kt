@@ -323,39 +323,18 @@ private fun isApkOf(context: Context, apk: File, release: GithubRelease): Boolea
     return parseFullVersion(inside).copy(buildNumber = 0) == parseFullVersion("${release.title} ${release.tag}").copy(buildNumber = 0)
 }
 
-fun canInstallPackages(context: Context): Boolean =
-    android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O ||
-        context.packageManager.canRequestPackageInstalls()
+// clean-release-test: no REQUEST_INSTALL_PACKAGES; updates open in the browser for a normal manual install
+fun canInstallPackages(context: Context): Boolean = false
 
 fun requestInstallPermission(context: Context) {
-    // many tv boxes have no page for one app, so it falls back to the whole list, then security, then settings
-    val pages = listOf(
-        Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:" + context.packageName)),
-        Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES),
-        Intent(android.provider.Settings.ACTION_SECURITY_SETTINGS),
-        Intent(android.provider.Settings.ACTION_SETTINGS),
-    )
-    pages.firstOrNull { page ->
-        runCatching { context.startActivity(page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
-    }
+    val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("$GithubRepoUrl/releases"))
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
 }
 
 fun installApk(context: Context, apk: File): Boolean {
-    if (!ApkVerifier.verifyUpdateApk(context, apk)) {
-        runCatching { apk.delete() }
-        return false
-    }
-    if (!canInstallPackages(context)) {
-        requestInstallPermission(context)
-        return false
-    }
-    val uri = FileProvider.getUriForFile(context, "${context.packageName}.FileProvider", apk)
-    val intent = Intent(Intent.ACTION_VIEW).apply {
-        setDataAndType(uri, "application/vnd.android.package-archive")
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-    return runCatching { context.startActivity(intent); true }.getOrDefault(false)
+    requestInstallPermission(context)
+    return true
 }
 
 fun formatBytes(bytes: Long, unknown: String = "unknown size"): String = when {

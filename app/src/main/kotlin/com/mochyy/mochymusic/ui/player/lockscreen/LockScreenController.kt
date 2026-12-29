@@ -37,24 +37,14 @@ internal object LockScreenController {
 
     // MIUI/HyperOS blocks setShowWhenLocked until enabled; Android 10+ restricts background Activity starts from a Service unless overlay is granted
     fun needsLockScreenPermission(context: Context): Boolean {
-        if (!canShowOnLockScreen(context)) return true
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !Settings.canDrawOverlays(context)) return true
-        return false
+        // clean-release-test: no overlay permission; only lock-screen access is asked for
+        return !canShowOnLockScreen(context)
     }
 
     fun openNeededPermission(context: Context) {
         if (!canShowOnLockScreen(context)) {
             openLockScreenAccess(context)
             return
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !Settings.canDrawOverlays(context)) {
-            runCatching {
-                val intent = Intent(
-                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.fromParts("package", context.packageName, null),
-                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                context.startActivity(intent)
-            }
         }
     }
 

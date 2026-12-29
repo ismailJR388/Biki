@@ -32,11 +32,11 @@ extensions.configure<ApplicationExtension> {
 
     defaultConfig {
         // a new id since 10.0.0's own key, so it installs next to the old debug-key mochy and people can still back that one up
-        applicationId = "com.alvi.biki"
+        applicationId = "com.alvi.biki.clean"
         minSdk = 24
         targetSdk = 37
-        versionCode = 128
-        versionName = "1.0"
+        versionCode = 200
+        versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -177,7 +177,7 @@ extensions.configure<ApplicationExtension> {
         create("universal") {
             dimension = "abi"
             buildConfigField("String", "ARCHITECTURE", "\"universal\"")
-            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64") }
+            ndk { abiFilters += listOf("arm64-v8a") } // clean-release-test: arm64 only
         }
         create("arm64") {
             dimension = "abi"
@@ -248,17 +248,19 @@ extensions.configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
-            // signed with the debug key, so the release-only store guard check would lock it out of the module store
+            // clean-release-test: unsigned artifact; parent signs locally with the permanent Biki release key
+            signingConfig = null
             externalNativeBuild { cmake { arguments -= "-DSTORE_GUARD_SIGNED=ON" } }
         }
         debug {
-            // Biki: shipped builds are not debuggable, so ART uses the baseline
-            // profile and AOT-compiles instead of slow JIT cold starts; same
-            // permanent applicationId com.alvi.biki and debug signing key
+            // clean-release-test only: existing CI runs assembleUniversalFossDebug and the GitHub App
+            // cannot push workflow changes, so this branch makes that task a true release build:
+            // R8 + shrink + non-debuggable + unsigned (parent signs with the permanent release key).
+            initWith(getByName("release"))
             isDebuggable = false
-            isProfileable = true
-            signingConfig = signingConfigs.getByName("debug")
+            isProfileable = false
+            signingConfig = null
+            matchingFallbacks += listOf("release")
         }
 
         // release identical performance with the profiler still attachable, not debuggable is what makes release fast but it locks out studio's profiler and perfetto's app level tracks, so profileable re-opens exactly those and frame timings measured here are the ones users really get, and it installs alongside debug and release under its own application id

@@ -20,14 +20,14 @@ object LocalNetworkAccess {
     // spelled out, the constant only exists in the android 17 sdk
     const val Permission = "android.permission.ACCESS_LOCAL_NETWORK"
 
-    fun granted(context: Context): Boolean =
-        Build.VERSION.SDK_INT < 37 || ContextCompat.checkSelfPermission(context, Permission) == PackageManager.PERMISSION_GRANTED
+    // clean-release-test: ACCESS_LOCAL_NETWORK removed; local-network features degrade gracefully
+    fun granted(context: Context): Boolean = Build.VERSION.SDK_INT < 37
 }
 
 // asks once while wanted, and on a yes runs onGranted so whatever failed to advertise can try again
 @Composable
 fun AskForLocalNetwork(wanted: Boolean = true, onGranted: () -> Unit = {}) {
-    if (Build.VERSION.SDK_INT < 37) return
+    if (true) return // clean-release-test: never prompt for a removed permission
     val context = LocalContext.current
     val currentOnGranted by rememberUpdatedState(onGranted)
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->

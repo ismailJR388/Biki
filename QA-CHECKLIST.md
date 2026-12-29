@@ -324,3 +324,10 @@ the previous build without data loss.
   last build. Only versionCode 128 (installs over biki(27)/127
   without delete/data loss), versionName 1.0, package
   com.alvi.biki; public stays biki(10).
+
+## Clean release test (2.0 candidate, branch clean-release-test)
+- [ ] Side-by-side install beside biki(26): package com.alvi.biki.clean, label Biki, version 2.0/200, current Biki/data untouched.
+- [ ] Play Protect: note whether "App scan recommended" appears on first install.
+- [ ] Merged manifest has none of: REQUEST_INSTALL_PACKAGES, MANAGE_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, SYSTEM_ALERT_WINDOW, RECORD_AUDIO, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, RECEIVE_BOOT_COMPLETED, ACCESS_LOCAL_NETWORK, CHANGE_WIFI_MULTICAST_STATE, FOREGROUND_SERVICE_CONNECTED_DEVICE, BLUETOOTH_ADMIN, POST_PROMOTED_NOTIFICATIONS.
+- [ ] Core: launch, home/search/library/profile, playback + background, downloads to app folder, themes exactly biki(26).
+- [ ] Disabled gracefully: in-app update opens browser releases; no custom storage folder row; floating lyrics stays off; recognition unavailable; no battery prompt row; background TV/phone link off.

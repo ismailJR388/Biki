@@ -220,24 +220,13 @@ private fun listeningItems(): List<SettingsItem> {
 private var batteryUnrestricted by mutableStateOf(true)
 
 internal suspend fun refreshPlaybackBatteryStatus(context: Context) {
-    batteryUnrestricted = withContext(Dispatchers.IO) {
-        context.getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(context.packageName) != false
-    }
+    // clean-release-test: no battery-optimisation exemption request; row stays hidden
+    batteryUnrestricted = true
 }
 
 // android's own allow prompt first, then the battery list or the app's page on phones that hide it
 @SuppressLint("BatteryLife")
-private fun askToRunInBackground(context: Context) {
-    val app = Uri.parse("package:${context.packageName}")
-    val tries = listOf(
-        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, app),
-        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
-        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app),
-    )
-    for (intent in tries) {
-        if (runCatching { context.startActivity(intent) }.isSuccess) return
-    }
-}
+private fun askToRunInBackground(context: Context) = Unit
 
 // getting the next songs ready ahead of time, docs/notes/preloading.md has how it works; mobile data takes one song and half the seconds by itself
 @Composable

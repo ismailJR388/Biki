@@ -115,12 +115,8 @@ object StoragePlaces {
     fun needsFolderAccess(context: Context, folder: File): Boolean = !isOwnFolder(context, folder) && !hasFolderAccess(context)
 
     // all files access on android 11+, the storage permission before it
-    fun hasFolderAccess(context: Context): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Environment.isExternalStorageManager()
-        } else {
-            ContextCompat.checkSelfPermission(context, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
-        }
+    // clean-release-test: no all-files/storage permission; only app-owned folders are reachable
+    fun hasFolderAccess(context: Context): Boolean = false
 
     private fun isOwnFolder(context: Context, folder: File): Boolean =
         (listOf(context.filesDir) + context.getExternalFilesDirs(null).filterNotNull()).any { own ->
