@@ -921,13 +921,17 @@ fun HomeScreen(
             cover = when {
                 playlist == null -> null
                 playlist.id == "liked" -> { size ->
-                    LikedSongsThumbnail(size = size, shape = RoundedCornerShape(HomeCardCornerRadius))
+                    LikedSongsThumbnail(size = size, shape = RoundedCornerShape(
+                        if (com.mochyy.mochymusic.ui.theme.BikiIsPop) 14.4.dp else HomeCardCornerRadius))
                 }
                 else -> { size ->
                     PlaylistThumbnail(
                         thumbnails = playlist.thumbnails,
                         size = size,
-                        shape = RoundedCornerShape(HomeCardCornerRadius),
+                        // Pop card outline is 14.4dp; the 25dp default
+                        // radius mismatched it at the corners (biki25)
+                        shape = RoundedCornerShape(
+                            if (com.mochyy.mochymusic.ui.theme.BikiIsPop) 14.4.dp else HomeCardCornerRadius),
                         placeHolder = {
                             Icon(
                                 painter = painterResource(R.drawable.queue_music),

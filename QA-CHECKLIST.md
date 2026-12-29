@@ -262,3 +262,17 @@ the previous build without data loss.
   white/coral/black fixed). Version 1.0/123, package com.alvi.biki,
   updates over biki(23) with data intact after permanent-key re-sign;
   public stays biki(10).
+
+- [ ] biki(25) Pop only (Alvi biki(24) screenshots): Summon speed dial
+  hero page sits in the same rounded sticker card as normal Pop hero
+  pages (16dp sides, below top bar, black border + hard shadow, clipped
+  collage, dotted theme bg outside, title + coral Summon pill inside,
+  gradient to exact Pop bg at card bottom, no full-bleed/white top
+  fade); Summon tap/pill/animation still work. Gacha/Rewrap hero pages
+  unchanged (still full-bleed in Pop).
+  Recently Played covers (song + playlist): Pop border uniform on all
+  sides/corners, hard shadow clean offset not clipped/merged, no double
+  outline, playlist corner radius matches card outline; cover size/
+  spacing/tap/play overlay unchanged. Other themes/rows as biki(24).
+  Version 1.0/124, package com.alvi.biki, updates over biki(24) after
+  permanent-key re-sign; public stays biki(10).
