@@ -547,6 +547,7 @@ val RandomizeHomeOrderKey = booleanPreferencesKey("randomizeHomeOrder")
 val AlbumCanvasEnabledKey = booleanPreferencesKey("albumCanvasEnabled")
 
 val UpdatePromptSnoozedAtKey = longPreferencesKey("update_prompt_snoozed_at")
+val RemoteUpdateDismissedIdKey = stringPreferencesKey("remote_update_dismissed_id")
 
 val ShowStreamSourceToastKey = booleanPreferencesKey("show_stream_source_toast")
 

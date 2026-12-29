@@ -1554,6 +1554,7 @@ class MainActivity : ComponentActivity() {
                     com.mochyy.mochymusic.ui.player.share.song.SongShareHost()
 
                     HomeUpdatePrompt(navController = navController)
+                    com.mochyy.mochymusic.ui.screens.update.RemoteUpdateHost(navController = navController)
 
                     // monochrome's ask for support, once on a day it played fifteen songs, never over the open player
                     com.mochyy.mochymusic.ui.screens.settings.modules.MonochromeSupportPrompt(playerOpen = { playerBottomSheetState.progress > 0.2f })
