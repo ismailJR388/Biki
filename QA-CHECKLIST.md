@@ -295,3 +295,23 @@ the previous build without data loss.
   Version 1.0/126, package com.alvi.biki, updates over restored
   biki(24) with data intact after permanent-key re-sign; public
   stays biki(10).
+
+- TEST biki(27) Pearmochy dock (Fluid motion theme ONLY, rollback
+  biki(26) b4a402f intact): dock is Pear liquid glass — height 61,
+  side 20, ends 14, icon 28, label 11 under icon (Home/Search/
+  Library/Biki), white unlit, accent #2F8FFF lit, indicator pill
+  #26FFFFFF, exact liquid_glass.agsl shader (blur 5, margin 20,
+  liquidness 1, tintOpacity 0.18, splitting 1), outline off, shadow
+  on, swell 0.04, rise 420ms stagger 18ms, press 220ms, pop 320ms.
+  Button placement/order/function exactly biki(26): Home, Search,
+  Library in capsule, Biki own circle; Search inside pill, no
+  separate search/Explore/Mochy tab; tap, reselect, double-tap
+  Search, drag-across-tabs and haptics all work; Library download
+  badge still shows. Scroll fold: height 48, gap 10, spring
+  stiffness 150 damping 0.8, folded mini player between circles,
+  tap folded circle reopens; mini player placement/function
+  otherwise unchanged. Other themes (Default/Light/Material/Pop)
+  and every non-dock Fluid surface exactly biki(26). Version
+  1.0/127, package com.alvi.biki, updates over biki(26) with data
+  intact after permanent-key re-sign; public stays biki(10). If
+  rejected, rollback is biki(26) design (b4a402f) untouched.
