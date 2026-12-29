@@ -334,6 +334,6 @@ the previous build without data loss.
 
 ## Remote update test
 - [ ] v1.0/100 side-by-side install opens with no popup while update.json is disabled.
-- [ ] Enabling update.json as 2.0/202 shows Claude update page on next open, with no delete-old-APK warning or why sheet.
+- [ ] Enabling update.json as 2.0/202 while test app is already open, then backgrounding and resuming it, shows Claude update page with no delete-old-APK warning or why sheet. (Defect caught 2026-12-29: fetch ran only once per process.)
 - [ ] Back up my data opens Backup; What's new lists remote items; lead dev opens Developer Profile; Download opens browser; Later snoozes that id.
 - [ ] Mandatory update has no Later and cannot be dismissed.

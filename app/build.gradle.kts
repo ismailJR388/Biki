@@ -35,7 +35,7 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.alvi.biki.clean"
         minSdk = 24
         targetSdk = 37
-        versionCode = 100
+        versionCode = 101
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

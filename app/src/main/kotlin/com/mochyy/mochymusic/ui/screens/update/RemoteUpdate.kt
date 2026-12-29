@@ -30,6 +30,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavHostController
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
@@ -59,6 +62,7 @@ import com.mochyy.mochymusic.ui.screens.settings.devspace.DeveloperProfileReposi
 import com.mochyy.mochymusic.ui.screens.settings.integrations.backup.BackupRoute
 import com.mochyy.mochymusic.utils.rememberPreference
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
@@ -107,10 +111,12 @@ private suspend fun fetchRemoteUpdate(context: Context): RemoteUpdate? =
     withContext(Dispatchers.IO) {
         val cache = File(context.applicationContext.filesDir, RemoteUpdateCache)
         val fresh = runCatching {
-            val connection = (URL(RemoteUpdateUrl).openConnection() as HttpURLConnection).apply {
+            val cacheBustedUrl = "$RemoteUpdateUrl?t=${System.currentTimeMillis()}"
+            val connection = (URL(cacheBustedUrl).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 5_000
                 readTimeout = 7_000
                 setRequestProperty("Accept", "application/json")
+                setRequestProperty("Cache-Control", "no-cache")
                 setRequestProperty("User-Agent", "Biki")
                 useCaches = false
             }
@@ -133,12 +139,28 @@ private suspend fun fetchRemoteUpdate(context: Context): RemoteUpdate? =
 @Composable
 fun RemoteUpdateHost(navController: NavHostController) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var update by remember { mutableStateOf<RemoteUpdate?>(null) }
     var dismissedThisOpen by remember { mutableStateOf(false) }
+    var fetching by remember { mutableStateOf(false) }
     val (dismissedId, setDismissedId) = rememberPreference(RemoteUpdateDismissedIdKey, "")
 
-    LaunchedEffect(Unit) {
-        update = fetchRemoteUpdate(context)
+    fun refresh() {
+        if (fetching) return
+        fetching = true
+        scope.launch {
+            try {
+                fetchRemoteUpdate(context)?.let { update = it }
+            } finally {
+                fetching = false
+            }
+        }
+    }
+
+    LaunchedEffect(Unit) { refresh() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        dismissedThisOpen = false
+        refresh()
     }
 
     val remote = update ?: return
