@@ -103,7 +103,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
     }
 
     // the page takes its colour from the module's banner or icon, darkened so the white text stays readable
-    val art = listOfNotNull(entry?.banner ?: entry?.icon).map { if (it.startsWith("/")) "file://$it" else it }
+    val art = listOfNotNull(entry?.banner ?: entry?.icon?.takeUnless { entry.id.startsWith("mochy.") }).map { if (it.startsWith("/")) "file://$it" else it }
     Box(
         Modifier
             .fillMaxSize()
@@ -115,7 +115,7 @@ fun ModuleScreen(navController: NavController, id: String, viewModel: ModulesVie
                 Spacer(Modifier.height(BannerHeight))
                 return@Column
             }
-            ModuleBanner(entry.banner, entry.icon)
+            ModuleBanner(entry.banner, entry.icon?.takeUnless { entry.id.startsWith("mochy.") })
             Column(Modifier.padding(horizontal = 20.dp)) {
                 ModuleHeader(entry)
                 Spacer(Modifier.height(20.dp))

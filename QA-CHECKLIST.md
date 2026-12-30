@@ -337,3 +337,8 @@ the previous build without data loss.
 - [ ] Enabling update.json as 2.0/202 while test app is already open, then backgrounding and resuming it, shows Claude update page with no delete-old-APK warning or why sheet. (Defect caught 2026-12-29: fetch ran only once per process.)
 - [ ] Back up my data opens Backup; What's new lists remote items; lead dev opens Developer Profile; Download opens browser; Later snoozes that id.
 - [ ] Mandatory update has no Later and cannot be dismissed.
+
+## Final Biki 2.0 icon sweep (2026-12-30)
+- [ ] App Manager Modulepack, Sources, Module packs, Audio Quality streaming/download order: Biki Essentials pack/providers show Biki mark, no Mochy play-arrow icon anywhere (defect caught by Alvi screenshots 2026-12-30).
+- [ ] YouTube red play icon rows in Audio Quality stay as-is; third-party module icons unchanged; GPL/Mochy credit text kept.
+- [ ] Onboarding essentials rows, module page header/banner, player provider logo: Biki mark for essentials, original proportions, white on dark / ink on light.

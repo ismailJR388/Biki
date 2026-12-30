@@ -178,7 +178,7 @@ private fun PackRow(pack: EssentialPack, busy: Boolean, done: Boolean, dimmed: B
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
         ) {
-            PackIcon(pack.icon)
+            PackIcon(pack.icon, biki = pack.id == "mochy.essentials")
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(pack.name.replace("Mochy", "Biki"), color = BikiInk, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -222,7 +222,7 @@ private fun PreinstalledRow(pack: InstalledPackInfo) {
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
         ) {
-            PackIcon(icon)
+            PackIcon(icon, biki = pack.packId == "mochy.essentials")
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(pack.name.replace("Mochy", "Biki"), color = BikiInk, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -247,9 +247,17 @@ private fun DoneCheck() {
 
 // the pack's own icon (a link from the list, or the preinstalled pack's file), or a puzzle piece when it has none
 @Composable
-private fun PackIcon(icon: Any?) {
+private fun PackIcon(icon: Any?, biki: Boolean = false) {
     val shape = RoundedCornerShape(12.dp)
-    if (icon != null) {
+    if (biki) {
+        // Biki fork: essentials pack icon is still the old Mochy play-arrow; show the Biki mark
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(40.dp).clip(shape).background(Onb.Field),
+        ) {
+            Icon(painterResource(R.drawable.ic_mochy_mark), contentDescription = null, tint = BikiInk, modifier = Modifier.size(25.dp))
+        }
+    } else if (icon != null) {
         AsyncImage(
             model = icon,
             contentDescription = null,

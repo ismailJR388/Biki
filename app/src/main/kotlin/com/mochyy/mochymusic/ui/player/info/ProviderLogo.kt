@@ -82,7 +82,15 @@ private fun ModuleIcon(providerId: String, name: String, size: Dp) {
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(size).clip(SquircleShape).background(BikiInk.copy(alpha = 0.16f)),
     ) {
-        if (art == null) {
+        if (providerId.startsWith("mochy.")) {
+            // Biki fork: essentials providers carry the old Mochy play-arrow icon; show the Biki mark
+            Icon(
+                painter = painterResource(R.drawable.ic_mochy_mark),
+                contentDescription = name,
+                tint = BikiInk,
+                modifier = Modifier.size(size * 0.62f),
+            )
+        } else if (art == null) {
             Text(text = name.take(1).uppercase(), color = BikiInk, fontSize = (size.value * 0.42f).sp, fontWeight = FontWeight.Bold)
         } else {
             AsyncImage(model = art, contentDescription = name, contentScale = ContentScale.Crop, modifier = Modifier.size(size))

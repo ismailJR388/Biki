@@ -86,18 +86,28 @@ internal fun artModel(art: String?): Any? {
 /** a store picture as coil reads it: the feed's host is blocked for modules, so its own pictures are let through here and only here */
 internal fun storeArtModel(art: String?): Any? = art?.trim()?.takeIf(ModuleFeed::isOwnPicture) ?: artModel(art)
 
+/** Biki fork: the preinstalled essentials pack and its providers still carry the old Mochy play-arrow icon; show the Biki mark instead */
+internal fun isBikiEssentialsIcon(id: String, art: String? = null): Boolean =
+    id == "mochy.essentials" || id.startsWith("mochy.") ||
+        art?.let { "mochy-essentials" in it || "mochy.essentials" in it } == true
+
 /** the module's own icon, a built-in logo, or its first letter on a colour of its own when it has neither */
 @Composable
 internal fun ModuleLogo(id: String, name: String, size: Int = 46, art: String? = null, corner: Float = 0.26f, fromStore: Boolean = false) {
     val logo = logoFor(id)
+    val bikiMark = isBikiEssentialsIcon(id, art)
     Box(
         modifier = Modifier
             .size(size.dp)
             .clip(RoundedCornerShape((size * corner).dp))
-            .background(if (logo != null || art != null) LabColors.Row else LabColors.node(id.hashCode())),
+            .background(if (bikiMark || logo != null || art != null) LabColors.Row else LabColors.node(id.hashCode())),
         contentAlignment = Alignment.Center,
     ) {
         when {
+            bikiMark -> Icon(
+                painterResource(R.drawable.ic_mochy_mark), null,
+                tint = BikiInk, modifier = Modifier.size((size * 0.62f).dp),
+            )
             art != null -> SubcomposeAsyncImage(
                 model = if (fromStore) storeArtModel(art) else artModel(art),
                 contentDescription = null,
