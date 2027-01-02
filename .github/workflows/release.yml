@@ -1,13 +1,13 @@
 name: Release
 
-# a tag like mochy-10.0.0 builds the signed release and leaves it as a draft; started by hand without a tag it builds apks to download, no release; pass from_run to turn an existing build run into a draft release without rebuilding
+# a tag like biki-2.0 builds the signed release and leaves it as a draft; started by hand without a tag it builds apks to download, no release; pass from_run to turn an existing build run into a draft release without rebuilding
 on:
   push:
-    tags: [ 'mochy-*' ]
+    tags: [ 'biki-*' ]
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to release, like mochy-10.0.0. Leave empty to only build apks to download'
+        description: 'Tag to release, like biki-2.0. Leave empty to only build apks to download'
         required: false
         default: ''
       build:
@@ -29,7 +29,7 @@ jobs:
     name: Work out what to build
     runs-on: ubuntu-latest
     # forks never get the keys, and a build without them would be signed with a throwaway one
-    if: github.repository == 'realidkroo/Mochy-Music'
+    if: github.repository == 'ismailJR388/Biki'
     outputs:
       tag: ${{ steps.plan.outputs.tag }}
       version: ${{ steps.plan.outputs.version }}
@@ -76,8 +76,8 @@ jobs:
               echo "::error::could not determine versionName at $target"
               exit 1
             fi
-            tag="${TAG:-mochy-$version}"
-            if [ "$tag" != "mochy-$version" ]; then
+            tag="${TAG:-biki-$version}"
+            if [ "$tag" != "biki-$version" ]; then
               echo "::error::tag $tag doesn't match versionName $version at $target"
               exit 1
             fi
@@ -96,7 +96,7 @@ jobs:
           echo "from_run=" >> "$GITHUB_OUTPUT"
           echo "target=" >> "$GITHUB_OUTPUT"
           if [ -n "$TAG" ]; then
-            if [ "$TAG" != "mochy-$version" ]; then
+            if [ "$TAG" != "biki-$version" ]; then
               echo "::error::tag $TAG doesn't match versionName $version in app/build.gradle.kts"
               exit 1
             fi
@@ -131,8 +131,8 @@ jobs:
       ABI: ${{ matrix.abi }}
       # the provider packs only come in debug and release, so a fast build goes without them
       PACKS: ${{ matrix.abi == fromJson(needs.plan.outputs.abis)[0] && needs.plan.outputs.variant != 'fast' }}
-      RELEASE_CERT_SHA256: 76660fe9afde54a5850c1ea32753d3d49e9f5667dc7af09feaa1fd823de7da6a
-      DEBUG_CERT_SHA256: a0ed962891984c29e8b7cbc06349795841d52ab20c93ae2d5adf118384bb1ba2
+      RELEASE_CERT_SHA256: cc3bc2186ea85fb6914e4dd66adade43a606fd9362e5336818ba1a680e7f54be
+      DEBUG_CERT_SHA256: 1255d0edef198933a3f5738f6ed50cbfb42dc246da595faac00b6bdb9e65c1f4
     steps:
       - uses: actions/checkout@v5
         with:
@@ -168,7 +168,7 @@ jobs:
           fi
           for name in $needed; do
             if [ -z "${!name}" ]; then
-              echo "::error::the $name secret is missing, so this build can't be signed with mochy's key"
+              echo "::error::the $name secret is missing, so this build can't be signed with Biki's key"
               exit 1
             fi
           done
@@ -235,7 +235,7 @@ jobs:
           fi
           digest=$("$apksigner" verify --print-certs "$apk" | grep 'certificate SHA-256 digest' | head -n 1 | awk '{print $NF}')
           if [ "$digest" != "$expected" ]; then
-            echo "::error::$ABI apk is signed with $digest, not mochy's $VARIANT key"
+            echo "::error::$ABI apk is signed with $digest, not Biki's $VARIANT key"
             exit 1
           fi
           cp "$apk" out/
@@ -251,7 +251,7 @@ jobs:
             fi
             digest=$("$apksigner" verify --print-certs "$packApk" | grep 'certificate SHA-256 digest' | head -n 1 | awk '{print $NF}')
             if [ "$digest" != "$expected" ]; then
-              echo "::error::$svc pack is signed with $digest, not mochy's $VARIANT key"
+              echo "::error::$svc pack is signed with $digest, not Biki's $VARIANT key"
               exit 1
             fi
             cp "$packFile" out/
@@ -260,7 +260,7 @@ jobs:
       - name: Keep the apk on the run
         uses: actions/upload-artifact@v4
         with:
-          name: mochy-${{ env.VERSION }}-${{ env.VARIANT }}-${{ env.ABI }}
+          name: biki-${{ env.VERSION }}-${{ env.VARIANT }}-${{ env.ABI }}
           path: out/*
           retention-days: 14
 
@@ -288,7 +288,7 @@ jobs:
         if: env.FROM_RUN == ''
         uses: actions/download-artifact@v4
         with:
-          pattern: mochy-*
+          pattern: biki-*
           path: out
           merge-multiple: true
 
@@ -298,7 +298,7 @@ jobs:
         with:
           run-id: ${{ env.FROM_RUN }}
           github-token: ${{ github.token }}
-          pattern: mochy-*
+          pattern: biki-*
           path: out
           merge-multiple: true
 
